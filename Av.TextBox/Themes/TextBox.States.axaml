@@ -1,0 +1,237 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.TextBox.Controls">
+
+  <!-- ============ 尺寸变体（4 档） ============ -->
+  <Style Selector="local|AvTextBox:size-xs">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.TextBoxSize.XS}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.TextBoxPadding.XS}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.TextBoxFontSize.XS}" />
+  </Style>
+  <Style Selector="local|AvTextBox:size-sm">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.TextBoxSize.SM}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.TextBoxPadding.SM}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.TextBoxFontSize.SM}" />
+  </Style>
+  <Style Selector="local|AvTextBox:size-md">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.TextBoxSize.MD}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.TextBoxPadding.MD}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.TextBoxFontSize.MD}" />
+  </Style>
+  <Style Selector="local|AvTextBox:size-lg">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.TextBoxSize.LG}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.TextBoxPadding.LG}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.TextBoxFontSize.LG}" />
+  </Style>
+
+  <!-- 多行模式取消固定高度 -->
+  <Style Selector="local|AvTextBox:multiline">
+    <Setter Property="Height" Value="NaN" />
+    <Setter Property="MinHeight" Value="60" />
+  </Style>
+
+  <!-- 多行模式：文本与占位符的垂直对齐跟随 MultilineTextAlignment（默认 Top）。
+       单行场景下 :multiline 伪类不命中，模板里硬编码的 VerticalAlignment="Center" 生效。 -->
+  <Style Selector="local|AvTextBox:multiline /template/ TextPresenter#PART_TextPresenter">
+    <Setter Property="VerticalAlignment" Value="{TemplateBinding MultilineTextAlignment}" />
+  </Style>
+  <Style Selector="local|AvTextBox:multiline /template/ TextBlock#PART_Watermark">
+    <Setter Property="VerticalAlignment" Value="{TemplateBinding MultilineTextAlignment}" />
+  </Style>
+
+  <!-- ============ 变体：Outline（默认） ============ -->
+  <Style Selector="local|AvTextBox:variant-outline">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TextBox.Foreground}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.TextBox.Border}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.TextBox}" />
+  </Style>
+  <Style Selector="local|AvTextBox:variant-outline:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border.Hover}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Background.Hover}" />
+  </Style>
+  <Style Selector="local|AvTextBox:variant-outline:focus-within">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border.Focus}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Background.Focus}" />
+  </Style>
+
+  <!-- ============ 变体：Filled ============ -->
+  <Style Selector="local|AvTextBox:variant-filled">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Background.Filled}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TextBox.Foreground}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.TextBox.Border}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.TextBox}" />
+  </Style>
+  <Style Selector="local|AvTextBox:variant-filled:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Background.Filled.Hover}" />
+  </Style>
+  <Style Selector="local|AvTextBox:variant-filled:focus-within">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Background.Filled.Focus}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border.Focus}" />
+  </Style>
+
+  <!-- ============ 变体：Underline ============ -->
+  <!-- 注：BorderThickness 设为 0，下划线统一由 PART_Underline 渲染，避免双线 -->
+  <Style Selector="local|AvTextBox:variant-underline">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TextBox.Foreground}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="local|AvTextBox:variant-underline:pointerover">
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvTextBox:variant-underline:focus-within">
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <!-- Underline 变体下划线：默认显示，有焦点时高亮 -->
+  <!-- 非聚焦时显示普通下划线 -->
+  <Style Selector="local|AvTextBox:variant-underline /template/ Border#PART_Underline">
+    <Setter Property="IsVisible" Value="True" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Border}" />
+  </Style>
+  <!-- 聚焦时显示高亮下划线 -->
+  <Style Selector="local|AvTextBox:variant-underline:focus-within /template/ Border#PART_Underline">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Border.Focus}" />
+  </Style>
+
+  <!-- ============ 状态：错误（边框变红，错误消息由 FormItem 等外部容器显示） ============ -->
+  <Style Selector="local|AvTextBox:error">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border.Error}" />
+  </Style>
+  <Style Selector="local|AvTextBox:error:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border.Error}" />
+  </Style>
+  <Style Selector="local|AvTextBox:error:focus-within">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border.Error}" />
+  </Style>
+  <!-- 注：自包含错误消息显示已移除，由 FormItem 等外部容器负责展示错误信息 -->
+
+  <!-- ============ 状态：禁用 ============ -->
+  <Style Selector="local|AvTextBox:disabled">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Background.Disabled}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border.Disabled}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TextBox.Foreground.Disabled}" />
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.TextBox.Disabled}" />
+  </Style>
+
+  <!-- ============ 状态：只读 ============ -->
+  <Style Selector="local|AvTextBox:readonly">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.TextBox.ReadOnly}" />
+  </Style>
+  <Style Selector="local|AvTextBox:readonly /template/ TextPresenter#PART_TextPresenter">
+    <Setter Property="CaretBrush" Value="Transparent" />
+  </Style>
+
+  <!-- ============ 占位提示：仅在 Text 为空且 Placeholder 非空时显示 ============ -->
+  <Style Selector="local|AvTextBox:empty /template/ TextBlock#PART_Watermark">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- ============ 清空按钮：clearable + focus-within + !empty ============ -->
+  <Style Selector="local|AvTextBox:clearable:focus-within:not(:empty) /template/ Button#PART_ClearButton">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <!-- 只读或禁用时不显示清空按钮 -->
+  <Style Selector="local|AvTextBox:readonly /template/ Button#PART_ClearButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="local|AvTextBox:disabled /template/ Button#PART_ClearButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- ============ 密码切换按钮：InputType=Password 时显示 ============ -->
+  <Style Selector="local|AvTextBox:input-password /template/ ToggleButton#PART_PasswordToggle">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- 密码切换按钮 :checked 时：反转显示——睁眼可见，闭眼隐藏
+       注意：Path 和 ToggleButton 都在 AvTextBox 的同一个 ControlTemplate 内，
+       只用一次 /template/ 进入模板，之后用后代关系继续选中 Path。 -->
+  <Style Selector="local|AvTextBox /template/ ToggleButton#PART_PasswordToggle:checked Path#PART_EyeClosed">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="local|AvTextBox /template/ ToggleButton#PART_PasswordToggle:checked Path#PART_EyeOpen">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- 密码模式：把 PasswordChar 设在控件本身（TextBox 基类会自动同步到 TextPresenter 并与 RevealPassword 联动） -->
+  <Style Selector="local|AvTextBox:input-password">
+    <Setter Property="PasswordChar" Value="●" />
+  </Style>
+
+  <!-- 密码切换按钮 / 清空按钮：清除所有默认视觉，避免 pointerover/pressed 出现方块填充 -->
+  <Style Selector="local|AvTextBox /template/ ToggleButton#PART_PasswordToggle">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+  </Style>
+  <Style Selector="local|AvTextBox /template/ ToggleButton#PART_PasswordToggle:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvTextBox /template/ ToggleButton#PART_PasswordToggle:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvTextBox /template/ ToggleButton#PART_PasswordToggle:checked /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvTextBox /template/ ToggleButton#PART_PasswordToggle:checked:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <Style Selector="local|AvTextBox /template/ Button#PART_ClearButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+  <Style Selector="local|AvTextBox /template/ Button#PART_ClearButton:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvTextBox /template/ Button#PART_ClearButton:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <!-- ============ 字数统计可见性控制：单/多行两套 CountText 互斥可见 ============ -->
+  <!-- 单行：ShowCount 时让嵌在 InputRow 内的 PART_CountText（2-row 容器）可见 -->
+  <Style Selector="local|AvTextBox:show-count /template/ Grid#PART_CountText">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <!-- 多行：ShowCount 时让独立底行的 PART_MultilineCountText 可见 -->
+  <Style Selector="local|AvTextBox:multiline:show-count /template/ TextBlock#PART_MultilineCountText">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <!-- 多行：单行版 PART_CountText 必须隐藏，否则 InputRow 内会多出字数列挤占文本空间 -->
+  <Style Selector="local|AvTextBox:multiline /template/ Grid#PART_CountText">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- ============ 超限：达到或超过 MaxLength 时字数变红 ============ -->
+  <!-- 单行版：内嵌在 PART_CountText 容器内的 TextBlock -->
+  <Style Selector="local|AvTextBox:over-limit /template/ Grid#PART_CountText TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TextBox.Count.Overflow}" />
+  </Style>
+  <!-- 多行版：独立底行的 PART_MultilineCountText -->
+  <Style Selector="local|AvTextBox:over-limit /template/ TextBlock#PART_MultilineCountText">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TextBox.Count.Overflow}" />
+  </Style>
+
+</Styles>

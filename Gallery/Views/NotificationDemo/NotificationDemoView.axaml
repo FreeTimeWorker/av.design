@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvGallery.Views.NotificationDemo"
+             x:Class="AvGallery.Views.NotificationDemo.NotificationDemoView"
+             x:DataType="vm:NotificationDemoViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="24">
+      <TextBlock Text="Notification 通知" FontSize="24" FontWeight="Bold"/>
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="基础用法" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="从屏幕右上角弹出通知" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="Info" Command="{Binding ShowInfoCommand}"/>
+            <Button Content="Success" Command="{Binding ShowSuccessCommand}"/>
+            <Button Content="Warning" Command="{Binding ShowWarningCommand}"/>
+            <Button Content="Error" Command="{Binding ShowErrorCommand}"/>
+          </StackPanel>
+          <Button Content="清空所有" Command="{Binding ClearAllCommand}" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:av="https://av.design/ui"
+             mc:Ignorable="d"
+             x:Class="AvApp.Views.HomeView">
+  <ScrollViewer>
+    <StackPanel Spacing="20">
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="组件速览（AvButton）" FontSize="22" FontWeight="Bold"/>
+        <TextBlock Text="Variant（6 变体）/ Size（4 尺寸）/ 图标 / Loading / Command 点击反馈 — 全部来自 Av.Design 单包"
+                   FontSize="12" Opacity="0.6"/>
+      </StackPanel>
+
+      <!-- 1. 六变体 -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="1. Variant 变体" FontWeight="SemiBold"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <av:AvButton Content="Primary" Variant="Primary" Command="{Binding ActCommand}" CommandParameter="Primary"/>
+          <av:AvButton Content="Secondary" Variant="Secondary" Command="{Binding ActCommand}" CommandParameter="Secondary"/>
+          <av:AvButton Content="Text" Variant="Text" Command="{Binding ActCommand}" CommandParameter="Text"/>
+          <av:AvButton Content="Danger" Variant="Danger" Command="{Binding ActCommand}" CommandParameter="Danger"/>
+          <av:AvButton Content="Outline" Variant="Outline" Command="{Binding ActCommand}" CommandParameter="Outline"/>
+          <av:AvButton Content="Ghost" Variant="Ghost" Command="{Binding ActCommand}" CommandParameter="Ghost"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 2. 四尺寸 -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="2. Size 尺寸" FontWeight="SemiBold"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <av:AvButton Content="XS" Size="XS" Variant="Secondary"/>
+          <av:AvButton Content="SM" Size="SM" Variant="Secondary"/>
+          <av:AvButton Content="MD" Size="MD" Variant="Secondary"/>
+          <av:AvButton Content="LG" Size="LG" Variant="Secondary"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 3. 图标（Glyph 字形 / Geometry 矢量） -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="3. 图标" FontWeight="SemiBold"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <av:AvButton Glyph="★" Variant="Primary" Content="Glyph 左" IconPlacement="Left"/>
+          <av:AvButton Glyph="★" Variant="Primary" Content="Glyph 右" IconPlacement="Right"/>
+          <av:AvButton Glyph="★" Variant="Primary" IconPlacement="Only"/>
+          <av:AvButton Variant="Primary" Content="矢量图标" GeometryIcon="M10,0 L20,20 0,20 Z" IconType="Geometry"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 4. Loading / 禁用 -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="4. Loading / Disabled" FontWeight="SemiBold"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <av:AvButton Content="切换 Loading" Variant="Primary" Command="{Binding ToggleLoadingCommand}"
+                        IsLoading="{Binding IsLoadingPrimary, Mode=TwoWay}"/>
+          <av:AvButton Content="常驻 Loading" Variant="Primary" IsLoading="True"/>
+          <av:AvButton Content="Disabled" Variant="Primary" IsEnabled="False"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 5. 点击反馈 -->
+      <Border Background="{DynamicResource CardBackground}"
+              BorderBrush="{DynamicResource ShellBorder}" BorderThickness="1"
+              CornerRadius="8" Padding="14">
+        <StackPanel Spacing="6">
+          <TextBlock Text="5. 点击反馈" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding LastAction}"/>
+          <ItemsControl ItemsSource="{Binding Log}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding .}" FontSize="11" Opacity="0.75"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,135 @@
+# Button scoped visual states
+[[tokens]]
+name = "Button"
+scoped = true
+states = [
+  "Background","Background.Hover","Background.Pressed",
+  "Background.Disabled","Background.Text","Background.Text.Hover",
+  "Background.Danger","Background.Danger.Hover",
+  "Background.Secondary","Background.Secondary.Hover","Background.Secondary.Pressed",
+  "Border","Border.Hover","Border.Pressed","Border.Disabled","Border.Danger",
+  "Border.Secondary","Border.Secondary.Hover",
+  "Foreground","Foreground.Hover","Foreground.Disabled","Foreground.Danger",
+  "Content","Content.Hover","Content.Pressed","Content.Disabled","Content.Danger",
+  "Content.OnPrimary","Content.OnDanger","Content.OnSecondary"
+]
+
+# Button logical sizes (double)
+[[tokens]]
+name = "ButtonSize"
+kind = "double"
+values = ["XS=24","SM=28","MD=32","LG=40"]
+
+# Button paddings (thickness)
+[[tokens]]
+name = "ButtonPadding"
+kind = "thickness"
+values = ["XS=4,0,4,0","SM=6,0,6,0","MD=8,0,8,0","LG=12,0,12,0"]
+
+# Button margins (thickness)
+[[tokens]]
+name = "ButtonMargin"
+kind = "thickness"
+values = ["XS=0","SM=2","MD=4","LG=8"]
+
+# Button icon gap (double)
+[[tokens]]
+name = "ButtonIconGap"
+kind = "double"
+values = ["XS=2","SM=4","MD=6","LG=8"]
+
+# Elevation levels (double)
+[[tokens]]
+name = "Elevation"
+kind = "double"
+values = ["Button.Base=2","Button.Hover=3","Button.Pressed=1","Button.Focus=3"]
+
+# Opacity tokens (double)
+[[tokens]]
+name = "Opacity"
+kind = "double"
+values = ["Button.Disabled=0.45","Button.Loading=0.65"]
+
+# Corner extension for button radius
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Button=6"]
+
+# Button-specific motion overrides
+[[tokens]]
+name = "Duration"
+kind = "duration"
+# Added Release & Attention durations (reuse Press if you prefer fewer keys)
+values = ["Button.Hover=100","Button.Press=80","Button.Release=90","Button.Attention=160"]
+
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  "Button.Hover=Scale:Button.Hover:Emphasized",
+  "Button.Press=Scale:Button.Press:Accelerate",
+  "Button.Release=Scale:Button.Release:AccelerateDecelerate"
+  #"Button.HoverElevation=ShadowDepth:Button.Hover:Emphasized",
+  #"Button.Release=Scale:Button.Release:AccelerateDecelerate",
+  #"Button.HoverLeave=Scale:Button.Hover:AccelerateDecelerate",
+  #"Button.Press=Scale:Button.Press:Accelerate",
+  #"Button.Hover=Scale:Button.Hover:Emphasized",
+  #"Button.Flash=Opacity:Button.Press:Linear{0=1,0.5=0,1=1}",
+  #"Button.Press=Scale:Button.Press:Accelerate@Av.Delay.Button.Delay@Av.Repeat.Button.Repeat",
+  #"Button.Flash=Opacity:Button.Press:Linear{0=1,0.5=0,1=1}@Av.Repeat.Button.Repeat",
+  #"Button.Hover=Scale:Button.Hover:Emphasized@Av.Curve.CustomCurve",
+  #"Button.Attention=(Scale:Button.Attention:Accelerate{0=1,0.35=0.92,0.65=0.97,1=0.92})->(Scale:Button.Attention:Decelerate{0=0.92,1=1})"
+]
+
+[[tokens]]
+name = "Delay"
+kind = "delay"
+values = ["Button.Delay=50"]
+
+[[tokens]]
+name = "Repeat"
+kind = "repeat"
+values = ["Button.Repeat=3"]
+
+[[tokens]]
+name = "Keyframe"
+kind = "keyframe"
+values = ["Button.Flash=Opacity:Button.Flash:Linear{0=1,0.5=0,1=1}"]
+
+[[tokens]]
+name = "Curve"
+kind = "curve"
+values = ["CustomCurve=Bezier(0.42,0,0.58,1)"]
+
+[[tokens]]
+name = "Stagger"
+kind = "stagger"
+values = ["List.ItemStagger=30"]
+
+[[tokens]]
+name = "Group"
+kind = "group"
+# Extended group to cover richer set (optional usage)
+values = ["Button.Group=Button.Hover,Button.Press,Button.Release,Button.HoverLeave,Button.Attention,Button.Flash"]
+
+# Button spinner / font size (double)
+[[tokens]]
+name = "Double"
+kind = "double"
+values = ["Button.SpinnerDot.Size=6", "Button.Spinner.Size=14"]
+
+[[tokens]]
+name = "ButtonFontSize"
+kind = "double"
+values = ["XS=13", "SM=14", "MD=14", "LG=15"]
+
+[[tokens]]
+name = "BoxShadows"
+kind = "boxshadow"
+values = [
+  "Button.None=0 0 0 0 Transparent",
+  "Button.Base=0 1 2 0 #26000000",
+  "Button.Hover=0 2 6 0 #33000000",
+  "Button.Pressed=0 1 1 0 #1F000000"
+]

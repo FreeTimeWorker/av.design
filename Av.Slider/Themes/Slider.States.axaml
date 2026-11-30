@@ -1,0 +1,176 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Slider.Controls"
+        xmlns:enums="using:Av.Slider.Enums">
+  <!--
+    AvSlider 伪类样式：覆盖 Slider.Base.axaml 模板元素的 14 个状态变体。
+    详见 Av.Slider.md §7.1 伪类优先级。
+  -->
+
+  <!-- ===================== Size 尺寸（4 档） ===================== -->
+  <Style Selector="local|AvSlider:size-xs /template/ Border#ThumbOuter">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-sm /template/ Border#ThumbOuter">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-md /template/ Border#ThumbOuter">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-lg /template/ Border#ThumbOuter">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterLG}"/>
+  </Style>
+
+  <Style Selector="local|AvSlider:size-xs /template/ Ellipse#ThumbHalo">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-sm /template/ Ellipse#ThumbHalo">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-md /template/ Ellipse#ThumbHalo">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-lg /template/ Ellipse#ThumbHalo">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterLG}"/>
+  </Style>
+
+  <!-- 轨道高度跟随 Size 变化 -->
+  <Style Selector="local|AvSlider:size-xs /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.TrackHeightSM}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-sm /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.TrackHeightSM}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-md /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.TrackHeightMD}"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-lg /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.TrackHeightLG}"/>
+  </Style>
+
+  <!-- 整个控件最小高度随尺寸变化（为 Tooltip 预留空间：Tooltip~24 + 间距 8 + Thumb） -->
+  <Style Selector="local|AvSlider:size-xs">
+    <Setter Property="MinHeight" Value="48"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-sm">
+    <Setter Property="MinHeight" Value="52"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-md">
+    <Setter Property="MinHeight" Value="56"/>
+  </Style>
+  <Style Selector="local|AvSlider:size-lg">
+    <Setter Property="MinHeight" Value="64"/>
+  </Style>
+
+  <!-- ===================== Variant 视觉变体 ===================== -->
+  <!-- Outline 变体：显示 TrackBorder 描边 -->
+  <Style Selector="local|AvSlider:variant-outline /template/ Border#PART_Track">
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <!-- Filled 变体：用 Soft 色填充 -->
+  <Style Selector="local|AvSlider:variant-filled /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackFillSoft}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+  <!-- Borderless 变体：无背景无描边 -->
+  <Style Selector="local|AvSlider:variant-borderless /template/ Border#PART_Track">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+
+  <!-- Filled 变体：内部填充改用浅色 -->
+  <Style Selector="local|AvSlider:variant-filled /template/ Border#PART_TrackFill">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackFill}"/>
+  </Style>
+
+  <!-- ===================== Tick 位置（5 种） ===================== -->
+  <!-- 由 Interaction 层在 OnApplyTemplate 中根据 TickPlacement 添加 Tick Border 到 PART_TickBar -->
+  <!-- 这里只控制 Tick 视觉外观：颜色由主题决定，长度由 Size 决定 -->
+
+  <!-- Tick 标记默认画刷 -->
+  <Style Selector="local|AvSlider /template/ Canvas#PART_TickBar > Border.tick">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TickMark}"/>
+  </Style>
+
+  <!-- ===================== 朝向（Horizontal / Vertical） ===================== -->
+  <!-- Horizontal / Vertical 的子元素位置/尺寸由代码端按 Value 计算,这里只控制垂直模式下轨道厚度 -->
+  <Style Selector="local|AvSlider:orientation-vertical /template/ Border#PART_Track">
+    <Setter Property="Width" Value="6"/>
+  </Style>
+  <!-- 垂直模式：StackPanel 主轴不拉伸子元素,Canvas 高度只等于 Thumb 直径 →
+       trackLength 过小导致拖拽/点击计算越界。显式撑满控件高度（§6.3 TrackPanel.Bounds.Height）。 -->
+  <Style Selector="local|AvSlider:orientation-vertical /template/ Canvas#PART_TrackPanel">
+    <Setter Property="Height" Value="{TemplateBinding Height}"/>
+  </Style>
+
+  <!-- ===================== PointerOver（ThumbHover） ===================== -->
+  <Style Selector="local|AvSlider:pointerover /template/ Ellipse#ThumbHalo">
+    <Setter Property="Opacity" Value="1"/>
+  </Style>
+  <Style Selector="local|AvSlider:pointerover /template/ Border#ThumbOuter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.ThumbBorderHover}"/>
+  </Style>
+
+  <!-- ===================== Pressed（ThumbPress） ===================== -->
+  <Style Selector="local|AvSlider:pressed /template/ Border#ThumbOuter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.ThumbBorderPressed}"/>
+    <Setter Property="RenderTransform" Value="scale(0.94)"/>
+  </Style>
+  <Style Selector="local|AvSlider:pressed /template/ Ellipse#ThumbHalo">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Slider.ThumbHaloPressed}"/>
+  </Style>
+
+  <!-- ===================== Focus（键盘焦点） ===================== -->
+  <!-- Focus 仅体现在 Thumb 边框变化，不在控件外部显示边框 -->
+  <Style Selector="local|AvSlider:focus /template/ Border#ThumbOuter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.ThumbBorderFocus}"/>
+  </Style>
+
+  <!-- ===================== Disabled ===================== -->
+  <Style Selector="local|AvSlider:disabled">
+    <Setter Property="Opacity" Value="0.5"/>
+  </Style>
+  <Style Selector="local|AvSlider:disabled /template/ Border#ThumbOuter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.ThumbBorderDisabled}"/>
+  </Style>
+  <Style Selector="local|AvSlider:disabled /template/ Border#PART_TrackFill">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackFillDisabled}"/>
+  </Style>
+  <Style Selector="local|AvSlider:disabled /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackBgDisabled}"/>
+  </Style>
+
+  <!-- ===================== ReadOnly ===================== -->
+  <Style Selector="local|AvSlider:readonly">
+    <Setter Property="Cursor" Value="Arrow"/>
+  </Style>
+  <Style Selector="local|AvSlider:readonly /template/ Border#PART_TrackFill">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackFillReadOnly}"/>
+  </Style>
+
+  <!-- ===================== Error ===================== -->
+  <Style Selector="local|AvSlider:error /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.TrackError}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector="local|AvSlider:error /template/ Border#PART_TrackFill">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackError}"/>
+  </Style>
+  <Style Selector="local|AvSlider:error /template/ Border#ThumbOuter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.ThumbError}"/>
+  </Style>
+
+  <!-- ===================== Dragging（拖拽中显示 Tooltip） ===================== -->
+  <!-- Tooltip 仅在拖动时显示，参考 Element Plus 设计 -->
+  <Style Selector="local|AvSlider:dragging /template/ Border#PART_Tooltip">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+</Styles>

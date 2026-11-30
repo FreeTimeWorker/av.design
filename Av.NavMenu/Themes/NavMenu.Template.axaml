@@ -1,0 +1,160 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.NavMenu.Controls">
+
+  <!-- ======================= AvNavMenu 模板（§6.1） ======================= -->
+  <Style Selector="local|AvNavMenu">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NavMenu.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NavMenu.Border}"/>
+    <!-- BorderThickness 默认 0：文档 §2.5 引用的 Av.Thickness.NavMenu.Border(=0) 未在 toml 声明，
+         避免 ThemeKeyAuditor 误报，直接使用结构性零值（主题无关）。 -->
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.NavMenu}"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="True"/>
+    <!-- 展开态宽度：令牌默认 240（用户显式设置 Width 时以用户为准，§13.3） -->
+    <Setter Property="Width" Value="{DynamicResource Av.Double.NavMenu.Width}"/>
+    <!-- 导航侧栏语义恒靠左：控件宽度是显式 Width，Avalonia 对「显式 Width + Stretch」按居中排布，
+         放在比自身宽的容器（如固定宽侧栏列）里会浮到中间、两侧留对称空白（用户反馈"缩起来后位置在中间"）。
+         靠左后折叠态贴着栏左缘；容器列宽随折叠收窄由消费方布局负责（§13.3 壳集成）。 -->
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvNavMenu">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <Grid RowDefinitions="Auto,*,Auto">
+
+            <!-- Row 0：头部内容槽 -->
+            <ContentPresenter x:Name="PART_HeaderPresenter"
+                              Grid.Row="0"
+                              Content="{TemplateBinding Header}"
+                              Padding="{DynamicResource Av.Thickness.NavMenu.Header.Padding}"
+                              Height="{DynamicResource Av.Double.NavMenu.Header.Height}"
+                              VerticalAlignment="Center"/>
+
+            <!-- Row 1：菜单滚动容器 -->
+            <!-- 横向滚动 = Auto（§13.3 宽度自适应；与 Av.Tree 同款策略）：
+                 宽度不足时**保留行内容自然宽**并出现横向滚动条，而不是把内容裁掉——
+                 滚动偏移从 0 开始，行内容起点（图标 / 标题首字）恒在视口内可见；
+                 宽度足够时（行自然宽 ≤ 视口）行被拉伸到视口宽，故折叠态居中基准
+                 （行内容区中心）= 图标条几何中心，与条宽无关。 -->
+            <ScrollViewer x:Name="PART_ScrollViewer"
+                          Grid.Row="1"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          BringIntoViewOnFocusChange="True">
+              <!-- 顶层菜单项宿主（容器生成器挂载点：代码递归构建 AvNavMenuItem） -->
+              <StackPanel x:Name="PART_ItemsHost" Focusable="False"/>
+            </ScrollViewer>
+
+            <!-- Row 2：折叠开关 -->
+            <!-- PART_CollapseIcon 必须声明在 AvNavMenu 模板作用域（作为 Button 的 Content）：
+                 若放进 Button 嵌套模板，名字注册在 Button 自己的 NameScope，
+                 OnApplyTemplate 从外层作用域解析会抛 KeyNotFoundException。 -->
+            <Button x:Name="PART_CollapseToggle"
+                    Grid.Row="2"
+                    Focusable="True"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="0"
+                    HorizontalAlignment="Left"
+                    Margin="8,4,8,8"
+                    VerticalAlignment="Center">
+              <Button.Template>
+                <ControlTemplate TargetType="Button">
+                  <Border x:Name="ToggleBg"
+                          Background="{TemplateBinding Background}"
+                          CornerRadius="{DynamicResource Av.Corner.NavMenu.Item}"
+                          Width="{DynamicResource Av.Double.NavMenu.CollapseButton.Size}"
+                          Height="{DynamicResource Av.Double.NavMenu.CollapseButton.Size}"
+                          HorizontalAlignment="Left">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                  </Border>
+                </ControlTemplate>
+              </Button.Template>
+              <Path x:Name="PART_CollapseIcon"
+                    Data="{StaticResource NavMenuCollapseIconGeometry}"
+                    Fill="{Binding $parent[Button].Foreground}"
+                    Stroke="Transparent"
+                    StrokeThickness="0"
+                    Width="12"
+                    Height="12"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+            </Button>
+
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ======================= AvNavMenuItem 模板（§6.2） ======================= -->
+  <Style Selector="local|AvNavMenuItem">
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <!-- 行高 / 图标尺寸 / 缩进：null 时回退令牌默认值 -->
+    <Setter Property="RowHeight" Value="{DynamicResource Av.Double.NavMenu.Item.Height}"/>
+    <Setter Property="IconSize" Value="{DynamicResource Av.Double.NavMenu.Item.IconSize}"/>
+    <Setter Property="IndentWidth" Value="{DynamicResource Av.Double.NavMenu.Item.Indent}"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvNavMenuItem">
+        <StackPanel>
+          <!-- 行容器：悬停/选中/焦点底色 + 圆角（子级宿主位于其外，避免底色覆盖子区） -->
+          <Border x:Name="PART_ItemRoot"
+                  Background="Transparent"
+                  BorderBrush="Transparent"
+                  BorderThickness="1"
+                  CornerRadius="{DynamicResource Av.Corner.NavMenu.Item}"
+                  Padding="{DynamicResource Av.Thickness.NavMenu.Item.Padding}"
+                  Height="{TemplateBinding RowHeight}">
+            <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+              <!-- Col 0：图标（内容由代码按 §6.3 分派；:collapsed 时水平居中） -->
+              <ContentPresenter x:Name="PART_ItemIcon"
+                                Grid.Column="0"
+                                Width="{TemplateBinding IconSize}"
+                                Height="{TemplateBinding IconSize}"
+                                Margin="{DynamicResource Av.Thickness.NavMenu.Item.IconMargin}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsHitTestVisible="False"/>
+              <!-- Col 1：标题 -->
+              <ContentPresenter x:Name="PART_ItemTitle"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Stretch"
+                                TextBlock.TextTrimming="CharacterEllipsis"
+                                IsHitTestVisible="False"/>
+              <!-- Col 2：展开箭头（:leaf / :collapsed 隐藏）。Fluent 实心箭头（与 Av.Tree 同款几何，
+                   12×12 正方形居中）；收起/展开 = 代码切换 Data（▸ / ▾，几何数据级旋转），无控件 RenderTransform。 -->
+              <Path x:Name="PART_ItemArrow"
+                    Grid.Column="2"
+                    Data="{StaticResource NavMenuArrowGeometry}"
+                    Fill="{DynamicResource Av.Brush.NavMenu.Item.Arrow}"
+                    Width="{DynamicResource Av.Double.NavMenu.Item.ArrowSize}"
+                    Height="{DynamicResource Av.Double.NavMenu.Item.ArrowSize}"
+                    MinWidth="{DynamicResource Av.Double.NavMenu.Item.ArrowSize}"
+                    MinHeight="{DynamicResource Av.Double.NavMenu.Item.ArrowSize}"
+                    Margin="8,0,0,0"
+                    VerticalAlignment="Center"
+                    IsHitTestVisible="False"/>
+            </Grid>
+          </Border>
+          <!-- 子级宿主：仅 Inline 模式；Height 动画容器，ClipToBounds（§13.1）。
+               StackPanel 垂直排列子项（Panel 会让子项重叠且 DesiredSize 只取最大子项，导致展开高度错误）。 -->
+          <StackPanel x:Name="PART_ItemChildrenHost"
+                      IsVisible="False"
+                      ClipToBounds="True"/>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+</Styles>

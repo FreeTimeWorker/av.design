@@ -1,0 +1,106 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.RadioButton.Controls"
+        xmlns:anim="using:Av.Animation.Behaviors">
+  <!-- AvRadioButton 控件模板：
+       Root(Grid) / Box(Border 外环) / Dot(Ellipse 圆点) / Label(ContentPresenter) / FocusRing(Border)。
+       所有画刷/颜色通过 DynamicResource 引用 Av.Brush.RadioButton.*，由 RadioButtonRule 注入。
+       动画由 TransitionBehavior 附加属性驱动。 -->
+  <Style Selector="local|AvRadioButton">
+    <!-- 动画行为集成 -->
+    <Setter Property="anim:TransitionBehavior.IsEnabled" Value="True" />
+    <Setter Property="anim:TransitionBehavior.Scope" Value="RadioButton" />
+
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvRadioButton">
+        <Grid x:Name="PART_Root"
+              Background="Transparent"
+              ColumnDefinitions="Auto,Auto,*"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Left">
+
+          <!-- 圆环外框（Column 0：默认位置） -->
+          <Border x:Name="PART_Box"
+                  Grid.Column="0"
+                  Width="{DynamicResource Av.Double.RadioButton.Outer.MD}"
+                  Height="{DynamicResource Av.Double.RadioButton.Outer.MD}"
+                  Background="{DynamicResource Av.Brush.RadioButton.Background}"
+                  BorderBrush="{DynamicResource Av.Brush.RadioButton.Border}"
+                  BorderThickness="{DynamicResource Av.Thickness.RadioButton.Border}"
+                  CornerRadius="{DynamicResource Av.Corner.RadioButton}"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  RenderTransformOrigin="0.5,0.5">
+            <!-- Panel 作为 Border 唯一 Child，承载圆点 -->
+            <Panel>
+              <!-- 内部圆点（默认隐藏；:checked 显示） -->
+              <Ellipse x:Name="PART_Dot"
+                       Width="{DynamicResource Av.Double.RadioButton.Inner.MD}"
+                       Height="{DynamicResource Av.Double.RadioButton.Inner.MD}"
+                       Fill="{DynamicResource Av.Brush.RadioButton.Dot}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       IsVisible="False"
+                       RenderTransformOrigin="0.5,0.5">
+                <Ellipse.RenderTransform>
+                  <ScaleTransform ScaleX="0" ScaleY="0" />
+                </Ellipse.RenderTransform>
+              </Ellipse>
+            </Panel>
+          </Border>
+
+          <!-- 焦点环叠层：与 PART_Box 共用 Column 0，通过 Margin="-3" 溢出到 Box 外形成环 -->
+          <Border x:Name="PART_FocusRing"
+                  Grid.Column="0"
+                  BorderBrush="{DynamicResource Av.Brush.RadioButton.Focus}"
+                  BorderThickness="1.5"
+                  CornerRadius="{DynamicResource Av.Corner.RadioButton}"
+                  Width="{DynamicResource Av.Double.RadioButton.Outer.MD}"
+                  Height="{DynamicResource Av.Double.RadioButton.Outer.MD}"
+                  Margin="{DynamicResource Av.Thickness.RadioButton.FocusRing}"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  IsVisible="False"
+                  IsHitTestVisible="False" />
+
+          <!-- 分隔间距（Column 1） -->
+          <Border x:Name="PART_LabelSpacer"
+                  Grid.Column="1"
+                  Width="{DynamicResource Av.Double.RadioButtonLabelGap.MD}" />
+
+          <!-- 标签（Column 2；默认使用 Label 属性） -->
+          <ContentPresenter x:Name="PART_Label"
+                            Grid.Column="2"
+                            Content="{TemplateBinding Label}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            FontSize="{TemplateBinding FontSize}"
+                            FontFamily="{TemplateBinding FontFamily}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            IsVisible="{Binding Label, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- AvRadioGroup 控件模板：ItemsPresenter + 默认 WrapPanel 面板；面板由 States 层根据 :grid / :orientation-* 切换 -->
+  <Style Selector="local|AvRadioGroup">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <WrapPanel Orientation="Vertical" />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvRadioGroup">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}">
+          <ItemsPresenter x:Name="PART_ItemsPresenter"
+                          ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

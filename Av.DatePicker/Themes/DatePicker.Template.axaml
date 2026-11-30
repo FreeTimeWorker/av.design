@@ -1,0 +1,149 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.DatePicker.Controls"
+        xmlns:avtb="using:Av.TextBox.Controls"
+        xmlns:avdpe="using:Av.DatePicker.Enums">
+  <!--
+    Av.DatePicker / Themes / DatePicker.Template.axaml
+    AvDatePicker 完整模板。
+  -->
+
+  <!-- 内部 AvTextBox 样式：完全透明边框，嵌入到 DatePicker 中 -->
+  <Style Selector="local|AvDatePicker avtb|AvTextBox">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="Height" Value="NaN" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <!-- 覆盖 AvTextBox 的变体样式 -->
+  <Style Selector="local|AvDatePicker avtb|AvTextBox:variant-outline">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="local|AvDatePicker avtb|AvTextBox:variant-outline:pointerover">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvDatePicker avtb|AvTextBox:variant-outline:focus-within">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <!-- 禁用 AvTextBox 的清空按钮显示条件中的 focus-within 要求，改为可见性绑定 -->
+  <Style Selector="local|AvDatePicker avtb|AvTextBox:clearable:not(:empty) /template/ Button#PART_ClearButton">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- 触发按钮样式：去除选中背景，撑满高度 -->
+  <Style Selector="local|AvDatePicker Button.trigger-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="local|AvDatePicker Button.trigger-btn:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Trigger.Background.Hover}" />
+  </Style>
+  <Style Selector="local|AvDatePicker Button.trigger-btn:pressed">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Trigger.Background.Pressed}" />
+  </Style>
+
+  <!-- 主模板 -->
+  <Style Selector="local|AvDatePicker">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvDatePicker">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <Grid>
+            <!-- 输入行：AvTextBox (左) + TriggerButton (右) -->
+            <Grid x:Name="PART_InputRow" ColumnDefinitions="*,Auto">
+
+              <avtb:AvTextBox x:Name="PART_TextBox"
+                              Grid.Column="0"
+                              Placeholder="{TemplateBinding Placeholder}"
+                              IsClearable="{TemplateBinding IsClearable}"
+                              HasError="{TemplateBinding HasError}"
+                              ErrorMessage="{TemplateBinding ErrorMessage}"
+                              Foreground="{TemplateBinding Foreground}"
+                              Variant="Outline"
+                              AcceptsReturn="False"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch" />
+
+              <!-- 触发按钮：使用样式类，撑满高度 -->
+              <Button x:Name="PART_TriggerButton"
+                      Grid.Column="1"
+                      Classes="trigger-btn"
+                      Focusable="False"
+                      Width="40">
+                <!-- 日历图标几何来自统一注册表 Av.Geometry.Icon.Calendar（主题/页面级可覆盖） -->
+                <Path Data="{DynamicResource Av.Geometry.Icon.Calendar}"
+                      Width="16"
+                      Height="16"
+                      Stretch="Uniform"
+                      Stroke="{DynamicResource Av.Brush.DatePicker.Trigger.Icon.Default}"
+                      StrokeThickness="1.5"
+                      StrokeJoin="Round"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center" />
+              </Button>
+            </Grid>
+
+            <!-- 弹出层：包含 AvCalendarPanel -->
+            <Popup x:Name="PART_Popup"
+                   IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                   IsLightDismissEnabled="True"
+                   PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                   Placement="BottomEdgeAlignedLeft"
+                   OverlayInputPassThroughElement="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+              <Border x:Name="PART_PanelRoot"
+                      Background="{DynamicResource Av.Brush.DatePicker.Panel.Background}"
+                      BorderBrush="{DynamicResource Av.Brush.DatePicker.Panel.Border}"
+                      BorderThickness="1"
+                      CornerRadius="{DynamicResource Av.Corner.DatePicker.Panel}"
+                      Padding="8">
+                <local:AvCalendarPanel x:Name="PART_CalendarPanel"
+                                       DisplayMonth="{TemplateBinding DisplayMonth, Mode=TwoWay}"
+                                       SelectedDate="{TemplateBinding SelectedDate, Mode=TwoWay}"
+                                       DisplayMode="{TemplateBinding DisplayMode, Mode=TwoWay}"
+                                       MinDate="{TemplateBinding MinDate}"
+                                       MaxDate="{TemplateBinding MaxDate}"
+                                       DisabledDates="{TemplateBinding DisabledDates}"
+                                       FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
+                                       ShowToday="{TemplateBinding ShowToday}"
+                                       Shortcuts="{TemplateBinding Shortcuts}" />
+              </Border>
+            </Popup>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- 伪类状态选择器 -->
+  <Style Selector="local|AvDatePicker:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+  <Style Selector="local|AvDatePicker:error">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DatePicker.Border.Error}" />
+  </Style>
+  <Style Selector="local|AvDatePicker:is-open">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DatePicker.Border.Focus}" />
+  </Style>
+</Styles>

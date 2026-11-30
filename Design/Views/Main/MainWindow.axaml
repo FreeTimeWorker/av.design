@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:shared="clr-namespace:Design.Views.Shared"
+        mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="880"
+        x:Class="Design.Views.Main.MainWindow"
+        Width="1400" Height="880"
+        MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Av 组件库 · 案例展示">
+
+    <shared:AppShellView />
+</Window>

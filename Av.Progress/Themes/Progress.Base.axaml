@@ -1,0 +1,127 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Progress.Controls"
+        xmlns:enums="using:Av.Progress.Enums">
+  
+  <!--
+    AvProgress 基础样式：默认视觉（Line 类型、MD 尺寸、Active 状态、令牌驱动）。
+    所有画刷通过 DynamicResource 引用 Av.Brush.Progress.*，由 Av.Theme.Semantic.ProgressRule 注入。
+  -->
+  
+  <Style Selector="local|AvProgress">
+    
+    <Setter Property="Background" Value="Transparent" />
+    
+    <Setter Property="Focusable" Value="False" />
+
+    <Setter Property="Template">
+      
+      <ControlTemplate TargetType="local:AvProgress">
+        
+        <Grid x:Name="PART_Root">
+
+          <!-- Line 模式 -->
+          
+          <StackPanel x:Name="PART_LineContainer"
+                      Orientation="Vertical"
+                      Spacing="4"
+                      IsVisible="{TemplateBinding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ProgressType.Line}}">
+            
+            <Grid>
+              
+              <Grid.ColumnDefinitions>
+                
+                <ColumnDefinition Width="*"/>
+                
+                <ColumnDefinition Width="Auto"/>
+              
+              </Grid.ColumnDefinitions>
+
+              <!-- 轨道背景 -->
+              
+              <Border x:Name="PART_Track"
+                      Grid.Column="0"
+                      Background="{DynamicResource Av.Brush.Progress.TrackBg}"
+                      CornerRadius="{DynamicResource Av.Corner.Progress.Track}"
+                      Height="{DynamicResource Av.Double.Progress.TrackHeightMD}">
+                
+                <!-- 填充条：按百分比占据轨道宽度，由 PART_TrackGrid 的星号列比例驱动 -->
+                
+                <Grid x:Name="PART_TrackGrid">
+                  
+                  <Grid.ColumnDefinitions>
+                    
+                    <ColumnDefinition Width="0*"/>
+                    
+                    <ColumnDefinition Width="100*"/>
+                  
+                  </Grid.ColumnDefinitions>
+                  
+                  <Border x:Name="PART_TrackFill"
+                          Grid.Column="0"
+                          Background="{DynamicResource Av.Brush.Progress.TrackFill}"
+                          CornerRadius="{DynamicResource Av.Corner.Progress.Track}"
+                          Height="{DynamicResource Av.Double.Progress.TrackHeightMD}"/>
+                
+                </Grid>
+              
+              </Border>
+
+              <!-- 百分比文本 -->
+              
+              <TextBlock x:Name="PART_LineText"
+                         Grid.Column="1"
+                         Text="{TemplateBinding PercentText}"
+                         FontSize="14"
+                         Foreground="{DynamicResource Av.Brush.Progress.TextFg}"
+                         VerticalAlignment="Center"
+                         Margin="8,0,0,0"
+                         IsVisible="{TemplateBinding ShowText}"/>
+            
+            </Grid>
+          
+          </StackPanel>
+
+          <!-- Circle 模式 -->
+          
+          <Grid x:Name="PART_CircleContainer"
+                IsVisible="{TemplateBinding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static enums:ProgressType.Circle}}"
+                HorizontalAlignment="Left">
+            
+            <Grid.RowDefinitions>
+              
+              <RowDefinition Height="Auto"/>
+              
+              <RowDefinition Height="Auto"/>
+            
+            </Grid.RowDefinitions>
+
+            <local:CircleProgressView x:Name="PART_CircleView"
+                                       Width="{DynamicResource Av.Double.Progress.CircleDiameterMD}"
+                                       Height="{DynamicResource Av.Double.Progress.CircleDiameterMD}"
+                                       Percent="{TemplateBinding Percent}"
+                                       StrokeWidth="{TemplateBinding StrokeWidth}"
+                                       TrackBrush="{DynamicResource Av.Brush.Progress.CircleTrackBg}"
+                                       FillBrush="{DynamicResource Av.Brush.Progress.CircleTrackFill}"/>
+
+            <!-- 圆形中心文本 -->
+            
+            <TextBlock x:Name="PART_CircleText"
+                       Grid.Row="0"
+                       Text="{TemplateBinding PercentText}"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource Av.Brush.Progress.TextFg}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       IsVisible="{TemplateBinding ShowText}"/>
+          
+          </Grid>
+
+        </Grid>
+      </ControlTemplate>
+    
+    </Setter>
+  
+  </Style>
+</Styles>

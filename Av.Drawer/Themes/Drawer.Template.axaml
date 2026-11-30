@@ -1,0 +1,63 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Drawer.Controls">
+
+  <Style Selector="local|AvDrawer">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvDrawer">
+        <Border x:Name="PART_Root"
+                Background="{DynamicResource Av.Brush.Drawer.Background}"
+                BorderBrush="{DynamicResource Av.Brush.Drawer.Border}"
+                BorderThickness="{DynamicResource Av.Thickness.Drawer.Border}"
+                CornerRadius="{DynamicResource Av.Corner.Drawer}"
+                Padding="{DynamicResource Av.Thickness.Drawer.Padding}"
+                ClipToBounds="True"
+                BoxShadow="{DynamicResource Av.BoxShadows.Drawer}">
+          <Grid RowDefinitions="Auto,*">
+            <!-- 标题行 -->
+            <Grid x:Name="PART_TitleRow" Grid.Row="0"
+                  Margin="{DynamicResource Av.Thickness.Drawer.Title.Margin}">
+              <TextBlock x:Name="PART_Title"
+                         Text="{TemplateBinding Title}"
+                         Foreground="{DynamicResource Av.Brush.Drawer.Title.Foreground}"
+                         FontSize="{DynamicResource Av.Double.Drawer.Title.FontSize}"
+                         FontWeight="SemiBold"
+                         VerticalAlignment="Center"/>
+              <Button x:Name="PART_CloseButton"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Center"
+                      Width="{DynamicResource Av.Double.Drawer.CloseButtonSize}"
+                      Height="{DynamicResource Av.Double.Drawer.CloseButtonSize}"
+                      Cursor="Hand"
+                      Background="Transparent"
+                      BorderBrush="Transparent"
+                      BorderThickness="0"
+                      Padding="0">
+                <!-- 关闭叉几何来自统一注册表 Av.Geometry.Icon.CloseFilled（主题/页面级可覆盖） -->
+                <Path Data="{DynamicResource Av.Geometry.Icon.CloseFilled}"
+                      Fill="{DynamicResource Av.Brush.Drawer.CloseButton.Foreground}"
+                      Stretch="Uniform"
+                      Width="14" Height="14"/>
+              </Button>
+            </Grid>
+
+            <!-- 内容 -->
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Grid.Row="1"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Drawer.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Drawer.Foreground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Drawer.Border}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Drawer.Border}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Drawer}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Drawer.Padding}"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="False"/>
+  </Style>
+
+</Styles>

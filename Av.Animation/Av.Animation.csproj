@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Av.Animation</AssemblyName>
+    <RootNamespace>Av.Animation</RootNamespace>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.5" />
+    <PackageReference Include="ReactiveUI" Version="23.2.28" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Av.Theme\Av.Theme.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+# Form scoped visual states (Av.Brush.Form.*)
+
+[[tokens]]
+name = "Form"
+scoped = true
+states = [
+  # 容器级 (2)
+  "Background",
+  "Border",
+  # 分割线 (1)
+  "Divider",
+  # footer / action bar (2)
+  "Footer.Background",
+  "Footer.Border"
+]

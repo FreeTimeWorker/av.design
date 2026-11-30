@@ -1,0 +1,42 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.Select">
+
+	<!-- Select 控件的基础样式和属性设置 -->
+	<Style Selector="local|Select">
+		<!-- 基础属性设置 -->
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Background}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Select.Border}"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Select.Foreground}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="Padding" Value="{DynamicResource Av.Thickness.Select.Padding}"/>
+		<Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.Select}"/>
+		<Setter Property="FontSize" Value="{DynamicResource Av.FontSize.Select}"/>
+
+		<!-- 下拉项样式属性 -->
+		<Setter Property="ItemHeight" Value="{DynamicResource Av.Double.Select.Item.Height}"/>
+		<Setter Property="ItemFontSize" Value="{DynamicResource Av.FontSize.Select.Item}"/>
+		<Setter Property="ItemFontFamily" Value="{DynamicResource Av.FontFamily.Select.Item}"/>
+		<Setter Property="ItemFontWeight" Value="Normal"/>
+		<Setter Property="ItemPadding" Value="{DynamicResource Av.Thickness.Select.Item.Padding}"/>
+		<Setter Property="ItemMargin" Value="0,1"/>
+		<Setter Property="ItemBackground" Value="{DynamicResource Av.Brush.Select.Option}"/>
+		<Setter Property="ItemHoverBackground" Value="{DynamicResource Av.Brush.Select.Option.Hover}"/>
+		<Setter Property="ItemForeground" Value="{DynamicResource Av.Brush.Select.Foreground}"/>
+		<Setter Property="ItemSeparatorBrush" Value="{DynamicResource Av.Brush.Select.Separator}"/>
+		<Setter Property="ItemSeparatorThickness" Value="1"/>
+		<Setter Property="DropDownHorizontalAlignment" Value="Stretch"/>
+		<Setter Property="ClearIconBrush" Value="{DynamicResource Av.Brush.Select.Clear}"/>
+		
+		<!--添加选中状态的主题设置 -->
+		<Setter Property="ItemSelectedBackground" Value="{DynamicResource Av.Brush.Select.Option.Selected}"/>
+		
+
+		<!-- 多选标签样式属性 - 使用更显眼的System主题资源配色 -->
+		<Setter Property="TagBorderBrush" Value="{DynamicResource Av.Brush.Select.Tag.Border}" />
+		<Setter Property="TagBackgroundBrush" Value="{DynamicResource Av.Brush.Select.Tag.Background}" />
+		<Setter Property="TagForegroundBrush" Value="{DynamicResource Av.Brush.Select.Tag.Foreground}" />
+		<Setter Property="TagCloseButtonForegroundBrush" Value="{DynamicResource Av.Brush.Select.Tag.Close}" />
+		<Setter Property="TagCloseButtonPointerOverBackgroundBrush" Value="{DynamicResource Av.Brush.Select.Tag.Close.Hover}" />
+	</Style>
+</Styles>

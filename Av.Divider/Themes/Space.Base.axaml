@@ -1,0 +1,16 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Space.Controls">
+  <!--
+    AvSpace 主题整合入口（文档 §12.3）：默认 Setter（Background / Focusable）+ Template + States。
+  -->
+
+  <!-- 默认 Setter（文档 §6.1：Focusable=False, Background=Transparent；子元素保留自身交互与焦点行为） -->
+  <Style Selector="local|AvSpace">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Focusable" Value="False"/>
+  </Style>
+
+  <StyleInclude Source="avares://Av.Divider/Themes/Space.Template.axaml"/>
+  <StyleInclude Source="avares://Av.Divider/Themes/Space.States.axaml"/>
+</Styles>

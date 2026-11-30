@@ -1,0 +1,179 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Steps.Controls">
+  <!--
+    AvSteps / AvStepItem 模板（文档 §8）。
+    全部画刷/尺寸经 DynamicResource 引用 Av.Brush.Steps.* / Av.Double.Steps.* / Av.Thickness.Steps.*，
+    由 GenericComponentBrushRule 按命名约定自动推导，本组件不写 SemanticRule（§7）。
+  -->
+
+  <!-- ============================================================
+       AvSteps 模板（§8.1）：只承载条目容器（PART_ItemsHost），自身无背景。
+       条目面板（StackPanel 方向）由代码在 OnApplyTemplate / Direction 变化时维护。
+       ============================================================ -->
+  <Style Selector="local|AvSteps">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvSteps">
+        <ItemsControl x:Name="PART_ItemsHost"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <!-- 占位面板：真实方向由代码按 Direction 注入（§8.1）；间距由连线元素承载 -->
+              <StackPanel Orientation="Horizontal" Spacing="0"/>
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ============================================================
+       AvStepItem 模板（§8.2）：
+       根 = PART_Segment（Navigation 分段底色，默认透明不可见）
+       └── PART_ItemRoot（Grid 2 行 × 2 列）
+             · 行 0 = 圈行；行 1 = 标签行（:label-vertical 时启用）
+             · 列 0 = 圈列；列 1 = 标签/连线列（:label-horizontal 时启用）
+             ├── PART_Line（连线 Border；Navigation 变体下承载箭头 PART_LineArrow）
+             └── PART_CircleLabel（StackPanel：PART_Circle + PART_Label，:label-* 切换方向）
+       ============================================================ -->
+  <Style Selector="local|AvStepItem">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvStepItem">
+
+        <!-- Navigation 分段底色（仅 :variant-navigation 显示填充，见 States） -->
+        <Border x:Name="PART_Segment"
+                Background="Transparent"
+                CornerRadius="4"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center">
+
+          <Grid x:Name="PART_ItemRoot" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto">
+
+            <!-- 连线：默认连接段（宽 = Item.Spacing，高 = Line.Thickness），:direction-vertical 交换宽高 -->
+            <Border x:Name="PART_Line"
+                    Grid.Row="0" Grid.Column="1"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Width="{DynamicResource Av.Double.Steps.Item.Spacing}"
+                    Height="{DynamicResource Av.Double.Steps.Line.Thickness}"
+                    Background="{DynamicResource Av.Brush.Steps.Line.Bg}"
+                    CornerRadius="2"
+                    IsHitTestVisible="False">
+              <!-- Navigation 箭头（默认隐藏，:variant-navigation 显示，填充 = 分段色） -->
+              <Path x:Name="PART_LineArrow"
+                    Data="M0,0 L18,16 L0,32 Z"
+                    Width="18"
+                    Height="{DynamicResource Av.Double.Steps.Navigation.Height}"
+                    Fill="{DynamicResource Av.Brush.Steps.Navigation.Fill}"
+                    Stretch="Uniform"
+                    IsVisible="False"/>
+            </Border>
+
+            <!-- 圈 + 标签（:label-vertical → 组合容器纵向，标题居中于圈下） -->
+            <StackPanel x:Name="PART_CircleLabel"
+                        Grid.Row="0" Grid.Column="0"
+                        Orientation="Horizontal"
+                        Spacing="{DynamicResource Av.Double.Steps.Label.Spacing}"
+                        VerticalAlignment="Center">
+
+              <!-- 圆圈：:size-* 覆盖直径，:status-* 覆盖填充/边框，Dot 变体退化为圆点 -->
+              <Border x:Name="PART_Circle"
+                      Width="{DynamicResource Av.Double.Steps.Circle.SizeMD}"
+                      Height="{DynamicResource Av.Double.Steps.Circle.SizeMD}"
+                      CornerRadius="9999"
+                      Background="{DynamicResource Av.Brush.Steps.Circle.Wait.Background}"
+                      BorderBrush="{DynamicResource Av.Brush.Steps.Circle.Wait.Border}"
+                      BorderThickness="{DynamicResource Av.Thickness.Steps.Circle.Border}"
+                      VerticalAlignment="Center">
+                <Grid>
+                  <!-- 序号（Wait 灰 / Process 白），Text 由代码维护为 Index + 1 -->
+                  <TextBlock x:Name="PART_Number"
+                             Text="1"
+                             FontSize="{DynamicResource Av.Double.Steps.Circle.FontSizeMD}"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource Av.Brush.Steps.Circle.Check}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+                  <!-- 对勾（Finish）：宿主 Grid 限定可用尺寸（随 :size-* 档位），Path 布局尺寸 = Stretch 缩放后几何尺寸 → 自然居中。
+                       （Avalonia Shape.Stretch 为左上角对齐，若 Path 用显式 Width/Height 盒子，宽扁几何会整体偏上） -->
+                  <Grid x:Name="PART_CheckHost"
+                        Width="{DynamicResource Av.Double.Steps.Circle.CheckSizeMD}"
+                        Height="{DynamicResource Av.Double.Steps.Circle.CheckSizeMD}"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Path x:Name="PART_Check"
+                          Data="{DynamicResource Av.Geometry.Icon.Check}"
+                          Stroke="{DynamicResource Av.Brush.Steps.Circle.Check}"
+                          StrokeThickness="{DynamicResource Av.Double.Steps.Circle.CheckStrokeMD}"
+                          StrokeLineCap="Round"
+                          StrokeJoin="Round"
+                          Stretch="Uniform"
+                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                          IsVisible="False"/>
+                  </Grid>
+                  <!-- 错误图标（Error） -->
+                  <Path x:Name="PART_ErrorIcon"
+                        Data="{DynamicResource Av.Geometry.Icon.Close}"
+                        Stroke="{DynamicResource Av.Brush.Steps.Circle.Check}"
+                        StrokeThickness="2.5"
+                        StrokeLineCap="Round" StrokeJoin="Round"
+                        Stretch="Uniform"
+                        Width="14" Height="14"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        IsVisible="False"/>
+                  <!-- 自定义图标（StepItem.Icon，:has-custom-icon 时显示） -->
+                  <ContentPresenter x:Name="PART_CustomIcon"
+                                    Content="{TemplateBinding Icon}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    IsVisible="False"/>
+                </Grid>
+              </Border>
+
+              <!-- 标签区：标题 + 描述 -->
+              <StackPanel x:Name="PART_Label" Spacing="2" VerticalAlignment="Center">
+                <TextBlock x:Name="PART_Title"
+                           Text="{TemplateBinding Title}"
+                           FontSize="{DynamicResource Av.Double.Steps.Title.FontSize}"
+                           Foreground="{DynamicResource Av.Brush.Steps.Title.Foreground}"
+                           TextWrapping="Wrap"/>
+                <TextBlock x:Name="PART_Description"
+                           Text="{TemplateBinding Description}"
+                           FontSize="{DynamicResource Av.Double.Steps.Description.FontSize}"
+                           Foreground="{DynamicResource Av.Brush.Steps.Description.Foreground}"
+                           TextWrapping="Wrap"
+                           MaxWidth="220"/>
+              </StackPanel>
+
+            </StackPanel>
+
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ============================================================
+       状态切换过渡（§10.4）：圈填充/边框、连线颜色走 Av.Duration.Steps.StatusChange 令牌；
+       ReducedMotion（MotionScale == 0）由框架统一处理，模板不写死 Duration。
+       ============================================================ -->
+  <Style Selector="local|AvStepItem /template/ Border#PART_Circle">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="{DynamicResource Av.Duration.Steps.StatusChange}"/>
+        <BrushTransition Property="BorderBrush" Duration="{DynamicResource Av.Duration.Steps.StatusChange}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvStepItem /template/ Border#PART_Line">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="{DynamicResource Av.Duration.Steps.StatusChange}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+</Styles>

@@ -1,0 +1,255 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Design.Views.SelectTreeDemo"
+             xmlns:sel="clr-namespace:Av.Select;assembly=Av.Select"
+             xmlns:selt="clr-namespace:Av.SelectTree;assembly=Av.SelectTree"
+             xmlns:columns="clr-namespace:Av.Columns;assembly=Av.Columns"
+             xmlns:sys="using:System"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="2600"
+             x:Class="Design.Views.SelectTreeDemo.SelectTreeDemoView"
+             x:DataType="vm:SelectTreeDemoViewModel">
+
+  <UserControl.DataContext>
+    <vm:SelectTreeDemoViewModel />
+  </UserControl.DataContext>
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="20">
+
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="SelectTree 下拉树" FontSize="24" FontWeight="Bold"/>
+        <TextBlock Text="Select（外壳）+ AvTree（虚拟化）+ 中文检索（TinyPinyin 全拼/简拼）复合选择器：扁平 Id/ParentId 数据保树渲染——命中行 ∪ 祖先闭包 = 可见树（契约 Av.SelectTree.md §17）；面板只展示+上报，选择状态机/回显/Tag 归外壳。表头默认自适应（ShowHeader=null）：单内容列隐藏表头（纯树形内容 = 传统下拉树观感）；多列自动显示表头（列头语义 / 多选全选入口合理保留），可显式 true/false 覆盖"
+                   Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <!-- ==================== 区 1：多列形态 + 拼音直筛 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="1. 多列形态（默认自动表头）+ 拼音直筛" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="双列（名称 + 编码）→ ShowHeader 默认 null 自动显示表头（列头语义合理）。默认检索列 = 树内容列 TreeCellBinding（Name，§18#1）。派生：原文 / 全拼串 / 简拼串——输入「NCP」（农产品首字母）「JIANCE」（全拼）「监管」（原文子串）均命中；命中即保树（祖先链完整可见）"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <sel:Select x:Name="SingleShell"
+                        Width="400"
+                        HorizontalAlignment="Left"
+                        Placeholder="输入：NCP / JIANCE / 监管…"
+                        DisplayMember="Name"
+                        ValueMember="Id"
+                        SelectedValue="{Binding SelectedSingleId, Mode=TwoWay}"
+                        DropDownWidth="460">
+              <sel:Select.DropDownContent>
+                <selt:AvSelectTree x:Name="SinglePanel"
+                                   ItemsSource="{Binding OrgTree}"
+                                   TreeCellBinding="Name">
+                  <selt:AvSelectTree.Columns>
+                    <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
+                    <columns:Column Header="编码" Binding="Code" Width="120" IsReadOnly="True"/>
+                  </selt:AvSelectTree.Columns>
+                </selt:AvSelectTree>
+              </sel:Select.DropDownContent>
+            </sel:Select>
+          </StackPanel>
+          <TextBlock Text="{Binding SingleSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 2：单列形态 + 附带列 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="2. 单列形态（默认无表头=传统下拉树）+ 附带列" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="面板只显示名称单列 → 自动隐藏表头，纯树形内容接近传统下拉树。Code 经 AttachedSearchMembers 注入检索集（不显示）——输入「JC-001」「NYCL」可命中对应机构；命中保树同区 1"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <sel:Select x:Name="AttachedShell"
+                      Width="400"
+                      HorizontalAlignment="Left"
+                      Placeholder="输入：JC-001 / NYCL / 质量…"
+                      DisplayMember="Name"
+                      ValueMember="Id"
+                      SelectedValue="{Binding SelectedAttachedId, Mode=TwoWay}"
+                      DropDownWidth="460">
+            <sel:Select.DropDownContent>
+              <selt:AvSelectTree x:Name="AttachedPanel"
+                                 ItemsSource="{Binding OrgTree}"
+                                 TreeCellBinding="Name">
+                <selt:AvSelectTree.AttachedSearchMembers>
+                  <sys:String>Code</sys:String>
+                </selt:AvSelectTree.AttachedSearchMembers>
+                <selt:AvSelectTree.Columns>
+                  <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
+                </selt:AvSelectTree.Columns>
+              </selt:AvSelectTree>
+            </sel:Select.DropDownContent>
+          </sel:Select>
+          <TextBlock Text="{Binding AttachedSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 3：级联多选 + Tag ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="3. 级联多选 + Tag（外壳多选）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="SelectionMode=Cascading：勾选/点击父节点 → 级联全选子孙；取消父 → 级联清空。行点击（非勾选列）同勾选（§18#3）。诚实边界：Av.Tree 无半选三态——子节点部分勾选时父节点不勾选也不上报外壳 Tag（§18#7 半选上报待 Tree 三态支持，§15#6）"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <sel:Select x:Name="CascadeShell"
+                      Width="400"
+                      HorizontalAlignment="Left"
+                      IsMultiSelect="True"
+                      Placeholder="多选机构（级联）…"
+                      DisplayMember="Name"
+                      ValueMember="Id"
+                      DropDownWidth="460"
+                      SelectionChanged="OnCascadeSelectionChanged">
+            <sel:Select.DropDownContent>
+              <selt:AvSelectTree x:Name="CascadePanel"
+                                 ItemsSource="{Binding OrgTree}"
+                                 TreeCellBinding="Name"
+                                 SelectionMode="Cascading">
+                <selt:AvSelectTree.Columns>
+                  <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
+                </selt:AvSelectTree.Columns>
+              </selt:AvSelectTree>
+            </sel:Select.DropDownContent>
+          </sel:Select>
+          <TextBlock Text="{Binding CascadeSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 4：个性化 provider ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="4. 个性化检索服务（SearchProvider 覆盖默认规则）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="注入 IAvSelectTreeSearchProvider：本例「机构编码精确（IgnoreCase）或 名称包含」——输入「jc-001」「检测」命中，输入「JCZ」（仅拼音初始子串，无编码/原文命中）不命中（默认拼音规则已被整体替换）"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <sel:Select x:Name="CustomShell"
+                      Width="400"
+                      HorizontalAlignment="Left"
+                      Placeholder="输入：jc-001 / 检测 / JCZ…"
+                      DisplayMember="Name"
+                      ValueMember="Id"
+                      SelectedValue="{Binding SelectedCustomId, Mode=TwoWay}"
+                      DropDownWidth="460">
+            <sel:Select.DropDownContent>
+              <selt:AvSelectTree x:Name="CustomPanel"
+                                 ItemsSource="{Binding OrgTree}"
+                                 TreeCellBinding="Name"
+                                 SearchProvider="{Binding CustomProvider}">
+                <selt:AvSelectTree.Columns>
+                  <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
+                </selt:AvSelectTree.Columns>
+              </selt:AvSelectTree>
+            </sel:Select.DropDownContent>
+          </sel:Select>
+          <TextBlock Text="{Binding CustomSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 5：命中保树形态展示 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="5. 命中保树形态（折叠-展开感知命中路径）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="ExpandAll=false（初始全折叠）+ AutoExpandOnFilter=true：输入关键字后命中路径被强制展开成可见树骨架（命中即内容，§18#2 无行级高亮）；清空关键字 → 还原全量并按初始展开态折叠（§18#4 全折叠还原）"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <sel:Select x:Name="ShapeShell"
+                      Width="400"
+                      HorizontalAlignment="Left"
+                      Placeholder="输入：NCP / 检测 / SPJC…"
+                      DisplayMember="Name"
+                      ValueMember="Id"
+                      SelectedValue="{Binding SelectedShapeId, Mode=TwoWay}"
+                      DropDownWidth="460">
+            <sel:Select.DropDownContent>
+              <selt:AvSelectTree x:Name="ShapePanel"
+                                 ItemsSource="{Binding OrgTree}"
+                                 TreeCellBinding="Name"
+                                 ExpandAll="False">
+                <selt:AvSelectTree.Columns>
+                  <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
+                </selt:AvSelectTree.Columns>
+              </selt:AvSelectTree>
+            </sel:Select.DropDownContent>
+          </sel:Select>
+          <TextBlock Text="{Binding ShapeSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 6：选择约束与节点禁用 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="6. 选择约束与节点禁用（禁用非叶 / 禁用特定节点）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="单选 + LeafNodesOnly：只有末级可选——上级行文字置灰、点击上级退化为展开/折叠（不选中、不收起）。禁用特定节点：本例用 SelectablePredicate 停用「市市场监督管理局」与其下「食品安全协调科」（运行时规则形态；数据里本就有可用性字段时改用 IsSelectableMember=&quot;字段名&quot; 更省事）——禁用行文字置灰、多选勾选框不可用、点击不改变选中。禁用节点不进入选择域：不被全选/级联选中，但已选中的仍可取消；禁用不牵连子树（「食品抽检监测大队」仍可选）。详见 Av.Tree.md §6.3/§6.4、Av.SelectTree.md §9.1"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <StackPanel Spacing="8">
+              <TextBlock Text="单选 · 只能选末级（LeafNodesOnly）" FontSize="13" FontWeight="SemiBold"/>
+              <sel:Select x:Name="LeafOnlyShell"
+                          Width="380"
+                          HorizontalAlignment="Left"
+                          Placeholder="只能选末级机构…"
+                          DisplayMember="Name"
+                          ValueMember="Id"
+                          SelectedValue="{Binding SelectedLeafOnlyId, Mode=TwoWay}"
+                          DropDownWidth="440">
+                <sel:Select.DropDownContent>
+                  <selt:AvSelectTree x:Name="LeafOnlyPanel"
+                                     ItemsSource="{Binding OrgTree}"
+                                     TreeCellBinding="Name"
+                                     SelectionMode="Constrained"
+                                     ConstrainedSelectionType="LeafNodesOnly">
+                    <selt:AvSelectTree.Columns>
+                      <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
+                    </selt:AvSelectTree.Columns>
+                  </selt:AvSelectTree>
+                </sel:Select.DropDownContent>
+              </sel:Select>
+              <TextBlock Text="{Binding LeafOnlySummary}"
+                         Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+            </StackPanel>
+            <StackPanel Spacing="8">
+              <TextBlock Text="多选 · Predicate 禁用停用机构（含禁用非叶）" FontSize="13" FontWeight="SemiBold"/>
+              <sel:Select x:Name="DisabledShell"
+                          Width="380"
+                          HorizontalAlignment="Left"
+                          IsMultiSelect="True"
+                          Placeholder="多选机构（部分已停用）…"
+                          DisplayMember="Name"
+                          ValueMember="Id"
+                          DropDownWidth="440"
+                          SelectionChanged="OnDisabledSelectionChanged">
+                <sel:Select.DropDownContent>
+                  <selt:AvSelectTree x:Name="DisabledPanel"
+                                     ItemsSource="{Binding OrgTree}"
+                                     TreeCellBinding="Name"
+                                     SelectablePredicate="{Binding IsOrgSelectable}">
+                    <selt:AvSelectTree.Columns>
+                      <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
+                    </selt:AvSelectTree.Columns>
+                  </selt:AvSelectTree>
+                </sel:Select.DropDownContent>
+              </sel:Select>
+              <TextBlock Text="{Binding DisabledSummary}"
+                         Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 7：令牌与边界说明 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="7. 令牌与诚实边界" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap"
+                     Text="令牌（Themes/tokens/selecttree.toml，零 Rule，命名约定推导）：尺寸 Av.Double.SelectTree.Panel.{MinWidth,MaxWidth,MinHeight,MaxHeight}=240/560/96/300（§4.4 防展示失控）；空态文字 Av.Brush.SelectTree.TextFg（次要文字）。表头自适应：ShowHeader 默认 null=自动——可见列数 ≥2 显示表头（含多选勾选列→保留表头全选入口），单内容列隐藏（传统下拉树），显式 true/false 覆盖。命中/检索视觉 = 树常规内容（§18#2 无专有高亮令牌）；表头/行/展开图标与禁用行置灰（Av.Brush.Tree.Node.Disabled.Foreground）全部走 Av.Tree 既有令牌。诚实清单：级联半选父不上报（区 3）；懒加载树检索非目标；多音字不消歧；单选打开不定位高亮当前值行；面板键盘导航/滚动定位待评估（Av.Tree 无内建）；禁用节点若已是外壳当前值，开面板不显示其勾选态。" />
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

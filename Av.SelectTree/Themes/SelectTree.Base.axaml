@@ -1,0 +1,17 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.SelectTree">
+
+	<!-- AvSelectTree 面板基础样式（G2.2 + G2.3 令牌化）
+	     尺寸约束（§4.4 防展示失控，同 SelectTable）：让位模式外壳列表 ScrollViewer MaxDropDownHeight
+	     封顶失效 → 面板自持 Min/Max。默认值 = selecttree.toml 的 Av.Double.SelectTree.Panel.*（240/560/96/300）；
+	     使用方按场景显式覆盖。面板纸面底透明——树纸面由 Av.Tree 令牌承载，弹层底由外壳 Select.Dropdown 承载。 -->
+	<Style Selector="local|AvSelectTree">
+		<Setter Property="MinWidth" Value="{DynamicResource Av.Double.SelectTree.Panel.MinWidth}"/>
+		<Setter Property="MaxWidth" Value="{DynamicResource Av.Double.SelectTree.Panel.MaxWidth}"/>
+		<Setter Property="MinHeight" Value="{DynamicResource Av.Double.SelectTree.Panel.MinHeight}"/>
+		<Setter Property="MaxHeight" Value="{DynamicResource Av.Double.SelectTree.Panel.MaxHeight}"/>
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="EmptyText" Value="无匹配数据"/>
+	</Style>
+</Styles>

@@ -1,0 +1,16 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:avdp="clr-namespace:Av.DatePicker.Controls;assembly=Av.DatePicker"
+    xmlns:avdpe="clr-namespace:Av.DatePicker.Enums;assembly=Av.DatePicker">
+  <!--
+    Av.DatePicker / Themes / CalendarPanel.Base.axaml
+    AvCalendarPanel 基础样式（默认属性值）。
+    详细 Template 在 CalendarPanel.Template.axaml 定义。
+  -->
+  <Style Selector="avdp|AvCalendarPanel">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="8" />
+  </Style>
+</Styles>

@@ -1,0 +1,197 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Button.Controls"
+        xmlns:behaviors="using:Av.Button.Behaviors">
+  <!--
+    前景规则顺序约定（Avalonia 同特异性选择器后声明者优先）：
+      变体前景（OnPrimary/OnDanger/OnSecondary）先声明 → 禁用前景最后声明，
+      保证 Primary/Secondary/Danger 禁用时文字走 Disabled 色而不是变体色。
+      变体背景块与 :disabled 自身块同理：:disabled 最后声明，禁用时背景统一变灰。
+  -->
+  <!-- Base string content foreground via TextElement on ContentPresenter -->
+  <Style Selector="local|AvButton /template/ TextBlock#PART_Content">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource Av.Brush.Button.Content}" />
+  </Style>
+  <!-- Hover state propagation -->
+  <Style Selector="local|AvButton:pointerover /template/ TextBlock#PART_Content">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource Av.Brush.Button.Content.Hover}" />
+  </Style>
+  <!-- Pressed state propagation -->
+  <Style Selector="local|AvButton:pressed /template/ TextBlock#PART_Content">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource Av.Brush.Button.Content.Pressed}" />
+  </Style>
+
+  <!-- Primary/Danger/Secondary 前景色走主题（Content.OnPrimary / OnDanger / OnSecondary），置于 :disabled 之前 -->
+  <Style Selector="local|AvButton:variant-primary /template/ TextBlock#PART_Content">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource Av.Brush.Button.Content.OnPrimary}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-primary">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content.OnPrimary}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-primary /template/ Border#PART_Root">
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Button.Base}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-primary:pointerover /template/ Border#PART_Root">
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Button.Hover}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-primary:pressed /template/ Border#PART_Root">
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Button.Pressed}" />
+  </Style>
+
+  <Style Selector="local|AvButton:variant-danger /template/ TextBlock#PART_Content">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource Av.Brush.Button.Content.OnDanger}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-danger">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content.OnDanger}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-danger /template/ Border#PART_Root">
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Button.Base}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-danger:pointerover /template/ Border#PART_Root">
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Button.Hover}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-danger:pressed /template/ Border#PART_Root">
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Button.Pressed}" />
+  </Style>
+
+  <!-- Secondary：次级色底 + 白字（与 Primary 同构，色相来自主题次级色） -->
+  <Style Selector="local|AvButton:variant-secondary /template/ TextBlock#PART_Content">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource Av.Brush.Button.Content.OnSecondary}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-secondary">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content.OnSecondary}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-secondary /template/ Border#PART_Root">
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Button.None}" />
+  </Style>
+
+  <!-- Disabled foreground propagation（最后声明，覆盖所有变体前景） -->
+  <Style Selector="local|AvButton:disabled /template/ TextBlock#PART_Content">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource Av.Brush.Button.Content.Disabled}" />
+  </Style>
+
+  <!-- Interaction states -->
+  <Style Selector="local|AvButton:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Hover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border.Hover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content.Hover}" />
+  </Style>
+  <Style Selector="local|AvButton:pressed">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Pressed}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border.Pressed}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content.Pressed}" />
+  </Style>
+
+  <!-- Loading 时按钮整体轻微降低透明度；显隐逻辑在 Template.axaml 中处理 -->
+  <Style Selector="local|AvButton:loading">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.Button.Loading}" />
+  </Style>
+
+  <!-- Expanded pseudo class (visual hint) -->
+  <Style Selector="local|AvButton:expanded">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border.Hover}" />
+  </Style>
+
+  <!-- Variant: Text -->
+  <Style Selector="local|AvButton:variant-text">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Text}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-text:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Text.Hover}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-text:pressed">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Text.Hover}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+
+  <!-- Variant: Secondary 背景块 -->
+  <Style Selector="local|AvButton:variant-secondary">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Secondary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border.Secondary}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content.OnSecondary}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-secondary:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Secondary.Hover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border.Secondary.Hover}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-secondary:pressed">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Secondary.Pressed}" />
+  </Style>
+
+  <!-- Variant: Danger -->
+  <Style Selector="local|AvButton:variant-danger">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Danger}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border.Danger}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content.Danger}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-danger:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Danger.Hover}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-danger:pressed">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Danger.Hover}" />
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+
+  <!-- Variant: Outline -->
+  <Style Selector="local|AvButton:variant-outline">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-outline:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Text.Hover}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-outline:pressed">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Text.Hover}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+
+  <!-- Variant: Ghost -->
+  <Style Selector="local|AvButton:variant-ghost">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-ghost:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Text.Hover}" />
+  </Style>
+  <Style Selector="local|AvButton:variant-ghost:pressed">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Text.Hover}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+
+  <!--
+    Disabled：最后声明覆盖所有变体背景/边框/前景。
+    颜色本身（Background.Disabled / Content.Disabled）已含禁用 alpha，
+    不再叠加整体 Opacity，避免双重降透明度导致文字不可读。
+  -->
+  <Style Selector="local|AvButton:disabled">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background.Disabled}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border.Disabled}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content.Disabled}" />
+  </Style>
+
+  <!-- Size variants: use theme resources for Height, Padding, FontSize -->
+  <Style Selector="local|AvButton:size-xs">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.ButtonSize.XS}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.ButtonPadding.XS}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.ButtonFontSize.XS}" />
+  </Style>
+  <Style Selector="local|AvButton:size-sm">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.ButtonSize.SM}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.ButtonPadding.SM}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.ButtonFontSize.SM}" />
+  </Style>
+  <Style Selector="local|AvButton:size-md">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.ButtonSize.MD}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.ButtonPadding.MD}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.ButtonFontSize.MD}" />
+  </Style>
+  <Style Selector="local|AvButton:size-lg">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.ButtonSize.LG}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.ButtonPadding.LG}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.ButtonFontSize.LG}" />
+  </Style>
+</Styles>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAvaloniaLibrary>true</IsAvaloniaLibrary>
+    <EnableDefaultAvaloniaItems>false</EnableDefaultAvaloniaItems>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Av.TopMenu</RootNamespace>
+    <AssemblyName>Av.TopMenu</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Themes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 数据模型 / 枚举 / 事件参数 / MenuFlattener 全部复用 Av.NavMenu（不复制、不另设计模型） -->
+    <ProjectReference Include="..\Av.NavMenu\Av.NavMenu.csproj" />
+    <!-- 动画时长 Provider / ReducedMotion（悬停延迟 + 弹出淡入） -->
+    <ProjectReference Include="..\Av.Animation\Av.Animation.csproj" />
+  </ItemGroup>
+</Project>

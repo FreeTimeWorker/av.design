@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Av.Pagination 组件自有几何（资源字典根级，无变体差异）。
+    上一页 / 下一页：紧凑画布族 12x12 描边 chevron（与 NavMenu 行内箭头/折叠开关同族语言），
+    两份几何互为镜像且**均以 (6,6) 为中心**——渲染不依赖 Stretch 或控件 RenderTransform，
+    因此不会出现"旋转/缩放把图标移出盒子被裁切"的问题（参见 NavMenu 折叠开关图标实测回归）。
+  -->
+  <StreamGeometry x:Key="PaginationPrevIconGeometry">M 8 2.5 L 4 6 L 8 9.5</StreamGeometry>
+  <StreamGeometry x:Key="PaginationNextIconGeometry">M 4 2.5 L 8 6 L 4 9.5</StreamGeometry>
+</ResourceDictionary>

@@ -1,0 +1,24 @@
+# Themes/tokens/selecttable.toml
+# SelectTable 面板令牌（G1.4 收编 §4.4 尺寸字面量与面板状态层视觉；契约 Document/Av.SelectTable.md §12.1）。
+# 复用优先：面板内表格视觉全部走 DataGrid 既有令牌；面板纸面底复用外壳 Select.Dropdown（面板 Background=Transparent）。
+# 仅收编面板自持键 —— 零 Rule（GenericComponentBrushRule 命名约定推导；键名刻意避开推导陷阱：
+# 路径含 "Info" 会命中状态色 Info 色阶、含 "Foreground" 命中主文字——信息条/加载/空态用 TextFg（次要文字族），错误用 Error 色阶）。
+
+# ---- 尺寸（4 个 double；§4.4 防展示失控面板层默认，SelectTable.Base.axaml DynamicResource 引用）----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "SelectTable.Panel.MinWidth=240",
+  "SelectTable.Panel.MaxWidth=560",
+  "SelectTable.Panel.MinHeight=96",
+  "SelectTable.Panel.MaxHeight=300"
+]
+
+# ---- 画刷（面板状态层文字；GenericComponentBrushRule：TextFg → Neutral 次要文字 / 含 Error → Error 色阶）----
+[[tokens]]
+name = "SelectTable"
+states = [
+  "TextFg",
+  "ErrorText"
+]

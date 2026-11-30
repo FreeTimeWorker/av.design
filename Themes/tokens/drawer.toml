@@ -1,0 +1,70 @@
+# Themes/tokens/drawer.toml
+
+# ── 画刷令牌 ──
+
+[[tokens]]
+name = "Drawer"
+scoped = true
+states = [
+  "Background",
+  "Foreground",
+  "Border",
+  "Mask",
+  "Shadow",
+  "Title.Foreground",
+  "CloseButton.Foreground",
+  "CloseButton.Foreground.Hover"
+]
+
+# ── 尺寸令牌 ──
+
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Drawer.DefaultSize=378",
+  "Drawer.MinSize=200",
+  "Drawer.MaxSize=600",
+  "Drawer.Title.FontSize=16",
+  "Drawer.CloseButtonSize=24"
+]
+
+# ── 厚度令牌 ──
+
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "Drawer.Padding=24,16,24,24",
+  "Drawer.Border=0,0,0,0",
+  "Drawer.Shadow=0,0,16,0",
+  "Drawer.Title.Margin=0,0,0,16"
+]
+
+# ── 圆角令牌 ──
+
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Drawer=0"]
+
+# ── 动画时长令牌 ──
+
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Drawer.Show=0:0:0.250", "Drawer.Hide=0:0:0.200"]
+
+# ── 动画缓动令牌 ──
+
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = ["Drawer.Show=CubicEaseOut", "Drawer.Hide=CubicEaseIn"]
+
+# ── 阴影令牌 ──
+
+[[tokens]]
+name = "BoxShadows"
+kind = "boxshadow"
+values = ["Drawer=0 0 16 0 #1A000000"]

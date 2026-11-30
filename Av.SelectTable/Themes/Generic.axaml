@@ -1,0 +1,8 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.SelectTable">
+	<!-- 面板基础样式（显式尺寸约束默认 = selecttable.toml 令牌键，G1.4 收编，见 SelectTable.Base.axaml） -->
+	<StyleInclude Source="avares://Av.SelectTable/Themes/SelectTable.Base.axaml"/>
+	<!-- 控件模板（内部承载 Av.DataGrid，DataGrid 自身主题由 Av.DataGrid.Generic 提供） -->
+	<StyleInclude Source="avares://Av.SelectTable/Themes/SelectTable.Template.axaml"/>
+</Styles>

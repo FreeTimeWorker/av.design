@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Av.SelectTable.Tests</RootNamespace>
+    <AssemblyName>Av.SelectTable.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" Version="12.0.5" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.0.5" />
+    <!-- App.axaml 使用 <FluentTheme/>，需 Avalonia.Themes.Fluent 才能编译（同 Av.Select.Tests 先例） -->
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.5" />
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.7.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Av.SelectTable\Av.SelectTable.csproj" />
+    <ProjectReference Include="..\Av.Select\Av.Select.csproj" />
+    <ProjectReference Include="..\Av.DataGrid\Av.DataGrid.csproj" />
+    <ProjectReference Include="..\Av.Columns\Av.Columns.csproj" />
+    <!-- 真实主题注入：视觉集成断言需 ThemeBuilder + ThemeManager.Apply（同 Av.Select.Tests） -->
+    <ProjectReference Include="..\Av.Theme\Av.Theme.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- 内置图标几何（统一图标语言）：与 Themes keys.toml 的 Av.Geometry.Icon.* 同源同名，
+       ThemeManager.Apply 后由主题字典覆盖；无主题变体差异，故放资源作用域内 -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <Geometry x:Key="Av.Geometry.Icon.Close">M 6.2 6.2 L 17.8 17.8 M 17.8 6.2 L 6.2 17.8</Geometry>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <!-- Marker 组件主题入口（文档 §9.5）：avares://Av.Marker/Themes/*.Base.axaml（Avalonia 12 绝对 URI） -->
+  <StyleInclude Source="avares://Av.Marker/Themes/Tag.Base.axaml"/>
+  <StyleInclude Source="avares://Av.Marker/Themes/Badge.Base.axaml"/>
+  <StyleInclude Source="avares://Av.Marker/Themes/Avatar.Base.axaml"/>
+</Styles>

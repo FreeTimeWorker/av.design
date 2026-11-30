@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AvGallery</RootNamespace>
+    <AssemblyName>AvGallery</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 主题编辑器导出的 *.user.toml 放 Themes/ 下，复制到输出目录后由 App.axaml.cs 自动加载（见 Themes/README.md） -->
+    <None Update="Themes\**\*.user.toml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 组件库单包：39 个组件 + 内置主题，一行 AvDesignHost.Configure() 全库可用 -->
+    <PackageReference Include="Av.Design" Version="0.4.1" />
+    <!-- 桌面宿主 -->
+    <PackageReference Include="Avalonia.Desktop" Version="12.0.5" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.5" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.5" />
+    <!-- 主题编辑器 / 主题实验台的取色控件（Av.Design 不依赖 ColorPicker，故消费方自备） -->
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.0.5" />
+    <!-- F12 开发者工具（AttachDeveloperTools） -->
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+</Project>

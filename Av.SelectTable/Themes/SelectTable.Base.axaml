@@ -1,0 +1,19 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.SelectTable">
+
+	<!-- AvSelectTable 面板基础样式（G1.2② 骨架 + G1.4 令牌化）
+	     尺寸约束（§4.4 防展示失控，2026-09-05 用户需求）：让位模式下外壳列表 ScrollViewer
+	     MaxDropDownHeight 封顶失效 → 面板自持 Max/Min，超宽由 DataGrid 内滚承担、超高保证行虚拟化/内滚。
+	     默认值 = selecttable.toml 的 Av.Double.SelectTable.Panel.*（G1.4 收编，240/560/96/300）；
+	     使用方按场景以 Style Setter/本地值显式覆盖（如大表宽弹层 MaxWidth=900 + 外壳 DropDownWidth=900 同设）。
+	     外壳 DropDownWidth/MaxDropDownHeight 与面板约束取小自然生效。 -->
+	<Style Selector="local|AvSelectTable">
+		<Setter Property="MinWidth" Value="{DynamicResource Av.Double.SelectTable.Panel.MinWidth}"/>
+		<Setter Property="MaxWidth" Value="{DynamicResource Av.Double.SelectTable.Panel.MaxWidth}"/>
+		<Setter Property="MinHeight" Value="{DynamicResource Av.Double.SelectTable.Panel.MinHeight}"/>
+		<Setter Property="MaxHeight" Value="{DynamicResource Av.Double.SelectTable.Panel.MaxHeight}"/>
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="EmptyText" Value="无匹配数据"/>
+	</Style>
+</Styles>

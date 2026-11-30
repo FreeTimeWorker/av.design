@@ -1,0 +1,47 @@
+[[tokens]]
+name = "Select"
+states = [
+  "Background",
+  "Border",
+  "Watermark",
+  "Option",
+  "Option.Hover",
+  "Option.Selected",
+  "Option.Selected.Hover",
+  "Dropdown.Background",
+  "Tag.Border",
+  "Tag.Background",
+  "Tag.Foreground",
+  "Tag.Close",
+  "Tag.Close.Hover",
+  "Clear",
+  "Separator",
+  "Accent",
+  "Foreground",
+  "Option.Disabled"
+]
+
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Select=4", "Select.Popup=4"]
+
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = ["Select.Popup.Border=1", "Select.Padding=12,6,12,6", "Select.Item.Padding=12,6,12,6"]
+
+[[tokens]]
+name = "FontSize"
+kind = "size"
+values = ["Select=14", "Select.Item=14"]
+
+[[tokens]]
+name = "FontFamily"
+kind = "font"
+values = ["Select.Item=Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif"]
+
+[[tokens]]
+name = "Double"
+kind = "double"
+values = ["Opacity.Select.Placeholder=0.60", "Select.Item.Height=32"]

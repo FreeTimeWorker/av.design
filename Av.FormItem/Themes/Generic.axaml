@@ -1,0 +1,222 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:utils="clr-namespace:Av.FormItem.Utils"
+        xmlns:local="clr-namespace:Av.FormItem.Controls"
+        xmlns:sel="clr-namespace:Av.Select;assembly=Av.Select"
+        xmlns:system="clr-namespace:System;assembly=System.Runtime">
+
+<Styles.Resources>
+	<ResourceDictionary>
+		<ResourceDictionary.MergedDictionaries>
+			<!-- 引用默认主题资源 -->
+			<ResourceInclude Source="avares://Av.FormItem/Themes/FormItemThemeResources.axaml" />
+		</ResourceDictionary.MergedDictionaries>
+	</ResourceDictionary>
+</Styles.Resources>
+  <!-- FormItem 默认样式 -->
+  <Style Selector="local|FormItem">
+    <Setter Property="Margin" Value="{DynamicResource FormItemMargin}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:FormItem">
+        <Grid RowDefinitions="Auto,Auto"  HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch">
+          <!-- 水平布局的列定义 -->
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{Binding LabelWidth, RelativeSource={RelativeSource TemplatedParent}}" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          
+          <!-- Label区域 -->
+          <StackPanel Grid.Column="0" 
+					  Grid.Row="0"
+                      Orientation="Horizontal" 
+                      Margin="{DynamicResource FormItemLabelMarginHorizontal}"
+					  VerticalAlignment="{TemplateBinding LabelVerticalAlignment}" 
+                      HorizontalAlignment="{TemplateBinding LabelHorizontalAlignment}">
+            <TextBlock Text="{TemplateBinding Label}"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource Av.Brush.FormItem.Label.Foreground}"
+                       FontSize="{DynamicResource FormItemLabelFontSize}"
+                       FontWeight="{DynamicResource FormItemLabelFontWeight}"/>
+            
+            <!-- 必填标识 -->
+            <TextBlock Text="{DynamicResource FormItemRequiredIndicatorText}"
+                       Foreground="{DynamicResource Av.Brush.FormItem.Required.Foreground}"
+                       VerticalAlignment="Center"
+                       Margin="{DynamicResource FormItemRequiredIndicatorMargin}"
+                       Classes="required-indicator"
+                       IsVisible="{TemplateBinding ActualIsRequired}"/>
+          </StackPanel>
+          
+          <!-- 内容区域 -->
+		  <ContentPresenter Name="PART_ContentPresenter"
+				   Grid.Column="1"
+				   Grid.Row="0"
+				   Content="{TemplateBinding Content}"
+				   VerticalAlignment="{TemplateBinding ContentVerticalAlignment}"
+				   HorizontalAlignment="{TemplateBinding ContentHorizontalAlignment}"/>
+			<!-- 错误消息区域 -->
+          <TextBlock Grid.Row="1" Grid.Column="1"
+                     Text="{TemplateBinding ErrorMessage}"
+                     Foreground="{DynamicResource Av.Brush.FormItem.Error.Foreground}"
+                     FontSize="{DynamicResource FormItemErrorMessageFontSize}"
+                     Margin="{DynamicResource FormItemErrorMessageMarginHorizontal}"
+                     Classes="error-message"
+                     IsVisible="{Binding ErrorMessage, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static utils:StringConverters.IsNotNullOrEmpty}}"/>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- 垂直布局样式 -->
+  <Style Selector="local|FormItem[LayoutMode=Vertical]">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:FormItem">
+        <Grid RowDefinitions="Auto,Auto,Auto">
+          <!-- Label区域 -->
+			<StackPanel Orientation="Horizontal"
+				 Background="Yellow"
+				 VerticalAlignment="{TemplateBinding LabelVerticalAlignment}"
+				 HorizontalAlignment="{TemplateBinding LabelHorizontalAlignment}"
+				 Margin="{DynamicResource FormItemLabelMarginVertical}">
+            <TextBlock Text="{TemplateBinding Label}"
+                       Foreground="{DynamicResource Av.Brush.FormItem.Label.Foreground}"
+                       FontSize="{DynamicResource FormItemLabelFontSize}"
+                       FontWeight="{DynamicResource FormItemLabelFontWeight}"/>
+            
+            <!-- 必填标识 -->
+            <TextBlock Text="{DynamicResource FormItemRequiredIndicatorText}"
+                       Foreground="{DynamicResource Av.Brush.FormItem.Required.Foreground}"
+                       VerticalAlignment="Center"
+                       Margin="{DynamicResource FormItemRequiredIndicatorMargin}"
+                       Classes="required-indicator"
+                       IsVisible="{TemplateBinding ActualIsRequired}"/>
+          </StackPanel>
+          
+          <!-- 内容区域 -->
+			<ContentPresenter Name="PART_ContentPresenter"
+					Grid.Row="1"
+					Content="{TemplateBinding Content}"
+					VerticalAlignment="{TemplateBinding ContentVerticalAlignment}"
+					HorizontalAlignment="{TemplateBinding ContentHorizontalAlignment}"/>
+          <!-- 错误消息区域 -->
+          <TextBlock Grid.Row="2"
+                     Text="{TemplateBinding ErrorMessage}"
+                     Foreground="{DynamicResource Av.Brush.FormItem.Error.Foreground}"
+                     FontSize="{DynamicResource FormItemErrorMessageFontSize}"
+                     Margin="{DynamicResource FormItemErrorMessageMarginVertical}"
+                     Classes="error-message"
+                     IsVisible="{Binding ErrorMessage, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static utils:StringConverters.IsNotNullOrEmpty}}"/>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- =============================================== -->
+  <!-- FormItem 错误状态下的编辑控件边框样式 -->
+  <!-- 使用超高优先级的选择器强制覆盖所有其他样式 -->
+  <!-- =============================================== -->
+	<!-- 设置 TextBox 内部边框元素的样式 -->
+    <Style Selector="local|FormItem.error TextBox /template/ Border">
+	    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error}" />
+	    <Setter Property="BorderThickness" Value="{DynamicResource FormItemInputBorderThicknessError}" />
+    </Style>
+	<Style Selector="local|FormItem.error ComboBox /template/ Border">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource FormItemInputBorderThicknessError}" />
+	</Style>
+	<!-- NumericUpDown -->
+	<Style Selector="local|FormItem.error NumericUpDown /template/ Border">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error}" />
+	    <Setter Property="BorderThickness" Value="{DynamicResource FormItemInputBorderThicknessError}" />
+	</Style>
+	<!-- DatePicker -->
+	<Style Selector="local|FormItem.error DatePicker /template/ Border">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource FormItemInputBorderThicknessError}" />
+	</Style>
+	<!-- TimePicker -->
+	<Style Selector="local|FormItem.error TimePicker /template/ Border">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource FormItemInputBorderThicknessError}" />
+	</Style>
+	<!-- AutoCompleteBox -->
+	<Style Selector="local|FormItem.error AutoCompleteBox /template/ Border">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource FormItemInputBorderThicknessError}" />
+	</Style>
+	<!-- Slider -->
+	<Style Selector="local|FormItem.error Slider /template/ Border">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource FormItemInputBorderThicknessError}" />
+	</Style>
+	<!-- Av.Select（无 HasError 属性，按老 ComboBox 规则画根边框） -->
+	<Style Selector="local|FormItem.error sel|Select /template/ Border#PART_MainBorder">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource FormItemInputBorderThicknessError}" />
+	</Style>
+  <!-- =============================================== -->
+  <!-- 禁用状态下的错误边框样式 -->
+  <!-- =============================================== -->
+
+  <Style Selector="local|FormItem:disabled.error TextBox /template/ Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error.Disabled}" />
+  </Style>
+
+  <Style Selector="local|FormItem:disabled.error ComboBox /template/ Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error.Disabled}" />
+  </Style>
+
+  <Style Selector="local|FormItem:disabled.error NumericUpDown /template/ Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error.Disabled}" />
+  </Style>
+
+  <Style Selector="local|FormItem:disabled.error DatePicker /template/ Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error.Disabled}" />
+  </Style>
+
+  <Style Selector="local|FormItem:disabled.error TimePicker /template/ Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error.Disabled}" />
+  </Style>
+
+  <Style Selector="local|FormItem:disabled.error AutoCompleteBox /template/ Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error.Disabled}" />
+  </Style>
+
+  <Style Selector="local|FormItem:disabled.error sel|Select /template/ Border#PART_MainBorder">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.FormItem.Input.Border.Error.Disabled}" />
+  </Style>
+
+  <!-- =============================================== -->
+  <!-- FormItem 原有样式保持不变 -->
+  <!-- =============================================== -->
+
+  <!-- 禁用状态样式 -->
+  <Style Selector="local|FormItem:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource FormItemDisabledOpacity}" />
+  </Style>
+
+  <!-- 禁用状态下的标签样式 -->
+  <Style Selector="local|FormItem:disabled /template/ TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.FormItem.Label.Foreground.Disabled}" />
+  </Style>
+
+  <!-- 禁用状态下的必填标识样式 -->
+  <Style Selector="local|FormItem:disabled /template/ TextBlock.required-indicator">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.FormItem.Required.Foreground.Disabled}" />
+  </Style>
+
+  <!-- 紧凑模式样式 -->
+  <Style Selector="local|FormItem.compact">
+    <Setter Property="Margin" Value="{DynamicResource FormItemMarginCompact}" />
+  </Style>
+
+  <Style Selector="local|FormItem.compact /template/ TextBlock">
+    <Setter Property="FontSize" Value="{DynamicResource FormItemLabelFontSizeCompact}" />
+  </Style>
+
+  <Style Selector="local|FormItem.compact /template/ TextBlock.error-message">
+    <Setter Property="FontSize" Value="{DynamicResource FormItemErrorMessageFontSizeCompact}" />
+  </Style>
+
+</Styles>

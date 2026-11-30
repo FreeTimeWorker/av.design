@@ -1,0 +1,669 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:select="clr-namespace:Av.Select;assembly=Av.Select"
+             xmlns:icons="clr-namespace:Av.Theme.Icons;assembly=Av.Theme"
+             xmlns:vm="clr-namespace:AvGallery.Views.SelectDemo"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="3000"
+             x:Class="AvGallery.Views.SelectDemo.SelectDemoView"
+             x:DataType="vm:SelectDemoViewModel">
+
+  <!-- 自定义模板资源 -->
+  <UserControl.Resources>
+
+    <!-- 简洁列表模板：名称(左) + 值(右)。注意列索引必须从 0 起（曾误写 1/2 且仅定义 2 列 → 两文本挤同一格重叠） -->
+    <DataTemplate x:Key="SimpleItemTemplate" DataType="vm:SampleDataItem">
+      <Grid Margin="12,6">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0"
+                   Text="{Binding Name}"
+                   VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis"/>
+        <TextBlock Grid.Column="1"
+                   Text="{Binding Value}"
+                   Foreground="DarkBlue"
+                   FontSize="10"
+                   VerticalAlignment="Center"
+                   Margin="12,0,0,0"/>
+      </Grid>
+    </DataTemplate>
+
+    <!-- 带图标的模板：彩色几何图标 + 名称 + 描述（数据 Icon 存图标名 → IconKeyConverter 映射主题几何键，
+         与字体字形完全解耦；颜色走每行 IconColor） -->
+    <DataTemplate x:Key="IconItemTemplate" DataType="vm:SampleDataItem">
+      <StackPanel Orientation="Horizontal" Margin="8,4">
+        <Path Data="{Binding Icon, Converter={x:Static icons:IconKeyConverter.Instance}}"
+              Stretch="Uniform"
+              Width="18"
+              Height="18"
+              Stroke="{Binding IconColor}"
+              StrokeThickness="1.8"
+              StrokeLineCap="Round"
+              StrokeJoin="Round"
+              Margin="0,0,8,0"
+              VerticalAlignment="Center"/>
+        <StackPanel Orientation="Vertical">
+          <TextBlock Text="{Binding Name}"
+                     FontWeight="Bold"
+                     VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding Description}"
+                     Foreground="Gray"
+                     FontSize="11"
+                     VerticalAlignment="Center"/>
+        </StackPanel>
+      </StackPanel>
+    </DataTemplate>
+
+    <!-- 卡片式模板：带边框卡片（图标 + 名称 + 描述）。图标同 IconItemTemplate 走几何键，行内布局不再依赖 Grid 列索引 -->
+    <DataTemplate x:Key="CardItemTemplate" DataType="vm:SampleDataItem">
+      <Border
+              BorderBrush="#DEE2E6"
+              BorderThickness="1"
+              CornerRadius="6"
+              Margin="4,2"
+              Padding="12,8">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+            <Path Data="{Binding Icon, Converter={x:Static icons:IconKeyConverter.Instance}}"
+                  Stretch="Uniform"
+                  Width="18"
+                  Height="18"
+                  Stroke="{Binding IconColor}"
+                  StrokeThickness="1.8"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Name}"
+                       FontWeight="SemiBold"
+                       FontSize="13"
+                       VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <TextBlock Grid.Row="1"
+                     Text="{Binding Description}"
+                     Foreground="#6C757D"
+                     FontSize="11"
+                     TextWrapping="Wrap"
+                     Margin="0,4,0,0"/>
+        </Grid>
+      </Border>
+    </DataTemplate>
+
+  </UserControl.Resources>
+
+  <UserControl.DataContext>
+    <vm:SelectDemoViewModel />
+  </UserControl.DataContext>
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+      <TextBlock Text="Select 样式配置测试" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+      <!-- 模式切换控制面板 -->
+      <Border Background="LightGray" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="模式设置:" FontWeight="Bold"/>
+          <CheckBox Content="多选模式" IsChecked="{Binding IsMultiSelect}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 最简单用法演示 -->
+      <Border Background="#E8F5E8" BorderBrush="#4CAF50" BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10" HorizontalAlignment="Left">
+          <TextBlock Text="最简单用法 - 开箱即用" FontWeight="Bold" Foreground="#2E7D32"/>
+          <TextBlock Text="仅需要三个基本属性，无需额外配置" FontSize="12" Foreground="#388E3C"/>
+          <select:Select
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            IsFilterEnabled="True"
+            IsMultiSelect="False"
+            Width="250"/>
+
+          <select:Select
+             ItemsSource="{Binding Items}"
+             IsMultiSelect="True"
+             DisplayMember="Name"
+             ValueMember="Value"
+             Width="250"/>
+          <select:Select
+             ItemsSource="{Binding Items}"
+             IsMultiSelect="True"
+             IsFilterEnabled="False"
+             DisplayMember="Name"
+             ValueMember="Value"
+             Width="250"/>
+          <TextBlock Text="上述控件无需任何 x:Name、样式设置或代码配置即可正常���作"
+                     FontSize="11"
+                     Foreground="#1B5E20"
+                     TextWrapping="Wrap"
+                     FontStyle="Italic"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 默认选中测试 -->
+      <Border Background="White" BorderBrush="Gray" BorderThickness="1" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="默认选中测试" FontWeight="Bold"/>
+          <select:Select
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            Placeholder="请选择..."
+            IsMultiSelect="False"
+            Width="200"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 通过Value默认选中测试 -->
+      <Border Background="White" BorderBrush="Gray" BorderThickness="1" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="15">
+          <TextBlock Text="通过Value默认选中测试" FontWeight="Bold"/>
+          <select:Select
+            x:Name="DefaultStyleDropDown2"
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            Placeholder="通过Value默认选中..."
+            SelectedValue="{Binding DefaultSelectedValue}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 默认样式测试 -->
+      <Border Background="White" BorderBrush="Gray" BorderThickness="1" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="15">
+          <TextBlock Text="默认样式 (行高32px, 字体14px)" FontWeight="Bold"/>
+          <select:Select
+            x:Name="DefaultStyleDropDown"
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            Placeholder="默认样式..."/>
+        </StackPanel>
+      </Border>
+
+      <!-- 紧凑样式测试 -->
+      <Border Background="White" BorderBrush="Gray" BorderThickness="1" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="15">
+          <TextBlock Text="紧凑样式 (行高28px, 字体12px)" FontWeight="Bold"/>
+
+          <select:Select
+            x:Name="CompactStyleDropDown"
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            Placeholder="紧凑样式..."
+            IsMultiSelect="{Binding IsMultiSelect}"
+            SelectedItem="{Binding SelectedItem2}"
+            SelectedItems="{Binding SelectedItems2}"
+            Width="300"
+            ItemHeight="28"
+            ItemFontSize="12"
+            ItemPadding="8,4"
+            ItemMargin="0,0"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 宽松样式测试 -->
+      <Border Background="White" BorderBrush="Gray" BorderThickness="1" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="15">
+          <TextBlock Text="宽松样式 (行高40px, 字体16px)" FontWeight="Bold"/>
+
+          <select:Select
+            x:Name="SpacedStyleDropDown"
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            Placeholder="宽松样式..."
+            IsMultiSelect="{Binding IsMultiSelect}"
+            SelectedItem="{Binding SelectedItem3}"
+            SelectedItems="{Binding SelectedItems3}"
+            Width="300"
+            HorizontalAlignment="Left"
+            ItemHeight="40"
+            ItemFontSize="16"
+            ItemPadding="16,8"
+            ItemMargin="0,2"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 自定义颜色样式测试 -->
+      <Border Background="White" BorderBrush="Gray" BorderThickness="1" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="15">
+          <TextBlock Text="自定义颜色样式" FontWeight="Bold"/>
+
+          <select:Select
+            x:Name="CustomColorDropDown"
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            Placeholder="自定义颜色..."
+            IsMultiSelect="{Binding IsMultiSelect}"
+            SelectedItem="{Binding SelectedItem4}"
+            SelectedItems="{Binding SelectedItems4}"
+            Width="300"
+            HorizontalAlignment="Left"
+            ItemHeight="36"
+            ItemFontSize="14"
+            ItemPadding="12,6"
+            ItemMargin="0,1"
+            ItemBackground="LightCyan"
+            ItemHoverBackground="#30FF6B35"
+            ItemForeground="DarkBlue"
+            ItemFontWeight="Medium"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 自定义模板演示 -->
+      <Border Background="#E3F2FD" BorderBrush="#2196F3" BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="15">
+          <TextBlock Text="自定义 ItemTemplate 演示" FontWeight="Bold" Foreground="#1976D2" FontSize="16"/>
+          <TextBlock Text="展示如何使用外部传入的自定义模板来完全控制下拉项的显示效果" FontSize="12" Foreground="#1565C0"/>
+
+          <!-- 简洁模板示例 -->
+          <StackPanel Spacing="10">
+            <TextBlock Text="1. 简洁列表模板 (名称 + 值)" FontWeight="Medium"/>
+            <TextBlock Text="   特点：两列布局，名称 + 右侧辅助值，选中态走主题色文字 + 右端勾" FontSize="11" Foreground="Gray"/>
+            <select:Select
+              ItemsSource="{Binding Items}"
+              DisplayMember="Name"
+              ValueMember="Value"
+              ItemTemplate="{StaticResource SimpleItemTemplate}"
+              IsMultiSelect="{Binding IsMultiSelect}"
+              SelectedItem="{Binding SelectedItemTemplate1}"
+              SelectedItems="{Binding SelectedItemsTemplate1}"
+              Width="300"
+              HorizontalAlignment="Left"/>
+          </StackPanel>
+
+          <!-- 图标模板示例 -->
+          <StackPanel Spacing="10">
+            <TextBlock Text="2. 带图标的模板 (图标 + 名称 + 描述)" FontWeight="Medium"/>
+            <TextBlock Text="   特点：彩色几何图标（主题几何键），双行文本，支持描述信息" FontSize="11" Foreground="Gray"/>
+            <select:Select
+              ItemsSource="{Binding Items}"
+              DisplayMember="Name"
+              ValueMember="Value"
+              ItemTemplate="{StaticResource IconItemTemplate}"
+              IsMultiSelect="{Binding IsMultiSelect}"
+              SelectedItem="{Binding SelectedItemTemplate2}"
+              SelectedItems="{Binding SelectedItemsTemplate2}"
+              Width="350"
+              MaxDropDownHeight="400"
+              HorizontalAlignment="Left"/>
+          </StackPanel>
+
+          <!-- 卡片模板示例 -->
+          <StackPanel Spacing="10">
+            <TextBlock Text="3. 卡片式模板 (完整的卡片布局)" FontWeight="Medium"/>
+            <TextBlock Text="   特点：带边框的卡片，完整的信息展示，适合复杂数据" FontSize="11" Foreground="Gray"/>
+            <select:Select
+              ItemsSource="{Binding Items}"
+              DisplayMember="Name"
+              ValueMember="Value"
+              ItemTemplate="{StaticResource CardItemTemplate}"
+              IsMultiSelect="{Binding IsMultiSelect}"
+              SelectedItem="{Binding SelectedItemTemplate3}"
+              SelectedItems="{Binding SelectedItemsTemplate3}"
+              Width="400"
+              MaxDropDownHeight="400"
+              HorizontalAlignment="Left"/>
+          </StackPanel>
+
+          <Separator/>
+
+          <!-- 动态模板切换示例 -->
+          <StackPanel Spacing="10">
+            <TextBlock Text="4. 动态模板切换演示" FontWeight="Medium"/>
+            <TextBlock Text="   演示如何在运行时动态切换不同的模板" FontSize="11" Foreground="Gray"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button Content="默认模板" Click="OnUseDefaultTemplate"/>
+              <Button Content="简洁模板" Click="OnUseSimpleTemplate"/>
+              <Button Content="图标模板" Click="OnUseIconTemplate"/>
+              <Button Content="卡片模板" Click="OnUseCardTemplate"/>
+              <TextBlock Text="{Binding CurrentTemplateType, StringFormat='当前: {0}模板'}"
+                         VerticalAlignment="Center"
+                         FontWeight="Medium"
+                         Foreground="#1976D2"/>
+            </StackPanel>
+
+            <select:Select
+              x:Name="DynamicTemplateSelect"
+              ItemsSource="{Binding Items}"
+              DisplayMember="Name"
+              ValueMember="Value"
+              IsMultiSelect="{Binding IsMultiSelect}"
+              Width="350"
+              MaxDropDownHeight="400"
+              HorizontalAlignment="Left"
+              Placeholder="点击上方按钮切换模板..."/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ====== 以下为新增 — 100% 属性覆盖区 ====== -->
+
+      <!-- 7. Clear 按钮演示 (IsClearEnabled + ClearIconBrush) -->
+      <Border Background="#FFF3E0" BorderBrush="#FF9800" BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="7. Clear 按钮 (IsClearEnabled + ClearIconBrush)" FontWeight="Bold" Foreground="#E65100"/>
+          <CheckBox Content="IsClearEnabled" IsChecked="{Binding IsClearEnabled}"/>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Spacing="5">
+              <TextBlock Text="Clear 开启" FontSize="11" Foreground="Gray"/>
+              <select:Select
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                IsMultiSelect="True"
+                IsClearEnabled="True"
+                Width="250"
+                Placeholder="可清除..."
+                ClearIconBrush="Red"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="5">
+              <TextBlock Text="Clear 关闭" FontSize="11" Foreground="Gray"/>
+              <select:Select
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                IsMultiSelect="True"
+                IsClearEnabled="False"
+                Width="250"
+                Placeholder="不可清除..."/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- 8. Tag 样式演示 (5 个 Tag 属性) -->
+      <Border Background="#F3E5F5" BorderBrush="#9C27B0" BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="8. Tag 样式 (多选标签)" FontWeight="Bold" Foreground="#6A1B9A"/>
+          <TextBlock Text="自定义 TagBorderBrush / TagBackgroundBrush / TagForegroundBrush" FontSize="11" Foreground="#8E24AA"/>
+          <select:Select
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            IsMultiSelect="True"
+            SelectedItems="{Binding TagStyleSelectedItems}"
+            Width="350"
+            Placeholder="选择多项查看 Tag 样式..."
+            TagBorderBrush="#FF9C27B0"
+            TagBackgroundBrush="#FFF3E5F5"
+            TagForegroundBrush="#FF6A1B9A"
+            TagCloseButtonForegroundBrush="#FF8E24AA"
+            TagCloseButtonPointerOverBackgroundBrush="#22000000"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 9. DropDown 定位演示 -->
+      <Border Background="#E0F7FA" BorderBrush="#00BCD4" BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="9. DropDown 定位" FontWeight="Bold" Foreground="#006064"/>
+          <TextBlock Text="DropDownHorizontalAlignment / DropDownHorizontalOffset / DropDownVerticalOffset / DropDownWidth" FontSize="11" Foreground="#00838F"/>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Spacing="5">
+              <TextBlock Text="左对齐 (默认)" FontSize="11" Foreground="Gray"/>
+              <select:Select
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                Width="200"
+                DropDownHorizontalAlignment="Left"
+                Placeholder="Left..."/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="5">
+              <TextBlock Text="居中对齐" FontSize="11" Foreground="Gray"/>
+              <select:Select
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                Width="200"
+                DropDownHorizontalAlignment="Center"
+                Placeholder="Center..."/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="5">
+              <TextBlock Text="右对齐 + 偏移" FontSize="11" Foreground="Gray"/>
+              <select:Select
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                Width="200"
+                DropDownHorizontalAlignment="Right"
+                DropDownHorizontalOffset="{Binding DropDownHorizontalOffset}"
+                DropDownVerticalOffset="{Binding DropDownVerticalOffset}"
+                DropDownWidth="300"
+                Placeholder="Right+Offset..."/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- 10. ItemSeparator 演示 -->
+      <Border Background="#FFF9C4" BorderBrush="#FBC02D" BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="10. Item 分隔线" FontWeight="Bold" Foreground="#F57F17"/>
+          <TextBlock Text="ItemSeparatorBrush + ItemSeparatorThickness" FontSize="11" Foreground="#F9A825"/>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Spacing="5">
+              <TextBlock Text="无分隔线 (Thickness=0)" FontSize="11" Foreground="Gray"/>
+              <select:Select
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                Width="250"
+                ItemSeparatorThickness="0"
+                Placeholder="无分隔线..."/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="5">
+              <TextBlock Text="红色分隔线 (Thickness=1)" FontSize="11" Foreground="Gray"/>
+              <select:Select
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                Width="250"
+                ItemSeparatorThickness="1"
+                ItemSeparatorBrush="Red"
+                Placeholder="红色分隔线..."/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- 11. ItemSelectedBackground + ItemFontFamily 演示 -->
+      <Border Background="#FFEBEE" BorderBrush="#E53935" BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="11. ItemSelectedBackground + ItemFontFamily" FontWeight="Bold" Foreground="#B71C1C"/>
+          <select:Select
+            ItemsSource="{Binding Items}"
+            DisplayMember="Name"
+            ValueMember="Value"
+            Width="300"
+            ItemSelectedBackground="#FFAADD"
+            ItemFontFamily="Microsoft YaHei UI"
+            Placeholder="选中后显示绿色背景..."
+            IsMultiSelect="True"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 12. SelectionChangedCommand + FilterText + SelectedValues 演示 -->
+      <Border Background="#E8EAF6" BorderBrush="#3F51B5" BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="12. MVVM 命令 + FilterText + SelectedValues" FontWeight="Bold" Foreground="#283593"/>
+          <TextBlock Text="SelectionChangedCommand / FilterText(双向绑定) / SelectedValues" FontSize="11" Foreground="#3949AB"/>
+
+          <!-- SelectionChangedCommand -->
+          <StackPanel Spacing="5">
+            <TextBlock Text="SelectionChangedCommand 日志:" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectionLog}" Foreground="#1A237E" FontWeight="SemiBold"/>
+          </StackPanel>
+
+          <!-- FilterText -->
+          <StackPanel Spacing="5">
+            <TextBlock Text="FilterText 双向绑定:" FontWeight="Medium"/>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="FilterText:" VerticalAlignment="Center" Width="80"/>
+              <TextBox Text="{Binding FilterText}" Width="150" PlaceholderText="输入筛选文本"/>
+              <TextBlock Text="{Binding FilterText, StringFormat='当前值: {0}'}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <select:Select
+              ItemsSource="{Binding Items}"
+              DisplayMember="Name"
+              ValueMember="Value"
+              Width="300"
+              IsFilterEnabled="True"
+              FilterText="{Binding FilterText}"
+              Placeholder="输入筛选或绑定 FilterText..."/>
+          </StackPanel>
+
+          <!-- SelectedValues -->
+          <StackPanel Spacing="5">
+            <TextBlock Text="SelectedValues 绑定:" FontWeight="Medium"/>
+            <select:Select
+              ItemsSource="{Binding Items}"
+              DisplayMember="Name"
+              ValueMember="Value"
+              Width="300"
+              IsMultiSelect="True"
+              SelectedValues="{Binding SelectedValues}"
+              SelectionChangedCommand="{Binding SelectionChangedCommand}"
+              Placeholder="多选查看 SelectedValues..."
+              DropDownContentAlignment="Center"
+              KeyboardHighlightBackground="#FF00BCD4"/>
+            <TextBlock Text="{Binding SelectedValuesText, StringFormat='SelectedValues: {0}'}"
+                       Foreground="#1A237E"
+                       FontWeight="SemiBold"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 选择结果显示 -->
+      <Border Background="LightBlue" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="10">
+          <TextBlock Text="选择结果:" FontWeight="Bold"/>
+
+          <!-- 单选结果 -->
+          <StackPanel IsVisible="{Binding !IsMultiSelect}">
+            <TextBlock Text="单选结果" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedItem1.Name, StringFormat='默认: {0}'}" Foreground="Blue"/>
+            <TextBlock Text="{Binding SelectedItem2.Name, StringFormat='紧凑: {0}'}" Foreground="Green"/>
+            <TextBlock Text="{Binding SelectedItem3.Name, StringFormat='宽松: {0}'}" Foreground="Orange"/>
+            <TextBlock Text="{Binding SelectedItem4.Name, StringFormat='自定义: {0}'}" Foreground="Purple"/>
+            <TextBlock Text="{Binding SelectedItem5.Name, StringFormat='字体: {0}'}" Foreground="Red"/>
+            <Separator Margin="0,5"/>
+            <TextBlock Text="自定义模板结果" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedItemTemplate1.Name, StringFormat='简洁模板: {0}'}" Foreground="#FF6B35"/>
+            <TextBlock Text="{Binding SelectedItemTemplate2.Name, StringFormat='图标模板: {0}'}" Foreground="#8E44AD"/>
+            <TextBlock Text="{Binding SelectedItemTemplate3.Name, StringFormat='卡片模板: {0}'}" Foreground="#2E8B57"/>
+          </StackPanel>
+
+          <!-- 多选结果 -->
+          <StackPanel IsVisible="{Binding IsMultiSelect}">
+            <TextBlock Text="多选结果" FontWeight="Medium"/>
+
+            <TextBlock Text="默认样式:" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedItems1.Count, StringFormat='选中数量: {0}'}" Foreground="Blue"/>
+
+            <TextBlock Text="紧凑样式:" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedItems2.Count, StringFormat='选中数量: {0}'}" Foreground="Green"/>
+
+            <TextBlock Text="宽松样式:" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedItems3.Count, StringFormat='选中数量: {0}'}" Foreground="Orange"/>
+
+            <TextBlock Text="自定义样式:" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedItems4.Count, StringFormat='选中数量: {0}'}" Foreground="Purple"/>
+
+            <TextBlock Text="字体样式:" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedItems5.Count, StringFormat='选中数量: {0}'}" Foreground="Red"/>
+
+            <Separator Margin="0,5"/>
+            <TextBlock Text="自定义模板结果" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedItemsTemplate1.Count, StringFormat='简洁模板: {0}项'}" Foreground="#FF6B35"/>
+            <TextBlock Text="{Binding SelectedItemsTemplate2.Count, StringFormat='图标模板: {0}项'}" Foreground="#8E44AD"/>
+            <TextBlock Text="{Binding SelectedItemsTemplate3.Count, StringFormat='卡片模板: {0}项'}" Foreground="#2E8B57"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 性能测试演示 -->
+      <Border
+              BorderThickness="2" Padding="15" CornerRadius="5">
+        <StackPanel Spacing="15">
+          <TextBlock Text="性能优化演示 - 大数据量测试" FontWeight="Bold" Foreground="#FF2E7D32"/>
+          <TextBlock Text="测试虚拟化性能，支持万级数据流畅滚动" FontSize="12" Foreground="#FF388E3C"/>
+
+          <!-- 性能测试控制 -->
+          <StackPanel Orientation="Horizontal" Spacing="15">
+            <Button Name="LoadSmallDataButton" Content="加载小数据集 (100项)" Click="OnLoadSmallData"/>
+            <Button Name="LoadMediumDataButton" Content="加载中数据集 (1000项)" Click="OnLoadMediumData"/>
+            <Button Name="LoadLargeDataButton" Content="加载大数据集 (10000项)" Click="OnLoadLargeData"/>
+            <Button Name="LoadHugeDataButton" Content="加载超大数据集 (50000项)" Click="OnLoadHugeData"/>
+            <TextBlock Name="DataCountText" Text="当前数据量: 8项" VerticalAlignment="Center" FontWeight="Medium"/>
+          </StackPanel>
+
+          <!-- 性能测试用的 Select 控件 -->
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Spacing="5">
+              <TextBlock Text="单选性能测试" FontWeight="Medium"/>
+              <select:Select
+                x:Name="PerformanceTestSingle"
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                Placeholder="单选性能测试..."
+                Width="250"
+                MaxDropDownHeight="400"/>
+              <TextBlock Text="• 支持虚拟化滚动" FontSize="10" Foreground="Gray"/>
+              <TextBlock Text="• 仅渲染可见项目" FontSize="10" Foreground="Gray"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Spacing="5">
+              <TextBlock Text="多选性能测试" FontWeight="Medium"/>
+              <select:Select
+                x:Name="PerformanceTestMulti"
+                ItemsSource="{Binding Items}"
+                DisplayMember="Name"
+                ValueMember="Value"
+                Placeholder="多选性能测试..."
+                IsMultiSelect="True"
+                Width="250"
+                MaxDropDownHeight="400"/>
+              <TextBlock Text="• 虚拟化多选支持" FontSize="10" Foreground="Gray"/>
+              <TextBlock Text="• 高效状态更新" FontSize="10" Foreground="Gray"/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+
+</UserControl>

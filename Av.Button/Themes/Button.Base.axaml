@@ -1,0 +1,16 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Button.Controls">
+  <Style Selector="local|AvButton">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Button.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <!-- 使用 Height（安全值）替代 MinHeight，默认采用 MD 尺寸；不设置 Margin 防止错觉 -->
+    <Setter Property="Height" Value="{DynamicResource Av.Double.ButtonSize.MD}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.ButtonPadding.MD}" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Button}" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+</Styles>

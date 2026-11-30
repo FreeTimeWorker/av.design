@@ -1,0 +1,6 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Breadcrumb.Base.axaml：整合入口（§8.5），引用模板层与状态层 -->
+  <StyleInclude Source="avares://Av.Breadcrumb/Themes/Breadcrumb.Template.axaml"/>
+  <StyleInclude Source="avares://Av.Breadcrumb/Themes/Breadcrumb.States.axaml"/>
+</Styles>

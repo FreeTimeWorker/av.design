@@ -1,0 +1,86 @@
+# Themes/tokens/card.toml
+# Card scoped visual states (Av.Brush.Card.* / Av.Double.Card.* / Av.Thickness.Card.* / Av.Corner.Card.* / Av.Duration.Card.* / Av.Easing.Card.* / Av.BoxShadows.Card.*)
+
+# ---- 画刷（10 个） ----
+[[tokens]]
+name = "Card"
+scoped = true
+states = [
+  # 卡片基底与描边
+  "Background",
+  "Border",
+  # 头部 / 底部 分隔线
+  "Header.Border",
+  "Footer.Border",
+  # 文字
+  "Foreground",
+  "TextFg",
+  "Description",
+  # 阴影 / 焦点环 / 折叠箭头
+  "Shadow",
+  "FocusRing",
+  "CollapseIcon"
+]
+
+# ---- 尺寸（6 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Card.Header.FontSizeXS=12",
+  "Card.Header.FontSizeSM=14",
+  "Card.Header.FontSizeMD=16",
+  "Card.Header.FontSizeLG=18",
+  "Card.Header.MinHeight=44",
+  "Card.CollapseIconSize=16"
+]
+
+# ---- 厚度（5 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "Card.Padding.XS=8",
+  "Card.Padding.SM=12",
+  "Card.Padding.MD=16",
+  "Card.Padding.LG=20",
+  "Card.Border=1"
+]
+
+# ---- 圆角（4 个 radius） ----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "Card.RadiusXS=4",
+  "Card.RadiusSM=6",
+  "Card.RadiusMD=8",
+  "Card.RadiusLG=12"
+]
+
+# ---- 动画时长（2 个 duration） ----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "Card.Collapse=0:0:0.200",
+  "Card.Hover=0:0:0.150"
+]
+
+# ---- 动画缓动（2 个 easing） ----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = [
+  "Card.Collapse=CubicOut",
+  "Card.Hover=CubicOut"
+]
+
+# ---- 阴影（2 个 boxshadow） ----
+[[tokens]]
+name = "BoxShadows"
+kind = "boxshadow"
+values = [
+  "Card=0 2 8 0 #1A000000",
+  "Card.Hover=0 6 16 0 #1A000000"
+]

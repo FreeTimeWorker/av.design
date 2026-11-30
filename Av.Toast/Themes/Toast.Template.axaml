@@ -1,0 +1,90 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Toast.Controls">
+
+  <!-- AvToastItem 模板 -->
+  <Style Selector="local|AvToastItem">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvToastItem">
+        <Border x:Name="PART_Root"
+                Background="{DynamicResource Av.Brush.Toast.Background}"
+                BorderBrush="{DynamicResource Av.Brush.Toast.Border}"
+                BorderThickness="{DynamicResource Av.Thickness.Toast.Border}"
+                CornerRadius="{DynamicResource Av.Corner.Toast}"
+                Padding="{DynamicResource Av.Thickness.Toast.Padding.MD}"
+                MaxWidth="{DynamicResource Av.Double.Toast.MaxWidth}"
+                MinHeight="{DynamicResource Av.Double.Toast.MinHeight}"
+                ClipToBounds="True"
+                BoxShadow="{DynamicResource Av.BoxShadows.Toast}">
+          <Grid RowDefinitions="Auto,Auto">
+            <!-- 主内容行 -->
+            <DockPanel Grid.Row="0">
+              <!-- 图标 -->
+              <Viewbox x:Name="PART_Icon"
+                       DockPanel.Dock="Left"
+                       Width="{DynamicResource Av.Double.Toast.IconSize.MD}"
+                       Height="{DynamicResource Av.Double.Toast.IconSize.MD}"
+                       Margin="{DynamicResource Av.Thickness.Toast.IconMargin}"
+                       IsVisible="{TemplateBinding ShowIcon}">
+                <Path Data="{TemplateBinding EffectiveIcon}"
+                      Fill="{DynamicResource Av.Brush.Toast.Icon.Info}"
+                      Stretch="Uniform"/>
+              </Viewbox>
+
+              <!-- 关闭按钮 -->
+              <Button x:Name="PART_CloseButton"
+                      DockPanel.Dock="Right"
+                      Width="{DynamicResource Av.Double.Toast.CloseButtonSize}"
+                      Height="{DynamicResource Av.Double.Toast.CloseButtonSize}"
+                      Margin="{DynamicResource Av.Thickness.Toast.CloseButtonMargin}"
+                      IsVisible="{TemplateBinding Closable}"
+                      VerticalAlignment="Center"
+                      Cursor="Hand"
+                      Background="Transparent"
+                      BorderBrush="Transparent"
+                      BorderThickness="0"
+                      Padding="0">
+                <!-- 关闭叉几何来自统一注册表 Av.Geometry.Icon.CloseFilled（主题/页面级可覆盖） -->
+                <Path Data="{DynamicResource Av.Geometry.Icon.CloseFilled}"
+                      Fill="{DynamicResource Av.Brush.Toast.CloseButton.Foreground}"
+                      Stretch="Uniform"
+                      Width="12" Height="12"/>
+              </Button>
+
+              <!-- 消息文字 -->
+              <TextBlock x:Name="PART_Message"
+                         Text="{TemplateBinding Message}"
+                         Foreground="{DynamicResource Av.Brush.Toast.Foreground}"
+                         FontSize="{DynamicResource Av.Double.Toast.FontSize.MD}"
+                         VerticalAlignment="Center"
+                         TextWrapping="Wrap"/>
+            </DockPanel>
+
+            <!-- 进度条 -->
+            <Border x:Name="PART_ProgressBar"
+                    Grid.Row="1"
+                    Height="{DynamicResource Av.Double.Toast.ProgressBarHeight}"
+                    Background="{DynamicResource Av.Brush.Toast.ProgressBar.Background}"
+                    IsVisible="{TemplateBinding ShowProgress}"
+                    CornerRadius="0,0,7,7"
+                    Margin="-10,-2,-10,-10">
+              <Border x:Name="PART_ProgressFill"
+                      HorizontalAlignment="Left"
+                      Background="{DynamicResource Av.Brush.Toast.ProgressBar.Fill.Info}"
+                      CornerRadius="0,0,7,7"/>
+            </Border>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Toast.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Toast.Foreground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Toast.Border}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Toast.Border}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Toast}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Toast.Padding.MD}"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+  </Style>
+
+</Styles>

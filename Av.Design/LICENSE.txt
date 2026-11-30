@@ -1,0 +1,7 @@
+【占位许可文件 - 上架 NuGet.org 前必须替换】
+
+本文件为闭源发布前的占位 License（PackageLicenseFile 元数据必需）。
+在正式推送 NuGet.org 前，请以实际条款替换本文件内容，
+或切换为 PackageLicenseExpression（如未来开源改用 MIT/Apache-2.0 等 SPDX 标识）。
+
+占位期间默认声明：版权所有，保留所有权利。

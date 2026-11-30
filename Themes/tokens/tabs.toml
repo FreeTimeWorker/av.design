@@ -1,0 +1,98 @@
+# Tabs scoped visual states
+# (Av.Brush.Tabs.* / Av.Double.Tabs.* / Av.Thickness.Tabs.* / Av.Corner.Tabs.* / Av.Duration.Tabs.* / Av.Easing.Tabs.*)
+
+# ---- 画刷（19 个状态）----
+[[tokens]]
+name = "Tabs"
+scoped = true
+states = [
+  # 容器（2）
+  "Background",
+  "Border",
+  # Tab 项（7）
+  "Item.Foreground",
+  "Item.HoverBg",
+  "Item.Active",
+  "Item.Active.Hover",
+  "Item.Disabled",
+  "Item.Icon",
+  "Item.ActiveIcon",
+  # 指示条 / Segment 胶囊（3）
+  "InkBar.Active",
+  "Segment.Track",
+  "Segment.Thumb",
+  # Card 变体（2）
+  "CardBg",
+  "Card.Active",
+  # 关闭 / 添加按钮（4）
+  "CloseIcon",
+  "CloseHoverBg",
+  "AddIcon",
+  "AddHoverBg",
+  # 焦点（1）
+  "Focus"
+]
+
+# ---- 尺寸（15 个 double）----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Tabs.Item.HeightSM=32",
+  "Tabs.Item.HeightMD=40",
+  "Tabs.Item.HeightLG=48",
+  "Tabs.Item.FontSizeSM=13",
+  "Tabs.Item.FontSizeMD=14",
+  "Tabs.Item.FontSizeLG=16",
+  "Tabs.Item.MinWidthSM=64",
+  "Tabs.Item.MinWidthMD=80",
+  "Tabs.Item.MinWidthLG=96",
+  "Tabs.InkBar.ThicknessSM=2",
+  "Tabs.InkBar.ThicknessMD=2",
+  "Tabs.InkBar.ThicknessLG=3",
+  "Tabs.Segment.ThumbHeightSM=24",
+  "Tabs.Segment.ThumbHeightMD=28",
+  "Tabs.Segment.ThumbHeightLG=32"
+]
+
+# ---- 厚度（5 个 thickness）----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "Tabs.Item.PaddingSM=16,0,16,0",
+  "Tabs.Item.PaddingMD=16,0,16,0",
+  "Tabs.Item.PaddingLG=20,0,20,0",
+  "Tabs.TabList.Padding=4,0,4,0",
+  "Tabs.Content.Padding=16,16,16,16"
+]
+
+# ---- 圆角（5 个 radius）----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "Tabs.Segment.Track=9999",
+  "Tabs.Segment.Thumb=9999",
+  "Tabs.Card=6",
+  "Tabs.CloseButton=9999",
+  "Tabs.AddButton=9999"
+]
+
+# ---- 动画时长（2 个 duration）----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "Tabs.InkBar.Slide=200",
+  "Tabs.Content.Fade=150"
+]
+
+# ---- 动画缓动（2 个 easing）----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = [
+  "Tabs.InkBar.Slide=CubicEaseOut",
+  "Tabs.Content.Fade=CubicEaseOut"
+]

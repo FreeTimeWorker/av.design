@@ -1,0 +1,48 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.Select">
+
+	<!-- SelectItemContainer（下拉项容器）默认样式：背景由容器 Background 承载（模板根 Border TemplateBinding），
+	     状态样式直接设置容器 Background——模板内 Border 随容器背景联动。
+	     状态伪类契约：:selected（选中）/ :highlighted（键盘导航焦点）/ :pointerover（系统自动，悬停）。
+	     视觉全部由样式驱动——应用/页面级样式可直接命中容器伪类覆盖选中/悬停表达。 -->
+	<Style Selector="local|SelectItemContainer">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="Template">
+			<ControlTemplate>
+				<Border Name="PART_Root"
+						Background="{TemplateBinding Background}"
+						CornerRadius="{DynamicResource Av.Corner.Select}">
+					<!-- 背景过渡动画 -->
+					<Border.Transitions>
+						<Transitions>
+							<BrushTransition Property="Background" Duration="0:0:0.15"/>
+						</Transitions>
+					</Border.Transitions>
+					<ContentPresenter Name="PART_ContentPresenter"
+									  Content="{TemplateBinding Content}"
+									  ContentTemplate="{TemplateBinding ContentTemplate}"
+									  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+									  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+				</Border>
+			</ControlTemplate>
+		</Setter>
+	</Style>
+
+	<!-- custom 类容器（内容不自绘状态：用户 ItemTemplate / 纯文本兜底 / 多选补复选框）：
+	     组件兜底绘制 hover 中性底与选中淡主题底；默认 SelectItem 内容（选中自绘 accent 文字+勾）不加此类 -->
+	<Style Selector="local|SelectItemContainer.custom:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Option.Hover}"/>
+	</Style>
+
+	<Style Selector="local|SelectItemContainer.custom:selected">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Option.Selected}"/>
+	</Style>
+
+	<Style Selector="local|SelectItemContainer.custom:selected:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Option.Selected.Hover}"/>
+	</Style>
+
+	<!-- 键盘导航高亮：由 Select 键盘导航代码托管（设 Background 并在移除时 ClearValue 归还样式控制）。
+	     容器仍保留 :highlighted 伪类作为状态钩子，应用/页面级样式可用静态色覆盖。 -->
+</Styles>

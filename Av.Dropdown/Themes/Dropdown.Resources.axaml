@@ -1,0 +1,167 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- 面板阴影：值与 Av.Brush.Dropdown.Menu.Shadow 的固定推导一致（#1A000000，Light/Dark 相同）。
+       阴影是 BoxShadows 而非画刷，故以组件私有资源承载（不入 toml，ThemeKeyAuditor 只审计 Av.* 前缀引用键）。 -->
+  <BoxShadows x:Key="Dropdown.Panel.BoxShadow">0 2 8 0 #1A000000</BoxShadows>
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- 兜底默认值：主题系统（GenericComponentBrushRule）未接入时使用；运行时由 Av.Theme 语义资源覆盖 -->
+    <ResourceDictionary x:Key="Default">
+      <!-- 画刷 -->
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#80E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#80E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#80CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#3B82F6"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#803B82F6"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#64748B"/>
+
+      <!-- 尺寸 -->
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MinWidth">160</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MaxHeight">360</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Offset">4</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.Height">32</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.IconSize">16</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.Gap">8</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.SubMenu.Size.ArrowSize">8</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.FontSize">13</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.GroupHeader.FontSize">12</x:Double>
+
+      <!-- 厚度 -->
+      <Thickness x:Key="Av.Thickness.Dropdown.Panel.Padding">4,4,4,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Border">1,1,1,1</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Item.Padding">12,0,12,0</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Separator.Margin">12,4,12,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.GroupHeader.Margin">12,8,12,4</Thickness>
+
+      <!-- 圆角 -->
+      <CornerRadius x:Key="Av.Corner.Dropdown.Panel">6</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Dropdown.Item">4</CornerRadius>
+
+      <!-- 动画时长（模板内联 Transitions 与代码延迟关闭共用） -->
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Panel.Show">0:0:0.150</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Panel.Hide">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Item.Background">0:0:0.080</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.SubMenu.Show">0:0:0.100</x:TimeSpan>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <!-- 画刷 -->
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#80E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#80E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#80CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#3B82F6"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#803B82F6"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#64748B"/>
+
+      <!-- 尺寸 -->
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MinWidth">160</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MaxHeight">360</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Offset">4</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.Height">32</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.IconSize">16</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.Gap">8</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.SubMenu.Size.ArrowSize">8</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.FontSize">13</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.GroupHeader.FontSize">12</x:Double>
+
+      <!-- 厚度 -->
+      <Thickness x:Key="Av.Thickness.Dropdown.Panel.Padding">4,4,4,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Border">1,1,1,1</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Item.Padding">12,0,12,0</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Separator.Margin">12,4,12,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.GroupHeader.Margin">12,8,12,4</Thickness>
+
+      <!-- 圆角 -->
+      <CornerRadius x:Key="Av.Corner.Dropdown.Panel">6</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Dropdown.Item">4</CornerRadius>
+
+      <!-- 动画时长 -->
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Panel.Show">0:0:0.150</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Panel.Hide">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Item.Background">0:0:0.080</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.SubMenu.Show">0:0:0.100</x:TimeSpan>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <!-- 画刷 -->
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Background" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#80475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#80475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#80475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#60A5FA"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#8060A5FA"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#64748B"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#CBD5E1"/>
+
+      <!-- 尺寸 -->
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MinWidth">160</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MaxHeight">360</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Panel.Offset">4</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.Height">32</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.IconSize">16</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.Item.Size.Gap">8</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.SubMenu.Size.ArrowSize">8</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.FontSize">13</x:Double>
+      <x:Double x:Key="Av.Double.Dropdown.GroupHeader.FontSize">12</x:Double>
+
+      <!-- 厚度 -->
+      <Thickness x:Key="Av.Thickness.Dropdown.Panel.Padding">4,4,4,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Border">1,1,1,1</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Item.Padding">12,0,12,0</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.Separator.Margin">12,4,12,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Dropdown.GroupHeader.Margin">12,8,12,4</Thickness>
+
+      <!-- 圆角 -->
+      <CornerRadius x:Key="Av.Corner.Dropdown.Panel">6</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Dropdown.Item">4</CornerRadius>
+
+      <!-- 动画时长 -->
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Panel.Show">0:0:0.150</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Panel.Hide">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.Item.Background">0:0:0.080</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Dropdown.SubMenu.Show">0:0:0.100</x:TimeSpan>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- 内置图标几何（统一图标语言）：无主题变体差异，故放字典根级（ThemeDictionaries 之外）兜底；
+       键与 Themes keys.toml 的 Av.Geometry.Icon.* 同源同名，ThemeManager.Apply 后由主题字典覆盖 -->
+  <Geometry x:Key="Av.Geometry.Icon.Check">M 5.5 12.5 L 10.2 17.2 L 18.8 6.8</Geometry>
+  <Geometry x:Key="Av.Geometry.Icon.ChevronRight">M 9.5 6 L 15.5 12 L 9.5 18</Geometry>
+</ResourceDictionary>

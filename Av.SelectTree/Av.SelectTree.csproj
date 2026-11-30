@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.5" />
+    <!-- 中文检索（全拼/简拼派生）：G2.1 §3.1 已实测 azure.cn 可取 v1.1.0，仅编译期依赖，无运行时组件 -->
+    <PackageReference Include="TinyPinyin" Version="1.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Av.Columns\Av.Columns.csproj" />
+    <ProjectReference Include="..\Av.Tree\Av.Tree.csproj" />
+    <ProjectReference Include="..\Av.Select\Av.Select.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Themes\**" />
+  </ItemGroup>
+
+</Project>

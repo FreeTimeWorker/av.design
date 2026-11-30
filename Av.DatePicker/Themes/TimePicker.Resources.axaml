@@ -1,0 +1,94 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Av.DatePicker / Themes / TimePicker.Resources.axaml
+    AvTimePicker 默认资源回退值。
+    当 Av.Theme 未注入时，提供基本的画刷和尺寸值。
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Default">
+      <!-- 整体外观 -->
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Focus" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Error" Color="#EF4444"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Disabled" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground.Disabled" Color="#94A3B8"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Placeholder" Color="#94A3B8"/>
+
+      <!-- 触发按钮 -->
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Default" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Hover" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Pressed" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Disabled" Color="#94A3B8"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Hover" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Pressed" Color="#BAE6FD"/>
+
+      <!-- 弹出面板 -->
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shadow" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Column.Header.Foreground" Color="#64748B"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Muted" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Disabled" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Selected" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Hover" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground.Hover" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Hover" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Pressed" Color="#BAE6FD"/>
+
+      <!-- 尺寸值 -->
+      <x:Double x:Key="Av.Double.TimePicker.Panel.Width">240</x:Double>
+      <x:Double x:Key="Av.Double.TimePicker.Panel.Item.Height">32</x:Double>
+      <CornerRadius x:Key="Av.Corner.TimePicker">8</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.TimePicker.Panel">12</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.TimePicker.Item">6</CornerRadius>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#0F172A"/>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Focus" Color="#38BDF8"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Placeholder" Color="#64748B"/>
+
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Default" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Hover" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Pressed" Color="#38BDF8"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Hover" Color="#334155"/>
+
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Background" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Column.Header.Foreground" Color="#94A3B8"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Muted" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Disabled" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Selected" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Hover" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#38BDF8"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground.Hover" Color="#38BDF8"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Hover" Color="#334155"/>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- 内置图标几何（统一图标语言，无主题变体差异）：根级兜底，键值同源 icons.toml 的 Av.Geometry.Icon.*，ThemeManager.Apply 后由主题字典覆盖 -->
+  <Geometry x:Key="Av.Geometry.Icon.Clock">M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z</Geometry>
+</ResourceDictionary>

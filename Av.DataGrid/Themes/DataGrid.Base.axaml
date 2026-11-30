@@ -1,0 +1,57 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.DataGrid">
+
+	<!-- DataGrid 控件的基础样式和属性设置 -->
+	<Style Selector="local|DataGrid">
+		<!-- 基础属性设置 -->
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.DataGrid.Background}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Border}"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.DataGrid.Foreground}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.MD}"/>
+		<Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.DataGrid}"/>
+		<Setter Property="FontSize" Value="{DynamicResource Av.FontSize.DataGrid}"/>
+
+		<!-- 表头样式属性 -->
+		<Setter Property="HeaderBackground" Value="{DynamicResource Av.Brush.DataGrid.Header.Background}"/>
+		<Setter Property="HeaderBorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Header.Border}"/>
+		<Setter Property="HeaderForeground" Value="{DynamicResource Av.Brush.DataGrid.Header.Foreground}"/>
+		<Setter Property="HeaderFontFamily" Value="{DynamicResource Av.FontFamily.DataGrid.Header}"/>
+		<Setter Property="HeaderFontSize" Value="{DynamicResource Av.FontSize.DataGrid.Header}"/>
+		<Setter Property="HeaderFontWeight" Value="SemiBold"/>
+		<Setter Property="HeaderFontStyle" Value="Normal"/>
+		<Setter Property="HeaderRowHeight" Value="40"/>
+		<Setter Property="HeaderHorizontalAlignment" Value="Center"/>
+		<Setter Property="HeaderVerticalAlignment" Value="Center"/>
+
+		<!-- 表体样式属性 -->
+		<Setter Property="BodyBackground" Value="{DynamicResource Av.Brush.DataGrid.Body.Background}"/>
+		<Setter Property="BodyForeground" Value="{DynamicResource Av.Brush.DataGrid.Body.Foreground}"/>
+		<Setter Property="BodyFontFamily" Value="{DynamicResource Av.FontFamily.DataGrid}"/>
+		<Setter Property="BodyFontSize" Value="{DynamicResource Av.FontSize.DataGrid}"/>
+		<Setter Property="BodyFontWeight" Value="Normal"/>
+		<Setter Property="BodyFontStyle" Value="Normal"/>
+		<Setter Property="BodyRowHeight" Value="36"/>
+
+		<!-- 单元格边框样式 -->
+		<Setter Property="CellBorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Cell.Border}"/>
+
+		<!-- 选中行样式 -->
+		<Setter Property="SelectedRowBackground" Value="{DynamicResource Av.Brush.DataGrid.Row.Selected}"/>
+
+		<!-- 排序图标样式 -->
+		<Setter Property="SortIconBrush" Value="{DynamicResource Av.Brush.DataGrid.Sort.Icon}"/>
+		<Setter Property="ActiveSortIconBrush" Value="{DynamicResource Av.Brush.DataGrid.Sort.Icon.Active}"/>
+		<Setter Property="SortIconSize" Value="12"/>
+
+		<!-- 选择列样式 -->
+		<Setter Property="SelectionColumnWidth" Value="40"/>
+
+		<!-- 默认可编辑状态 -->
+		<Setter Property="Editable" Value="True"/>
+
+		<!-- 其他默认属性 -->
+		<Setter Property="IsMultiple" Value="False"/>
+	</Style>
+</Styles>

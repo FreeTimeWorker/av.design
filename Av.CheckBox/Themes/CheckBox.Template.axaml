@@ -1,0 +1,128 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.CheckBox.Controls"
+        xmlns:anim="using:Av.Animation.Behaviors">
+  <!-- AvCheckBox 控件模板：
+       Root(Grid) / Box(Border) / CheckIcon(Path 勾图) / IndeterminateIcon(Path 横线) / Label(ContentPresenter) / FocusRing(Border)。
+       所有画刷/颜色通过 DynamicResource 引用 Av.Brush.CheckBox.*，由 CheckBoxRule 注入。
+       动画由 TransitionBehavior 附加属性驱动。 -->
+  <Style Selector="local|AvCheckBox">
+    <!-- 动画行为集成 -->
+    <Setter Property="anim:TransitionBehavior.IsEnabled" Value="True" />
+    <Setter Property="anim:TransitionBehavior.Scope" Value="CheckBox" />
+
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvCheckBox">
+        <Grid x:Name="PART_Root"
+              Background="Transparent"
+              ColumnDefinitions="Auto,Auto,*"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Left">
+
+          <!-- 勾选框外框（Column 0：默认位置） -->
+          <Border x:Name="PART_Box"
+                  Grid.Column="0"
+                  Width="{DynamicResource Av.Double.CheckBoxIcon.MD}"
+                  Height="{DynamicResource Av.Double.CheckBoxIcon.MD}"
+                  Background="{DynamicResource Av.Brush.CheckBox.Background}"
+                  BorderBrush="{DynamicResource Av.Brush.CheckBox.Border}"
+                  BorderThickness="{DynamicResource Av.Thickness.CheckBox.Border}"
+                  CornerRadius="{DynamicResource Av.Corner.CheckBox}"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  RenderTransformOrigin="0.5,0.5">
+            <!-- Panel 作为 Border 唯一 Child，叠层承载勾图/半选图 -->
+            <Panel>
+              <!-- 勾图（默认隐藏；:checked 显示） -->
+              <Path x:Name="PART_CheckIcon"
+                    Data="{DynamicResource Av.Geometry.Icon.Check}"
+                    Stroke="{DynamicResource Av.Brush.CheckBox.Check}"
+                    StrokeThickness="{DynamicResource Av.Double.CheckBox.CheckStroke}"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                    Fill="{x:Null}"
+                    Stretch="Uniform"
+                    Margin="1.5"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    IsVisible="False"
+                    RenderTransformOrigin="0.5,0.5">
+                <Path.RenderTransform>
+                  <ScaleTransform ScaleX="1" ScaleY="1" />
+                </Path.RenderTransform>
+              </Path>
+
+              <!-- 半选横线（默认隐藏；:indeterminate 显示） -->
+              <!-- 使用 Viewbox 提供 16x16 坐标空间，确保 Stretch 行为正确 -->
+              <Viewbox x:Name="PART_IndeterminateViewbox"
+                       Width="{DynamicResource Av.Double.CheckBoxIcon.MD}"
+                       Height="{DynamicResource Av.Double.CheckBoxIcon.MD}"
+                       Margin="0">
+                <Canvas Width="16" Height="16">
+                  <Path x:Name="PART_IndeterminateIcon"
+                        Data="M 3 8 L 13 8"
+                        Stroke="{DynamicResource Av.Brush.CheckBox.Check}"
+                        StrokeThickness="{DynamicResource Av.Double.CheckBox.IndeterminateStroke}"
+                        StrokeLineCap="Round"
+                        Fill="{x:Null}"
+                        IsVisible="False" />
+                </Canvas>
+              </Viewbox>
+            </Panel>
+          </Border>
+
+          <!-- 焦点环叠层：与 PART_Box 共用 Column 0，通过 Margin="-3" 溢出到 Box 外形成环 -->
+          <Border x:Name="PART_FocusRing"
+                  Grid.Column="0"
+                  BorderBrush="{DynamicResource Av.Brush.CheckBox.Focus}"
+                  BorderThickness="1.5"
+                  CornerRadius="{DynamicResource Av.Corner.CheckBox}"
+                  Width="{DynamicResource Av.Double.CheckBoxIcon.MD}"
+                  Height="{DynamicResource Av.Double.CheckBoxIcon.MD}"
+                  Margin="-3"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  IsVisible="False"
+                  IsHitTestVisible="False" />
+
+          <!-- 分隔间距（Column 1） -->
+          <Border x:Name="PART_LabelSpacer"
+                  Grid.Column="1"
+                  Width="{DynamicResource Av.Double.CheckBoxLabelGap.MD}" />
+
+          <!-- 标签（Column 2；默认使用 Label 属性，退化则用 Content） -->
+          <ContentPresenter x:Name="PART_Label"
+                            Grid.Column="2"
+                            Content="{TemplateBinding Label}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            FontSize="{TemplateBinding FontSize}"
+                            FontFamily="{TemplateBinding FontFamily}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            IsVisible="{Binding Label, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- AvCheckBoxGroup 控件模板：ItemsPresenter + 默认 WrapPanel 面板；面板由 States 层根据 :grid / :orientation-* 切换 -->
+  <Style Selector="local|AvCheckBoxGroup">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <WrapPanel Orientation="Horizontal" />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvCheckBoxGroup">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}">
+          <ItemsPresenter x:Name="PART_ItemsPresenter"
+                          ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

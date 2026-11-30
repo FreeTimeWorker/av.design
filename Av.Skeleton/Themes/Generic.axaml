@@ -1,0 +1,38 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Skeleton.Controls">
+  <Style Selector="local|AvSkeleton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvSkeleton">
+        <Border x:Name="PART_Root"
+                Background="{DynamicResource Av.Brush.Skeleton.Bg}"
+                CornerRadius="{DynamicResource Av.Corner.Skeleton}"
+                Width="{TemplateBinding Width}"
+                Height="{TemplateBinding Height}"
+                MinWidth="20" MinHeight="8"/>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- Loading 状态：显示骨架 -->
+  <Style Selector="local|AvSkeleton:loading">
+    <Setter Property="Opacity" Value="1"/>
+  </Style>
+  <Style Selector="local|AvSkeleton:not(:loading)">
+    <Setter Property="Opacity" Value="0"/>
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- Circle 模式 -->
+  <Style Selector="local|AvSkeleton:circle /template/ Border#PART_Root">
+    <Setter Property="CornerRadius" Value="9999"/>
+  </Style>
+
+  <!-- Animated 闪烁效果 -->
+  <Style Selector="local|AvSkeleton:animated /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Skeleton.BgAnimated}"/>
+  </Style>
+</Styles>

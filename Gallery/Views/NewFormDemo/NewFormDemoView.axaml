@@ -1,0 +1,233 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:AvGallery.Views.NewFormDemo"
+             xmlns:av="https://av.design/ui"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="900"
+             x:Class="AvGallery.Views.NewFormDemo.NewFormDemoView"
+             x:DataType="vm:NewFormDemoViewModel"
+             x:Name="RootUserControl">
+
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="24">
+
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="Av.Form Demo" FontSize="22" FontWeight="Bold"/>
+        <TextBlock Text="100% 属性覆盖：Columns / ResponsiveColumns / LayoutMode / LabelWidth / ValidationTiming / 对齐 / Items / 响应式断点"
+                   Foreground="#64748b" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <!-- ===== 1. 栅格表单区（Columns） ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="1. 栅格表单（Columns）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+            <TextBlock Text="演示 Columns 属性 (1-24)，与响应式栅格互斥" Foreground="#64748b" VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="Columns:" VerticalAlignment="Center"/>
+            <ComboBox ItemsSource="{Binding ColumnsOptions}" SelectedItem="{Binding GridColumns}" Width="80"/>
+          </StackPanel>
+
+          <av:Form x:Name="GridColumnsForm"
+                         DataContext="{Binding ContactModel}"
+                         Columns="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).GridColumns}"
+                         LabelWidth="90"
+                         LayoutMode="Horizontal"
+                         LabelHorizontalAlignment="Right">
+            <av:FormItem Label="姓名"  BindingPath="Name" IsRequired="True">
+              <av:AvTextBox Placeholder="请输入姓名"/>
+            </av:FormItem>
+            <av:FormItem Label="邮箱"  BindingPath="Email" IsRequired="True">
+              <av:AvTextBox Placeholder="请输入邮箱"/>
+            </av:FormItem>
+            <av:FormItem Label="电话"  BindingPath="Phone">
+              <av:AvTextBox Placeholder="请输入电话"/>
+            </av:FormItem>
+            <av:FormItem Label="主题"  BindingPath="Subject" IsRequired="True">
+              <av:AvTextBox Placeholder="请输入主题"/>
+            </av:FormItem>
+            <av:FormItem Label="公司"  BindingPath="Company">
+              <av:AvTextBox Placeholder="请输入公司"/>
+            </av:FormItem>
+            <av:FormItem Label="优先级" BindingPath="Priority">
+              <av:Select ItemsSource="{Binding ElementName=RootUserControl, Path=DataContext.PriorityOptions}"
+                         Placeholder="请选择优先级"/>
+            </av:FormItem>
+            <av:FormItem Label="消息" BindingPath="Message" IsRequired="True"
+                                av:FormItemGridExtensions.ColumnSpan="24">
+              <av:AvTextBox TextWrapping="Wrap" AcceptsReturn="True" Height="70" Placeholder="消息内容 (跨全部列)"/>
+            </av:FormItem>
+          </av:Form>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 2. 响应式栅格区（ResponsiveColumns） ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="12">
+          <TextBlock Text="2. 响应式栅格（ResponsiveColumns）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+                     Text="根据容器宽度自动切换列数。修改浏览器/窗口宽度可实时观察 CurrentBreakpoint 与 CurrentColumns。"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="预设:" VerticalAlignment="Center"/>
+            <Button Content="1/1/2/2/2" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=1,MD=2,LG=2,XL=2"/>
+            <Button Content="1/2/3/4/6" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=2,MD=3,LG=4,XL=6"/>
+            <Button Content="1/2/4/6/8" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=2,MD=4,LG=6,XL=8"/>
+            <Button Content="2/4/6/8/12" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=2,SM=4,MD=6,LG=8,XL=12"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="ResponsiveColumns:" VerticalAlignment="Center"/>
+            <av:AvTextBox Text="{Binding ResponsiveColumnsText}" Width="260"/>
+            <TextBlock Text="| 当前断点:" VerticalAlignment="Center" Foreground="#64748b"/>
+            <TextBlock Text="{Binding CurrentBreakpointDisplay}" FontWeight="Bold" Foreground="#0ea5e9" VerticalAlignment="Center"/>
+            <TextBlock Text="| 当前列数:" VerticalAlignment="Center" Foreground="#64748b"/>
+            <TextBlock Text="{Binding CurrentColumnsDisplay}" FontWeight="Bold" Foreground="#0ea5e9" VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <av:Form x:Name="ResponsiveForm"
+                         DataContext="{Binding UserModel}"
+                         ResponsiveColumns="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).ResponsiveColumnsText}"
+                         LabelWidth="100"
+                         LayoutMode="Horizontal"
+                         LabelHorizontalAlignment="Right"
+                         ValidationTiming="OnInput">
+            <av:FormItem Label="用户名" BindingPath="Username" IsRequired="True">
+              <av:AvTextBox Placeholder="请输入用户名"/>
+            </av:FormItem>
+            <av:FormItem Label="邮箱" BindingPath="Email" IsRequired="True">
+              <av:AvTextBox Placeholder="请输入邮箱"/>
+            </av:FormItem>
+            <av:FormItem Label="密码" BindingPath="Password" IsRequired="True">
+              <av:AvTextBox PasswordChar="*" Placeholder="请输入密码"/>
+            </av:FormItem>
+            <av:FormItem Label="年龄" BindingPath="Age">
+              <av:AvNumberInput Min="18" Max="100"/>
+            </av:FormItem>
+            <av:FormItem Label="性别" BindingPath="Gender">
+              <av:Select ItemsSource="{Binding ElementName=RootUserControl, Path=DataContext.GenderOptions}"
+                         Placeholder="请选择性别"/>
+            </av:FormItem>
+            <av:FormItem Label="国家" BindingPath="Country">
+              <av:Select x:Name="CountrySelect"
+                             ItemsSource="{Binding ElementName=RootUserControl, Path=DataContext.CountryList}"
+                             SelectedValue="{Binding Country}"
+                             Placeholder="请选择国家"
+                             PointerPressed="CountrySelect_PointerPressed"/>
+            </av:FormItem>
+          </av:Form>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 3. 布局与对齐切换区 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="12">
+          <TextBlock Text="3. LayoutMode / LabelWidth / 对齐方式" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+                     Text="调整下方控件观察表单实时变化。Form 级设置对未显式覆盖的 FormItem 生效。"/>
+
+          <WrapPanel Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
+              <TextBlock Text="LayoutMode:" VerticalAlignment="Center"/>
+              <ComboBox ItemsSource="{Binding LayoutModeOptions}" SelectedItem="{Binding LayoutMode}" Width="120"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
+              <TextBlock Text="LabelWidth:" VerticalAlignment="Center"/>
+              <ComboBox ItemsSource="{Binding LabelWidthOptions}" SelectedItem="{Binding LabelWidth}" Width="80"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
+              <TextBlock Text="ValidationTiming:" VerticalAlignment="Center"/>
+              <ComboBox ItemsSource="{Binding ValidationTimingOptions}" SelectedItem="{Binding ValidationTiming}" Width="120"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
+              <TextBlock Text="Label水平:" VerticalAlignment="Center"/>
+              <ComboBox ItemsSource="{Binding HorizontalAlignments}" SelectedItem="{Binding LabelHorizontalAlignment}" Width="110"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
+              <TextBlock Text="Label垂直:" VerticalAlignment="Center"/>
+              <ComboBox ItemsSource="{Binding VerticalAlignments}" SelectedItem="{Binding LabelVerticalAlignment}" Width="110"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
+              <TextBlock Text="Content水平:" VerticalAlignment="Center"/>
+              <ComboBox ItemsSource="{Binding HorizontalAlignments}" SelectedItem="{Binding ContentHorizontalAlignment}" Width="110"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
+              <TextBlock Text="Content垂直:" VerticalAlignment="Center"/>
+              <ComboBox ItemsSource="{Binding VerticalAlignments}" SelectedItem="{Binding ContentVerticalAlignment}" Width="110"/>
+            </StackPanel>
+          </WrapPanel>
+
+          <av:Form x:Name="LayoutForm"
+                         DataContext="{Binding ProductModel}"
+                         Columns="2"
+                         LabelWidth="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).LabelWidth}"
+                         LayoutMode="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).LayoutMode}"
+                         ValidationTiming="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).ValidationTiming}"
+                         LabelHorizontalAlignment="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).LabelHorizontalAlignment}"
+                         LabelVerticalAlignment="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).LabelVerticalAlignment}"
+                         ContentHorizontalAlignment="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).ContentHorizontalAlignment}"
+                         ContentVerticalAlignment="{Binding #RootUserControl.((vm:NewFormDemoViewModel)DataContext).ContentVerticalAlignment}">
+            <av:FormItem Label="产品名称" BindingPath="Name" IsRequired="True">
+              <av:AvTextBox Placeholder="产品名称"/>
+            </av:FormItem>
+            <av:FormItem Label="分类" BindingPath="Category" IsRequired="True">
+              <av:Select ItemsSource="{Binding ElementName=RootUserControl, Path=DataContext.CategoryList}"
+                         Placeholder="请选择分类"/>
+            </av:FormItem>
+            <av:FormItem Label="价格" BindingPath="Price">
+              <av:AvNumberInput Min="0" Max="999999" Step="0.01" Precision="2"/>
+            </av:FormItem>
+            <av:FormItem Label="库存数量" BindingPath="StockQuantity">
+              <av:AvNumberInput Min="0" Max="10000"/>
+            </av:FormItem>
+            <av:FormItem Label="上架" BindingPath="InStock">
+              <av:AvCheckBox Label="有库存"/>
+            </av:FormItem>
+            <av:FormItem Label="发布日期" BindingPath="ReleaseDate">
+              <av:AvDatePicker/>
+            </av:FormItem>
+            <av:FormItem Label="描述" BindingPath="Description"
+                                av:FormItemGridExtensions.ColumnSpan="2">
+              <av:AvTextBox TextWrapping="Wrap" AcceptsReturn="True" Height="60" Placeholder="产品描述..."/>
+            </av:FormItem>
+          </av:Form>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 4. 校验区 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="12">
+          <TextBlock Text="4. 表单校验（ValidateAsync）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+                     Text="调用 Form.ValidateAsync() 触发整表校验，返回聚合结果 (IsValid / Errors / ValidatedItemsCount)。"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="校验响应式表单" Click="ValidateResponsiveForm_Click"
+                    Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6"/>
+            <Button Content="校验栅格表单" Click="ValidateGridForm_Click"
+                    Background="#8b5cf6" Foreground="White" Padding="14,6" CornerRadius="6"/>
+            <Button Content="校验布局表单" Click="ValidateLayoutForm_Click"
+                    Background="#f59e0b" Foreground="White" Padding="14,6" CornerRadius="6"/>
+            <Button Content="提交注册" Command="{Binding SubmitUserRegistrationCommand}"
+                    IsEnabled="{Binding !IsSubmitting}"
+                    Background="#10b981" Foreground="White" Padding="14,6" CornerRadius="6"/>
+            <Button Content="重置全部" Command="{Binding ResetFormsCommand}"
+                    Background="#6b7280" Foreground="White" Padding="14,6" CornerRadius="6"/>
+          </StackPanel>
+
+          <Border Background="#f1f5f9" CornerRadius="6" Padding="12" MinHeight="80">
+            <ScrollViewer MaxHeight="220">
+              <TextBlock Text="{Binding SubmitResult}" TextWrapping="Wrap"
+                         FontFamily="Consolas" Foreground="#334155"/>
+            </ScrollViewer>
+          </Border>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

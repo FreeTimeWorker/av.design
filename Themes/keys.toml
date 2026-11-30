@@ -1,0 +1,170 @@
+[meta]
+version = 1
+
+# Include component token fragments (order matters; later definitions override earlier ones)
+#include "tokens/select.toml"
+#include "tokens/datagrid.toml"
+#include "tokens/button.toml"
+#include "tokens/formitem.toml"
+#include "tokens/tree.toml"
+#include "tokens/form.toml"
+#include "tokens/textbox.toml"
+#include "tokens/checkbox.toml"
+#include "tokens/radiobutton.toml"
+#include "tokens/numberinput.toml"
+#include "tokens/slider.toml"
+#include "tokens/datepicker.toml"
+#include "tokens/daterangepicker.toml"
+#include "tokens/timepicker.toml"
+#include "tokens/switch.toml"
+#include "tokens/tooltip.toml"
+#include "tokens/toast.toml"
+#include "tokens/dialog.toml"
+#include "tokens/drawer.toml"
+#include "tokens/progress.toml"
+#include "tokens/skeleton.toml"
+#include "tokens/empty.toml"
+#include "tokens/loading.toml"
+#include "tokens/notification.toml"
+#include "tokens/breadcrumb.toml"
+#include "tokens/dropdown.toml"
+#include "tokens/navmenu.toml"
+#include "tokens/steps.toml"
+#include "tokens/tabs.toml"
+#include "tokens/topmenu.toml"
+#include "tokens/alert.toml"
+#include "tokens/avatar.toml"
+#include "tokens/badge.toml"
+#include "tokens/card.toml"
+#include "tokens/divider.toml"
+#include "tokens/result.toml"
+#include "tokens/space.toml"
+#include "tokens/tag.toml"
+#include "tokens/selecttable.toml"
+#include "tokens/selecttree.toml"
+#include "tokens/pagination.toml"
+#include "tokens/icons.toml"
+
+[[tokens]]
+name = "Primary"
+variants = ["50","100","200","300","400","500","600","700","800","900"]
+role = "accent"
+
+[[tokens]]
+name = "Neutral"
+variants = ["50","100","200","300","400","500","600","700","800","900"]
+role = "neutral"
+
+[[tokens]]
+name = "Error"
+variants = ["50","100","200","300","400","500","600","700","800","900"]
+role = "error"
+
+[[tokens]]
+name = "Warning"
+variants = ["50","100","200","300","400","500","600","700","800","900"]
+role = "warning"
+
+[[tokens]]
+name = "Success"
+variants = ["50","100","200","300","400","500","600","700","800","900"]
+role = "success"
+
+[[tokens]]
+name = "Surface"
+modes = ["Base","Container","Raised"]
+
+[[tokens]]
+name = "Text"
+states = ["Primary","Secondary","Inverse","Disabled"]
+
+
+[[tokens]]
+name = "FontFamily"
+kind = "font"
+values = [
+  "Base=Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif",
+  "Mono=Cascadia Code, Consolas, monospace",
+  "DataGrid=Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif",
+  "DataGrid.Header=Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif",
+  "Select=Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif",
+  "Tree=Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif"
+]
+
+[[tokens]]
+name = "FontSize"
+kind = "size"
+values = [
+  "XS=10",
+  "SM=12",
+  "MD=14",
+  "LG=16",
+  "XL=20"
+]
+
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "SM=2",
+  "MD=4",
+  "LG=8"
+]
+
+# Motion base tokens (spec)
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Instant=0","XS=80","SM=120","MD=180","LG=240","XL=320"]
+
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = [
+  "Standard=CubicInOut",
+  "Accelerate=CubicIn",
+  "Decelerate=CubicOut",
+  "Emphasized=BackOut",
+  "Linear=Linear"
+]
+
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  # 通用过渡
+  "FadeIn=Opacity:MD:Standard",
+  "FadeOut=Opacity:SM:Decelerate",
+  "ElevationChange=ShadowDepth:SM:Emphasized",
+  "PressFeedback=Scale:XS:Accelerate",
+
+  # Button 组件过渡
+  "Button.Press=Scale:XS:Accelerate+Elevation:XS:Accelerate",
+  "Button.Release=Scale:SM:Decelerate>Elevation:SM:Decelerate",
+  "Button.Hover=Scale:SM:Standard+Elevation:SM:Standard+Color:SM:Linear",
+  "Button.HoverLeave=Scale:SM:Decelerate+Elevation:SM:Decelerate",
+  "Button.Ripple=Ripple:MD:Linear",
+  "Button.Wave=TranslateY:LG:Standard",
+
+  # Select 组件过渡
+  "Select.Open=Opacity:SM:Accelerate+TranslateY:SM:Accelerate",
+  "Select.Close=Opacity:XS:Decelerate",
+  "Select.Option.Hover=Color:XS:Linear",
+
+  # Tree 组件过渡
+  "Tree.Expand=TranslateY:SM:Standard+Opacity:SM:Accelerate",
+  "Tree.Collapse=Opacity:XS:Decelerate",
+  "Tree.Row.Hover=Color:XS:Linear",
+
+  # DataGrid 组件过渡
+  "DataGrid.Row.Hover=Color:XS:Linear",
+  "DataGrid.Sort=Rotate:SM:Standard",
+
+  # Form 组件过渡
+  "Form.Error.Shake=TranslateX:XS:Emphasized",
+  "Form.Item.Focus=Color:XS:Accelerate",
+
+  # 页面过渡
+  "Page.Enter=FadeIn+TranslateY",
+  "Page.Exit=FadeOut+TranslateY"
+]

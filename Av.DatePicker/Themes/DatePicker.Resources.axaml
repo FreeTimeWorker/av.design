@@ -1,0 +1,109 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Av.DatePicker 默认资源回退值。
+    当 Av.Theme 未注入时，提供基本的画刷和尺寸值。
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Default">
+      <!-- 整体外观 -->
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Border.Focus" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Border.Error" Color="#EF4444"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Border.Disabled" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Foreground.Disabled" Color="#94A3B8"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Placeholder" Color="#94A3B8"/>
+
+      <!-- 触发按钮 -->
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Trigger.Icon.Default" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Trigger.Icon.Hover" Color="#0284C7"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Trigger.Icon.Pressed" Color="#0369A1"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Trigger.Icon.Disabled" Color="#94A3B8"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Trigger.Background.Hover" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Trigger.Background.Pressed" Color="#BAE6FD"/>
+
+      <!-- 弹出面板 -->
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Shadow" Color="#0F172A"/>
+
+      <!-- 面板 Header -->
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Header.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Header.Icon" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Header.Icon.Hover" Color="#0EA5E9"/>
+
+      <!-- 面板 Weekday -->
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Weekday.Foreground" Color="#64748B"/>
+
+      <!-- 面板 Day 单元格 -->
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Muted" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Disabled" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Today" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Selected" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Hover" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Selected" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Today" Color="#E0F2FE"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Disabled" Color="#F8FAFC"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Range" Color="#E0F2FE"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Range" Color="#0F172A"/>
+
+      <!-- 面板 Shortcut -->
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Shortcut.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Shortcut.Foreground.Hover" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Shortcut.Background.Hover" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Shortcut.Background.Pressed" Color="#BAE6FD"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Shortcut.Border" Color="#E2E8F0"/>
+
+      <!-- 尺寸值 -->
+      <x:Double x:Key="Av.Double.DatePicker.TriggerButton.Width">32</x:Double>
+      <CornerRadius x:Key="Av.Corner.DatePicker">8</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.DatePicker.Panel">12</CornerRadius>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Selected" Color="#0EA5E9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Today" Color="#E0F2FE"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Range" Color="#E0F2FE"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Range" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Header.Foreground" Color="#0F172A"/>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Background" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Border" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Border.Focus" Color="#38BDF8"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Foreground" Color="#F1F5F9"/>
+
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Background" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Border" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Header.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Header.Icon" Color="#CBD5E1"/>
+
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Muted" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Today" Color="#38BDF8"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Selected" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Hover" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Selected" Color="#38BDF8"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Today" Color="#0C4A6E"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Background.Range" Color="#0C4A6E"/>
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Day.Foreground.Range" Color="#F1F5F9"/>
+
+      <SolidColorBrush x:Key="Av.Brush.DatePicker.Panel.Weekday.Foreground" Color="#94A3B8"/>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- 内置图标几何（统一图标语言，无主题变体差异）：根级兜底，键值同源 icons.toml 的 Av.Geometry.Icon.*，ThemeManager.Apply 后由主题字典覆盖 -->
+  <Geometry x:Key="Av.Geometry.Icon.Calendar">M 5 7 L 5 17 M 9 7 L 9 17 M 3 11 L 17 11 M 5 5 L 5 3 M 15 5 L 15 3 M 3 7 L 17 7 L 17 19 L 3 19 Z</Geometry>
+  <!-- CalendarPanel 上/下月导航 chevron -->
+  <Geometry x:Key="Av.Geometry.Icon.ChevronLeft">M 14.5 6 L 8.5 12 L 14.5 18</Geometry>
+  <Geometry x:Key="Av.Geometry.Icon.ChevronRight">M 9.5 6 L 15.5 12 L 9.5 18</Geometry>
+</ResourceDictionary>

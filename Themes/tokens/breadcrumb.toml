@@ -1,0 +1,51 @@
+# Breadcrumb scoped visual states
+# (Av.Brush.Breadcrumb.* / Av.Double.Breadcrumb.* / Av.Thickness.Breadcrumb.* / Av.Duration.Breadcrumb.* / Av.Easing.Breadcrumb.*)
+# 画刷由 GenericComponentBrushRule 按命名约定自动推导，无需 BreadcrumbRule
+
+# ---- 画刷（6 个 state group） ----
+[[tokens]]
+name = "Breadcrumb"
+scoped = true
+states = [
+  "Item.Foreground",
+  "Item.Foreground.Hover",
+  "Item.Foreground.Active",
+  "Item.Foreground.Disabled",
+  "Separator.TextFg",
+  "Item.Icon"
+]
+
+# ---- 尺寸（3 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Breadcrumb.Item.Height=32",
+  "Breadcrumb.Item.FontSize=14",
+  "Breadcrumb.Icon.Size=16"
+]
+
+# ---- 厚度（2 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "Breadcrumb.Item.Padding=6,0,6,0",
+  "Breadcrumb.Separator.Margin=8,0,8,0"
+]
+
+# ---- 动画时长（1 个 duration） ----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "Breadcrumb.Color=0:0:0.150"
+]
+
+# ---- 动画缓动（1 个 easing） ----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = [
+  "Breadcrumb.Color=CubicEaseOut"
+]

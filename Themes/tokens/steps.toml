@@ -1,0 +1,81 @@
+# Themes/tokens/steps.toml
+# Steps scoped visual states (Av.Brush.Steps.* / Av.Double.Steps.* / Av.Thickness.Steps.* / Av.Duration.Steps.* / Av.Easing.Steps.*)
+
+# ---- 画刷（19 个） ----
+[[tokens]]
+name = "Steps"
+scoped = true
+states = [
+  # Circle — Wait（中性容器圈）
+  "Circle.Wait.Background",
+  "Circle.Wait.Border",
+  "Circle.Wait.Icon",
+  # Circle — 彩色填充圈（Process / Finish / Error）
+  "Circle.Process.Fill",
+  "Circle.Finish.Fill",
+  "Circle.Error.Fill",
+  # Circle — 彩色圈上的浅色前景（序号/对勾/错误图标，共用白色）
+  "Circle.Check",
+  # Circle — 焦点环（可点击项）
+  "Circle.FocusRing",
+  # 连线
+  "Line.Bg",
+  "Line.Fill",
+  # 文字
+  "Title.Foreground",
+  "Title.ForegroundError",
+  "Title.ForegroundDisabled",
+  "Description.Foreground",
+  "Description.ForegroundError",
+  # Navigation 变体
+  "Navigation.Fill",
+  "Navigation.Bg",
+  "Navigation.Foreground",
+  "Navigation.Check"
+]
+
+# ---- 尺寸（21 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Steps.Circle.SizeSM=24",
+  "Steps.Circle.SizeMD=32",
+  "Steps.Circle.SizeLG=40",
+  "Steps.Circle.CheckSizeSM=12",
+  "Steps.Circle.CheckSizeMD=14",
+  "Steps.Circle.CheckSizeLG=16",
+  "Steps.Circle.CheckStrokeSM=2",
+  "Steps.Circle.CheckStrokeMD=2.5",
+  "Steps.Circle.CheckStrokeLG=3",
+  "Steps.Circle.FontSizeSM=12",
+  "Steps.Circle.FontSizeMD=14",
+  "Steps.Circle.FontSizeLG=16",
+  "Steps.Dot.SizeSM=6",
+  "Steps.Dot.SizeMD=8",
+  "Steps.Dot.SizeLG=10",
+  "Steps.Title.FontSize=14",
+  "Steps.Description.FontSize=12",
+  "Steps.Line.Thickness=1",
+  "Steps.Item.Spacing=24",
+  "Steps.Label.Spacing=8",
+  "Steps.Navigation.Height=32"
+]
+
+# ---- 厚度（1 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = ["Steps.Circle.Border=1"]
+
+# ---- 动画时长（1 个 duration） ----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Steps.StatusChange=0:0:0.200"]
+
+# ---- 动画缓动（1 个 easing） ----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = ["Steps.StatusChange=CubicOut"]

@@ -1,0 +1,7 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Tag 私有资源占位（文档 §9.5）：v1 无私有资源，全部视觉经 States.axaml 的 DynamicResource 令牌驱动。
+    如需尺寸别名/过渡 DSL 可在此声明（供 Template/States 引用）。
+  -->
+</Styles>

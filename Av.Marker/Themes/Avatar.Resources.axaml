@@ -1,0 +1,6 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Avatar 私有资源占位（文档 §9.5）：v1 无私有资源，全部视觉经 States.axaml 的 DynamicResource 令牌驱动。
+  -->
+</Styles>

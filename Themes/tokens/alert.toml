@@ -1,0 +1,57 @@
+# Themes/tokens/alert.toml
+# Alert scoped visual states（Av.Brush.Alert.* / Av.Double.Alert.* / Av.Thickness.Alert.* / Av.Corner.Alert.* / Av.Duration.Alert.* / Av.Easing.Alert.*）
+
+# ---- 画刷（17 个，由 AlertRule 映射） ----
+[[tokens]]
+name = "Alert"
+scoped = true
+states = [
+  # 中性回退
+  "Bg", "Border", "Title", "Description", "CloseIcon",
+  # 类型配色（浅底 50/900 · 浅边框 200/700 · 图标+强调条 500/400）
+  "Type.Info.Background",    "Type.Info.Border",    "Type.Info.Icon",
+  "Type.Success.Background", "Type.Success.Border", "Type.Success.Icon",
+  "Type.Warning.Background", "Type.Warning.Border", "Type.Warning.Icon",
+  "Type.Error.Background",   "Type.Error.Border",   "Type.Error.Icon"
+]
+
+# ---- 尺寸（7 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Alert.Title.FontSize=14",
+  "Alert.Description.FontSize=13",
+  "Alert.Icon.Size=18",
+  "Alert.Icon.Stroke=2",
+  "Alert.CloseIcon.Size=12",
+  "Alert.Spacing=8",
+  "Alert.Accent=4"
+]
+
+# ---- 厚度（2 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "Alert.Border=1",
+  "Alert.Padding=12,8"
+]
+
+# ---- 圆角（1 个 radius） ----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Alert=8"]
+
+# ---- 动画时长（2 个 duration） ----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Alert.TypeChange=0:0:0.150", "Alert.Closed=0:0:0.150"]
+
+# ---- 动画缓动（1 个 easing） ----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = ["Alert.TypeChange=CubicOut"]

@@ -1,0 +1,178 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:Av.DataGrid;assembly=Av.DataGrid"
+    xmlns:cols="clr-namespace:Av.Columns;assembly=Av.Columns"
+    xmlns:vm="clr-namespace:AvGallery.Views.DataGridDemo"
+    xmlns:av="clr-namespace:Av.Select;assembly=Av.Select"
+    xmlns:avni="clr-namespace:Av.NumberInput.Controls;assembly=Av.NumberInput"
+    xmlns:tools="clr-namespace:AvGallery.Tools"
+    x:Class="AvGallery.Views.DataGridDemo.DataGridDemoView"
+    x:DataType="vm:DataGridDemoViewModel"
+    mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="800" HorizontalAlignment="Stretch">
+    <UserControl.DataContext>
+        <vm:DataGridDemoViewModel />
+    </UserControl.DataContext>
+    <UserControl.Resources>
+        <tools:EnumFlagToDescriptionConverter x:Key="EnumFlagConverter"/>
+    </UserControl.Resources>
+
+    <ScrollViewer Margin="16">
+        <StackPanel Spacing="16">
+            <TextBlock Text="DataGrid Demo" FontSize="20" FontWeight="Bold"/>
+            <TextBlock Text="100% 属性覆盖: IsMultiple / SelectedItems / CanUserReorderColumns / Editable / 行高 / 字体颜色 / RowClickCommand / SelectionColumn / 排序 / 选中行背景 / 表头样式"/>
+            <Button Content="返回" Command="{Binding GoBackCommand}" Width="120" HorizontalAlignment="Left"/>
+
+            <!-- 1. 基础表格 + 多选列 -->
+            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="1. 基础表格 + 多选列" FontWeight="SemiBold"/>
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <CheckBox Content="IsMultiple (多选)" IsChecked="{Binding IsMultiple}"/>
+                        <CheckBox Content="CanUserReorderColumns (列拖拽)" IsChecked="{Binding CanUserReorderColumns}"/>
+                        <CheckBox Content="Editable (可编辑)" IsChecked="{Binding Editable}"/>
+                    </StackPanel>
+                    <local:DataGrid
+                        ItemsSource="{Binding People}"
+                        IsMultiple="{Binding IsMultiple}"
+                        SelectedItems="{Binding SelectedItems}"
+                        CanUserReorderColumns="{Binding CanUserReorderColumns}"
+                        Editable="{Binding Editable}"
+                        RowClickCommand="{Binding RowClickCommand}"
+                        ItemCheckStatusChangedCommand="{Binding ItemCheckStatusChangedCommand}"
+                        AllItemCheckStatusChangedCommand="{Binding AllItemCheckStatusChangedCommand}"
+                        SelectedRowBackground="{Binding SelectedRowBackground}"
+                        BodyRowHeight="{Binding BodyRowHeight}"
+                        HeaderRowHeight="{Binding HeaderRowHeight}"
+                        HeaderForeground="{Binding HeaderForeground}"
+                        HeaderBackground="{Binding HeaderBackground}"
+                        HeaderFontSize="{Binding HeaderFontSize}"
+                        BodyForeground="{Binding BodyForeground}"
+                        BodyBackground="{Binding BodyBackground}"
+                        BodyFontSize="{Binding BodyFontSize}"
+                        MinHeight="200">
+                        <local:DataGrid.Columns>
+                            <cols:SelectionColumn Width="40"/>
+                            <cols:Column Header="姓名" Binding="Name" Width="100" HorizontalAlignment="Center"/>
+                            <cols:Column Header="年龄" Binding="Age" Width="80" HorizontalAlignment="Center" IsSortable="True">
+                                <cols:Column.ReadOnlyTemplate>
+                                    <DataTemplate DataType="vm:Person">
+                                        <TextBlock Text="{Binding Age}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </cols:Column.ReadOnlyTemplate>
+                                <cols:Column.EditTemplate>
+                                    <DataTemplate DataType="vm:Person">
+                                        <avni:AvNumberInput Value="{Binding Age, Mode=TwoWay}" Min="0" Max="150" Step="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                    </DataTemplate>
+                                </cols:Column.EditTemplate>
+                            </cols:Column>
+                            <cols:Column Header="部门" Binding="DepName" Width="120" HorizontalAlignment="Center" IsSortable="True">
+                                <cols:Column.ReadOnlyTemplate>
+                                    <DataTemplate DataType="vm:Person">
+                                        <TextBlock Text="{Binding DepName}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </cols:Column.ReadOnlyTemplate>
+                                <cols:Column.EditTemplate>
+                                    <DataTemplate DataType="vm:Person">
+                                        <av:Select
+                                            ItemsSource="{Binding Owner.Departments}"
+                                            DisplayMember="DepName"
+                                            ValueMember="DepId"
+                                            SelectedValue="{Binding DepId}"
+                                            SelectionChangedCommand="{Binding Owner.DepSelectionChangedCommand}"
+                                            SelectionChangedCommandParameter="{Binding}"
+                                            HorizontalAlignment="Stretch"
+                                            MaxDropDownHeight="100"/>
+                                    </DataTemplate>
+                                </cols:Column.EditTemplate>
+                            </cols:Column>
+                            <cols:Column Header="岗位类型" Binding="JobType" Width="120" HorizontalAlignment="Center" IsSortable="True">
+                                <cols:Column.ReadOnlyTemplate>
+                                    <DataTemplate DataType="vm:Person">
+                                        <TextBlock Text="{Binding JobType, Converter={StaticResource EnumFlagConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </cols:Column.ReadOnlyTemplate>
+                                <cols:Column.EditTemplate>
+                                    <DataTemplate DataType="vm:Person">
+                                        <av:Select
+                                            ItemsSource="{Binding Owner.JobTypeOptions}"
+                                            DisplayMember="Description"
+                                            ValueMember="Value"
+                                            SelectedValue="{Binding JobType, Mode=TwoWay}"
+                                            HorizontalAlignment="Stretch"/>
+                                    </DataTemplate>
+                                </cols:Column.EditTemplate>
+                            </cols:Column>
+                            <cols:Column Header="岗位属性" Binding="JobFlag" Width="*" HorizontalAlignment="Center">
+                                <cols:Column.ReadOnlyTemplate>
+                                    <DataTemplate DataType="vm:Person">
+                                        <TextBlock Text="{Binding JobFlag, Converter={StaticResource EnumFlagConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </cols:Column.ReadOnlyTemplate>
+                                <cols:Column.EditTemplate>
+                                    <DataTemplate DataType="vm:Person">
+                                        <av:Select
+                                            ItemsSource="{Binding Owner.JobFlagOptions}"
+                                            DisplayMember="Description"
+                                            ValueMember="Value"
+                                            SelectedValue="{Binding JobFlag, Mode=TwoWay}"
+                                            IsMultiSelect="True"/>
+                                    </DataTemplate>
+                                </cols:Column.EditTemplate>
+                            </cols:Column>
+                        </local:DataGrid.Columns>
+                    </local:DataGrid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="选中状态:" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding SelectionInfo}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. 样式调整区: 行高 / 字体 -->
+            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="2. 样式调整区: 行高 / 字体颜色" FontWeight="SemiBold"/>
+                    <Grid ColumnDefinitions="Auto,200,16,Auto,200" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <!-- 行高 -->
+                        <TextBlock Text="表头行高:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+                        <Slider Minimum="20" Maximum="80" Value="{Binding HeaderRowHeightValue}" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"/>
+                        <TextBlock Text="表体行高:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
+                        <Slider Minimum="20" Maximum="80" Value="{Binding BodyRowHeightValue}" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"/>
+
+                        <!-- 表头字体 -->
+                        <TextBlock Text="表头字号:" Grid.Row="0" Grid.Column="3" VerticalAlignment="Center"/>
+                        <Slider Minimum="10" Maximum="24" Value="{Binding HeaderFontSize}" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center"/>
+                        <TextBlock Text="表头文字色:" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding HeaderForegroundText}" Grid.Row="1" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
+
+                        <!-- 表体字体 -->
+                        <TextBlock Text="表体字号:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"/>
+                        <Slider Minimum="10" Maximum="24" Value="{Binding BodyFontSize}" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"/>
+                        <TextBlock Text="表体文字色:" Grid.Row="2" Grid.Column="3" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding BodyForegroundText}" Grid.Row="2" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
+
+                        <!-- 选中行背景 -->
+                        <TextBlock Text="选中行背景:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding SelectedRowBackgroundText}" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Width="200"/>
+                        <TextBlock Text="表头背景:" Grid.Row="3" Grid.Column="3" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding HeaderBackgroundText}" Grid.Row="3" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 3. 交互区: RowClickCommand -->
+            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="3. 交互区: RowClickCommand" FontWeight="SemiBold"/>
+                    <TextBlock Text="点击上方表格中的行，此处显示交互日志：" Margin="0,0,0,4"/>
+                    <Border Background="#F9F9F9" CornerRadius="4" Padding="8">
+                        <TextBlock Text="{Binding InteractionLog}" FontWeight="SemiBold"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

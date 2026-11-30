@@ -1,0 +1,58 @@
+# Switch scoped visual states（Av.Brush.Switch.*）
+[[tokens]]
+name = "Switch"
+scoped = true
+states = [
+  "Track.Off","Track.Off.Hover","Track.On","Track.On.Hover","Track.Disabled",
+  "Border","Border.Hover","Border.Error","Border.Disabled",
+  "Foreground","Foreground.Error","Foreground.Disabled",
+  "Thumb","Thumb.Disabled",
+  "Focus","LoadingRing","SuccessIcon","ErrorIcon"
+]
+
+# Switch 尺寸令牌
+[[tokens]]
+name = "Switch"
+kind = "double"
+values = [
+  "Track.SM.Width=24","Track.SM.Height=14",
+  "Track.MD.Width=36","Track.MD.Height=20",
+  "Track.LG.Width=48","Track.LG.Height=28",
+  "Thumb.SM.Size=12","Thumb.MD.Size=16","Thumb.LG.Size=22",
+  "LoadingRing.Radius=8","LoadingRing.Stroke=2","Thumb.DisabledOpacity=0.5"
+]
+
+# Switch 字号与间距
+[[tokens]]
+name = "SwitchFontSize"
+kind = "double"
+values = ["SM=12","MD=14","LG=15"]
+
+[[tokens]]
+name = "SwitchLabelGap"
+kind = "double"
+values = ["SM=6","MD=8","LG=10"]
+
+# Switch 圆角
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Switch.Track=9999","Switch.Thumb=9999"]
+
+# Switch 边框厚度
+[[tokens]]
+name = "Switch"
+kind = "thickness"
+values = ["Border=1","Border.Focus=2","Border.Error=1.5"]
+
+# Switch 不透明度
+[[tokens]]
+name = "Opacity"
+kind = "double"
+values = ["Switch.Disabled=0.45","Switch.Label.Disabled=0.55"]
+
+# Switch 动画时长
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Switch.Slide=200","Switch.Color=180","Switch.StatusFlash=1200"]

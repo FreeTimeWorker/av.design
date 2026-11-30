@@ -1,0 +1,23 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Space.Controls">
+  <!--
+    AvSpace 模板（文档 §6.1）：控件本体即条目宿主，模板仅承载 ItemsPresenter，
+    其 ItemsPanelTemplate 内为 AvSpacePanel（x:Name = PART_Panel）。
+    Direction / Wrap 由代码注入面板（§6.3）；Spacing 由 :size-* 选择器 Setter 绑定间距令牌（States.axaml）。
+  -->
+
+  <Style Selector="local|AvSpace">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvSpace">
+        <ItemsPresenter x:Name="PART_ItemsPresenter">
+          <ItemsPresenter.ItemsPanel>
+            <ItemsPanelTemplate>
+              <local:AvSpacePanel x:Name="PART_Panel"/>
+            </ItemsPanelTemplate>
+          </ItemsPresenter.ItemsPanel>
+        </ItemsPresenter>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

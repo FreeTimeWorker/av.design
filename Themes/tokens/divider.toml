@@ -1,0 +1,32 @@
+# Themes/tokens/divider.toml
+# Divider scoped visual states (Av.Brush.Divider.* / Av.Double.Divider.* / Av.Thickness.Divider.*)
+
+# ---- 画刷（2 个） ----
+[[tokens]]
+name = "Divider"
+scoped = true
+states = [
+  # 线段颜色（含 Bg → 中性轨道色，避坑：不可用 Fill/Stroke 段，否则推导为主色）
+  "Line.Bg",
+  # 内容文字颜色（含 Foreground → 主要文字）
+  "Content.Foreground"
+]
+
+# ---- 尺寸（3 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Divider.Content.FontSize=14",
+  "Divider.Content.ShortLength=24",
+  "Divider.Vertical.MinHeight=16"
+]
+
+# ---- 厚度（2 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "Divider.Line=1",
+  "Divider.Content.Margin=8,0,8,0"
+]

@@ -1,0 +1,95 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--
+    Card.Resources.axaml：Av.Card 默认回退值资源（文档 §10.3「无 Av.Theme 时的回退值」，参照 Dialog/Toast 模式）。
+    运行时由 Av.Theme 按 Themes/tokens/card.toml 声明 + GenericComponentBrushRule 推导物化同名键并覆盖本文件；
+    本文件仅在未加载 Av.Theme 时兜底生效（数值与 §5 令牌默认值一致，画刷取 §5.1 Light/Dark 默认）。
+    Easing 键由主题运行时物化，此处不声明（代码读取失败时回退 CubicOut，见 AvCard.Collapse.cs）。
+  -->
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Default">
+      <!-- 画刷（§5.1，10 个；Light 默认） -->
+      <SolidColorBrush x:Key="Av.Brush.Card.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#64748B"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#3B82F6" Opacity="0.5"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#CBD5E1"/>
+
+      <!-- 尺寸（§5.2，6 个） -->
+      <x:Double x:Key="Av.Double.Card.Header.FontSizeXS">12</x:Double>
+      <x:Double x:Key="Av.Double.Card.Header.FontSizeSM">14</x:Double>
+      <x:Double x:Key="Av.Double.Card.Header.FontSizeMD">16</x:Double>
+      <x:Double x:Key="Av.Double.Card.Header.FontSizeLG">18</x:Double>
+      <x:Double x:Key="Av.Double.Card.Header.MinHeight">44</x:Double>
+      <x:Double x:Key="Av.Double.Card.CollapseIconSize">16</x:Double>
+
+      <!-- 厚度（§5.3，5 个） -->
+      <Thickness x:Key="Av.Thickness.Card.Padding.XS">8,8,8,8</Thickness>
+      <Thickness x:Key="Av.Thickness.Card.Padding.SM">12,12,12,12</Thickness>
+      <Thickness x:Key="Av.Thickness.Card.Padding.MD">16,16,16,16</Thickness>
+      <Thickness x:Key="Av.Thickness.Card.Padding.LG">20,20,20,20</Thickness>
+      <Thickness x:Key="Av.Thickness.Card.Border">1,1,1,1</Thickness>
+
+      <!-- 圆角（§5.4，4 个） -->
+      <CornerRadius x:Key="Av.Corner.Card.RadiusXS">4</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusSM">6</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusMD">8</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusLG">12</CornerRadius>
+
+      <!-- 动画时长（§5.5，2 个） -->
+      <x:TimeSpan x:Key="Av.Duration.Card.Collapse">0:0:0.200</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Card.Hover">0:0:0.150</x:TimeSpan>
+
+      <!-- 阴影（§5.6，2 个） -->
+      <BoxShadows x:Key="Av.BoxShadows.Card">0 2 8 0 #1A000000</BoxShadows>
+      <BoxShadows x:Key="Av.BoxShadows.Card.Hover">0 6 16 0 #1A000000</BoxShadows>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Av.Brush.Card.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#64748B"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#3B82F6" Opacity="0.5"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#CBD5E1"/>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusXS">4</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusSM">6</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusMD">8</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusLG">12</CornerRadius>
+      <BoxShadows x:Key="Av.BoxShadows.Card">0 2 8 0 #1A000000</BoxShadows>
+      <BoxShadows x:Key="Av.BoxShadows.Card.Hover">0 6 16 0 #1A000000</BoxShadows>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Av.Brush.Card.Background" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#F8FAFC"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#94A3B8"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#60A5FA" Opacity="0.5"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#475569"/>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusXS">4</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusSM">6</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusMD">8</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Card.RadiusLG">12</CornerRadius>
+      <BoxShadows x:Key="Av.BoxShadows.Card">0 2 8 0 #1A000000</BoxShadows>
+      <BoxShadows x:Key="Av.BoxShadows.Card.Hover">0 6 16 0 #1A000000</BoxShadows>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

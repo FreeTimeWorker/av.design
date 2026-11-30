@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Av.Design",
+  "classifications": [ "Avalonia", "Desktop", "Av.Design", "Sample" ],
+  "identity": "Av.Design.Gallery.CSharp",
+  "name": "Av.Design 组件库示例（完整画廊）",
+  "shortName": "av-gallery",
+  "description": "Av.Design 组件库的完整示例工程：41 个组件演示页 + 主题编辑器/主题实验台 + 导航壳。只引用 NuGet 包、零项目引用，可直接运行、照抄或改造成业务页面。",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "AvGallery",
+  "preferNameDirectory": true,
+  "primaryOutputs": [
+    { "path": "AvGallery.csproj" }
+  ]
+}

@@ -1,0 +1,141 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Marker.Controls">
+  <!--
+    AvTag 伪类样式（文档 §8.1，全部冒号前缀；/template/ 引用 PART 覆盖属性）。
+    规则顺序：变体 → 尺寸 → 可关闭（后者覆盖前者，同特异性时后声明优先）。
+    彩色外观（Color != null）的画刷主体由控件代码本地值覆盖（§12.3），此处仅处理中性默认（§12.1）与布局。
+  -->
+
+  <!-- ==================== 变体（§12.1 默认外观） ==================== -->
+  <Style Selector="local|AvTag:variant-solid /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tag.Solid.Fill}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+  <Style Selector="local|AvTag:variant-solid /template/ ContentPresenter#PART_Content">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tag.Solid.Check}"/>
+  </Style>
+
+  <Style Selector="local|AvTag:variant-outline /template/ Border#PART_Root">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tag.Border}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Tag.Border}"/>
+  </Style>
+  <Style Selector="local|AvTag:variant-outline /template/ ContentPresenter#PART_Content">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tag.Foreground}"/>
+  </Style>
+
+  <Style Selector="local|AvTag:variant-soft /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tag.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tag.Border}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Tag.Border}"/>
+  </Style>
+  <Style Selector="local|AvTag:variant-soft /template/ ContentPresenter#PART_Content">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tag.Foreground}"/>
+  </Style>
+
+  <!-- ==================== 尺寸（§8.1 / §10.1） ==================== -->
+
+  <!-- XS -->
+  <Style Selector="local|AvTag:size-xs /template/ Border#PART_Root">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tag.HeightXS}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-xs /template/ ContentPresenter#PART_Content">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Tag.FontSizeXS}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-xs /template/ Path">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tag.Close.IconXS}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tag.Close.IconXS}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-xs /template/ Grid">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Av.Double.Tag.GapXS}"/>
+  </Style>
+
+  <!-- SM -->
+  <Style Selector="local|AvTag:size-sm /template/ Border#PART_Root">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tag.HeightSM}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-sm /template/ ContentPresenter#PART_Content">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Tag.FontSizeSM}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-sm /template/ Path">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tag.Close.IconSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tag.Close.IconSM}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-sm /template/ Grid">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Av.Double.Tag.GapSM}"/>
+  </Style>
+
+  <!-- MD（模板默认，规则冗余声明以保持档位切换一致性） -->
+  <Style Selector="local|AvTag:size-md /template/ Border#PART_Root">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tag.HeightMD}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-md /template/ ContentPresenter#PART_Content">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Tag.FontSizeMD}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-md /template/ Path">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tag.Close.IconMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tag.Close.IconMD}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-md /template/ Grid">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Av.Double.Tag.GapMD}"/>
+  </Style>
+
+  <!-- LG -->
+  <Style Selector="local|AvTag:size-lg /template/ Border#PART_Root">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tag.HeightLG}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-lg /template/ ContentPresenter#PART_Content">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Tag.FontSizeLG}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-lg /template/ Path">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tag.Close.IconLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tag.Close.IconLG}"/>
+  </Style>
+  <Style Selector="local|AvTag:size-lg /template/ Grid">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Av.Double.Tag.GapLG}"/>
+  </Style>
+
+  <!-- ==================== 可关闭（§8.1） ==================== -->
+
+  <!-- :closable → 显示关闭按钮 + Opacity 过渡（:pointerover 0.7 / :pressed 0.5） -->
+  <Style Selector="local|AvTag:closable /template/ Button#PART_CloseButton">
+    <Setter Property="IsVisible" Value="True"/>
+    <Setter Property="Transitions">
+      <Transitions>
+        <!-- Avalonia 12 已移除 OpacityTransition，改用 DoubleTransition（§8.1 反馈过渡） -->
+        <DoubleTransition Property="Opacity" Duration="{DynamicResource Av.Duration.Tag.StateChange}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvTag:closable /template/ Button#PART_CloseButton:pointerover">
+    <Setter Property="Opacity" Value="0.7"/>
+  </Style>
+  <Style Selector="local|AvTag:closable /template/ Button#PART_CloseButton:pressed">
+    <Setter Property="Opacity" Value="0.5"/>
+  </Style>
+
+  <!-- ==================== 状态/颜色过渡（§9.6） ==================== -->
+  <!--
+    注（Avalonia 12 实测）：模板根属性上的 BrushTransition 会"吞掉"代码 SetValue 的本地值直至过渡动画完成
+    （动画起点 = 变化前值）。真实应用有渲染循环 + 主题资源（起点 = 主题令牌色），过渡正常收敛到终值；
+    headless 单元测试无渲染循环推进（ForceRenderTimerTick 不驱动 Transitions），且无主题资源时起点为 null，
+    断言 PART 画布前需等待过渡完成或临时移除本规则（见 §17 测试矩阵注意事项）。
+  -->
+  <Style Selector="local|AvTag /template/ Border#PART_Root">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="{DynamicResource Av.Duration.Tag.StateChange}"/>
+        <BrushTransition Property="BorderBrush" Duration="{DynamicResource Av.Duration.Tag.StateChange}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvTag /template/ ContentPresenter#PART_Content">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Foreground" Duration="{DynamicResource Av.Duration.Tag.StateChange}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+</Styles>

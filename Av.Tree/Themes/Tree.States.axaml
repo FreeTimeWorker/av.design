@@ -1,0 +1,104 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.Tree">
+
+	<!-- Tree 控件状态样式 -->
+	
+	<!-- 正常状态 -->
+	<Style Selector="local|Tree">
+		<Setter Property="Opacity" Value="1"/>
+	</Style>
+
+	<!-- 禁用状态 -->
+	<Style Selector="local|Tree:disabled">
+		<Setter Property="Opacity" Value="0.6"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Disabled.Foreground}"/>
+	</Style>
+
+	<!-- 焦点状态 -->
+	<Style Selector="local|Tree:focus-within">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.Border.Focus}"/>
+	</Style>
+
+	<!-- 悬停状态 -->
+	<Style Selector="local|Tree:pointerover">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.Border.Hover}"/>
+	</Style>
+
+	<!-- 行悬停状态样式 -->
+	<Style Selector="Border.TreeRowBorder:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Hover}"/>
+	</Style>
+
+	<!-- 行选中状态样式 -->
+	<Style Selector="Border.TreeRowBorder.Selected">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Selected}"/>
+	</Style>
+
+	<Style Selector="Border.TreeRowBorder.Selected:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Selected.Hover}"/>
+	</Style>
+
+	<!-- 编辑状态样式 -->
+	<Style Selector="Border.TreeRowBorder.Editing">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Editing}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.CellEditor.Border}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+	</Style>
+
+	<!-- 单元格输入框编辑状态 -->
+	<Style Selector="TextBox.TreeCellEditor">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.CellEditor.Background}"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.CellEditor.Foreground}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.CellEditor.Border}"/>
+		<Setter Property="BorderThickness" Value="2"/>
+		<Setter Property="Padding" Value="4"/>
+		<Setter Property="Margin" Value="1"/>
+	</Style>
+
+	<!-- 树形节点缩进容器 -->
+	<Style Selector="StackPanel.TreeNodeIndent">
+		<Setter Property="Orientation" Value="Horizontal"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+	</Style>
+
+	<!-- 树形图标样式 -->
+	<Style Selector="Path.TreeIcon">
+		<Setter Property="Fill" Value="{DynamicResource Av.Brush.Tree.ExpandIcon}"/>
+		<Setter Property="Stretch" Value="Uniform"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+	</Style>
+
+	<Style Selector="Path.TreeIcon.Active">
+		<Setter Property="Fill" Value="{DynamicResource Av.Brush.Tree.ExpandIcon.Hover}"/>
+	</Style>
+
+	<!-- 排序图标状态样式 -->
+	<Style Selector="Path.SortIcon">
+		<Setter Property="Fill" Value="{DynamicResource Av.Brush.Tree.Sort.Icon}"/>
+		<Setter Property="Opacity" Value="0.6"/>
+		<Setter Property="Stretch" Value="Uniform"/>
+	</Style>
+
+	<Style Selector="Path.SortIcon.Active">
+		<Setter Property="Fill" Value="{DynamicResource Av.Brush.Tree.Sort.Icon.Active}"/>
+		<Setter Property="Opacity" Value="1"/>
+	</Style>
+
+	<!-- 列标题状态样式 -->
+	<Style Selector="Border.ColumnHeader">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Header.Background}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.Header.Border}"/>
+		<Setter Property="Padding" Value="8,4"/>
+	</Style>
+
+	<Style Selector="Border.ColumnHeader:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.ColumnHeader.Hover}"/>
+	</Style>
+
+	<Style Selector="Border.ColumnHeader:pressed">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.ColumnHeader.Pressed}"/>
+	</Style>
+
+</Styles>

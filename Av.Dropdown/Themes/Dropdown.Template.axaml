@@ -1,0 +1,253 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Dropdown.Controls">
+
+  <!-- ============================================================
+       AvDropdown 模板（见 Av.Dropdown.md §6.1）
+       打开/收起动画：PART_MenuPanel 挂 Opacity + Scale(RenderTransform)，
+       由 :open / :closed 伪类选择器（States 层）+ 内联 Transitions 驱动；
+       时长/缓动与 Av.Duration.Dropdown.Panel.Show（0.15s CubicEaseOut）一致（SelectItem 同款先例）。
+       ============================================================ -->
+  <Style Selector="local|AvDropdown">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvDropdown">
+        <Grid>
+          <!-- 触发器区域（接收点击/悬停） -->
+          <Border x:Name="PART_Root"
+                  Background="Transparent">
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              TextBlock.Foreground="{TemplateBinding Foreground}"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"/>
+          </Border>
+
+          <!-- 弹出层：定位由代码管理（DropdownPlacement 映射 + 自动翻转 + 偏移叠加） -->
+          <Popup x:Name="PART_Popup"
+                 IsLightDismissEnabled="{TemplateBinding IsLightDismissEnabled}"
+                 PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                 OverlayInputPassThroughElement="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                 WindowManagerAddShadowHint="False"
+                 PlacementConstraintAdjustment="FlipX,FlipY">
+            <!-- 菜单面板（§3.6.5 强制项：MinWidth / MaxHeight 绑定令牌） -->
+            <Border x:Name="PART_MenuPanel"
+                    MinWidth="{DynamicResource Av.Double.Dropdown.Panel.Size.MinWidth}"
+                    MaxHeight="{DynamicResource Av.Double.Dropdown.Panel.Size.MaxHeight}"
+                    Background="{DynamicResource Av.Brush.Dropdown.Menu.Background}"
+                    BorderBrush="{DynamicResource Av.Brush.Dropdown.Menu.Border}"
+                    BorderThickness="{DynamicResource Av.Thickness.Dropdown.Border}"
+                    CornerRadius="{DynamicResource Av.Corner.Dropdown.Panel}"
+                    Padding="{DynamicResource Av.Thickness.Dropdown.Panel.Padding}"
+                    BoxShadow="{DynamicResource Dropdown.Panel.BoxShadow}"
+                    Opacity="0"
+                    RenderTransformOrigin="0.5,0">
+              <Border.RenderTransform>
+                <!-- 开合动画：:open / :closed 选择器 + Style.Animations 驱动（见 Dropdown.States.axaml） -->
+                <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+              </Border.RenderTransform>
+              <ScrollViewer x:Name="PART_ScrollViewer">
+                <local:AvMenuItemsControl x:Name="PART_ItemsControl"
+                                          Focusable="True"
+                                          IsTabStop="True"/>
+              </ScrollViewer>
+            </Border>
+          </Popup>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ============================================================
+       AvMenuItemsControl 模板
+       Avalonia 12 的 ControlTheme 按精确类型匹配：FluentTheme 只为 ItemsControl
+       定义主题，ItemsControl 子类解析不到模板 → 容器永不实现 → 菜单空白。
+       本组件必须自带模板（AvRadioGroup / AvCheckBoxGroup 同款先例）。
+       面板为垂直 StackPanel（ItemsControl 默认），滚动由外层 ScrollViewer 承担。
+       ============================================================ -->
+  <Style Selector="local|AvMenuItemsControl">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvMenuItemsControl">
+        <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ============================================================
+       AvMenuItem 模板（见 Av.Dropdown.md §6.2）
+       行布局：勾选槽位 | 间距 | 图标 | 标题(*) | 快捷键 | 子菜单箭头
+       ============================================================ -->
+  <Style Selector="local|AvMenuItem">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvMenuItem">
+        <Grid>
+          <Border x:Name="PART_Root"
+                  MinHeight="{DynamicResource Av.Double.Dropdown.Item.Size.Height}"
+                  Background="{DynamicResource Av.Brush.Dropdown.Item.Background}"
+                  CornerRadius="{DynamicResource Av.Corner.Dropdown.Item}"
+                  Padding="{DynamicResource Av.Thickness.Dropdown.Item.Padding}">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+              <!-- 勾选槽位（可勾选项占位；无勾选功能时收为 0 宽，见 §7.2） -->
+              <Border x:Name="PART_CheckSlot"
+                      Grid.Column="0"
+                      Width="{DynamicResource Av.Double.Dropdown.Item.Size.IconSize}"
+                      IsHitTestVisible="False"
+                      Background="Transparent">
+                <Path x:Name="PART_CheckIcon"
+                      Data="{DynamicResource Av.Geometry.Icon.Check}"
+                      Stroke="{DynamicResource Av.Brush.Dropdown.Item.Checked}"
+                      StrokeThickness="1.8"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round"
+                      Stretch="Uniform"
+                      Width="{DynamicResource Av.Double.Dropdown.Item.Size.IconSize}"
+                      Height="{DynamicResource Av.Double.Dropdown.Item.Size.IconSize}"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      IsVisible="False"/>
+              </Border>
+              <!-- 间距槽位（有图标或可勾选时占位，见 §7.2） -->
+              <Border x:Name="PART_GapSlot"
+                      Grid.Column="1"
+                      Width="{DynamicResource Av.Double.Dropdown.Item.Size.Gap}"
+                      IsHitTestVisible="False"
+                      Background="Transparent"/>
+              <!-- 图标 -->
+              <ContentPresenter x:Name="PART_IconPresenter"
+                                Grid.Column="2"
+                                Content="{TemplateBinding Icon}"
+                                Width="{DynamicResource Av.Double.Dropdown.Item.Size.IconSize}"
+                                Height="{DynamicResource Av.Double.Dropdown.Item.Size.IconSize}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsHitTestVisible="False"/>
+              <!-- 标题 -->
+              <ContentPresenter x:Name="PART_HeaderPresenter"
+                                Grid.Column="3"
+                                Content="{TemplateBinding Header}"
+                                TextBlock.Foreground="{DynamicResource Av.Brush.Dropdown.Item.Foreground}"
+                                TextBlock.FontSize="{DynamicResource Av.Double.Dropdown.FontSize}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"/>
+              <!-- 快捷键文本 -->
+              <TextBlock x:Name="PART_GestureText"
+                         Grid.Column="4"
+                         Text="{TemplateBinding InputGestureText}"
+                         Foreground="{DynamicResource Av.Brush.Dropdown.Item.Icon}"
+                         FontSize="{DynamicResource Av.Double.Dropdown.FontSize}"
+                         Margin="12,0,0,0"
+                         VerticalAlignment="Center"/>
+              <!-- 子菜单箭头 -->
+              <Path x:Name="PART_Arrow"
+                    Grid.Column="5"
+                    Data="{DynamicResource Av.Geometry.Icon.ChevronRight}"
+                    Stroke="{DynamicResource Av.Brush.Dropdown.SubMenu.Icon}"
+                    StrokeThickness="1.5"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                    Stretch="Uniform"
+                    Width="{DynamicResource Av.Double.Dropdown.SubMenu.Size.ArrowSize}"
+                    Height="{DynamicResource Av.Double.Dropdown.SubMenu.Size.ArrowSize}"
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"
+                    IsVisible="False"/>
+            </Grid>
+          </Border>
+
+          <!-- 子菜单容器（直接子控件，Opacity=0 + IsHitTestVisible=False 不影响布局和交互；由 AvSubMenu 自身的 PART_Popup 弹出层定位）。 -->
+          <local:AvSubMenu x:Name="PART_SubMenu"
+                         Header="{TemplateBinding Header}"
+                         ItemsSource="{TemplateBinding ItemsSource}"
+                         ItemTemplate="{TemplateBinding ItemTemplate}"
+                         IsHitTestVisible="False"
+                         Opacity="0"/>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ============================================================
+       AvSubMenu 模板（见 Av.Dropdown.md §6.3）
+       标题行（父项桥接 + 定位锚点）+ 子面板弹出层（Placement=Right 自动翻转）
+       ============================================================ -->
+  <Style Selector="local|AvSubMenu">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvSubMenu">
+        <Grid>
+          <!-- 标题行：悬停/高亮背景（SubMenu.Bg.Hover） -->
+          <Border x:Name="PART_Root"
+                  MinHeight="{DynamicResource Av.Double.Dropdown.Item.Size.Height}"
+                  Background="{DynamicResource Av.Brush.Dropdown.Item.Background}"
+                  CornerRadius="{DynamicResource Av.Corner.Dropdown.Item}"
+                  Padding="{DynamicResource Av.Thickness.Dropdown.Item.Padding}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <ContentPresenter x:Name="PART_HeaderPresenter"
+                                Grid.Column="0"
+                                Content="{TemplateBinding Header}"
+                                TextBlock.Foreground="{DynamicResource Av.Brush.Dropdown.Item.Foreground}"
+                                TextBlock.FontSize="{DynamicResource Av.Double.Dropdown.FontSize}"
+                                VerticalAlignment="Center"/>
+              <Path x:Name="PART_Arrow"
+                    Grid.Column="2"
+                    Data="{DynamicResource Av.Geometry.Icon.ChevronRight}"
+                    Stroke="{DynamicResource Av.Brush.Dropdown.SubMenu.Icon}"
+                    StrokeThickness="1.5"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                    Stretch="Uniform"
+                    Width="{DynamicResource Av.Double.Dropdown.SubMenu.Size.ArrowSize}"
+                    Height="{DynamicResource Av.Double.Dropdown.SubMenu.Size.ArrowSize}"
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+
+          <!-- 子面板弹出层：Placement=Right 自动翻转（§6.3）；IsOpen 由 AvSubMenu.IsOpen 驱动 -->
+          <Popup x:Name="PART_Popup"
+                 IsOpen="{TemplateBinding IsOpen}"
+                 IsLightDismissEnabled="False"
+                 Placement="RightEdgeAlignedTop"
+                 WindowManagerAddShadowHint="False"
+                 PlacementConstraintAdjustment="FlipX,FlipY">
+            <Border x:Name="PART_MenuPanel"
+                    MinWidth="{DynamicResource Av.Double.Dropdown.Panel.Size.MinWidth}"
+                    MaxHeight="{DynamicResource Av.Double.Dropdown.Panel.Size.MaxHeight}"
+                    Background="{DynamicResource Av.Brush.Dropdown.Menu.Background}"
+                    BorderBrush="{DynamicResource Av.Brush.Dropdown.Menu.Border}"
+                    BorderThickness="{DynamicResource Av.Thickness.Dropdown.Border}"
+                    CornerRadius="{DynamicResource Av.Corner.Dropdown.Panel}"
+                    Padding="{DynamicResource Av.Thickness.Dropdown.Panel.Padding}"
+                    BoxShadow="{DynamicResource Dropdown.Panel.BoxShadow}"
+                    Opacity="0"
+                    RenderTransformOrigin="0,0.5">
+              <Border.RenderTransform>
+                <!-- 开合动画：:open 选择器 + Style.Animations 驱动（见 Dropdown.States.axaml） -->
+                <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+              </Border.RenderTransform>
+              <ScrollViewer x:Name="PART_ScrollViewer">
+                <local:AvMenuItemsControl x:Name="PART_ItemsControl"
+                                          Focusable="True"
+                                          IsTabStop="True"/>
+              </ScrollViewer>
+            </Border>
+          </Popup>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ============================================================
+       AvMenuSeparator 模板（见 Av.Dropdown.md §6.4）
+       ============================================================ -->
+  <Style Selector="local|AvMenuSeparator">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvMenuSeparator">
+        <Border x:Name="PART_Line"
+                Height="1"
+                Background="{DynamicResource Av.Brush.Dropdown.Separator}"
+                Margin="{DynamicResource Av.Thickness.Dropdown.Separator.Margin}"
+                IsHitTestVisible="False"/>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+</Styles>

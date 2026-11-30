@@ -1,0 +1,97 @@
+# RadioButton scoped visual states（Av.Brush.RadioButton.*）
+[[tokens]]
+name = "RadioButton"
+scoped = true
+states = [
+  "Background","Background.Hover","Background.Disabled",
+  "Background.Checked","Background.Checked.Hover","Background.Checked.Disabled",
+  "Border","Border.Hover","Border.Checked","Border.Error","Border.Disabled",
+  "Dot","Dot.Disabled",
+  "Foreground","Foreground.Disabled","Foreground.Error",
+  "Focus",
+  "Button.Background","Button.Background.Hover","Button.Background.Checked",
+  "Button.Border",
+  "Button.Foreground","Button.Foreground.Checked"
+]
+
+# RadioButton 圆环外径（圆环直径）
+[[tokens]]
+name = "RadioButton"
+kind = "double"
+values = ["Outer.SM=14","Outer.MD=16","Outer.LG=20"]
+
+# RadioButton 圆点直径（选中实心点）
+[[tokens]]
+name = "RadioButton"
+kind = "double"
+values = ["Inner.SM=6","Inner.MD=8","Inner.LG=10"]
+
+# RadioButton 字号
+[[tokens]]
+name = "RadioButtonFontSize"
+kind = "double"
+values = ["SM=12","MD=14","LG=15"]
+
+# RadioButton 圆环与标签间距
+[[tokens]]
+name = "RadioButtonLabelGap"
+kind = "double"
+values = ["SM=6","MD=8","LG=10"]
+
+# RadioGroup 布局间距
+[[tokens]]
+name = "RadioGroup"
+kind = "double"
+values = ["ItemSpacing=8","RowSpacing=8"]
+
+# RadioGroup Button 变体内边距与最小宽度
+[[tokens]]
+name = "RadioGroup"
+kind = "double"
+values = ["Button.PaddingX=14","Button.PaddingY=6","Button.MinWidth=72"]
+
+# RadioButton 圆角（圆形环）
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["RadioButton=999","RadioGroup.Button=6"]
+
+# RadioButton 边框厚度
+[[tokens]]
+name = "RadioButton"
+kind = "thickness"
+values = ["Border=1.5","FocusRing=3"]
+
+# RadioGroup Button 变体边框厚度
+[[tokens]]
+name = "RadioGroup"
+kind = "thickness"
+values = ["Button.Border=1"]
+
+# RadioButton 描边宽度（圆点）
+[[tokens]]
+name = "RadioButton"
+kind = "double"
+values = ["DotStroke=1.5"]
+
+# RadioButton 不透明度
+[[tokens]]
+name = "Opacity"
+kind = "double"
+values = ["RadioButton.Disabled=0.45","RadioButton.Label.Disabled=0.55"]
+
+# RadioButton 动画时长
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["RadioButton.Hover=100","RadioButton.Check=160","RadioButton.Press=60"]
+
+# RadioButton 组件过渡
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  "RadioButton.Hover=Color:RadioButton.Hover:Linear",
+  "RadioButton.Check=Scale:RadioButton.Check:Emphasized+Opacity:RadioButton.Check:Decelerate",
+  "RadioButton.Press=Scale:RadioButton.Press:Accelerate"
+]

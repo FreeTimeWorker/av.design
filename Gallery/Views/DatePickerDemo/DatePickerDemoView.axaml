@@ -1,0 +1,189 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:AvGallery.Views.DatePickerDemo"
+             xmlns:avdp="clr-namespace:Av.DatePicker.Controls;assembly=Av.DatePicker"
+             xmlns:avdpe="clr-namespace:Av.DatePicker.Enums;assembly=Av.DatePicker"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="1500"
+             x:Class="AvGallery.Views.DatePickerDemo.DatePickerDemoView"
+             x:DataType="vm:DatePickerDemoViewModel">
+
+  <UserControl.Resources>
+    <SolidColorBrush x:Key="CardTitleBrush" Color="#0f172a"/>
+    <SolidColorBrush x:Key="CardSubtitleBrush" Color="#64748b"/>
+    <SolidColorBrush x:Key="CardAccentBrush" Color="#0ea5e9"/>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="AvDatePicker 组件演示" FontSize="24" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                   Text="5 区演示 100% 属性覆盖：SelectedDate / Placeholder / Format / IsClearable / MinDate / MaxDate / DisplayMode(Date/Week/Month/Year) / DisabledDates / Shortcuts / DateSelected 事件 / 主题动态切换"/>
+      </StackPanel>
+
+      <!-- 操作面板 -->
+      <WrapPanel Orientation="Horizontal">
+        <Button Content="返回" Command="{Binding GoBackCommand}"
+                Background="#64748b" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="填充示例" Command="{Binding FillSampleCommand}"
+                Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="清空全部" Command="{Binding ClearAllCommand}"
+                Background="#ef4444" Foreground="White" Padding="14,6" CornerRadius="6"/>
+      </WrapPanel>
+
+      <!-- ===== 区 1：基础用法 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="SelectedDate / Placeholder / Format / IsClearable" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="受控绑定：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding BasicDate, Mode=TwoWay}" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="{Binding BasicDate, StringFormat='当前: {0:yyyy-MM-dd}'}"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="仅 Placeholder：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding PlaceholderDate, Mode=TwoWay}" Placeholder="请选择日期" MinWidth="220"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Format=yyyy-MM-dd：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding FormatDefaultDate, Mode=TwoWay}" Format="yyyy-MM-dd" MinWidth="220"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="IsClearable=True：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding ClearableDate, Mode=TwoWay}" IsClearable="True" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="尾部显示 × 清除按钮"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 2：限制范围 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="2. 限制范围（MinDate / MaxDate / DisplayMode）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="可选范围夹紧 + 周/月/年视图模式" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="2020 ~ 2030：" VerticalAlignment="Center" Width="160"/>
+            <avdp:AvDatePicker SelectedDate="{Binding RangeBoundedDate, Mode=TwoWay}"
+                               MinDate="2020-01-01" MaxDate="2030-12-31" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="出生日期场景"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="DisplayMode 切换：" VerticalAlignment="Center" Width="160"/>
+            <ComboBox SelectedItem="{Binding SelectedDisplayMode, Mode=TwoWay}" ItemsSource="{Binding DisplayModes}" Width="120">
+              <ComboBox.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding}"/>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <avdp:AvDatePicker SelectedDate="{Binding DisplayModeSelectedDate, Mode=TwoWay}"
+                               DisplayMode="{Binding SelectedDisplayMode, Mode=TwoWay}" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="{Binding SelectedDisplayMode, StringFormat='当前: {0} 模式'}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 3：禁用日期 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="3. 禁用日期（DisabledDates）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="周末禁用 + 今日不可选" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="周末禁用：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding WeekendPickedDate, Mode=TwoWay}"
+                               DisabledDates="{Binding WeekendDisabled}" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="±7 跨月内所有周六/周日不可选"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="今日不可选：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding TodayDisabledPickedDate, Mode=TwoWay}"
+                               DisabledDates="{Binding TodayDisabled}" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="过往日期不可选场景"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 4：快捷选择 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="4. 快捷选择（Shortcuts + DateSelected）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock TextWrapping="Wrap" Foreground="{StaticResource CardSubtitleBrush}"
+                     Text="6 个预置快捷入口（今天/昨天/本周/上周/本月/上月）；DateSelected 事件日志展示用户选择历史。"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="含 Shortcuts：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker x:Name="ShortcutPicker"
+                               SelectedDate="{Binding ShortcutDate, Mode=TwoWay}"
+                               Shortcuts="{Binding CommonShortcuts}" MinWidth="220"
+                               DateSelected="OnShortcutDateSelected"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="打开面板可见底部快捷栏"/>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="事件日志（DateSelected）：" FontWeight="SemiBold" Foreground="#475569"/>
+            <Border Background="#f8fafc" BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="6" Padding="12,8">
+              <TextBlock Text="{Binding ShortcutLog}" Foreground="#0f172a" FontFamily="Consolas,monospace"/>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 5：自定义格式 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="5. 自定义格式（Format）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="ISO / 中文 / 美式 / 周缩写" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="ISO 标准：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding IsoDate, Mode=TwoWay}" Format="yyyy-MM-dd" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="yyyy-MM-dd"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="中文格式：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding ChineseDate, Mode=TwoWay}" Format="yyyy年MM月dd日" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="yyyy年MM月dd日"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="美式格式：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding UsDate, Mode=TwoWay}" Format="MM/dd/yyyy" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="MM/dd/yyyy"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="周缩写：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDatePicker SelectedDate="{Binding WeekdayDate, Mode=TwoWay}" Format="ddd, MMM d" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="ddd, MMM d（依赖 CurrentCulture）"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

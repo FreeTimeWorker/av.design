@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AvGallery.Views.SkeletonDemo"
+             xmlns:skeleton="using:Av.Skeleton.Controls"
+             xmlns:empty="using:Av.Empty.Controls"
+             xmlns:loading="using:Av.Loading.Controls"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="800"
+             x:Class="AvGallery.Views.SkeletonDemo.SkeletonDemoView"
+             x:DataType="vm:SkeletonDemoViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="24">
+
+      <!-- 标题 -->
+      <TextBlock Text="Skeleton / Empty / Loading" FontSize="24" FontWeight="Bold"/>
+
+      <!-- 区 1：Skeleton 基础 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="1. Skeleton 骨架屏" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="加载占位图形" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Spacing="8">
+            <skeleton:AvSkeleton Width="200" Height="20"/>
+            <skeleton:AvSkeleton Width="160" Height="16"/>
+            <skeleton:AvSkeleton Width="120" Height="16"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 2：Skeleton 圆形 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="2. 圆形骨架" FontSize="16" FontWeight="SemiBold"/>
+          <skeleton:AvSkeleton IsCircle="True" Width="48" Height="48"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 3：Skeleton 动画 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="3. 动画控制" FontSize="16" FontWeight="SemiBold"/>
+          <StackPanel Spacing="8">
+            <skeleton:AvSkeleton Width="200" Height="20" IsAnimated="{Binding IsAnimated}"/>
+            <skeleton:AvSkeleton Width="160" Height="16" IsAnimated="{Binding IsAnimated}"/>
+          </StackPanel>
+          <ToggleButton Content="动画开关" IsChecked="{Binding IsAnimated}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 4：Empty 空状态 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="4. Empty 空状态" FontSize="16" FontWeight="SemiBold"/>
+          <empty:AvEmpty Description="暂无数据">
+            <empty:AvEmpty.Icon>
+              <TextBlock Text="📭" FontSize="48" HorizontalAlignment="Center"/>
+            </empty:AvEmpty.Icon>
+          </empty:AvEmpty>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 5：Loading 加载指示器 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="5. Loading 加载指示器" FontSize="16" FontWeight="SemiBold"/>
+          <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+            <loading:AvLoading Size="24" StrokeWidth="2"/>
+            <loading:AvLoading Size="32" StrokeWidth="3"/>
+            <loading:AvLoading Size="48" StrokeWidth="4"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

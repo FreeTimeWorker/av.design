@@ -1,0 +1,64 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Marker.Controls">
+  <!--
+    AvTag 模板（文档 §7.1）。
+    全部画刷/尺寸经 DynamicResource 引用 Av.Brush.Tag.* / Av.Double.Tag.* / Av.Corner.Tag.* / Av.Thickness.Tag.*，
+    由 GenericComponentBrushRule 按命名约定自动推导，本组件不写 SemanticRule（§6）。
+    注：PART_Root 的水平内边距令牌（Av.Double.Tag.PaddingH*，double）无法经 DynamicResource 直接赋给 Padding
+    （Avalonia 12 无隐式 double→Thickness 转换，实测抛 InvalidCastException），由控件代码在 OnApplyTemplate /
+    Size 变化时读取令牌组装（见 AvTag.Appearance.cs §10.1）。
+  -->
+
+  <Style Selector="local|AvTag">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvTag">
+        <!-- 标签容器：圆角 / 高度 / 默认实底（:variant-* 覆盖背景边框，§8.1）。
+             注：Background/BorderBrush/BorderThickness 均不在模板写值——模板根的这些属性被 §9.6 的
+             BrushTransition 过渡系统接管（Avalonia 12 实测：Transitions 存在时模板根属性上的 LocalValue
+             写入会被过渡吞掉，直至渲染循环推进），默认外观全部交给 States 的 :variant-* 规则；
+             代码 Color != null 时 SetValue 覆盖、Color 切回 null 时 ClearValue 让 States 恢复（§12.3）。 -->
+        <Border x:Name="PART_Root"
+                Height="{DynamicResource Av.Double.Tag.HeightMD}"
+                CornerRadius="{DynamicResource Av.Corner.Tag.Corner}"
+                HorizontalAlignment="Left">
+
+          <!-- 2 列：内容 + 关闭按钮；间距 = GapMD（:size-* 覆盖） -->
+          <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource Av.Double.Tag.GapMD}">
+
+            <!-- 内容：字号 = FontSizeMD（:size-* 覆盖）；前景默认由 States :variant-* 提供（§12.3，模板不写 DynamicResource） -->
+            <ContentPresenter x:Name="PART_Content"
+                              Content="{TemplateBinding Content}"
+                              FontSize="{DynamicResource Av.Double.Tag.FontSizeMD}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+
+            <!-- 关闭按钮：原生 Button（键盘 Enter/Space 触发 + 焦点态，§14.1），默认隐藏（:closable 显示） -->
+            <Button x:Name="PART_CloseButton"
+                    Grid.Column="1"
+                    IsVisible="False"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="0"
+                    MinWidth="0"
+                    MinHeight="0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    AutomationProperties.Name="关闭">
+              <!-- ✕ 关闭几何来自统一注册表 Av.Geometry.Icon.Close（可整体覆盖）；尺寸 = Close.IconMD（:size-* 覆盖） -->
+              <Path Data="{DynamicResource Av.Geometry.Icon.Close}"
+                    Width="{DynamicResource Av.Double.Tag.Close.IconMD}"
+                    Height="{DynamicResource Av.Double.Tag.Close.IconMD}"
+                    Stroke="{DynamicResource Av.Brush.Tag.Close.Icon}"
+                    StrokeThickness="1.5"
+                    StrokeLineCap="Round"
+                    Stretch="Uniform"/>
+            </Button>
+
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

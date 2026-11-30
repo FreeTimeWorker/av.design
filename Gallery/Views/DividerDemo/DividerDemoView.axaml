@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AvGallery.Views.DividerDemo"
+             xmlns:divider="using:Av.Divider.Controls"
+             xmlns:btn="using:Av.Button.Controls"
+             mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="1600"
+             x:Class="AvGallery.Views.DividerDemo.DividerDemoView"
+             x:DataType="vm:DividerDemoViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="24">
+
+      <!-- 标题 -->
+      <TextBlock Text="Divider 分割线" FontSize="24" FontWeight="Bold"/>
+
+      <!-- 区 1：基础水平线（无内容模式） -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="1. 基础水平线" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="无内容 AvDivider，实线贯穿，观察单条贯穿线效果（§8.2 无内容模式）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <divider:AvDivider/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 2：带文字内容（默认居中） -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="2. 带文字内容" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Content=&quot;基础信息&quot;，ContentPosition 默认 Center，两侧线段星号均分" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <divider:AvDivider Content="基础信息"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 3：内容位置对比 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="3. 内容位置对比" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Left / Center / Right 三行并排，观察短侧线段位置差异（Left → 短段在左，Right → 短段在右）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <divider:AvDivider Content="内容居左" ContentPosition="Left"/>
+          <divider:AvDivider Content="内容居中" ContentPosition="Center"/>
+          <divider:AvDivider Content="内容居右" ContentPosition="Right"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 4：线型对比 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="4. 线型对比" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Solid / Dashed / Dotted 三行并排（均带内容），观察 dash 差异；三种线型共享同一颜色" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <divider:AvDivider Content="实线" Variant="Solid"/>
+          <divider:AvDivider Content="虚线" Variant="Dashed"/>
+          <divider:AvDivider Content="点线" Variant="Dotted"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 5：垂直分割线（工具栏场景） -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="5. 垂直分割线" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="工具栏场景：Orientation=Vertical 置于 AvButton 之间，Stretch 与按钮同高" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left">
+            <btn:AvButton Content="保存" Variant="Primary"/>
+            <divider:AvDivider Orientation="Vertical"/>
+            <btn:AvButton Content="取消" Variant="Text"/>
+            <divider:AvDivider Orientation="Vertical"/>
+            <btn:AvButton Content="重置" Variant="Text"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 6：垂直 + 内容 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="6. 垂直 + 内容" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Orientation=Vertical + ContentPosition=Left（内容靠上）与 Right（内容靠下）两组对比" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="32">
+            <StackPanel Spacing="8">
+              <TextBlock Text="ContentPosition=Left（内容靠上）" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <Border Height="140" BorderBrush="{DynamicResource Av.Brush.Divider.Line.Bg}" BorderThickness="1" CornerRadius="4">
+                <divider:AvDivider Orientation="Vertical" Content="标题" ContentPosition="Left"/>
+              </Border>
+            </StackPanel>
+            <StackPanel Spacing="8">
+              <TextBlock Text="ContentPosition=Right（内容靠下）" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <Border Height="140" BorderBrush="{DynamicResource Av.Brush.Divider.Line.Bg}" BorderThickness="1" CornerRadius="4">
+                <divider:AvDivider Orientation="Vertical" Content="标题" ContentPosition="Right"/>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 7：自定义内容 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="7. 自定义内容" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Content 传 StackPanel（图标 Path + 文本），验证任意对象内容（object?）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <divider:AvDivider>
+            <divider:AvDivider.Content>
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Path Data="M12,2 L15,9 L22,9.2 L16.5,13.5 L18.5,20.5 L12,16.8 L5.5,20.5 L7.5,13.5 L2,9.2 L9,9 Z"
+                      Fill="{DynamicResource Av.Brush.Divider.Content.Foreground}"
+                      Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center"/>
+                <TextBlock Text="更多操作"/>
+              </StackPanel>
+            </divider:AvDivider.Content>
+          </divider:AvDivider>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 8：内联文本场景 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="8. 内联文本场景" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="段落文字中的 Orientation=Vertical 内联分割（父容器 Auto 高度，验证 Vertical.MinHeight=16 保底）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="左侧段落文字" FontSize="12"/>
+            <divider:AvDivider Orientation="Vertical"/>
+            <TextBlock Text="中间段落文字" FontSize="12"/>
+            <divider:AvDivider Orientation="Vertical"/>
+            <TextBlock Text="右侧段落文字" FontSize="12"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

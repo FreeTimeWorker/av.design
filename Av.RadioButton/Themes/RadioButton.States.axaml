@@ -1,0 +1,261 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.RadioButton.Controls">
+
+  <!-- ============ 尺寸变体（3 档：SM / MD / LG） ============ -->
+  <Style Selector="local|AvRadioButton:size-sm">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.RadioButtonFontSize.SM}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-sm /template/ Border#PART_Box">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButton.Outer.SM}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.RadioButton.Outer.SM}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-sm /template/ Ellipse#PART_Dot">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButton.Inner.SM}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.RadioButton.Inner.SM}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-sm /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButtonLabelGap.SM}" />
+  </Style>
+
+  <Style Selector="local|AvRadioButton:size-md">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.RadioButtonFontSize.MD}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-md /template/ Border#PART_Box">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButton.Outer.MD}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.RadioButton.Outer.MD}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-md /template/ Ellipse#PART_Dot">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButton.Inner.MD}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.RadioButton.Inner.MD}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-md /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButtonLabelGap.MD}" />
+  </Style>
+
+  <Style Selector="local|AvRadioButton:size-lg">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.RadioButtonFontSize.LG}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-lg /template/ Border#PART_Box">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButton.Outer.LG}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.RadioButton.Outer.LG}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-lg /template/ Ellipse#PART_Dot">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButton.Inner.LG}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.RadioButton.Inner.LG}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:size-lg /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.RadioButtonLabelGap.LG}" />
+  </Style>
+
+  <!-- ============ 状态：Hover ============ -->
+  <Style Selector="local|AvRadioButton:pointerover /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Background.Hover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.RadioButton.Border.Hover}" />
+  </Style>
+
+  <!-- ============ 状态：Pressed（轻微缩放反馈） ============ -->
+  <Style Selector="local|AvRadioButton:pressed /template/ Border#PART_Box">
+    <Setter Property="RenderTransform">
+      <ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+    </Setter>
+  </Style>
+
+  <!-- ============ 状态：Checked（选中态） ============ -->
+  <Style Selector="local|AvRadioButton:checked /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Background.Checked}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.RadioButton.Border.Checked}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:checked /template/ Ellipse#PART_Dot">
+    <Setter Property="IsVisible" Value="True" />
+    <Style.Animations>
+      <!-- 圆点 Scale 动画：从 0 → 1.15 → 1 弹性放大 160ms -->
+      <Animation Duration="0:0:0.16" FillMode="Forward" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="ScaleTransform.ScaleX" Value="0" />
+          <Setter Property="ScaleTransform.ScaleY" Value="0" />
+          <Setter Property="Opacity" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="60%">
+          <Setter Property="ScaleTransform.ScaleX" Value="1.15" />
+          <Setter Property="ScaleTransform.ScaleY" Value="1.15" />
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="ScaleTransform.ScaleX" Value="1" />
+          <Setter Property="ScaleTransform.ScaleY" Value="1" />
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Checked + Hover：更深选中态背景 -->
+  <Style Selector="local|AvRadioButton:checked:pointerover /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Background.Checked.Hover}" />
+  </Style>
+
+  <!-- ============ 状态：Error ============ -->
+  <Style Selector="local|AvRadioButton:error /template/ Border#PART_Box">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.RadioButton.Border.Error}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:error">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.RadioButton.Foreground.Error}" />
+  </Style>
+
+  <!-- ============ 状态：Focus（键盘焦点） ============ -->
+  <Style Selector="local|AvRadioButton:focus /template/ Border#PART_FocusRing">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- ============ 状态：Disabled ============ -->
+  <Style Selector="local|AvRadioButton:disabled /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Background.Disabled}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.RadioButton.Border.Disabled}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.RadioButton.Disabled}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.RadioButton.Foreground.Disabled}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:disabled /template/ Ellipse#PART_Dot">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.RadioButton.Dot.Disabled}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:disabled:checked /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Background.Checked.Disabled}" />
+  </Style>
+  <Style Selector="local|AvRadioButton:disabled /template/ ContentPresenter#PART_Label">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.RadioButton.Label.Disabled}" />
+  </Style>
+
+  <!-- ============ 标签位置：Left / Right（默认 Right） ============ -->
+  <!-- Label Right（默认）：Box(Col 0) / Spacer(Col 1) / Label(Col 2)。由模板给定，无需覆盖 -->
+
+  <!-- Label Left：交换 Box 与 Label 的列位置 -->
+  <Style Selector="local|AvRadioButton:label-left /template/ Border#PART_Box">
+    <Setter Property="Grid.Column" Value="2" />
+  </Style>
+  <Style Selector="local|AvRadioButton:label-left /template/ Border#PART_FocusRing">
+    <Setter Property="Grid.Column" Value="2" />
+  </Style>
+  <Style Selector="local|AvRadioButton:label-left /template/ ContentPresenter#PART_Label">
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+  </Style>
+
+  <!-- ============ AvRadioGroup 布局 ============ -->
+  <!-- 垂直流式布局（默认） -->
+  <Style Selector="local|AvRadioGroup:orientation-vertical">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Vertical" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+
+  <!-- 水平流式布局 -->
+  <Style Selector="local|AvRadioGroup:orientation-horizontal">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <WrapPanel Orientation="Horizontal" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+
+  <!-- 网格布局（Columns > 0 时启用 UniformGrid） -->
+  <Style Selector="local|AvRadioGroup:grid">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <UniformGrid />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+
+  <!-- 组子项间距（通过 Margin 生效） -->
+  <Style Selector="local|AvRadioGroup:orientation-vertical &gt; local|AvRadioButton">
+    <Setter Property="Margin" Value="0,0,0,8" />
+  </Style>
+  <Style Selector="local|AvRadioGroup:orientation-horizontal &gt; local|AvRadioButton">
+    <Setter Property="Margin" Value="0,0,8,0" />
+  </Style>
+  <Style Selector="local|AvRadioGroup:grid &gt; local|AvRadioButton">
+    <Setter Property="Margin" Value="0,0,8,8" />
+  </Style>
+
+  <!-- ============ AvRadioGroup:error（容器级错误态） ============ -->
+  <Style Selector="local|AvRadioGroup:error /template/ Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.RadioButton.Border.Error}" />
+  </Style>
+  <Style Selector="local|AvRadioGroup:error">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.RadioButton.Foreground.Error}" />
+  </Style>
+
+  <!-- ============ AvRadioGroup Variant=Button（分段选择器） ============ -->
+  <!-- 容器外框：浅色背景 + 边框 + 圆角 -->
+  <Style Selector="local|AvRadioGroup:variant-button">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Button.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.RadioButton.Button.Border}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.RadioGroup.Button.Border}" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.RadioGroup.Button}" />
+  </Style>
+
+  <!-- 分段选择器子项：默认未选中态外观（透明背景 + 主题前景色） -->
+  <Style Selector="local|AvRadioGroup:variant-button &gt; local|AvRadioButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.RadioButton.Button.Foreground}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.RadioGroup.Button.MinWidth}" />
+    <Setter Property="Padding" Value="14,6" />
+  </Style>
+
+  <!-- 隐藏未选中态的圆环与圆点（Button 变体只显示文字） -->
+  <Style Selector="local|AvRadioGroup:variant-button &gt; local|AvRadioButton /template/ Border#PART_Box">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="local|AvRadioGroup:variant-button &gt; local|AvRadioButton /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="0" />
+  </Style>
+
+  <!-- 选中态：主色背景 + 白色文字 -->
+  <Style Selector="local|AvRadioGroup:variant-button &gt; local|AvRadioButton:checked">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Button.Background.Checked}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.RadioButton.Button.Foreground.Checked}" />
+  </Style>
+  <Style Selector="local|AvRadioGroup:variant-button &gt; local|AvRadioButton:checked /template/ Border#PART_Box">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- 禁用态：透明度衰减 + 禁用前景色 -->
+  <Style Selector="local|AvRadioGroup:variant-button &gt; local|AvRadioButton:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.RadioButton.Disabled}" />
+  </Style>
+
+  <!-- 水平分段（首项左圆角 / 末项右圆角 / 中项无圆角） -->
+  <Style Selector="local|AvRadioGroup:variant-button:orientation-horizontal">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvRadioGroup:variant-button:orientation-horizontal &gt; local|AvRadioButton">
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Margin" Value="0" />
+  </Style>
+  <!-- 首个 / 末个子项的圆角：通过 :nth-child 不可行，使用 #ContainerName 不可靠，
+       采用子控件的 Tag/伪类方式不优雅。这里使用 ItemsRepeater 难以处理，
+       折中方案：把容器圆角放在外层 Border，每个子项不绘制圆角，
+       选中态用主色背景填充，由 StackPanel 紧贴形成连续分段。 -->
+  <Style Selector="local|AvRadioGroup:variant-button:orientation-vertical">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Vertical" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvRadioGroup:variant-button:orientation-vertical &gt; local|AvRadioButton">
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+
+</Styles>

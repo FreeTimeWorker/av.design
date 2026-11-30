@@ -1,0 +1,87 @@
+# NumberInput scoped visual states (Av.Brush.NumberInput.*)
+# 整体外观 (13) - 包含 Filled 变体背景
+[[tokens]]
+name = "NumberInput"
+scoped = true
+states = [
+  "Background",
+  "Background.Filled","Background.Filled.Hover","Background.Filled.Focus",
+  "Border","Border.Hover","Border.Focus","Border.Error","Border.Disabled",
+  "Foreground","Foreground.Disabled",
+  "Placeholder",
+  "ErrorBorder"
+]
+
+# NumberInput Stepper 区域 (12)
+[[tokens]]
+name = "NumberInput.Stepper"
+scoped = true
+states = [
+  "Background.Default","Background.Hover","Background.Pressed","Background.Disabled",
+  "Foreground.Default","Foreground.Hover","Foreground.Pressed","Foreground.Disabled",
+  "Up.Hover","Down.Hover",
+  "Border","Separator"
+]
+
+# NumberInput Stepper 宽度（4 档）
+[[tokens]]
+name = "NumberInput.Stepper.Width"
+kind = "double"
+values = ["XS=18","SM=20","MD=24","LG=28"]
+
+# NumberInput Stepper 内部 Path 几何
+[[tokens]]
+name = "NumberInput.Stepper.Icon"
+kind = "double"
+values = ["Size=12","Stroke=2"]
+
+# NumberInput 交互时序
+[[tokens]]
+name = "NumberInput.Stepper.LongPress"
+kind = "double"
+values = ["Delay=500","Interval=60"]
+
+[[tokens]]
+name = "NumberInput.Wheel"
+kind = "double"
+values = ["Debounce=80","StepMultiplier=1.0"]
+
+# NumberInput 错误态边框粗细
+[[tokens]]
+name = "NumberInput"
+kind = "thickness"
+values = ["ErrorBorder=1.5"]
+
+# NumberInput 圆角（整体 + 4 档 Stepper）
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "NumberInput=6",
+  "NumberInput.Stepper.XS=2",
+  "NumberInput.Stepper.SM=3",
+  "NumberInput.Stepper.MD=4",
+  "NumberInput.Stepper.LG=6"
+]
+
+# NumberInput 动画时长
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "NumberInput.Stepper.Hover=100",
+  "NumberInput.Stepper.Pressed=60",
+  "NumberInput.WheelDebounce=80",
+  "NumberInput.ValueCommit=140"
+]
+
+# NumberInput 过渡动画
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  "NumberInput.Stepper.Hover=Color:NumberInput.Stepper.Hover:Linear",
+  "NumberInput.Stepper.HoverLeave=Color:NumberInput.Stepper.Hover:Decelerate",
+  "NumberInput.Stepper.Pressed=Color:NumberInput.Stepper.Pressed:Accelerate",
+  "NumberInput.Stepper.Release=Color:NumberInput.Stepper.Pressed:Decelerate"
+]

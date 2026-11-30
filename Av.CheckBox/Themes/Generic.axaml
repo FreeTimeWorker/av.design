@@ -1,0 +1,13 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Av.CheckBox/Themes/CheckBox.Resources.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <StyleInclude Source="avares://Av.CheckBox/Themes/CheckBox.Base.axaml"/>
+  <StyleInclude Source="avares://Av.CheckBox/Themes/CheckBox.Template.axaml"/>
+  <StyleInclude Source="avares://Av.CheckBox/Themes/CheckBox.States.axaml"/>
+</Styles>

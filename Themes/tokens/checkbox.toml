@@ -1,0 +1,76 @@
+# CheckBox scoped visual states（Av.Brush.CheckBox.*）
+[[tokens]]
+name = "CheckBox"
+scoped = true
+states = [
+  "Background","Background.Hover","Background.Disabled",
+  "Background.Checked","Background.Checked.Hover","Background.Checked.Disabled",
+  "Border","Border.Hover","Border.Checked","Border.Error","Border.Disabled",
+  "Check","Check.Disabled",
+  "Foreground","Foreground.Disabled","Foreground.Error",
+  "Focus"
+]
+
+# CheckBox 图标尺寸（勾选框边长）
+[[tokens]]
+name = "CheckBoxIcon"
+kind = "double"
+values = ["SM=14","MD=16","LG=20"]
+
+# CheckBox 字号
+[[tokens]]
+name = "CheckBoxFontSize"
+kind = "double"
+values = ["SM=12","MD=14","LG=15"]
+
+# CheckBox 图标与标签间距
+[[tokens]]
+name = "CheckBoxLabelGap"
+kind = "double"
+values = ["SM=6","MD=8","LG=10"]
+
+# CheckBoxGroup 布局间距
+[[tokens]]
+name = "CheckBoxGroup"
+kind = "double"
+values = ["ItemSpacing=12","RowSpacing=8"]
+
+# CheckBox 圆角
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["CheckBox=3"]
+
+# CheckBox 边框厚度
+[[tokens]]
+name = "CheckBox"
+kind = "thickness"
+values = ["Border=1","FocusRing=2"]
+
+# CheckBox 描边宽度（勾图 / 半选横线）
+[[tokens]]
+name = "CheckBox"
+kind = "double"
+values = ["CheckStroke=1.6","IndeterminateStroke=2"]
+
+# CheckBox 不透明度
+[[tokens]]
+name = "Opacity"
+kind = "double"
+values = ["CheckBox.Disabled=0.45","CheckBox.Label.Disabled=0.55"]
+
+# CheckBox 动画时长
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["CheckBox.Hover=100","CheckBox.Check=140","CheckBox.Press=60"]
+
+# CheckBox 组件过渡
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  "CheckBox.Hover=Color:CheckBox.Hover:Linear",
+  "CheckBox.Check=Scale:CheckBox.Check:Emphasized+Opacity:CheckBox.Check:Decelerate",
+  "CheckBox.Press=Scale:CheckBox.Press:Accelerate"
+]

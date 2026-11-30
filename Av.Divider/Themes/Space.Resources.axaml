@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--
+    Space 默认回退值（文档 §12.1 六令牌；运行时值以 Themes/tokens/space.toml + GenericComponentBrushRule 为准，
+    本文件仅作为主题字典未注入前的兜底与设计期默认值）。
+    命名避坑（文档 §5.1）：分隔符文字键用 TextFg 段（→次要文字 600/300），禁用 .Foreground（→主要文字）。
+  -->
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Default">
+      <!-- 画刷（1 个） -->
+      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#475569"/>
+
+      <!-- 尺寸（5 个 double） -->
+      <x:Double x:Key="Av.Double.Space.SizeXS">4</x:Double>
+      <x:Double x:Key="Av.Double.Space.SizeSM">8</x:Double>
+      <x:Double x:Key="Av.Double.Space.SizeMD">16</x:Double>
+      <x:Double x:Key="Av.Double.Space.SizeLG">24</x:Double>
+      <x:Double x:Key="Av.Double.Space.Split.Gap">8</x:Double>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <!-- 分隔符文字颜色：Neutral:600（次要文字） -->
+      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#475569"/>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <!-- 分隔符文字颜色：Neutral:300（次要文字） -->
+      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#CBD5E1"/>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

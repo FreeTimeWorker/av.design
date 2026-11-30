@@ -1,0 +1,5 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Alert / Result 主题入口（文档 §6.5）：avares://Av.Alert/Themes/Alert.Base.axaml（Avalonia 12 绝对 URI） -->
+  <StyleInclude Source="avares://Av.Alert/Themes/Alert.Base.axaml"/>
+</Styles>

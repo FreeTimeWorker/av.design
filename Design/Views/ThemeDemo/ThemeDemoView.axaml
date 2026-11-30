@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:cp="using:Avalonia.Controls"
+             mc:Ignorable="d"
+             x:Class="Design.Views.ThemeDemo.ThemeDemoView">
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="*" Margin="12">
+    <!-- Header -->
+    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,12">
+      <TextBlock Text="Theme Debug" FontSize="20" FontWeight="Bold"/>
+      <Separator Width="1" Height="20" Margin="4,0" />
+      <TextBlock Text="Name:" VerticalAlignment="Center"/>
+      <TextBox Width="150" x:Name="ThemeNameBox" Text="Custom Theme"/>
+      <TextBlock Text="Primary:" VerticalAlignment="Center"/>
+      <cp:ColorPicker x:Name="PrimaryColorPicker" Width="100" />
+      <TextBox Width="110" x:Name="PrimaryHexBox" Text="#3F65F5" ToolTip.Tip="Hex (#RRGGBB) 会随颜色选择更新"/>
+      <Button x:Name="LoadDefaultBtn" Content="Load Default"/>
+      <Button x:Name="GenerateLightBtn" Content="Generate Light"/>
+      <Button x:Name="GenerateDarkBtn" Content="Generate Dark"/>
+      <Button x:Name="ApplyThemeBtn" Content="Apply Theme"/>
+    </StackPanel>
+
+    <TabControl Grid.Row="1">
+      <!-- Builder Tab -->
+      <TabItem Header="Builder">
+        <Grid ColumnDefinitions="2.4*,2.2*,3*" ColumnSpacing="8" Margin="0,4,0,0">
+          <!-- keys.toml + include files management -->
+          <Border Grid.Column="0" Padding="8" CornerRadius="6" Background="{DynamicResource Av.Brush.Surface.Container}" BorderBrush="{DynamicResource Av.Brush.Surface.Raised}" BorderThickness="1">
+            <Grid RowDefinitions="Auto,Auto,*,Auto,*" RowSpacing="6">
+              <TextBlock Text="keys.toml (编辑)" FontWeight="SemiBold"/>
+              <Border Background="{DynamicResource Av.Brush.Surface.Raised}" CornerRadius="4" Padding="6" BorderBrush="{DynamicResource Av.Brush.Neutral.200}" BorderThickness="1">
+                <TextBlock FontSize="11" TextWrapping="Wrap">
+                  在 keys.toml 顶部可使用 #include "tokens/datagrid.toml" 形式包含其它文件。双击或点击“打开所选”使用大窗口编辑。
+                </TextBlock>
+              </Border>
+              <ScrollViewer Grid.Row="2">
+                <TextBox x:Name="KeysBox" AcceptsReturn="True" FontFamily="Consolas" FontSize="12" MinHeight="260"/>
+              </ScrollViewer>
+              <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <TextBlock Text="包含的 .toml 文件" FontWeight="SemiBold"/>
+                <Button x:Name="RefreshTomlListBtn" Content="刷新" FontSize="11"/>
+              </StackPanel>
+              <Grid Grid.Row="4" ColumnDefinitions="*" ColumnSpacing="6">
+                <ListBox x:Name="TomlFilesList" Height="170" SelectionMode="Single" />
+                <Button x:Name="OpenTomlBtn" Content="打开所选" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,4,4,4"/>                
+              </Grid>
+            </Grid>
+          </Border>
+
+          <!-- theme.toml -->
+          <Border Grid.Column="1" Padding="8" CornerRadius="6" Background="{DynamicResource Av.Brush.Surface.Container}" BorderBrush="{DynamicResource Av.Brush.Surface.Raised}" BorderThickness="1">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock Text="生成的 theme.toml" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <ScrollViewer Grid.Row="1">
+                <TextBox x:Name="ThemeTomlBox" AcceptsReturn="True" FontFamily="Consolas" FontSize="12" IsReadOnly="True" MinHeight="200"/>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+
+          <!-- Resources & Motion preview -->
+          <Border Grid.Column="2" Padding="8" CornerRadius="6" Background="{DynamicResource Av.Brush.Surface.Container}" BorderBrush="{DynamicResource Av.Brush.Surface.Raised}" BorderThickness="1">
+            <Grid RowDefinitions="Auto,Auto,*,Auto,*" RowSpacing="6">
+              <TextBlock Text="Resources (双击复制键)" FontWeight="SemiBold"/>
+              <Border Background="{DynamicResource Av.Brush.Surface.Raised}" CornerRadius="4" Padding="6" BorderBrush="{DynamicResource Av.Brush.Neutral.200}" BorderThickness="1">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="使用示例" FontWeight="SemiBold"/>
+                  <TextBlock FontFamily="Consolas" FontSize="11">builder.UseAvTheme("Themes/Your.theme.toml");</TextBlock>
+                  <TextBlock FontFamily="Consolas" FontSize="11">&lt;Border Background="{DynamicResource Av.Brush.Primary.500}" /&gt;</TextBlock>
+                  <TextBlock FontFamily="Consolas" FontSize="11">&lt;TextBlock Foreground="{DynamicResource Av.Brush.Text.Primary}" /&gt;</TextBlock>
+                </StackPanel>
+              </Border>
+              <ScrollViewer Grid.Row="2">
+                <StackPanel x:Name="ResourceListHost" Spacing="2"/>
+              </ScrollViewer>
+              <TextBlock Grid.Row="3" Text="Motion (Duration / Easing / Transition)" FontWeight="SemiBold"/>
+              <ScrollViewer Grid.Row="4">
+                <StackPanel x:Name="MotionListHost" Spacing="2"/>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </Grid>
+      </TabItem>
+
+      <!-- Palette Preview Tab -->
+      <TabItem Header="Palette Preview">
+        <ScrollViewer>
+          <StackPanel Margin="8" Spacing="14">
+            <TextBlock Text="调色板预览" FontSize="18" FontWeight="Bold"/>
+            <TextBlock Text="Primary Palette" FontWeight="SemiBold"/>
+            <WrapPanel>
+              <ItemsControl>
+                <ItemsControl.Items>
+                  <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.50}" CornerRadius="4"><TextBlock Text="50" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.100}" CornerRadius="4"><TextBlock Text="100" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.200}" CornerRadius="4"><TextBlock Text="200" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.300}" CornerRadius="4"><TextBlock Text="300" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.400}" CornerRadius="4"><TextBlock Text="400" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.500}" CornerRadius="4"><TextBlock Text="500" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.600}" CornerRadius="4"><TextBlock Text="600" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.700}" CornerRadius="4"><TextBlock Text="700" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.800}" CornerRadius="4"><TextBlock Text="800" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+                    <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Primary.900}" CornerRadius="4"><TextBlock Text="900" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+                  </StackPanel>
+                </ItemsControl.Items>
+              </ItemsControl>
+            </WrapPanel>
+            <TextBlock Text="Neutral Palette (subset)" FontWeight="SemiBold"/>
+            <WrapPanel>
+              <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Neutral.50}" CornerRadius="4"><TextBlock Text="50" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+              <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Neutral.200}" CornerRadius="4"><TextBlock Text="200" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+              <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Neutral.400}" CornerRadius="4"><TextBlock Text="400" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+              <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Neutral.600}" CornerRadius="4"><TextBlock Text="600" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+              <Border Width="52" Height="40" Background="{DynamicResource Av.Brush.Neutral.800}" CornerRadius="4"><TextBlock Text="800" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+            </WrapPanel>
+            <TextBlock Text="Surface Modes" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Width="120" Height="54" Background="{DynamicResource Av.Brush.Surface.Base}" CornerRadius="6"><TextBlock Text="Surface.Base" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="11"/></Border>
+              <Border Width="120" Height="54" Background="{DynamicResource Av.Brush.Surface.Container}" CornerRadius="6"><TextBlock Text="Surface.Container" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="11"/></Border>
+              <Border Width="120" Height="54" Background="{DynamicResource Av.Brush.Surface.Raised}" CornerRadius="6"><TextBlock Text="Surface.Raised" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="11"/></Border>
+            </StackPanel>
+            <TextBlock Text="Text States" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Primary.500}" CornerRadius="4"><TextBlock Text="Primary" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Primary.500}" CornerRadius="4"><TextBlock Text="Secondary" Foreground="{DynamicResource Av.Brush.Text.Secondary}" FontSize="12"/></Border>
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Primary.500}" CornerRadius="4"><TextBlock Text="Inverse" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Primary.500}" CornerRadius="4"><TextBlock Text="Disabled" Foreground="{DynamicResource Av.Brush.Text.Disabled}" FontSize="12"/></Border>
+            </StackPanel>
+            <TextBlock Text="Select Scoped States" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Select.Background}" CornerRadius="4"><TextBlock Text="Background" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Select.Option}" CornerRadius="4"><TextBlock Text="Option" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Select.Option.Hover}" CornerRadius="4"><TextBlock Text="Option.Hover" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontSize="12"/></Border>
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Select.Option.Selected}" CornerRadius="4"><TextBlock Text="Option.Selected" Foreground="{DynamicResource Av.Brush.Text.Inverse}" FontSize="12"/></Border>
+              <Border Padding="6" Background="{DynamicResource Av.Brush.Select.Option.Disabled}" CornerRadius="4"><TextBlock Text="Option.Disabled" Foreground="{DynamicResource Av.Brush.Text.Disabled}" FontSize="12"/></Border>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

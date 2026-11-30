@@ -1,0 +1,36 @@
+# Themes/tokens/badge.toml
+# Badge scoped visual states (Av.Brush.Badge.* / Av.Double.Badge.* / Av.Thickness.Badge.* / Av.Corner.Badge.*)
+
+# ---- 画刷（4 个） ----
+[[tokens]]
+name = "Badge"
+scoped = true
+states = [
+  "Fill",        # 徽标底色（主色；Dot 圆点同源色阶）
+  "Check",       # 徽标内文字（白）
+  "Dot.Fill",    # Dot 模式圆点（含 Fill → 主色，勿命名为 "Dot"！见 §6.4 避坑）
+  "Border"       # 与宿主分离描边
+]
+
+# ---- 尺寸（4 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Badge.Height=16",
+  "Badge.FontSize=12",
+  "Badge.Dot.Size=8",
+  "Badge.PaddingX=6"
+]
+
+# ---- 厚度（1 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = ["Badge.Border=2"]
+
+# ---- 圆角（1 个 radius） ----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Badge.Corner=9999"]

@@ -1,0 +1,88 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.TopMenu.Controls">
+
+  <!-- ======================= AvTopMenu 模板（§6.1） ======================= -->
+  <Style Selector="local|AvTopMenu">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TopMenu.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TopMenu.Border}"/>
+    <!-- BorderThickness 默认 0：文档 §2.3 未在 toml 声明，避免 ThemeKeyAuditor 误报，直接使用结构性零值（主题无关）。 -->
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.TopMenu}"/>
+    <!-- 菜单栏高度：令牌默认 40（用户显式设置 Height 时以用户为准，§2.3） -->
+    <Setter Property="Height" Value="{DynamicResource Av.Double.TopMenu.Height}"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="True"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvTopMenu">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{DynamicResource Av.Thickness.TopMenu.Padding}"
+                ClipToBounds="True">
+          <!-- 一级项宿主（代码递归构建 AvTopMenuItem，IsRoot=true） -->
+          <StackPanel x:Name="PART_ItemsHost"
+                      Orientation="Horizontal"
+                      VerticalAlignment="Stretch"
+                      Focusable="False"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ======================= AvTopMenuItem 模板（§6.2） ======================= -->
+  <Style Selector="local|AvTopMenuItem">
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <!-- 行高 / 图标尺寸：null 时回退令牌默认值 -->
+    <Setter Property="RowHeight" Value="{DynamicResource Av.Double.TopMenu.Item.Height}"/>
+    <Setter Property="IconSize" Value="{DynamicResource Av.Double.TopMenu.Item.IconSize}"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvTopMenuItem">
+        <Border x:Name="PART_ItemRoot"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                BorderThickness="1"
+                CornerRadius="{DynamicResource Av.Corner.TopMenu.Item}"
+                Padding="{DynamicResource Av.Thickness.TopMenu.Item.Padding}"
+                Height="{TemplateBinding RowHeight}"
+                VerticalAlignment="Center">
+          <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+            <!-- Col 0：图标（内容由代码按 §6.3 分派） -->
+            <ContentPresenter x:Name="PART_ItemIcon"
+                              Grid.Column="0"
+                              Width="{TemplateBinding IconSize}"
+                              Height="{TemplateBinding IconSize}"
+                              Margin="{DynamicResource Av.Thickness.TopMenu.Item.IconMargin}"
+                              VerticalAlignment="Center"
+                              IsHitTestVisible="False"/>
+            <!-- Col 1：标题 -->
+            <ContentPresenter x:Name="PART_ItemTitle"
+                              Grid.Column="1"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Stretch"
+                              TextBlock.TextTrimming="CharacterEllipsis"
+                              IsHitTestVisible="False"/>
+            <!-- Col 2：展开箭头（:leaf 隐藏）。Fluent 实心箭头（与 Av.Tree 同款几何，12×12 正方形居中）；
+                 收起/打开 = 代码切换 Data（▸/▾/▴，几何数据级旋转），无控件 RenderTransform。 -->
+            <Path x:Name="PART_ItemArrow"
+                  Grid.Column="2"
+                  Data="{StaticResource TopMenuArrowGeometry}"
+                  Fill="{DynamicResource Av.Brush.TopMenu.Item.Arrow}"
+                  Width="{DynamicResource Av.Double.TopMenu.Item.ArrowSize}"
+                  Height="{DynamicResource Av.Double.TopMenu.Item.ArrowSize}"
+                  MinWidth="{DynamicResource Av.Double.TopMenu.Item.ArrowSize}"
+                  MinHeight="{DynamicResource Av.Double.TopMenu.Item.ArrowSize}"
+                  Margin="8,0,0,0"
+                  VerticalAlignment="Center"
+                  IsHitTestVisible="False"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+</Styles>

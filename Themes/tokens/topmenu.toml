@@ -1,0 +1,105 @@
+# Themes/tokens/topmenu.toml
+# TopMenu scoped visual states（Av.Brush.TopMenu.* / Av.Double.TopMenu.* / ...）
+# 颜色由 GenericComponentBrushRule 按命名约定自动推导，无需手写 Rule
+
+# ---- 画刷（20 个 state）----
+[[tokens]]
+name = "TopMenu"
+scoped = true
+states = [
+  # 容器（2）
+  "Background",
+  "Border",
+  # 菜单项基础（3）
+  "Item.Foreground",
+  "Item.Icon",
+  "Item.Arrow",
+  # 菜单项交互（3）
+  "Item.Bg.Hover",
+  "Item.Bg.Pressed",
+  "Item.Focus",
+  # 菜单项选中（4）
+  "Item.Bg.Checked",
+  "Item.Bg.Checked.Hover",
+  "Item.Check",
+  "Item.Check.Icon",
+  # 菜单项禁用（2）
+  "Item.Foreground.Disabled",
+  "Item.Icon.Disabled",
+  # 子菜单弹出面板（3）
+  "Popup.Background",
+  "Popup.Border",
+  "Popup.Shadow"
+]
+
+# ---- 尺寸（7 个 double）----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "TopMenu.Height=40",
+  "TopMenu.Item.Height=32",
+  "TopMenu.Item.MinWidth=80",
+  "TopMenu.Item.IconSize=16",
+  "TopMenu.Item.ArrowSize=12",
+  "TopMenu.Popup.MinWidth=160",
+  "TopMenu.Popup.MaxHeight=320"
+]
+
+# ---- 厚度（5 个 thickness）----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "TopMenu.Padding=4,4,4,4",
+  "TopMenu.Item.Padding=16,0,16,0",
+  "TopMenu.Item.IconMargin=0,0,8,0",
+  "TopMenu.Popup.Padding=4,4,4,4",
+  "TopMenu.Popup.Item.Padding=12,0,12,0"
+]
+
+# ---- 圆角（3 个 radius）----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "TopMenu=4",
+  "TopMenu.Item=4",
+  "TopMenu.Popup=4"
+]
+
+# ---- 动画时长（3 个 duration）----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "TopMenu.Open=0:0:0.150",
+  "TopMenu.Close=0:0:0.100",
+  "TopMenu.Hover=0:0:0.080"
+]
+
+# ---- 动画缓动（3 个 easing）----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = [
+  "TopMenu.Open=Decelerate",
+  "TopMenu.Close=Accelerate",
+  "TopMenu.Hover=Linear"
+]
+
+# ---- 过渡动画 DSL（3 个 transition）----
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  "TopMenu.Open=Opacity:SM:Decelerate",
+  "TopMenu.Close=Opacity:XS:Accelerate",
+  "TopMenu.Hover=Color:XS:Linear"
+]
+
+# ---- 阴影（1 个 boxshadow）----
+[[tokens]]
+name = "BoxShadows"
+kind = "boxshadow"
+values = ["TopMenu.Popup=0 2 8 0 #1A000000"]

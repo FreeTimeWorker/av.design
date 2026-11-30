@@ -1,0 +1,34 @@
+[[tokens]]
+name = "DataGrid"
+states = [
+  "Background",
+  "Border",
+  "Border.Hover",
+  "Border.Focus",
+  "Foreground",
+  "Header.Background",
+  "Header.Border",
+  "Header.Foreground",
+  "Body.Background",
+  "Body.Foreground",
+  "Cell.Border",
+  "Row.Hover",
+  "Row.Selected",
+  "Sort.Icon",
+  "Sort.Icon.Active",
+  "Sort.Button.Hover",
+  "Sort.Button.Pressed",
+  "Disabled.Background",
+  "Disabled.Border",
+  "Disabled.Foreground"
+]
+
+[[tokens]]
+name = "FontSize"
+kind = "size"
+values = ["DataGrid=14", "DataGrid.Header=16"]
+
+[[tokens]]
+name = "Double"
+kind = "double"
+values = ["DataGrid.BodyRowHeight=36", "DataGrid.HeaderRowHeight=40"]

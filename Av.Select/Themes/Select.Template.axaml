@@ -1,0 +1,165 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.Select">
+
+	<!-- Select 控件的主要模板 -->
+	<Style Selector="local|Select">
+		<Setter Property="Template">
+			<ControlTemplate>
+				<Grid>
+					<!-- 主控件区域 -->
+					<Border Name="PART_MainBorder"
+							Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="{DynamicResource Av.Corner.Select}"
+							MinHeight="{TemplateBinding MinHeight}">
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<!-- 内容显示区域 -->
+							<Grid Grid.Column="0">
+								<!-- 单选模式：单个文本框 -->
+								<TextBox Name="PART_SingleModeTextBox"
+										 Background="Transparent"
+										 BorderThickness="0"
+										 VerticalAlignment="Center"
+										 HorizontalAlignment="Stretch"
+										 Margin="8,0,0,0"
+										 IsReadOnly="True"
+										 IsVisible="True"
+										 PlaceholderText="{TemplateBinding Placeholder}"
+										 Foreground="{TemplateBinding Foreground}"/>
+
+								<!-- 多选模式：ScrollViewer + Filter TextBox -->
+								<Grid Name="PART_MultiSelectContainer"
+									  IsVisible="False">
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="Auto"/>
+										<ColumnDefinition Width="*"/>
+									</Grid.ColumnDefinitions>
+
+									<!-- 标签滚动视图 -->
+									<ScrollViewer Name="PART_TagScrollViewer" Grid.Column="0"
+									 VerticalScrollBarVisibility="Disabled"
+									 HorizontalScrollBarVisibility="Hidden"
+									 MinHeight="32"
+									 MaxHeight="64">
+										<WrapPanel x:Name="PART_TagPanel"
+									   Orientation="Horizontal"
+									   VerticalAlignment="Center"/>
+									</ScrollViewer>
+
+									<!-- 多选模式的占位符文本（当没有选中项且筛选禁用时显示） -->
+									<TextBlock Name="PART_MultiSelectPlaceholder"
+									   Grid.Column="0"
+									   Grid.ColumnSpan="2"
+									   Text="{TemplateBinding Placeholder}"
+									   Foreground="{DynamicResource Av.Brush.Select.Watermark}"
+									   Opacity="{DynamicResource Av.Double.Opacity.Select.Placeholder}"
+									   VerticalAlignment="Center"
+									   HorizontalAlignment="Left"
+									   Margin="8,0,0,0"
+									   IsVisible="False"
+									   IsHitTestVisible="False"/>
+
+									<!-- 筛选文本框 -->
+									<TextBox Grid.Column="1"
+									 Name="PART_FilterTextBox"
+									 Background="Transparent"
+									 Padding="4,0"
+									 Margin="2,2,8,2"
+									 BorderThickness="0"
+									 VerticalAlignment="Center"
+									 HorizontalAlignment="Stretch"
+									 PlaceholderText="{TemplateBinding Placeholder}"
+									 BorderBrush="Transparent"/>
+								</Grid>
+							</Grid>
+
+							<!-- 操作按钮区域：包含下拉箭头与清除按钮 -->
+							<Grid Grid.Column="1">
+								<Button Name="PART_ToggleButton"
+										Width="30"
+										Height="30"
+										Background="Transparent"
+										BorderThickness="0"
+										Padding="3"
+										HorizontalContentAlignment="Center"
+										VerticalContentAlignment="Center">
+										<Path Name="PART_DropDownGlyph"
+										  Fill="{TemplateBinding Foreground}"
+										  Data="{DynamicResource Av.Geometry.Icon.ArrowDropDown}"
+										  Width="8"
+										  Height="6"/>
+									</Button>
+								<Button Name="PART_ClearButton"
+										Width="30"
+										Height="30"
+										Background="Transparent"
+										BorderThickness="0"
+										Padding="3"
+										IsVisible="False"
+										HorizontalContentAlignment="Center"
+										VerticalContentAlignment="Center">
+										<Path Name="PART_ClearGlyph"
+										  StrokeThickness="2"
+										  Stroke="{TemplateBinding ClearIconBrush}"
+										  Data="{DynamicResource Av.Geometry.Icon.Close}"
+										  Stretch="Uniform"
+										  Width="10"
+										  Height="10"/>
+									</Button>
+							</Grid>
+
+							<Border
+								Grid.Column="0"
+								Grid.ColumnSpan="2"
+								Name="PART_BottomAccentBorder"
+								Height="2"
+								VerticalAlignment="Bottom"
+								HorizontalAlignment="Center"
+								Background="{DynamicResource Av.Brush.Select.Accent}"
+								Width="0"
+								IsHitTestVisible="False"
+								CornerRadius="1"/>
+						</Grid>
+						</Border>
+
+					<!-- 下拉弹出框 -->
+					<Popup Name="PART_Popup"
+                           PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+						   Placement="Bottom"
+						   IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+						   VerticalOffset="{TemplateBinding DropDownVerticalOffset}"
+						   HorizontalOffset="{TemplateBinding DropDownHorizontalOffset}"
+						   OverlayInputPassThroughElement="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+
+						<Border Name="PART_PopupBorder"
+                                Background="{DynamicResource Av.Brush.Select.Dropdown.Background}"
+                                BorderBrush="{DynamicResource Av.Brush.Select.Border}"
+                                BorderThickness="{DynamicResource Av.Thickness.Select.Popup.Border}"
+                                CornerRadius="{DynamicResource Av.Corner.Select.Popup}"
+                                Width="{TemplateBinding DropDownWidth}">
+							<ScrollViewer Name="PART_ScrollViewer"
+                                          MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                          HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Auto">
+								<ItemsControl Name="PART_ItemsControl" ItemTemplate="{TemplateBinding ItemTemplate}">
+								<ItemsControl.ItemsPanel>
+									<ItemsPanelTemplate>
+										<VirtualizingStackPanel/>
+									</ItemsPanelTemplate>
+								</ItemsControl.ItemsPanel>
+							</ItemsControl>
+							</ScrollViewer>
+						</Border>
+					</Popup>
+				</Grid>
+			</ControlTemplate>
+		</Setter>
+	</Style>
+</Styles>

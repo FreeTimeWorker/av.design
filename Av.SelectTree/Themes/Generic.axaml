@@ -1,0 +1,8 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.SelectTree">
+	<!-- 面板基础样式（显式尺寸约束默认 = selecttree.toml 令牌键，见 SelectTree.Base.axaml） -->
+	<StyleInclude Source="avares://Av.SelectTree/Themes/SelectTree.Base.axaml"/>
+	<!-- 控件模板（内部承载 Av.Tree，Tree 自身主题由 Av.Tree.Generic 提供） -->
+	<StyleInclude Source="avares://Av.SelectTree/Themes/SelectTree.Template.axaml"/>
+</Styles>

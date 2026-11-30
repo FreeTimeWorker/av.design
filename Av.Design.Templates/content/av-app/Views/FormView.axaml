@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:av="https://av.design/ui"
+             mc:Ignorable="d"
+             x:Class="AvApp.Views.FormView">
+  <ScrollViewer>
+    <StackPanel Spacing="20">
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="表单示例（AvForm + AvFormItem + Av 输入控件）" FontSize="22" FontWeight="Bold"/>
+        <TextBlock Text="AvTextBox / AvNumberInput / AvSelect / AvSwitch + AvButton 提交"
+                   FontSize="12" Opacity="0.6"/>
+      </StackPanel>
+
+      <Border Background="{DynamicResource CardBackground}"
+              BorderBrush="{DynamicResource ShellBorder}" BorderThickness="1"
+              CornerRadius="10" Padding="20">
+        <StackPanel Spacing="16">
+
+          <av:Form LabelWidth="100"
+                   LayoutMode="Horizontal"
+                   Columns="1">
+            <av:FormItem Label="姓名">
+              <av:AvTextBox Text="{Binding Name, Mode=TwoWay}"
+                            Placeholder="请输入姓名" MinWidth="260"/>
+            </av:FormItem>
+            <av:FormItem Label="年龄">
+              <av:AvNumberInput Value="{Binding Age, Mode=TwoWay}"
+                                Min="0" Max="150" Step="1" MinWidth="260"/>
+            </av:FormItem>
+            <av:FormItem Label="城市">
+              <av:Select ItemsSource="{Binding Cities}"
+                         SelectedValue="{Binding City, Mode=TwoWay}"
+                         Placeholder="请选择城市" MinWidth="260"/>
+            </av:FormItem>
+            <av:FormItem Label="订阅通知">
+              <av:AvSwitch IsChecked="{Binding Subscribe, Mode=TwoWay}"/>
+            </av:FormItem>
+          </av:Form>
+
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="100,0,0,0">
+            <av:AvButton Content="提交" Variant="Primary" Command="{Binding SubmitCommand}"/>
+            <TextBlock Text="{Binding LastAction}" VerticalAlignment="Center" Opacity="0.8"/>
+          </StackPanel>
+
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

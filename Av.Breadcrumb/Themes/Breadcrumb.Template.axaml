@@ -1,0 +1,79 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Breadcrumb.Controls">
+  <!--
+    Breadcrumb.Template.axaml：AvBreadcrumb / AvBreadcrumbItem 两个控件的 ControlTemplate。
+    模板中每个 DynamicResource Av.* 键与 Themes/tokens/breadcrumb.toml 声明一一对应（§10 审计闭环）。
+  -->
+
+  <!-- AvBreadcrumb 模板（§8.1）：极简 ItemsPresenter，项序列（内容 + 分隔符）完全由 AvBreadcrumbItem 容器模板承担 -->
+  <Style Selector="local|AvBreadcrumb">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvBreadcrumb">
+        <ItemsPresenter x:Name="PART_ItemsHost"
+                        ItemsPanel="{TemplateBinding ItemsPanel}"/>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- AvBreadcrumbItem 模板（§8.2）：
+       PART_Root(Border) 点击热区 / PART_Icon(ContentControl) 图标区（文本字形/位图/自定义对象）/
+       PART_IconPath(Path) 几何图标区（Icon 为 Geometry 时分派，Stretch 铺满 16×16 槽）/
+       PART_ContentPresenter 文本 / PART_Separator(ContentControl) 分隔符（渲染在非末项容器尾部，
+       最后一项与省略号项隐藏）。
+       初始可见性与内容由代码（OnApplyTemplate）按 Text/Icon/IsLast/IsEllipsis 设置，其余视觉由 States 伪类覆盖。 -->
+  <Style Selector="local|AvBreadcrumbItem">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvBreadcrumbItem">
+        <Border x:Name="PART_Root"
+                Background="Transparent"
+                Padding="{DynamicResource Av.Thickness.Breadcrumb.Item.Padding}"
+                MinHeight="{DynamicResource Av.Double.Breadcrumb.Item.Height}"
+                VerticalAlignment="Center">
+          <Grid>
+            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+              <!-- 图标区（文本/位图/对象）：IsVisible = Icon != null && Icon 非 Geometry（代码维护） -->
+              <ContentControl x:Name="PART_Icon"
+                              Width="{DynamicResource Av.Double.Breadcrumb.Icon.Size}"
+                              Height="{DynamicResource Av.Double.Breadcrumb.Icon.Size}"
+                              Foreground="{DynamicResource Av.Brush.Breadcrumb.Item.Icon}"
+                              VerticalAlignment="Center"
+                              VerticalContentAlignment="Center"
+                              HorizontalContentAlignment="Center"/>
+              <!-- 几何图标区：IsVisible = Icon is Geometry（代码维护）；Stretch 把几何 AABB 缩放居中于槽位 -->
+              <Path x:Name="PART_IconPath"
+                    Width="{DynamicResource Av.Double.Breadcrumb.Icon.Size}"
+                    Height="{DynamicResource Av.Double.Breadcrumb.Icon.Size}"
+                    Fill="{DynamicResource Av.Brush.Breadcrumb.Item.Icon}"
+                    Stretch="Uniform"
+                    IsVisible="False"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"/>
+              <!-- 文本：Content = Content ?? Text（代码维护），ContentTemplate 承载用户 ItemTemplate -->
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Foreground="{DynamicResource Av.Brush.Breadcrumb.Item.Foreground}"
+                                FontSize="{DynamicResource Av.Double.Breadcrumb.Item.FontSize}"
+                                VerticalAlignment="Center"
+                                VerticalContentAlignment="Center"/>
+              <!-- 分隔符：IsVisible = !IsLast && !IsEllipsis（代码 + States 双层维护） -->
+              <ContentControl x:Name="PART_Separator"
+                              Foreground="{DynamicResource Av.Brush.Breadcrumb.Separator.TextFg}"
+                              Margin="{DynamicResource Av.Thickness.Breadcrumb.Separator.Margin}"
+                              VerticalAlignment="Center"
+                              VerticalContentAlignment="Center"/>
+            </StackPanel>
+            <!-- 焦点环（§9.2 :ellipsis FocusRing 可见 / §12 键盘可达指示；非 PART 契约元素） -->
+            <Border x:Name="FocusRing"
+                    IsHitTestVisible="False"
+                    IsVisible="False"
+                    CornerRadius="{DynamicResource Av.Corner.MD}"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource Av.Brush.Breadcrumb.Item.Foreground.Active}"
+                    Opacity="0.5"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

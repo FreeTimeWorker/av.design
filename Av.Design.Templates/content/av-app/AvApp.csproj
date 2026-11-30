@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AvApp</RootNamespace>
+    <AssemblyName>AvApp</AssemblyName>
+    <!-- 经典绑定：骨架面向快速上手，无需逐处写 x:DataType。需要编译期绑定校验可改为 true -->
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Av.Design 单包：39 个组件程序集 + 默认主题（TOML 设计令牌）全在其中，无需任何主题文件 -->
+    <PackageReference Include="Av.Design" Version="AVDESIGN_VERSION" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.0.5" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 主题编辑器导出的 *.user.toml 放 Themes/ 下，复制到输出目录后由 App.axaml.cs 自动加载
+         （见 Themes/README.md）。没有任何 .user.toml 时本组为空，不影响构建。 -->
+    <None Update="Themes\**\*.user.toml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

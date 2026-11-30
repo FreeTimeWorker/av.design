@@ -1,0 +1,200 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.NavMenu.Controls">
+
+  <!-- ======================= AvNavMenu 状态（§7.1） ======================= -->
+
+  <!-- 折叠态：宽度切到 CollapsedWidth（用户显式设置 Width 时以用户为准）。
+       折叠开关按钮在折叠态水平居中（AntD 惯例；2026-09-18 用户重新定案，推翻"两态绝对位置一致"——
+       代价：切换折叠/展开时按钮横向位移 ≈10px），展开态仍是模板默认 Left + Margin 8。 -->
+  <Style Selector="local|AvNavMenu:collapsed">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.NavMenu.CollapsedWidth}"/>
+  </Style>
+
+  <!-- 折叠态折叠开关居中：水平 Margin 归零（8,8 → 0,0），居中不被 Margin 推偏。
+       归零同时把按钮所需宽度从 44 降到 28（= CollapseButton.Size）：条宽 ≥ 28 时按钮不被挤压、
+       内部 28px 底色与图标不会被按钮边界左右裁掉（原先 8/8 Margin 下条宽 36/30 时按钮被压到 20/14）。
+       垂直 Margin（4,8）保留，与展开态同一节奏。 -->
+  <Style Selector="local|AvNavMenu:collapsed /template/ Button#PART_CollapseToggle">
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="Margin" Value="0,4,0,8"/>
+  </Style>
+
+  <!-- 无头部：隐藏头部行 -->
+  <Style Selector="local|AvNavMenu:not(:has-header) /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 无可见项：隐藏项滚动区域（空容器） -->
+  <Style Selector="local|AvNavMenu:not(:has-items) /template/ ScrollViewer#PART_ScrollViewer">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 隐藏折叠开关 -->
+  <Style Selector="local|AvNavMenu:not(:show-collapse-toggle) /template/ Button#PART_CollapseToggle">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 折叠开关悬停 -->
+  <Style Selector="local|AvNavMenu /template/ Button#PART_CollapseToggle:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.CollapseButton.Foreground.Hover}"/>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NavMenu.CollapseButton.Bg.Hover}"/>
+  </Style>
+  <Style Selector="local|AvNavMenu /template/ Button#PART_CollapseToggle:not(:pointerover)">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.CollapseButton.Foreground}"/>
+  </Style>
+
+  <!-- ======================= AvNavMenuItem 状态（§7.2） ======================= -->
+
+  <!-- 行背景：悬停 / 按下 / 选中 / 选中悬停 / 焦点环 -->
+  <Style Selector="local|AvNavMenuItem /template/ Border#PART_ItemRoot">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <!-- 悬停着色挂在行 Border 自身的 :pointerover 上（而非 AvNavMenuItem 控件级）：
+       控件级 :pointerover 会沿可视祖先链传播——鼠标移到子菜单行上时父级项控件同样命中，
+       导致父级行也被整行染色（用户反馈"父级项也被高亮"）。行 Border 只在指针位于其几何内时
+       进入命中链（子行位于父行 Border 之外），因此只有指针正下方那一行获得背景。 -->
+  <Style Selector="local|AvNavMenuItem:not(:selected):not(:disabled) /template/ Border#PART_ItemRoot:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NavMenu.Item.Bg.Hover}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:pressed:not(:disabled) /template/ Border#PART_ItemRoot">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NavMenu.Item.Bg.Pressed}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:selected /template/ Border#PART_ItemRoot">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NavMenu.Item.Bg.Checked}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:selected /template/ Border#PART_ItemRoot:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NavMenu.Item.Bg.Checked.Hover}"/>
+  </Style>
+  <!-- 焦点环（§15.4）：键盘焦点用 Item.Focus 描边，配合 :selected 仍可见 -->
+  <Style Selector="local|AvNavMenuItem:focus /template/ Border#PART_ItemRoot">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NavMenu.Item.Focus}"/>
+  </Style>
+  <!-- 选中项已有浅主色底 + 主色文字指示，不再叠加焦点环（避免"框"感，TopMenu 同款） -->
+  <Style Selector="local|AvNavMenuItem:selected:focus /template/ Border#PART_ItemRoot">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+
+  <!-- 标题前景：默认 / 选中（主色 + SemiBold）/ 禁用 -->
+  <Style Selector="local|AvNavMenuItem /template/ ContentPresenter#PART_ItemTitle">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Foreground}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.FontSize.MD}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:selected /template/ ContentPresenter#PART_ItemTitle">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Check}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:disabled /template/ ContentPresenter#PART_ItemTitle">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Foreground.Disabled}"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+  </Style>
+
+  <!-- 展开箭头（Fluent 实心，Fill 着色）：默认 / 选中 / 禁用 -->
+  <Style Selector="local|AvNavMenuItem /template/ Path#PART_ItemArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.NavMenu.Item.Arrow}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:selected /template/ Path#PART_ItemArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.NavMenu.Item.Check.Icon}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:disabled /template/ Path#PART_ItemArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.NavMenu.Item.Icon.Disabled}"/>
+  </Style>
+
+  <!-- 叶子 / 无子级：隐藏箭头，标题占满行宽 -->
+  <Style Selector="local|AvNavMenuItem:leaf /template/ Path#PART_ItemArrow">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 折叠态（图标条）：隐藏标题与箭头，图标在**外层图标条内横向居中**（AntD 惯例；2026-09-18 用户重新定案，
+       推翻"两态绝对位置一致"——代价：切换折叠/展开时图标横向位移 ≈11px）。
+       居中做法：图标 presenter 跨满三列（标题/箭头已隐藏）+ 水平居中 + 清掉右侧 IconMargin——
+       8px 右间距会把"居中单元"整体推左 4px，必须清零；项 Padding 沿用 12,0,12,0，居中基准 = 行内容区中心。
+       居中基准与条宽无关（§13.3 宽度自适应）：折叠态行自然宽（图标 16 + Padding 24 + 边框 2 = 42）≤ 视口时
+       行被 ScrollViewer 拉伸到视口宽，故"行内容区中心 = 图标条几何中心"，改 CollapsedWidth / Width 都不跑偏。 -->
+  <Style Selector="local|AvNavMenuItem:collapsed /template/ ContentPresenter#PART_ItemIcon">
+    <Setter Property="Grid.ColumnSpan" Value="3"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="Margin" Value="0"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:collapsed /template/ ContentPresenter#PART_ItemTitle">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:collapsed /template/ Path#PART_ItemArrow">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:collapsed /template/ Panel#PART_ItemChildrenHost">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 垂直模式：内联子级宿主恒隐藏（子级由飞出面板承载，§13.2） -->
+  <Style Selector="local|AvNavMenuItem:mode-vertical /template/ Panel#PART_ItemChildrenHost">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 自定义内容模板：隐藏默认三件套中的图标/箭头（标题由 ItemTemplate 接管） -->
+  <Style Selector="local|AvNavMenuItem.no-icon /template/ ContentPresenter#PART_ItemIcon">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem.no-arrow /template/ Path#PART_ItemArrow">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- ======================= 图标着色（代码构建的 Path/TextBlock，§6.3） ======================= -->
+  <!-- 注意：Avalonia 12 选择器语法无 /deep/ 组合器；图标为 ContentPresenter（模板子级）的 Content（逻辑子级），
+       使用空格后代组合器匹配。TextBlock 通过继承链着色（无本地 Foreground），Path 用 Fill 显式设置。 -->
+  <Style Selector="local|AvNavMenuItem Path.navmenu-icon">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.NavMenu.Item.Icon}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:selected Path.navmenu-icon">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.NavMenu.Item.Check.Icon}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:disabled Path.navmenu-icon">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.NavMenu.Item.Icon.Disabled}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem TextBlock.navmenu-icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Icon}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.Base}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.FontSize.MD}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:selected TextBlock.navmenu-icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Check.Icon}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:disabled TextBlock.navmenu-icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Icon.Disabled}"/>
+  </Style>
+
+  <!-- ======================= 无图标项的折叠态文字兜底图标（§13.3） ======================= -->
+  <!-- 折叠态图标条里标题不可见，未配置图标的项会整列空白；代码按标题首个文本元素生成 TextBlock.navmenu-texticon
+       放大显示（Av.Double.NavMenu.Item.TextIconSize，默认 16 ≈ 标题字号 MD 放大一档），着色语言与几何图标一致。 -->
+  <Style Selector="local|AvNavMenuItem TextBlock.navmenu-texticon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Icon}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.Base}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.NavMenu.Item.TextIconSize}"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:selected TextBlock.navmenu-texticon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Check.Icon}"/>
+  </Style>
+  <Style Selector="local|AvNavMenuItem:disabled TextBlock.navmenu-texticon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NavMenu.Item.Icon.Disabled}"/>
+  </Style>
+
+  <!-- ======================= 飞出面板（§13.2） ======================= -->
+  <Style Selector="Border.navmenu-popup">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NavMenu.Popup.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NavMenu.Popup.Border}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.NavMenu.Popup}"/>
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.NavMenu.Popup}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.NavMenu.Popup.Padding}"/>
+    <!-- §3.6.5 强制项：弹出面板 MaxHeight 令牌绑定 -->
+    <Setter Property="MaxHeight" Value="{DynamicResource Av.Double.NavMenu.Popup.MaxHeight}"/>
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.NavMenu.Popup.MinWidth}"/>
+  </Style>
+
+</Styles>

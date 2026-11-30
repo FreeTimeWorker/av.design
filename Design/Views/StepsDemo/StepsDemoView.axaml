@@ -1,0 +1,264 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Design.Views.StepsDemo"
+             xmlns:steps="using:Av.Steps.Controls"
+             xmlns:models="using:Av.Steps.Models"
+             mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="1600"
+             x:Class="Design.Views.StepsDemo.StepsDemoView"
+             x:DataType="vm:StepsDemoViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="24">
+
+      <!-- 标题 -->
+      <TextBlock Text="Steps 步骤条" FontSize="24" FontWeight="Bold"/>
+
+      <!-- 区 1：基础横向 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="1. 基础横向" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="4 步 Default 变体，Current 受控推进，观察状态推导 Finish → Process → Wait" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <steps:AvSteps Current="{Binding Current, Mode=TwoWay}">
+            <steps:AvSteps.Steps>
+              <models:StepItem Title="填写信息" Description="第一步：填写基础资料"/>
+              <models:StepItem Title="确认内容" Description="第二步：核对提交内容"/>
+              <models:StepItem Title="支付方式" Description="第三步：选择支付方式"/>
+              <models:StepItem Title="提交完成" Description="第四步：提交并等待结果"/>
+            </steps:AvSteps.Steps>
+          </steps:AvSteps>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="上一步" Command="{Binding PreviousCommand}"/>
+            <TextBlock Text="{Binding CurrentText}" VerticalAlignment="Center"/>
+            <Button Content="下一步" Command="{Binding NextCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 2：纵向 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="2. 纵向" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Direction=Vertical，连线向下，描述长文本自动换行" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <steps:AvSteps Direction="Vertical" Current="1">
+            <steps:AvSteps.Steps>
+              <models:StepItem Title="填写信息" Description="第一步：填写基础资料，包括姓名、联系方式、收货地址等个人基础信息，请务必保证信息的真实性与准确性。"/>
+              <models:StepItem Title="确认内容" Description="第二步：核对提交内容，确认信息无误后再进入下一步。"/>
+              <models:StepItem Title="提交完成" Description="第三步：提交并等待处理结果。"/>
+            </steps:AvSteps.Steps>
+          </steps:AvSteps>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 3：Dot 变体 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="3. Dot 变体" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Variant=Dot，3 档尺寸对比，圆点无序号/图标" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+              <TextBlock Text="SM" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <steps:AvSteps Variant="Dot" Size="SM" Current="1" HorizontalAlignment="Stretch">
+                <steps:AvSteps.Steps>
+                  <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
+                </steps:AvSteps.Steps>
+              </steps:AvSteps>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+              <TextBlock Text="MD" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <steps:AvSteps Variant="Dot" Size="MD" Current="1" HorizontalAlignment="Stretch">
+                <steps:AvSteps.Steps>
+                  <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
+                </steps:AvSteps.Steps>
+              </steps:AvSteps>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+              <TextBlock Text="LG" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <steps:AvSteps Variant="Dot" Size="LG" Current="1" HorizontalAlignment="Stretch">
+                <steps:AvSteps.Steps>
+                  <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
+                </steps:AvSteps.Steps>
+              </steps:AvSteps>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 4：Navigation 变体 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="4. Navigation 变体" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="箭头分段 + IsClickable，整段可点击跳转" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <steps:AvSteps Variant="Navigation" IsClickable="True"
+                         Current="{Binding NavigationCurrent, Mode=TwoWay}"
+                         StepCommand="{Binding JumpToCommand}">
+            <steps:AvSteps.Steps>
+              <models:StepItem Title="填写信息"/>
+              <models:StepItem Title="确认内容"/>
+              <models:StepItem Title="支付方式"/>
+              <models:StepItem Title="提交完成"/>
+            </steps:AvSteps.Steps>
+          </steps:AvSteps>
+          <TextBlock Text="{Binding NavigationCurrent, StringFormat='当前步 = {0}'}" FontSize="13" Foreground="{DynamicResource TextForegroundSecondary}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 5：错误状态 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="5. 错误状态" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Status=Error 联动 Current=2：第 3 步红圈 + 红标题，错误图标替代序号" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <steps:AvSteps Current="2" Status="{Binding Status}">
+            <steps:AvSteps.Steps>
+              <models:StepItem Title="填写信息" Description="第一步"/>
+              <models:StepItem Title="确认内容" Description="第二步"/>
+              <models:StepItem Title="支付方式" Description="第三步（出错）"/>
+              <models:StepItem Title="提交完成" Description="第四步"/>
+            </steps:AvSteps.Steps>
+          </steps:AvSteps>
+          <ToggleButton Content="Error 状态开关" IsChecked="{Binding IsError}" HorizontalAlignment="Left"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 6：可点击跳转 + 命令（ItemsSource 模式） -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="6. 可点击跳转 + 命令" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="ItemsSource + TitlePath/DescriptionPath 映射，StepCommand 参数携带 Data（原始业务对象）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <steps:AvSteps ItemsSource="{Binding OrderSteps}" TitlePath="Name" DescriptionPath="Detail"
+                         IsClickable="True" StepCommand="{Binding LogStepCommand}"/>
+          <TextBlock Text="{Binding ClickLog}" FontSize="13" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 7：自定义图标 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="7. 自定义图标" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="StepItem.Icon 替换默认序号/对勾/错误图标（此处以 Finish 覆盖展示彩色圈 + 白图标）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <steps:AvSteps>
+            <steps:AvSteps.Steps>
+              <models:StepItem Title="填写信息" Status="Finish">
+                <models:StepItem.Icon>
+                  <TextBlock Text="✓" FontSize="14" FontWeight="Bold"
+                             Foreground="{DynamicResource Av.Brush.Steps.Circle.Check}"/>
+                </models:StepItem.Icon>
+              </models:StepItem>
+              <models:StepItem Title="确认内容" Status="Finish">
+                <models:StepItem.Icon>
+                  <TextBlock Text="★" FontSize="14" FontWeight="Bold"
+                             Foreground="{DynamicResource Av.Brush.Steps.Circle.Check}"/>
+                </models:StepItem.Icon>
+              </models:StepItem>
+              <models:StepItem Title="提交完成" Status="Finish">
+                <models:StepItem.Icon>
+                  <TextBlock Text="➤" FontSize="14" FontWeight="Bold"
+                             Foreground="{DynamicResource Av.Brush.Steps.Circle.Check}"/>
+                </models:StepItem.Icon>
+              </models:StepItem>
+            </steps:AvSteps.Steps>
+          </steps:AvSteps>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 8：受控 Current -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="8. 受控 Current" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Current 双向绑定 + CurrentChanged 事件日志，外部按钮与点击双向驱动" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <steps:AvSteps x:Name="ControlledSteps" IsClickable="True"
+                         Current="{Binding ControlledCurrent, Mode=TwoWay}">
+            <steps:AvSteps.Steps>
+              <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/>
+              <models:StepItem Title="支付方式"/><models:StepItem Title="提交完成"/>
+            </steps:AvSteps.Steps>
+          </steps:AvSteps>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="上一步" Command="{Binding ControlledPreviousCommand}"/>
+            <TextBlock Text="{Binding ControlledCurrent, StringFormat='Current = {0}'}" VerticalAlignment="Center"/>
+            <Button Content="下一步" Command="{Binding ControlledNextCommand}"/>
+          </StackPanel>
+          <TextBlock Text="{Binding ControlledLog}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"
+                     TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 9：标签位置 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="9. 标签位置" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="横向 + LabelPlacement=Vertical（标题在圈下）与默认（标题在圈右）并排对比" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="40">
+            <StackPanel Spacing="8">
+              <TextBlock Text="LabelPlacement=Horizontal" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <steps:AvSteps Current="1" LabelPlacement="Horizontal">
+                <steps:AvSteps.Steps>
+                  <models:StepItem Title="填写信息" Description="第一步"/><models:StepItem Title="确认内容" Description="第二步"/><models:StepItem Title="提交完成" Description="第三步"/>
+                </steps:AvSteps.Steps>
+              </steps:AvSteps>
+            </StackPanel>
+            <StackPanel Spacing="8">
+              <TextBlock Text="LabelPlacement=Vertical" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <steps:AvSteps Current="1" LabelPlacement="Vertical">
+                <steps:AvSteps.Steps>
+                  <models:StepItem Title="填写信息" Description="第一步"/><models:StepItem Title="确认内容" Description="第二步"/><models:StepItem Title="提交完成" Description="第三步"/>
+                </steps:AvSteps.Steps>
+              </steps:AvSteps>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 10：尺寸与禁用 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="10. 尺寸与禁用" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="SM/MD/LG 三档并排；含 IsDisabled 步骤（不可点击不聚焦）；IsClickable=false 对照组" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+              <TextBlock Text="SM" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <steps:AvSteps Size="SM" Current="1" HorizontalAlignment="Stretch">
+                <steps:AvSteps.Steps>
+                  <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
+                </steps:AvSteps.Steps>
+              </steps:AvSteps>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+              <TextBlock Text="MD" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <steps:AvSteps Size="MD" Current="1" HorizontalAlignment="Stretch">
+                <steps:AvSteps.Steps>
+                  <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
+                </steps:AvSteps.Steps>
+              </steps:AvSteps>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+              <TextBlock Text="LG" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <steps:AvSteps Size="LG" Current="1" HorizontalAlignment="Stretch">
+                <steps:AvSteps.Steps>
+                  <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
+                </steps:AvSteps.Steps>
+              </steps:AvSteps>
+            </StackPanel>
+            <Separator Margin="0,4"/>
+            <TextBlock Text="IsDisabled 步骤（第 2 步禁用，点击无响应）" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <steps:AvSteps Current="1" IsClickable="True" HorizontalAlignment="Stretch">
+              <steps:AvSteps.Steps>
+                <models:StepItem Title="填写信息"/>
+                <models:StepItem Title="确认内容" IsDisabled="True"/>
+                <models:StepItem Title="提交完成"/>
+              </steps:AvSteps.Steps>
+            </steps:AvSteps>
+            <TextBlock Text="IsClickable=false 对照组（点击无响应）" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <steps:AvSteps Current="1" IsClickable="False" HorizontalAlignment="Stretch">
+              <steps:AvSteps.Steps>
+                <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
+              </steps:AvSteps.Steps>
+            </steps:AvSteps>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

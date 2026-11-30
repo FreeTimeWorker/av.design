@@ -1,0 +1,12 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Alert / Result 主题整合入口（文档 §10.4）：
+    引用 Template（§6.1 / §6.2）+ States（§7.1 / §7.2）。
+    模板引用键由 AlertRule / ResultRule 兜底（§5.5），无独立回退资源文件（文档 §10.4：v1 可直接省并）。
+  -->
+  <StyleInclude Source="avares://Av.Alert/Themes/Alert.Template.axaml"/>
+  <StyleInclude Source="avares://Av.Alert/Themes/Alert.States.axaml"/>
+  <StyleInclude Source="avares://Av.Alert/Themes/Result.Template.axaml"/>
+  <StyleInclude Source="avares://Av.Alert/Themes/Result.States.axaml"/>
+</Styles>

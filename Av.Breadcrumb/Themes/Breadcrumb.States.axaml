@@ -1,0 +1,64 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Breadcrumb.Controls"
+        xmlns:doc="using:Avalonia.Controls.Documents">
+  <!--
+    Breadcrumb.States.axaml：伪类样式层（§9）。
+    AvBreadcrumb 伪类（:has-more / :collapsed / :expanded / :behavior-*）由代码维护，供模板/样式感知，本层不设视觉。
+    AvBreadcrumbItem 伪类（:current / :link / :pointerover / :disabled / :last / :ellipsis）如下。
+  -->
+
+  <!-- :link 可点击项：手型光标（§9.2） -->
+  <Style Selector="local|AvBreadcrumbItem:link">
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+  <!-- :pointerover 悬停反馈（§7.5，仅可点击项）：文本/图标区 Opacity 0.75 过渡 + 文本下划线。
+       淡化只作用于链接内容，分隔符（PART_Separator）不随项进入选中视觉；
+       Opacity 过渡时长走 Av.Duration.Breadcrumb.Color（Resources 层注入）。 -->
+  <Style Selector="local|AvBreadcrumbItem:link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="0.75"/>
+    <Setter Property="doc:Inline.TextDecorations" Value="Underline"/>
+  </Style>
+  <Style Selector="local|AvBreadcrumbItem:link:pointerover /template/ ContentControl#PART_Icon">
+    <Setter Property="Opacity" Value="0.75"/>
+  </Style>
+  <Style Selector="local|AvBreadcrumbItem:link:pointerover /template/ Path#PART_IconPath">
+    <Setter Property="Opacity" Value="0.75"/>
+  </Style>
+
+  <!-- :current 当前页：文字色切 Active + SemiBold（§9.2）；不可点击（代码 :link 不置位），悬停下划线不生效 -->
+  <Style Selector="local|AvBreadcrumbItem:current /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Breadcrumb.Item.Foreground.Active}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+
+  <!-- :disabled 禁用：淡化文字色 + 默认（Arrow）光标（§9.2；伪类由 IsEnabled=false 内置触发） -->
+  <Style Selector="local|AvBreadcrumbItem:disabled">
+    <Setter Property="Cursor" Value="Arrow"/>
+  </Style>
+  <Style Selector="local|AvBreadcrumbItem:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Breadcrumb.Item.Foreground.Disabled}"/>
+  </Style>
+
+  <!-- :last 最后一项：隐藏分隔符（§9.2，与代码初始可见性双层保障） -->
+  <Style Selector="local|AvBreadcrumbItem:last /template/ ContentControl#PART_Separator">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- :ellipsis 省略号按钮样式（§9.2）：手型光标、悬停淡化（只作用文本区）、隐藏分隔符、焦点环可见 -->
+  <Style Selector="local|AvBreadcrumbItem:ellipsis">
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style Selector="local|AvBreadcrumbItem:ellipsis /template/ ContentControl#PART_Separator">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvBreadcrumbItem:ellipsis:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="0.75"/>
+  </Style>
+
+  <!-- 键盘焦点指示（§12：状态不只靠颜色；可点击项 / 省略号项均可聚焦） -->
+  <Style Selector="local|AvBreadcrumbItem:focus /template/ Border#FocusRing">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+</Styles>

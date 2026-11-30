@@ -1,0 +1,276 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Design.Views.SelectTableDemo"
+             xmlns:sel="clr-namespace:Av.Select;assembly=Av.Select"
+             xmlns:selt="clr-namespace:Av.SelectTable;assembly=Av.SelectTable"
+             xmlns:fi="clr-namespace:Av.FormItem.Controls;assembly=Av.FormItem"
+             xmlns:form="clr-namespace:Av.Form.Controls;assembly=Av.Form"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="3200"
+             x:Class="Design.Views.SelectTableDemo.SelectTableDemoView"
+             x:DataType="vm:SelectTableDemoViewModel">
+
+  <UserControl.DataContext>
+    <vm:SelectTableDemoViewModel />
+  </UserControl.DataContext>
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="20">
+
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="SelectTable 下拉表格" FontSize="24" FontWeight="Bold"/>
+        <TextBlock Text="Select（下拉基座扩展点）+ AvDataGrid（虚拟化）复合选择器：多列浏览、跨列搜索、行选中；外壳管选中状态机与回显，面板只展示+上报（契约 Av.SelectTable.md §17）"
+                   Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <!-- ==================== 区 1：基础单选 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="1. 基础单选（单击行即选中）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="AutoGenerateColumns 反射数据项公共标量属性自动生成只读列（自动排除 IsSelected/集合/索引器）；显示文本由 DisplayFormatter 自定义（此处「名称（编码·分类）」，优先级高于 DisplayMember），提交值仍由 ValueMember 派生。单击行即写回外壳并收起弹层（与 Select 同语义），同时经 SelectionSubmitted 交出整行数据（含隐藏列）"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <sel:Select x:Name="SingleShell"
+                        Width="360"
+                        HorizontalAlignment="Left"
+                        Placeholder="下拉选择物料（单击选中）…"
+                        DisplayMember="Name"
+                        DisplayFormatter="{Binding FormatMaterialRow}"
+                        ValueMember="Code"
+                        SelectedValue="{Binding SelectedCode, Mode=TwoWay}"
+                        DropDownWidth="520">
+              <sel:Select.DropDownContent>
+                <selt:AvSelectTable x:Name="SinglePanel"
+                                    ItemsSource="{Binding Materials}"
+                                    AutoGenerateColumns="True"/>
+              </sel:Select.DropDownContent>
+            </sel:Select>
+          </StackPanel>
+          <TextBlock Text="{Binding SingleSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 2：多选 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="2. 多选（勾选列 + Tag + 顶部插槽「确定」）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="外壳 IsMultiSelect + 面板 IsMultiple：DataGrid 自动托管勾选列（SelectionColumn，写回数据 IsSelected）；勾选即时写回外壳（Tag 同步），面板顶部插槽（FilterFormContent）放「确定」按钮 → CommitSelection() 提交并收起（提交事件携带整行数据）。行点击（非勾选列）只移动当前行高亮不改选择（§18#12）"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <sel:Select x:Name="MultiShell"
+                        Width="420"
+                        HorizontalAlignment="Left"
+                        IsMultiSelect="True"
+                        Placeholder="多选物料…"
+                        DisplayMember="Name"
+                        ValueMember="Code"
+                        DropDownWidth="460"
+                        SelectionChanged="OnMultiSelectionChanged">
+              <sel:Select.DropDownContent>
+                <selt:AvSelectTable x:Name="MultiPanel"
+                                    ItemsSource="{Binding Materials}"
+                                    IsMultiple="True">
+                  <!-- 顶部插槽：面板不内置按钮，使用方按需自建（见 §18#13/§21）。勾选即时生效，
+                       此处「确定」= 提交并收起；按钮固定贴弹层右上角（插槽根用 Grid(*,Auto) 右对齐） -->
+                  <selt:AvSelectTable.FilterFormContent>
+                    <Grid ColumnDefinitions="*,Auto" Margin="8,4">
+                      <TextBlock Grid.Column="0" Text="勾选后点「确定」提交" VerticalAlignment="Center"
+                                 FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+                      <Button Grid.Column="1" Content="确定" Click="OnMultiCommitClick" FontSize="12"
+                              VerticalAlignment="Center"/>
+                    </Grid>
+                  </selt:AvSelectTable.FilterFormContent>
+                </selt:AvSelectTable>
+              </sel:Select.DropDownContent>
+            </sel:Select>
+          </StackPanel>
+          <TextBlock Text="{Binding MultiSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 3：客户端跨列过滤 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="3. 客户端跨列过滤（FilterColumns 白名单）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="外壳输入 → 面板本地跨列 Contains。左：FilterColumns=null 默认全列参与；右：白名单仅 Name。在左框输入「氮」（仅分类含氮肥）应命中，右框同关键字不命中；过滤区分大小写由 CaseSensitive 控制"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <WrapPanel>
+            <StackPanel Width="380" Margin="0,0,24,0" Spacing="8">
+              <TextBlock Text="FilterColumns = null（全列：编码/名称/分类）" FontWeight="SemiBold" FontSize="13"/>
+              <sel:Select Width="340" HorizontalAlignment="Left"
+                          Placeholder="输入关键字，如：氮"
+                          DisplayMember="Name" ValueMember="Code"
+                          DropDownWidth="420">
+                <sel:Select.DropDownContent>
+                  <selt:AvSelectTable x:Name="FilterAllPanel" ItemsSource="{Binding Materials}"/>
+                </sel:Select.DropDownContent>
+              </sel:Select>
+            </StackPanel>
+            <StackPanel Width="380" Spacing="8">
+              <TextBlock Text="FilterColumns = [Name]（白名单：仅名称列）" FontWeight="SemiBold" FontSize="13"/>
+              <sel:Select Width="340" HorizontalAlignment="Left"
+                          Placeholder="输入关键字，如：氮"
+                          DisplayMember="Name" ValueMember="Code"
+                          DropDownWidth="420">
+                <sel:Select.DropDownContent>
+                  <selt:AvSelectTable x:Name="FilterNamePanel" ItemsSource="{Binding Materials}"/>
+                </sel:Select.DropDownContent>
+              </sel:Select>
+            </StackPanel>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 4：大表 + 高亮 + 显式尺寸覆盖 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="4. 大表（8000 行虚拟化）+ 当前值行高亮 + 尺寸覆盖" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="DataGrid 行虚拟化（≥80 行 + 像素行高自动启用）：8000 行开合/滚动流畅。面板默认限宽 560（Av.Double.SelectTable.Panel.MaxWidth）；此处演示使用方显式覆盖 MaxWidth=720 且外壳 DropDownWidth=720 同设。选中一行后关闭再打开：当前值行高亮（SelectedRowVisual → CurrentEditingRow）"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <sel:Select x:Name="BigShell"
+                        Width="420"
+                        HorizontalAlignment="Left"
+                        Placeholder="8000 行物料（虚拟化）…"
+                        DisplayMember="Name"
+                        ValueMember="Code"
+                        SelectedValue="{Binding BigSelectedCode, Mode=TwoWay}"
+                        DropDownWidth="720">
+              <sel:Select.DropDownContent>
+                <selt:AvSelectTable x:Name="BigPanel"
+                                    ItemsSource="{Binding BigMaterials}"
+                                    MaxWidth="720"/>
+              </sel:Select.DropDownContent>
+            </sel:Select>
+          </StackPanel>
+          <TextBlock Text="{Binding BigSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 5：服务端模式 + L2 条件筛选表单 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="5. 服务端查询 + L2 条件筛选表单（Loader + 防抖 + 触底累积 + 状态层 + Conditions 下发）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="FilterMode=Server：打开即 Loader(Page 0)；输入关键字防抖 150ms 后重载；滚动触底自动累积追加直至 TotalCount；顶部信息条「共 N 条」。面板顶部插槽（FilterFormContent）自建筛选表单：分类等值 + 库存区间 + 「查询」「重置」（贴弹层右上角）——查询按钮组装 Conditions 下发（与关键字 AND 合并，服务端求值）；条件未变时改走 panel.Query() 主动重查，两条路径都是「点一下 = 查一次」。面板内也能直接按回车提交同一套筛选（面板抛 FilterFormSubmitted → 复用查询按钮的处理器）。显示文本由 DisplayFormatter 自定义 = 「名称｜编码｜库存 N」（不同于区 1 的「名称（编码·分类）」——formatter 可按场景定制，服务端翻页/追加回来的行同样生效）。筛选相关的操作不会关闭弹层；选中一行（单击）才写回并收起（写回外壳 SelectedValue/SelectedItem）。勾选下方「模拟失败」后输入关键字触发错误覆盖层"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <sel:Select x:Name="ServerShell"
+                        Width="400"
+                        HorizontalAlignment="Left"
+                        Placeholder="服务端检索（共 220 条模拟数据）…"
+                        DisplayMember="Name"
+                        DisplayFormatter="{Binding FormatServerMaterial}"
+                        ValueMember="Code"
+                        DropDownWidth="560"
+                        SelectionChanged="OnServerSelectionChanged">
+              <sel:Select.DropDownContent>
+                <selt:AvSelectTable x:Name="ServerPanel"
+                                    FilterMode="Server"
+                                    DebounceMilliseconds="150"
+                                    ItemsLoader="{Binding ServerLoader}">
+                  <!-- 顶部插槽：左 = 筛选字段（所有权归使用方），右 = 查询/重置（贴弹层右上角）。
+                       回车 = 提交本表单（面板 FilterFormSubmitted → 复用 OnServerFilterQuery），不再需要额外提示 -->
+                  <selt:AvSelectTable.FilterFormContent>
+                    <Grid ColumnDefinitions="*,Auto" Margin="8,4">
+                      <WrapPanel Grid.Column="0" Orientation="Horizontal">
+                        <TextBlock Text="分类" VerticalAlignment="Center" FontSize="12" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="FilterCategoryBox" Width="110" FontSize="12"
+                                  VerticalAlignment="Center" PlaceholderText="全部">
+                          <ComboBoxItem Content="氮肥"/>
+                          <ComboBoxItem Content="钾肥"/>
+                          <ComboBoxItem Content="磷肥"/>
+                          <ComboBoxItem Content="复混肥"/>
+                          <ComboBoxItem Content="有机肥"/>
+                          <ComboBoxItem Content="微生物肥"/>
+                          <ComboBoxItem Content="水溶肥"/>
+                          <ComboBoxItem Content="磷钾肥"/>
+                        </ComboBox>
+                        <TextBlock Text="库存" VerticalAlignment="Center" FontSize="12" Margin="10,0,6,0"/>
+                        <NumericUpDown x:Name="FilterStockMin" Width="80" FontSize="12"
+                                       Minimum="0" Maximum="9999"
+                                       VerticalAlignment="Center"
+                                       PlaceholderText="最小"/>
+                        <TextBlock Text="～" VerticalAlignment="Center" FontSize="12" Margin="6,0"/>
+                        <NumericUpDown x:Name="FilterStockMax" Width="80" FontSize="12"
+                                       Minimum="0" Maximum="9999"
+                                       VerticalAlignment="Center"
+                                       PlaceholderText="最大"/>
+                      </WrapPanel>
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                                  VerticalAlignment="Top" Margin="10,0,0,0">
+                        <Button Content="查询" Click="OnServerFilterQuery" FontSize="12" VerticalAlignment="Center"/>
+                        <Button Content="重置" Click="OnServerFilterReset" FontSize="12" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Grid>
+                  </selt:AvSelectTable.FilterFormContent>
+                </selt:AvSelectTable>
+              </sel:Select.DropDownContent>
+            </sel:Select>
+            <CheckBox Content="模拟失败（关键字触发服务端异常）"
+                      IsChecked="{Binding FailNextServerLoad}"
+                      VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Text="{Binding ServerSummary}"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 6：FormItem 集成 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="6. FormItem 集成（提交后接住整行数据：表单值 / 显示值 / 其它表单项赋值）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="SelectTable 对 FormItem 透明（外壳即 AvSelect，FormItem 分派点已有 Select 分支：单选绑定 SelectedValue → MaterialCode）。显示文本同样由 Select.DisplayFormatter 定制 = 「名称（编码）」（比区 1 少分类、比区 5 更紧凑——三个区各一条 formatter，正说明它按场景自定义；优先级 formatter > DisplayMember > ToString），选中后触发框与「显示值」都按这条口径显示。单击选中后，面板 SelectionSubmitted 事件把整行对象交出来（包含表格里没显示的列：单位/库存）——演示把显示值写入「显示值」项、把隐藏列写入「单位/库存」项。IsRequired 未选中即红字校验；提交校验按钮走 FormItem.TriggerValidationAsync"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <form:Form DataContext="{Binding TableFormModel}" LabelWidth="90" LayoutMode="Horizontal">
+            <fi:FormItem x:Name="TableFormItem"
+                         Label="选择物料"
+                         BindingPath="MaterialCode"
+                         IsRequired="True">
+              <sel:Select x:Name="FormShell"
+                          Width="320" HorizontalAlignment="Left"
+                          Placeholder="下拉选择物料…"
+                          DisplayMember="Name"
+                          ValueMember="Code">
+                <sel:Select.DropDownContent>
+                  <selt:AvSelectTable x:Name="FormPanel"/>
+                </sel:Select.DropDownContent>
+              </sel:Select>
+            </fi:FormItem>
+            <fi:FormItem Label="显示值">
+              <TextBlock Text="{Binding MaterialDisplay}" VerticalAlignment="Center"
+                         Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+            </fi:FormItem>
+            <fi:FormItem Label="单位/库存">
+              <TextBlock Text="{Binding MaterialUnitStock}" VerticalAlignment="Center"
+                         Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+            </fi:FormItem>
+          </form:Form>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="提交校验" Click="OnSubmitTableFormClick"/>
+            <TextBlock x:Name="FormResultText"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextForegroundSecondary}"
+                       FontSize="13"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ==================== 区 7：面板尺寸约束与令牌说明 ==================== -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="7. 面板尺寸约束与主题令牌（G1.4）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="防展示失控双层防线：外壳 DropDownWidth 管弹层宽；面板自持 Layoutable 约束（默认 Min 240/Max 560/MinH 96/MaxH 300，selecttable.toml → Av.Double.SelectTable.Panel.*），模板零绑定即可参与测量，打开时高取 min(外壳 MaxDropDownHeight, 面板 MaxHeight)。使用方按场景覆盖：MaxWidth=720 + DropDownWidth=720 同设（见区 4）"
+                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap"
+                     Text="令牌（Themes/tokens/selecttable.toml，零 Rule，GenericComponentBrushRule 命名约定推导）：尺寸 Av.Double.SelectTable.Panel.{MinWidth,MaxWidth,MinHeight,MaxHeight}=240/560/96/300；状态层文字 Av.Brush.SelectTable.TextFg（信息条/加载/空态，次要文字色阶）与 Av.Brush.SelectTable.ErrorText（错误覆盖层，Error 色阶）——键名刻意避开含「Info」/「Foreground」字样的推导陷阱。表格视觉全走 DataGrid 既有令牌，面板纸面底复用外壳 Select.Dropdown（面板 Background=Transparent）。"/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

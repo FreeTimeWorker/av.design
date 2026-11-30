@@ -1,0 +1,25 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.CheckBox.Controls">
+  <!-- AvCheckBox 基础样式：默认视觉（MD 尺寸、边框、圆角、颜色）。
+       所有画刷通过 DynamicResource 引用 Av.Brush.CheckBox.*，由 CheckBoxRule 语义规则注入。 -->
+  <Style Selector="local|AvCheckBox">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.CheckBox.Border}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.CheckBox.Foreground}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.CheckBoxFontSize.MD}" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- AvCheckBoxGroup 基础样式 -->
+  <Style Selector="local|AvCheckBoxGroup">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+</Styles>

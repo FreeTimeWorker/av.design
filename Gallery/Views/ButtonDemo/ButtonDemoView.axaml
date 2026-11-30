@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:demo="using:AvGallery.Views.ButtonDemo"
+             x:Class="AvGallery.Views.ButtonDemo.ButtonDemoView"
+             x:DataType="demo:ButtonDemoViewModel"
+             mc:Ignorable="d">
+  <ScrollViewer Margin="16">
+    <StackPanel Spacing="16">
+      <TextBlock Text="AvButton Demo" FontSize="20" FontWeight="Bold"/>
+      <TextBlock Text="100% 属性覆盖: Variant / Size / IconPlacement / IconType / Loading / Command"/>
+
+      <!-- 1. All 6 Variants -->
+      <StackPanel>
+        <TextBlock Text="1. Variant (6种)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <btn:AvButton Content="Primary" Variant="Primary" Command="{Binding PrimaryCommand}"/>
+          <btn:AvButton Content="Secondary" Variant="Secondary" Command="{Binding SecondaryCommand}"/>
+          <btn:AvButton Content="Text" Variant="Text"/>
+          <btn:AvButton Content="Danger" Variant="Danger" Command="{Binding DangerCommand}"/>
+          <btn:AvButton Content="Outline" Variant="Outline"/>
+          <btn:AvButton Content="Ghost" Variant="Ghost"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 2. All 4 Sizes -->
+      <StackPanel>
+        <TextBlock Text="2. Size (4种)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <btn:AvButton Content="XS" Size="XS"/>
+          <btn:AvButton Content="SM" Size="SM"/>
+          <btn:AvButton Content="MD" Size="MD"/>
+          <btn:AvButton Content="LG" Size="LG"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 3. IconPlacement (Left / Right / Only) -->
+      <StackPanel>
+        <TextBlock Text="3. IconPlacement" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <btn:AvButton Glyph="★" Variant="Primary" Content="Left" IconPlacement="Left"/>
+          <btn:AvButton Glyph="★" Variant="Primary" Content="Right" IconPlacement="Right"/>
+          <btn:AvButton Glyph="★" Variant="Primary" IconPlacement="Only"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 4. Icon Types (Glyph / GeometryIcon / ImageIcon) -->
+      <StackPanel>
+        <TextBlock Text="4. Icon Type" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <btn:AvButton Glyph="★" Variant="Primary" Content="Glyph" IconType="Glyph"/>
+          <btn:AvButton Variant="Primary" Content="Geometry" GeometryIcon="M10,0 L20,20 0,20 Z" IconType="Geometry"/>
+          <btn:AvButton Variant="Primary" Content="Image" ImageIcon="{Binding ImageIconSource}" IconType="Bitmap"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 5. Loading & Disabled -->
+      <StackPanel>
+        <TextBlock Text="5. Loading / Disabled" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <btn:AvButton Content="Toggle Loading" Variant="Primary" Command="{Binding ToggleLoadingCommand}" IsLoading="{Binding IsLoadingPrimary}"/>
+          <btn:AvButton Content="Loading (static)" Variant="Primary" IsLoading="True"/>
+          <btn:AvButton Content="Disabled" Variant="Primary" IsEnabled="False"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 6. Commands & Log -->
+      <StackPanel>
+        <TextBlock Text="6. Commands" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <btn:AvButton Content="Primary Cmd" Variant="Primary" Command="{Binding PrimaryCommand}"/>
+          <btn:AvButton Content="Secondary Cmd" Variant="Secondary" Command="{Binding SecondaryCommand}"/>
+          <btn:AvButton Content="Danger Cmd" Variant="Danger" Command="{Binding DangerCommand}"/>
+        </StackPanel>
+        <TextBlock Text="最后动作:" Margin="0,8,0,0"/>
+        <TextBlock Text="{Binding LastAction}" FontWeight="SemiBold"/>
+        <ItemsControl ItemsSource="{Binding Log}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <TextBlock Text="{Binding .}" FontSize="11"/>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

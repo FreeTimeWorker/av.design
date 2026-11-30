@@ -1,0 +1,20 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.DatePicker.Controls"
+        xmlns:avtb="using:Av.TextBox.Controls">
+  <!--
+    Av.DatePicker / Themes / DateRangePicker.Base.axaml
+    AvDateRangePicker 基础样式（默认属性值）。
+    使用 DateRangePicker 自己的主题令牌。
+  -->
+
+  <Style Selector="local|AvDateRangePicker">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DateRangePicker.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DateRangePicker.Border}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DateRangePicker.Foreground}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.DateRangePicker}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Focusable" Value="True" />
+  </Style>
+</Styles>

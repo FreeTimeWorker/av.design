@@ -1,0 +1,56 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Drawer.Controls">
+
+  <!-- 标题/关闭按钮可见性 -->
+  <Style Selector="local|AvDrawer:has-title /template/ Grid#PART_TitleRow">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <Style Selector="local|AvDrawer:no-title /template/ Grid#PART_TitleRow">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <Style Selector="local|AvDrawer:closable /template/ Button#PART_CloseButton">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <Style Selector="local|AvDrawer:not-closable /template/ Button#PART_CloseButton">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 关闭按钮悬停 -->
+  <Style Selector="local|AvDrawer /template/ Button#PART_CloseButton:pointerover Path">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Drawer.CloseButton.Foreground.Hover}"/>
+  </Style>
+
+  <!-- 方向伪类 -->
+  <Style Selector="local|AvDrawer:placement-left">
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="Width" Value="{Binding Size, RelativeSource={RelativeSource Self}}"/>
+    <Setter Property="Height" Value="NaN"/>
+  </Style>
+
+  <Style Selector="local|AvDrawer:placement-right">
+    <Setter Property="HorizontalAlignment" Value="Right"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="Width" Value="{Binding Size, RelativeSource={RelativeSource Self}}"/>
+    <Setter Property="Height" Value="NaN"/>
+  </Style>
+
+  <Style Selector="local|AvDrawer:placement-top">
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Top"/>
+    <Setter Property="Width" Value="NaN"/>
+    <Setter Property="Height" Value="{Binding Size, RelativeSource={RelativeSource Self}}"/>
+  </Style>
+
+  <Style Selector="local|AvDrawer:placement-bottom">
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Bottom"/>
+    <Setter Property="Width" Value="NaN"/>
+    <Setter Property="Height" Value="{Binding Size, RelativeSource={RelativeSource Self}}"/>
+  </Style>
+
+</Styles>

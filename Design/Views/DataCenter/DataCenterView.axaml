@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="Design.Views.DataCenter.DataCenterView"
+			 xmlns:vm="clr-namespace:Design.Views.DataCenter"
+             xmlns:views="clr-namespace:Design.Views"
+			 mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
+             x:DataType="vm:DataCenterViewModel">
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="180"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+		<!-- 左侧菜单栏 -->
+		<StackPanel Grid.Column="0" VerticalAlignment="Stretch" Spacing="8" Margin="0">
+			<TextBlock Text="菜单" FontWeight="Bold" FontSize="18" Margin="8"/>
+			<Button Content="数据表格" Command="{Binding GoToDataTableCommand}" Margin="8"/>
+			<Button Content="树形测试" Command="{Binding GoToTreeeTestCommand}" Margin="8"/>
+			<Button Content="返回首页" Command="{Binding GoBackToHomeCommand}" Margin="8"/>
+		</StackPanel>
+		<!-- 右侧内容区，显示二级导航页面 -->
+		<Border Grid.Column="1" Background="White" Padding="16">
+			<ContentControl Content="{Binding CurrentSubPageViewModel}">
+				<ContentControl.ContentTemplate>
+					<views:ViewLocator />
+				</ContentControl.ContentTemplate>
+			</ContentControl>
+		</Border>
+	</Grid>
+</UserControl>

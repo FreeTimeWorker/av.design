@@ -1,0 +1,53 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Tooltip.Controls">
+
+  <!-- 尺寸伪类 -->
+  <Style Selector="local|AvTooltipPopup:size-sm">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Tooltip.Padding.SM}"/>
+    <Setter Property="TextBlock.FontSize" Value="{DynamicResource Av.Double.Tooltip.FontSize.SM}"/>
+  </Style>
+
+  <Style Selector="local|AvTooltipPopup:size-md">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Tooltip.Padding.MD}"/>
+    <Setter Property="TextBlock.FontSize" Value="{DynamicResource Av.Double.Tooltip.FontSize.MD}"/>
+  </Style>
+
+  <Style Selector="local|AvTooltipPopup:size-lg">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Tooltip.Padding.LG}"/>
+    <Setter Property="TextBlock.FontSize" Value="{DynamicResource Av.Double.Tooltip.FontSize.LG}"/>
+  </Style>
+
+  <!-- 方位伪类 — 所有方向统一处理，不需要额外 Margin -->
+  <Style Selector="local|AvTooltipPopup:placement-top /template/ Border#PART_Layout">
+    <Setter Property="Margin" Value="0"/>
+  </Style>
+
+  <Style Selector="local|AvTooltipPopup:placement-bottom /template/ Border#PART_Layout">
+    <Setter Property="Margin" Value="0"/>
+  </Style>
+
+  <Style Selector="local|AvTooltipPopup:placement-left /template/ Border#PART_Layout">
+    <Setter Property="Margin" Value="0"/>
+  </Style>
+
+  <Style Selector="local|AvTooltipPopup:placement-right /template/ Border#PART_Layout">
+    <Setter Property="Margin" Value="0"/>
+  </Style>
+
+  <!-- 无箭头：不需要额外空间 -->
+  <Style Selector="local|AvTooltipPopup:no-arrow /template/ Border#PART_Layout">
+    <Setter Property="Padding" Value="0"/>
+  </Style>
+
+  <!-- 可见/隐藏 -->
+  <Style Selector="local|AvTooltipPopup:visible">
+    <Setter Property="Opacity" Value="1"/>
+  </Style>
+
+  <Style Selector="local|AvTooltipPopup:hidden">
+    <Setter Property="Opacity" Value="0"/>
+    <Setter Property="IsHitTestVisible" Value="False"/>
+  </Style>
+
+</Styles>

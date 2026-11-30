@@ -1,0 +1,77 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Progress.Controls">
+  <!--
+    AvProgress 伪类样式：覆盖 Progress.Base.axaml 模板元素的状态变体。
+  -->
+
+  <!-- ===================== Size 尺寸（Line 轨道高度） ===================== -->
+  <Style Selector="local|AvProgress:size-sm /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.TrackHeightSM}"/>
+  </Style>
+  <Style Selector="local|AvProgress:size-sm /template/ Border#PART_TrackFill">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.TrackHeightSM}"/>
+  </Style>
+  <Style Selector="local|AvProgress:size-md /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.TrackHeightMD}"/>
+  </Style>
+  <Style Selector="local|AvProgress:size-md /template/ Border#PART_TrackFill">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.TrackHeightMD}"/>
+  </Style>
+  <Style Selector="local|AvProgress:size-lg /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.TrackHeightLG}"/>
+  </Style>
+  <Style Selector="local|AvProgress:size-lg /template/ Border#PART_TrackFill">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.TrackHeightLG}"/>
+  </Style>
+
+  <!-- ===================== Size 尺寸（Circle 直径） ===================== -->
+  <Style Selector="local|AvProgress:size-sm /template/ local|CircleProgressView#PART_CircleView">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Progress.CircleDiameterSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.CircleDiameterSM}"/>
+  </Style>
+  <Style Selector="local|AvProgress:size-md /template/ local|CircleProgressView#PART_CircleView">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Progress.CircleDiameterMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.CircleDiameterMD}"/>
+  </Style>
+  <Style Selector="local|AvProgress:size-lg /template/ local|CircleProgressView#PART_CircleView">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Progress.CircleDiameterLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Progress.CircleDiameterLG}"/>
+  </Style>
+
+  <!-- ===================== Status 状态（Line 填充色） ===================== -->
+  <Style Selector="local|AvProgress:status-success /template/ Border#PART_TrackFill">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Progress.TrackFillSuccess}"/>
+  </Style>
+  <Style Selector="local|AvProgress:status-warning /template/ Border#PART_TrackFill">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Progress.TrackFillWarning}"/>
+  </Style>
+  <Style Selector="local|AvProgress:status-error /template/ Border#PART_TrackFill">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Progress.TrackFillError}"/>
+  </Style>
+
+  <!-- ===================== Status 状态（Circle 填充色） ===================== -->
+  <Style Selector="local|AvProgress:status-success /template/ local|CircleProgressView#PART_CircleView">
+    <Setter Property="FillBrush" Value="{DynamicResource Av.Brush.Progress.CircleTrackFillSuccess}"/>
+  </Style>
+  <Style Selector="local|AvProgress:status-warning /template/ local|CircleProgressView#PART_CircleView">
+    <Setter Property="FillBrush" Value="{DynamicResource Av.Brush.Progress.CircleTrackFillWarning}"/>
+  </Style>
+  <Style Selector="local|AvProgress:status-error /template/ local|CircleProgressView#PART_CircleView">
+    <Setter Property="FillBrush" Value="{DynamicResource Av.Brush.Progress.CircleTrackFillError}"/>
+  </Style>
+
+  <!-- ===================== Status 状态（文本色） ===================== -->
+  <Style Selector="local|AvProgress:status-success /template/ TextBlock#PART_LineText">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Progress.TextFgSuccess}"/>
+  </Style>
+  <Style Selector="local|AvProgress:status-error /template/ TextBlock#PART_LineText">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Progress.TextFgError}"/>
+  </Style>
+  <Style Selector="local|AvProgress:status-success /template/ TextBlock#PART_CircleText">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Progress.TextFgSuccess}"/>
+  </Style>
+  <Style Selector="local|AvProgress:status-error /template/ TextBlock#PART_CircleText">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Progress.TextFgError}"/>
+  </Style>
+</Styles>

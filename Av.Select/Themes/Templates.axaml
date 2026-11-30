@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Av.Select">
+
+	<!-- 下拉项模板 - 使用独立的 SelectItem 控件 -->
+	<DataTemplate x:Key="SelectItemTemplate">
+		<local:SelectItem>
+			<local:SelectItem.Text>
+				<MultiBinding Converter="{x:Static local:SelectDisplayTextConverter.Instance}">
+					<Binding Path="."/>
+					<Binding Path="$parent[local:Select].DisplayMember"/>
+					<Binding Path="$parent[local:Select].DisplayFormatter"/>
+				</MultiBinding>
+			</local:SelectItem.Text>
+			<!-- IsSelected 由 Select 代码统一同步（SyncItemContainerState）：
+			     XAML MultiBinding 无法感知 SelectedItems 集合内容变化，多选勾选后会不更新 -->
+			<local:SelectItem.HoverBackground>
+				<Binding Path="$parent[local:Select].ItemHoverBackground"/>
+			</local:SelectItem.HoverBackground>
+			<local:SelectItem.ContentAlignment>
+				<Binding Path="$parent[local:Select].DropDownContentAlignment"/>
+			</local:SelectItem.ContentAlignment>
+			<local:SelectItem.MinHeight>
+				<Binding Path="$parent[local:Select].ItemHeight"/>
+			</local:SelectItem.MinHeight>
+			<local:SelectItem.Padding>
+				<Binding Path="$parent[local:Select].ItemPadding"/>
+			</local:SelectItem.Padding>
+			<local:SelectItem.Margin>
+				<Binding Path="$parent[local:Select].ItemMargin"/>
+			</local:SelectItem.Margin>
+			<local:SelectItem.FontSize>
+				<Binding Path="$parent[local:Select].ItemFontSize"/>
+			</local:SelectItem.FontSize>
+			<local:SelectItem.FontFamily>
+				<Binding Path="$parent[local:Select].ItemFontFamily"/>
+			</local:SelectItem.FontFamily>
+			<local:SelectItem.FontWeight>
+				<Binding Path="$parent[local:Select].ItemFontWeight"/>
+			</local:SelectItem.FontWeight>
+			<local:SelectItem.Foreground>
+				<Binding Path="$parent[local:Select].ItemForeground"/>
+			</local:SelectItem.Foreground>
+			<local:SelectItem.Background>
+				<Binding Path="$parent[local:Select].ItemBackground"/>
+			</local:SelectItem.Background>
+		</local:SelectItem>
+	</DataTemplate>
+</ResourceDictionary>

@@ -1,0 +1,69 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- AvCheckBox / AvCheckBoxGroup 基础标量令牌：尺寸、字号、间距、圆角、边框、描边、不透明度、动画时长。
+       所有画刷键（Av.Brush.CheckBox.*）由 ThemeManager + CheckBoxRule 注入，不在此声明。 -->
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Default">
+      <!-- 图标尺寸（勾选框边长） -->
+      <x:Double x:Key="Av.Double.CheckBoxIcon.SM">14</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxIcon.MD">16</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxIcon.LG">20</x:Double>
+
+      <!-- 字号 -->
+      <x:Double x:Key="Av.Double.CheckBoxFontSize.SM">12</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxFontSize.MD">14</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxFontSize.LG">15</x:Double>
+
+      <!-- 图标与标签间距 -->
+      <x:Double x:Key="Av.Double.CheckBoxLabelGap.SM">6</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxLabelGap.MD">8</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxLabelGap.LG">10</x:Double>
+
+      <!-- 组容器间距 -->
+      <x:Double x:Key="Av.Double.CheckBoxGroup.ItemSpacing">12</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxGroup.RowSpacing">8</x:Double>
+
+      <!-- 外观 -->
+      <CornerRadius x:Key="Av.Corner.CheckBox">3</CornerRadius>
+      <Thickness x:Key="Av.Thickness.CheckBox.Border">1</Thickness>
+
+      <!-- 描边（勾图 / 半选横线） -->
+      <x:Double x:Key="Av.Double.CheckBox.CheckStroke">1.6</x:Double>
+      <x:Double x:Key="Av.Double.CheckBox.IndeterminateStroke">2</x:Double>
+
+      <!-- 不透明度 -->
+      <x:Double x:Key="Av.Double.Opacity.CheckBox.Disabled">0.45</x:Double>
+      <x:Double x:Key="Av.Double.Opacity.CheckBox.Label.Disabled">0.55</x:Double>
+
+      <!-- 动画时长 -->
+      <x:TimeSpan x:Key="Av.Duration.CheckBox.Hover">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.CheckBox.Check">0:0:0.140</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.CheckBox.Press">0:0:0.060</x:TimeSpan>
+
+      <!-- 焦点环内边距（可选辅助） -->
+      <Thickness x:Key="Av.Thickness.CheckBox.FocusRing">2</Thickness>
+    </ResourceDictionary>
+
+    <!-- Light 沿用 Default -->
+    <ResourceDictionary x:Key="Light">
+      <CornerRadius x:Key="Av.Corner.CheckBox">3</CornerRadius>
+    </ResourceDictionary>
+
+    <!-- Dark 显式声明关键标量以便未来主题差异化 -->
+    <ResourceDictionary x:Key="Dark">
+      <CornerRadius x:Key="Av.Corner.CheckBox">3</CornerRadius>
+      <x:Double x:Key="Av.Double.CheckBoxIcon.SM">14</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxIcon.MD">16</x:Double>
+      <x:Double x:Key="Av.Double.CheckBoxIcon.LG">20</x:Double>
+      <x:TimeSpan x:Key="Av.Duration.CheckBox.Hover">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.CheckBox.Check">0:0:0.140</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.CheckBox.Press">0:0:0.060</x:TimeSpan>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- 内置图标几何（统一图标语言）：无主题变体差异，故放字典根级（ThemeDictionaries 之外）兜底；
+       键与 Themes keys.toml 的 Av.Geometry.Icon.* 同源同名，ThemeManager.Apply 后由主题字典覆盖 -->
+  <Geometry x:Key="Av.Geometry.Icon.Check">M 5.5 12.5 L 10.2 17.2 L 18.8 6.8</Geometry>
+</ResourceDictionary>

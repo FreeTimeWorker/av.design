@@ -1,0 +1,51 @@
+# Tree scoped visual states (Av.Brush.Tree.*)
+
+[[tokens]]
+name = "Tree"
+scoped = true
+states = [
+  # 容器级 (5)
+  "Background",
+  "Border",
+  "Border.Hover",
+  "Border.Focus",
+  "Foreground",
+  # 表头 (3)
+  "Header.Background",
+  "Header.Border",
+  "Header.Foreground",
+  # 表体 (3)
+  "Body.Background",
+  "Body.Foreground",
+  "Cell.Border",
+  # 行状态 (4)
+  "Row.Hover",
+  "Row.Selected",
+  "Row.Selected.Hover",
+  "Row.Editing",
+  # 树形展开/折叠图标 (2)
+  "ExpandIcon",
+  "ExpandIcon.Hover",
+  # 排序图标 (2)
+  "Sort.Icon",
+  "Sort.Icon.Active",
+  # 列头交互 (2)
+  "ColumnHeader.Hover",
+  "ColumnHeader.Pressed",
+  # 单元格编辑器 (3)
+  "CellEditor.Background",
+  "CellEditor.Foreground",
+  "CellEditor.Border",
+  # 禁用态 (3)
+  "Disabled.Foreground",
+  "Disabled.Background",
+  # 节点级禁用（结构级 LeafNodesOnly/SpecificLevel 不可选 + 数据级 IsSelectableMember/SelectablePredicate 判否）
+  # 的行文字置灰色；GenericComponentBrushRule 按含 Disabled 推导：亮 Neutral:300 / 暗 Neutral:600 @0.5
+  "Node.Disabled.Foreground"
+]
+
+# Tree 布局类 Double 令牌（图标左右最小间距；列宽自适应放宽见 Tree.GetTreeIconSpacing）
+[[tokens]]
+name = "Double"
+kind = "double"
+values = ["Tree.Icon.LeftSpacing=4", "Tree.Icon.RightSpacing=8"]

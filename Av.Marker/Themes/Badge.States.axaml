@@ -1,0 +1,29 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Marker.Controls">
+  <!--
+    AvBadge 伪类样式（文档 §8.2，全部冒号前缀；/template/ 引用 PART 覆盖属性）。
+    彩色底色（Color != null）由控件代码本地值覆盖（§2.2 / §12.3），此处处理中性默认与圆点退化。
+  -->
+
+  <!-- :has-value → 显示徽标（缺失时模板默认隐藏）+ 默认底色/文字（§12.3：代码 Color 非 null 时 SetValue 覆盖，null 时 ClearValue 由本规则恢复） -->
+  <Style Selector="local|AvBadge:has-value /template/ Border#PART_Badge">
+    <Setter Property="IsVisible" Value="True"/>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Badge.Fill}"/>
+  </Style>
+  <Style Selector="local|AvBadge:has-value /template/ TextBlock#PART_Text">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Badge.Check}"/>
+  </Style>
+
+  <!-- :dot → 退化为 Dot.Size 圆点：隐藏文字、圆点色（Badge.Dot.Fill）、尺寸/最小尺寸 = Dot.Size -->
+  <Style Selector="local|AvBadge:dot /template/ Border#PART_Badge">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Badge.Dot.Size}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Badge.Dot.Size}"/>
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.Badge.Dot.Size}"/>
+    <Setter Property="MinHeight" Value="{DynamicResource Av.Double.Badge.Dot.Size}"/>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Badge.Dot.Fill}"/>
+  </Style>
+  <Style Selector="local|AvBadge:dot /template/ TextBlock#PART_Text">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+</Styles>

@@ -1,0 +1,155 @@
+# DateRangePicker scoped visual states (Av.Brush.DateRangePicker.*)
+# Task C4.2 - AvDateRangePicker 主题资源键定义
+# DateRangePicker 复用 DatePicker 的 CalendarPanel 画刷，但拥有自己的面板尺寸和范围选择画刷。
+
+# DateRangePicker 整体外观（复用 DatePicker 画刷，此处仅声明自有键）
+[[tokens]]
+name = "DateRangePicker"
+scoped = true
+states = [
+  "Background",
+  "Border","Border.Focus","Border.Error","Border.Disabled",
+  "Foreground","Foreground.Disabled",
+  "Placeholder"
+]
+
+# DateRangePicker 触发按钮（复用 DatePicker 触发按钮画刷）
+[[tokens]]
+name = "DateRangePicker.Trigger.Icon"
+scoped = true
+states = ["Default","Hover","Pressed","Disabled"]
+
+[[tokens]]
+name = "DateRangePicker.Trigger.Background"
+scoped = true
+states = ["Hover","Pressed"]
+
+# DateRangePicker 弹出面板（双月历）
+[[tokens]]
+name = "DateRangePicker.Panel"
+scoped = true
+states = ["Background","Border","Shadow"]
+
+# DateRangePicker 面板 Header
+[[tokens]]
+name = "DateRangePicker.Panel.Header"
+scoped = true
+states = ["Foreground","Icon","Icon.Hover"]
+
+# DateRangePicker 面板 Weekday 行
+[[tokens]]
+name = "DateRangePicker.Panel.Weekday"
+scoped = true
+states = ["Foreground"]
+
+# DateRangePicker 面板 Day 单元格
+[[tokens]]
+name = "DateRangePicker.Panel.Day"
+scoped = true
+states = [
+  "Foreground",
+  "Foreground.Muted",
+  "Foreground.Disabled",
+  "Foreground.Today",
+  "Foreground.Selected",
+  "Background.Hover",
+  "Background.Selected",
+  "Background.Today",
+  "Background.Disabled",
+  "Background.Range",
+  "Foreground.Range"
+]
+
+# DateRangePicker 面板分隔线
+[[tokens]]
+name = "DateRangePicker.Panel.Divider"
+scoped = true
+states = ["Background"]
+
+# DateRangePicker 面板 Shortcut 列
+[[tokens]]
+name = "DateRangePicker.Panel.Shortcut"
+scoped = true
+states = [
+  "Foreground",
+  "Foreground.Hover",
+  "Background.Hover",
+  "Background.Pressed",
+  "Border"
+]
+
+# DateRangePicker 触发按钮宽度
+[[tokens]]
+name = "DateRangePicker.TriggerButton"
+kind = "double"
+values = ["Width=40"]
+
+# DateRangePicker 面板尺寸（双月历，宽度约为 DatePicker 的 2 倍 + 间距）
+[[tokens]]
+name = "DateRangePicker.Panel.Size"
+kind = "double"
+values = ["Width=560","MaxHeight=360","MinWidth=480"]
+
+# DateRangePicker 面板 Header 高度
+[[tokens]]
+name = "DateRangePicker.Panel.Header"
+kind = "double"
+values = ["Height=40"]
+
+# DateRangePicker Weekday 行高度
+[[tokens]]
+name = "DateRangePicker.Panel.WeekdayRow"
+kind = "double"
+values = ["Height=28"]
+
+# DateRangePicker DayCell 尺寸（MD 默认）
+[[tokens]]
+name = "DateRangePicker.Panel.DayCell"
+kind = "double"
+values = ["Width=36","Height=36","Corner=18"]
+
+# DateRangePicker Shortcut 栏尺寸
+[[tokens]]
+name = "DateRangePicker.Panel.Shortcut"
+kind = "double"
+values = ["Height=40","PaddingX=12","Spacing=8"]
+
+# DateRangePicker 面板阴影
+[[tokens]]
+name = "DateRangePicker.Panel.Shadow"
+kind = "double"
+values = ["Blur=16","OffsetY=4","Opacity=0.15"]
+
+# DateRangePicker 圆角（整体 + 面板 + 快捷按钮）
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "DateRangePicker=6",
+  "DateRangePicker.Panel=8",
+  "DateRangePicker.Shortcut=4"
+]
+
+# DateRangePicker 动画时长
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "DateRangePicker.DropDown.Open=120",
+  "DateRangePicker.DropDown.Close=100",
+  "DateRangePicker.Panel.Switch=100",
+  "DateRangePicker.Day.Hover=80",
+  "DateRangePicker.Shortcut.Press=60",
+  "DateRangePicker.Trigger.Hover=100"
+]
+
+# DateRangePicker 过渡动画
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  "DateRangePicker.DropDown.Open=Opacity:DateRangePicker.DropDown.Open:Decelerate",
+  "DateRangePicker.DropDown.Close=Opacity:DateRangePicker.DropDown.Close:Accelerate",
+  "DateRangePicker.Day.Hover=Color:DateRangePicker.Day.Hover:Linear",
+  "DateRangePicker.Shortcut.Hover=Color:DateRangePicker.Shortcut.Press:Linear"
+]

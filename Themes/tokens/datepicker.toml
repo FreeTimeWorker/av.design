@@ -1,0 +1,143 @@
+# DatePicker scoped visual states (Av.Brush.DatePicker.*)
+# Task C1.4 - AvDatePicker 主题资源键定义
+# 整体外观 (8)
+[[tokens]]
+name = "DatePicker"
+scoped = true
+states = [
+  "Background",
+  "Border","Border.Focus","Border.Error","Border.Disabled",
+  "Foreground","Foreground.Disabled",
+  "Placeholder"
+]
+
+# DatePicker 触发按钮 (6)
+[[tokens]]
+name = "DatePicker.Trigger.Icon"
+scoped = true
+states = ["Default","Hover","Pressed","Disabled"]
+
+[[tokens]]
+name = "DatePicker.Trigger.Background"
+scoped = true
+states = ["Hover","Pressed"]
+
+# DatePicker 弹出面板 (23)
+[[tokens]]
+name = "DatePicker.Panel"
+scoped = true
+states = ["Background","Border","Shadow"]
+
+[[tokens]]
+name = "DatePicker.Panel.Header"
+scoped = true
+states = ["Foreground","Icon","Icon.Hover"]
+
+[[tokens]]
+name = "DatePicker.Panel.Weekday"
+scoped = true
+states = ["Foreground"]
+
+[[tokens]]
+name = "DatePicker.Panel.Day"
+scoped = true
+states = [
+  "Foreground",
+  "Foreground.Muted",
+  "Foreground.Disabled",
+  "Foreground.Today",
+  "Foreground.Selected",
+  "Background.Hover",
+  "Background.Selected",
+  "Background.Today",
+  "Background.Disabled",
+  "Background.Range",
+  "Foreground.Range"
+]
+
+[[tokens]]
+name = "DatePicker.Panel.Shortcut"
+scoped = true
+states = [
+  "Foreground",
+  "Foreground.Hover",
+  "Background.Hover",
+  "Background.Pressed",
+  "Border"
+]
+
+# DatePicker 触发按钮宽度
+[[tokens]]
+name = "DatePicker.TriggerButton"
+kind = "double"
+values = ["Width=34"]
+
+# DatePicker 面板尺寸
+[[tokens]]
+name = "DatePicker.Panel.Size"
+kind = "double"
+values = ["Width=280","Height=320","MinWidth=240"]
+
+# DatePicker 面板 Header 高度
+[[tokens]]
+name = "DatePicker.Panel.Header"
+kind = "double"
+values = ["Height=40"]
+
+# DatePicker Weekday 行高度
+[[tokens]]
+name = "DatePicker.Panel.WeekdayRow"
+kind = "double"
+values = ["Height=28"]
+
+# DatePicker DayCell 尺寸（MD 默认）
+[[tokens]]
+name = "DatePicker.Panel.DayCell"
+kind = "double"
+values = ["Width=36","Height=36","Corner=18"]
+
+# DatePicker Shortcut 栏尺寸
+[[tokens]]
+name = "DatePicker.Panel.Shortcut"
+kind = "double"
+values = ["Height=40","PaddingX=12","Spacing=8"]
+
+# DatePicker 面板阴影
+[[tokens]]
+name = "DatePicker.Panel.Shadow"
+kind = "double"
+values = ["Blur=16","OffsetY=4","Opacity=0.15"]
+
+# DatePicker 圆角（整体 + 面板 + 快捷按钮）
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "DatePicker=6",
+  "DatePicker.Panel=8",
+  "DatePicker.Shortcut=4"
+]
+
+# DatePicker 动画时长
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "DatePicker.DropDown.Open=120",
+  "DatePicker.DropDown.Close=100",
+  "DatePicker.Panel.Switch=100",
+  "DatePicker.Day.Hover=80",
+  "DatePicker.Shortcut.Press=60",
+  "DatePicker.Trigger.Hover=100"
+]
+
+# DatePicker 过渡动画
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  "DatePicker.DropDown.Open=Opacity:DatePicker.DropDown.Open:Decelerate",
+  "DatePicker.DropDown.Close=Opacity:DatePicker.DropDown.Close:Accelerate",
+  "DatePicker.Day.Hover=Color:DatePicker.Day.Hover:Linear",
+  "DatePicker.Shortcut.Hover=Color:DatePicker.Shortcut.Press:Linear"
+]

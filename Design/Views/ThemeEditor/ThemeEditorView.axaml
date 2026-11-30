@@ -1,0 +1,344 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:avsw="clr-namespace:Av.Switch.Controls;assembly=Av.Switch"
+             xmlns:avcb="clr-namespace:Av.CheckBox.Controls;assembly=Av.CheckBox"
+             xmlns:avs="clr-namespace:Av.Slider.Controls;assembly=Av.Slider"
+             xmlns:avni="clr-namespace:Av.NumberInput.Controls;assembly=Av.NumberInput"
+             xmlns:avtb="clr-namespace:Av.TextBox.Controls;assembly=Av.TextBox"
+             xmlns:progress="using:Av.Progress.Controls"
+             xmlns:marker="using:Av.Marker.Controls"
+             xmlns:card="using:Av.Card.Controls"
+             xmlns:divider="using:Av.Divider.Controls"
+             xmlns:sel="clr-namespace:Av.Select;assembly=Av.Select"
+             mc:Ignorable="d" d:DesignWidth="1440" d:DesignHeight="900"
+             x:Class="Design.Views.ThemeEditor.ThemeEditorView">
+
+  <UserControl.Styles>
+    <!-- 预设主题卡按钮 -->
+    <Style Selector="Button.presetCard">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ShellBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="8,4" />
+      <Setter Property="Margin" Value="0,0,6,6" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.presetCard:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#14000000" />
+    </Style>
+
+    <!-- 顶栏小号按钮 -->
+    <Style Selector="Button.top">
+      <Setter Property="Padding" Value="10,3" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*" Margin="14,10,14,14">
+
+    <!-- ==================== 顶栏（两行分组） ==================== -->
+    <Border Grid.Row="0" Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="14,8"
+            BorderBrush="{DynamicResource ShellBorder}" BorderThickness="1">
+      <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
+
+        <!-- 行1：主题信息 + 明暗 + 动作 -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*,Auto">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="主题名" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBox x:Name="ThemeNameBox" Width="130" VerticalContentAlignment="Center"
+                     TextChanged="ThemeNameBox_TextChanged"/>
+            <TextBlock Text="明暗" VerticalAlignment="Center" FontSize="12"
+                       Foreground="{DynamicResource TextForegroundSecondary}" Margin="10,0,0,0"/>
+            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+              <RadioButton x:Name="LightRadio" Content="亮色" IsChecked="True" Click="LightRadio_Click"/>
+              <RadioButton x:Name="DarkRadio" Content="暗色" Click="DarkRadio_Click"/>
+            </StackPanel>
+          </StackPanel>
+
+          <TextBlock Grid.Column="1" x:Name="OverrideSummaryText" VerticalAlignment="Center"
+                     FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}" Margin="16,0,0,0"/>
+
+          <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Button x:Name="BtnUndo" Classes="top" Content="撤销" Click="BtnUndo_Click" IsEnabled="False"/>
+            <Button x:Name="BtnRedo" Classes="top" Content="重做" Click="BtnRedo_Click" IsEnabled="False"/>
+            <Button x:Name="BtnRevertAll" Classes="top" Content="恢复全部覆盖" Click="BtnRevertAll_Click"/>
+            <Button x:Name="BtnResetSession" Classes="top" Content="重置为默认" Click="BtnResetSession_Click"/>
+          </StackPanel>
+        </Grid>
+
+        <!-- 行2：文件操作 + 状态 -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+          <TextBox Grid.Column="0" x:Name="SavePathBox" VerticalContentAlignment="Center" FontSize="11"
+                   FontFamily="Consolas" PlaceholderText="*.user.toml 保存 / 加载路径"
+                   MinWidth="160"/>
+          <Button Grid.Column="1" x:Name="BtnLoadTheme" Classes="top" Content="加载" Click="BtnLoadTheme_Click"/>
+          <Button Grid.Column="2" x:Name="BtnSaveTheme" Classes="top accent" Content="保存 .user.toml" Click="BtnSaveTheme_Click"/>
+          <TextBlock Grid.Column="3" x:Name="StatusText" VerticalAlignment="Center" FontSize="11"
+                     Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"
+                     MaxWidth="200" Margin="4,0,0,0"/>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <!-- ==================== 主体：左向导 + 右所见即所得 ==================== -->
+    <Grid Grid.Row="1" ColumnDefinitions="300,*" Margin="0,10,0,0">
+
+      <!-- ===== 左栏：① 一键生成 ===== -->
+      <ScrollViewer Grid.Column="0">
+        <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="14,12"
+                BorderBrush="{DynamicResource ShellBorder}" BorderThickness="1">
+          <StackPanel Spacing="8">
+            <StackPanel Spacing="1">
+              <TextBlock Text="① 一键生成主题" FontSize="14" FontWeight="SemiBold"/>
+              <TextBlock Text="选一个主色即重推整套配色（明暗分别适用各自的亮度曲线），改动即时生效"
+                         FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <TextBlock Text="预设主题" FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <WrapPanel x:Name="PresetHost" HorizontalAlignment="Left"/>
+
+            <Border Height="1" Background="{DynamicResource ShellBorder}" Margin="0,4"/>
+
+            <TextBlock Text="自定义主色" FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <Grid ColumnDefinitions="*,88" ColumnSpacing="6">
+              <ColorPicker Grid.Column="0" x:Name="CustomColorPicker" Height="34"
+                           ColorChanged="CustomColorPicker_ColorChanged"/>
+              <TextBox Grid.Column="1" x:Name="CustomHexBox" VerticalContentAlignment="Center"
+                       FontFamily="Consolas" FontSize="11" LostFocus="CustomHexBox_LostFocus"/>
+            </Grid>
+
+            <Expander Header="角色基准色（留空 = 沿用派生默认）" FontSize="12">
+              <StackPanel Spacing="3" Margin="0,6,0,0">
+                <Grid ColumnDefinitions="86,*" ColumnSpacing="6">
+                  <TextBlock Grid.Column="0" Text="Primary" VerticalAlignment="Center" FontSize="11.5"
+                             ToolTip.Tip="主色"/>
+                  <TextBox Grid.Column="1" x:Name="PrimaryHexBox" FontFamily="Consolas" FontSize="11"
+                           VerticalContentAlignment="Center" LostFocus="RoleHex_LostFocus"/>
+                </Grid>
+                <Grid ColumnDefinitions="86,*" ColumnSpacing="6">
+                  <TextBlock Grid.Column="0" Text="Secondary" VerticalAlignment="Center" FontSize="11.5"
+                             ToolTip.Tip="次色（默认由主色派生）"/>
+                  <TextBox Grid.Column="1" x:Name="SecondaryHexBox" FontFamily="Consolas" FontSize="11"
+                           VerticalContentAlignment="Center" LostFocus="RoleHex_LostFocus"/>
+                </Grid>
+                <Grid ColumnDefinitions="86,*" ColumnSpacing="6">
+                  <TextBlock Grid.Column="0" Text="Neutral" VerticalAlignment="Center" FontSize="11.5"
+                             ToolTip.Tip="中性色（文字/边框/背景）"/>
+                  <TextBox Grid.Column="1" x:Name="NeutralHexBox" FontFamily="Consolas" FontSize="11"
+                           VerticalContentAlignment="Center" LostFocus="RoleHex_LostFocus"/>
+                </Grid>
+                <Grid ColumnDefinitions="86,*" ColumnSpacing="6">
+                  <TextBlock Grid.Column="0" Text="Info" VerticalAlignment="Center" FontSize="11.5"
+                             ToolTip.Tip="信息色"/>
+                  <TextBox Grid.Column="1" x:Name="InfoHexBox" FontFamily="Consolas" FontSize="11"
+                           VerticalContentAlignment="Center" LostFocus="RoleHex_LostFocus"/>
+                </Grid>
+                <Grid ColumnDefinitions="86,*" ColumnSpacing="6">
+                  <TextBlock Grid.Column="0" Text="Success" VerticalAlignment="Center" FontSize="11.5"
+                             ToolTip.Tip="成功色"/>
+                  <TextBox Grid.Column="1" x:Name="SuccessHexBox" FontFamily="Consolas" FontSize="11"
+                           VerticalContentAlignment="Center" LostFocus="RoleHex_LostFocus"/>
+                </Grid>
+                <Grid ColumnDefinitions="86,*" ColumnSpacing="6">
+                  <TextBlock Grid.Column="0" Text="Warning" VerticalAlignment="Center" FontSize="11.5"
+                             ToolTip.Tip="警告色"/>
+                  <TextBox Grid.Column="1" x:Name="WarningHexBox" FontFamily="Consolas" FontSize="11"
+                           VerticalContentAlignment="Center" LostFocus="RoleHex_LostFocus"/>
+                </Grid>
+                <Grid ColumnDefinitions="86,*" ColumnSpacing="6">
+                  <TextBlock Grid.Column="0" Text="Error" VerticalAlignment="Center" FontSize="11.5"
+                             ToolTip.Tip="错误/危险色"/>
+                  <TextBox Grid.Column="1" x:Name="ErrorHexBox" FontFamily="Consolas" FontSize="11"
+                           VerticalContentAlignment="Center" LostFocus="RoleHex_LostFocus"/>
+                </Grid>
+              </StackPanel>
+            </Expander>
+
+            <Expander Header="② 色板微调（10 档 L/C/H 高级）" FontSize="12">
+              <StackPanel x:Name="TunerHost" Spacing="6" Margin="0,6,0,0"/>
+            </Expander>
+
+            <Border Height="1" Background="{DynamicResource ShellBorder}" Margin="0,4"/>
+
+            <TextBlock Text="用法" FontSize="12" FontWeight="SemiBold"/>
+            <TextBlock Text="1. 左侧选主色定主题；&#10;2. 顶部点组件，右侧即见它的实时样例与全部随主题可配置项；&#10;3. 颜色项点色块快速取色（或输 #hex / Primary:500），数值/厚度直接改；&#10;4. 保存 *.user.toml 增量覆盖文件即可复用。"
+                       FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap" LineHeight="17"/>
+          </StackPanel>
+        </Border>
+      </ScrollViewer>
+
+      <!-- ===== 右栏：托盘 + 样例 + 配置面板 ===== -->
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="12,0,0,0">
+
+        <!-- 组件选择 -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="12,7"
+                BorderBrush="{DynamicResource ShellBorder}" BorderThickness="1">
+          <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+            <TextBlock Grid.Column="0" Text="要配置的组件" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"
+                       Margin="2,0,10,0"/>
+            <sel:Select Grid.Column="1" x:Name="CompSelect" Width="270" VerticalAlignment="Center"
+                        Placeholder="选择要配置的组件…"
+                        IsFilterEnabled="True" IsMultiSelect="False"
+                        SelectionChanged="CompSelect_SelectionChanged"/>
+            <TextBlock Grid.Column="3" x:Name="CompCountText" VerticalAlignment="Center" FontSize="11"
+                       Foreground="{DynamicResource TextForegroundSecondary}" Margin="10,0,2,0"/>
+          </Grid>
+        </Border>
+
+        <!-- 样例 + 配置（样例固定，配置独立滚动） -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="0,10,0,0">
+
+          <!-- 组件实例预览（所见即所得） -->
+          <Border Grid.Row="0" Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="14,10"
+                  BorderBrush="{DynamicResource ShellBorder}" BorderThickness="1">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="SampleTitle" Text="Button — 实时预览" FontSize="13" FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="改下方值即时生效 · 全库同步" FontSize="11"
+                           Foreground="{DynamicResource TextForegroundSecondary}" VerticalAlignment="Center"
+                           Margin="10,0,0,0"/>
+              </Grid>
+
+              <!-- 样例画布（边框仅作区隔，不染色，保证明暗主题下组件观感真实） -->
+              <Border BorderBrush="{DynamicResource ShellBorder}" BorderThickness="1" CornerRadius="6"
+                      Padding="18,14">
+                <StackPanel x:Name="SampleHost" Spacing="12">
+
+                  <!-- 样例块：Button -->
+                  <WrapPanel x:Name="SmpButton">
+                    <btn:AvButton Content="主按钮" Variant="Primary" Margin="0,0,10,8"/>
+                    <btn:AvButton Content="次按钮" Variant="Secondary" Margin="0,0,10,8"/>
+                    <btn:AvButton Content="文字" Variant="Text" Margin="0,0,10,8"/>
+                    <btn:AvButton Content="危险" Variant="Danger" Margin="0,0,10,8"/>
+                    <btn:AvButton Content="描边" Variant="Outline" Margin="0,0,10,8"/>
+                    <btn:AvButton Content="幽灵" Variant="Ghost" Margin="0,0,10,8"/>
+                    <btn:AvButton Content="禁用" IsEnabled="False" Margin="0,0,10,8"/>
+                  </WrapPanel>
+
+                  <!-- 样例块：Select -->
+                  <StackPanel x:Name="SmpSelect" Spacing="8">
+                    <TextBlock Text="下拉选择（点击展开看面板配色）" FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}"/>
+                    <sel:Select Width="280" Placeholder="下拉选择物料…" HorizontalAlignment="Left"/>
+                  </StackPanel>
+
+                  <!-- 样例块：TextBox -->
+                  <StackPanel x:Name="SmpTextBox" Spacing="8">
+                    <avtb:AvTextBox Text="输入内容示例" Placeholder="请输入文本" Width="280" HorizontalAlignment="Left"/>
+                  </StackPanel>
+
+                  <!-- 样例块：NumberInput -->
+                  <StackPanel x:Name="SmpNumberInput" Spacing="8">
+                    <avni:AvNumberInput Value="42" Min="0" Max="100" Step="1" ShowStepper="True" HorizontalAlignment="Left" Width="240"/>
+                  </StackPanel>
+
+                  <!-- 样例块：CheckBox -->
+                  <StackPanel x:Name="SmpCheckBox" Orientation="Horizontal" Spacing="24">
+                    <avcb:AvCheckBox Label="普通勾选" IsChecked="True"/>
+                    <avcb:AvCheckBox Label="半选" IsChecked="{x:Null}"/>
+                    <avcb:AvCheckBox Label="禁用" IsChecked="True" IsEnabled="False"/>
+                  </StackPanel>
+
+                  <!-- 样例块：Switch -->
+                  <StackPanel x:Name="SmpSwitch" Orientation="Horizontal" Spacing="24">
+                    <avsw:AvSwitch IsChecked="True" OnLabel="开"/>
+                    <avsw:AvSwitch IsChecked="False" OnLabel="开" OffLabel="关"/>
+                    <avsw:AvSwitch IsChecked="True" IsEnabled="False"/>
+                  </StackPanel>
+
+                  <!-- 样例块：Slider -->
+                  <StackPanel x:Name="SmpSlider" Spacing="8" Width="420" HorizontalAlignment="Left">
+                    <avs:AvSlider Value="62" Min="0" Max="100" Step="1"/>
+                    <avs:AvSlider Value="30" Min="0" Max="100" Step="5" IsEnabled="False"/>
+                  </StackPanel>
+
+                  <!-- 样例块：Progress -->
+                  <StackPanel x:Name="SmpProgress" Spacing="8">
+                    <progress:AvProgress Value="72" Max="100"/>
+                    <progress:AvProgress Value="40" Max="100" Status="Error" ShowText="False"/>
+                  </StackPanel>
+
+                  <!-- 样例块：Tag -->
+                  <WrapPanel x:Name="SmpTag">
+                    <marker:AvTag Content="默认标签" Margin="0,0,8,6"/>
+                    <marker:AvTag Content="实心" Variant="Solid" Margin="0,0,8,6"/>
+                    <marker:AvTag Content="描边" Variant="Outline" Margin="0,0,8,6"/>
+                    <marker:AvTag Content="浅底" Variant="Soft" Margin="0,0,8,6"/>
+                    <marker:AvTag Content="可关闭" IsClosable="True" Margin="0,0,8,6"/>
+                  </WrapPanel>
+
+                  <!-- 样例块：Card -->
+                  <StackPanel x:Name="SmpCard" Spacing="8">
+                    <card:AvCard Header="卡片标题" Width="320" HorizontalAlignment="Left">
+                      <TextBlock Text="卡片正文内容，随主题背景/边框/标题配色。"/>
+                    </card:AvCard>
+                  </StackPanel>
+
+                  <!-- 样例块：Divider -->
+                  <StackPanel x:Name="SmpDivider" Spacing="6">
+                    <divider:AvDivider/>
+                    <divider:AvDivider Content="实线带标题" ContentPosition="Left"/>
+                    <divider:AvDivider Content="虚线" Variant="Dashed" ContentPosition="Center"/>
+                  </StackPanel>
+
+                  <!-- 无样例占位 -->
+                  <StackPanel x:Name="SmpHint" IsVisible="False" Spacing="8">
+                    <TextBlock x:Name="SmpHintText" Text="该组件为数据承载型，此处不放置静态样例。"
+                               FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+                    <TextBlock Text="配置面板照常可用：改任意值后，切到左侧对应的 Demo 页即可看到效果（整库已即时套用）。"
+                               FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Border>
+
+          <!-- 配置面板标题 + 批量栏 + 列表 -->
+          <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*" Margin="0,10,0,0">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2">
+                <TextBlock x:Name="ConfigTitle" Text="② 组件随主题的可配置项" FontSize="14" FontWeight="SemiBold"/>
+                <TextBlock x:Name="ConfigSubtitle" FontSize="11"
+                           Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Button x:Name="BtnBatchToggle" Content="批量改值" Click="BtnBatchToggle_Click"
+                        Classes="top" Margin="12,0,0,0"/>
+                <Button x:Name="BtnCompReset" Content="恢复本组件全部" Click="BtnCompReset_Click"
+                        Classes="top"/>
+              </StackPanel>
+            </Grid>
+
+            <!-- 批量编辑栏（进入批量模式后显示） -->
+            <Border Grid.Row="1" x:Name="BatchBar" IsVisible="False" Margin="0,8,0,0"
+                    Background="#12000000" CornerRadius="6" Padding="10,6"
+                    BorderBrush="#14000000" BorderThickness="1">
+              <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                <TextBlock Grid.Column="0" x:Name="BatchSelText" Text="已选 0 项" FontSize="11"
+                           Foreground="{DynamicResource TextForegroundSecondary}" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" x:Name="BatchValue" VerticalContentAlignment="Center" FontSize="11.5"
+                         FontFamily="Consolas" PlaceholderText="应用到选中项的值：#hex / Primary:500（颜色项）；数值/文本按类型解析"
+                         KeyDown="BatchValue_KeyDown"/>
+                <Button Grid.Column="2" x:Name="BtnBatchApply" Content="应用到选中" Classes="top accent"
+                        Click="BtnBatchApply_Click"/>
+                <Button Grid.Column="3" x:Name="BtnBatchExit" Content="退出批量" Classes="top"
+                        Click="BtnBatchExit_Click"/>
+              </Grid>
+            </Border>
+
+            <!-- 配置组卡（动态填充） -->
+            <ScrollViewer Grid.Row="2" Margin="0,8,0,0">
+              <StackPanel x:Name="ConfigHost" Spacing="10"/>
+            </ScrollViewer>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

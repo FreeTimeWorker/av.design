@@ -1,0 +1,102 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Loading.Controls">
+  <Style Selector="local|AvLoading">
+    <Setter Property="StrokeBrush" Value="{DynamicResource Av.Brush.Loading.Stroke}" />
+    <Setter Property="StrokeWidth" Value="{DynamicResource Av.Double.Loading.StrokeWidthMD}" />
+    <Setter Property="Size" Value="{DynamicResource Av.Double.Loading.SizeMD}" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvLoading">
+        <Grid x:Name="PART_Spinner"
+              Width="{TemplateBinding Size}"
+              Height="{TemplateBinding Size}"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+          <!-- 背景圆环：整圆，轨道色 -->
+          <Arc x:Name="PART_Track"
+               Stroke="{DynamicResource Av.Brush.Loading.StrokeBg}"
+               StrokeThickness="{TemplateBinding StrokeWidth}"
+               StartAngle="0"
+               SweepAngle="360"
+               HorizontalAlignment="Stretch"
+               VerticalAlignment="Stretch"/>
+          <!-- 前景弧：约 1/4 圆，圆头描边，由代码驱动 RenderTransform 旋转 -->
+          <Arc x:Name="PART_Arc"
+               Stroke="{TemplateBinding StrokeBrush}"
+               StrokeThickness="{TemplateBinding StrokeWidth}"
+               StrokeLineCap="Round"
+               StartAngle="0"
+               SweepAngle="90"
+               Width="{TemplateBinding Size}"
+               Height="{TemplateBinding Size}"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ===================== Size 尺寸档位 ===================== -->
+  <Style Selector="local|AvLoading:size-sm">
+    <Setter Property="Size" Value="{DynamicResource Av.Double.Loading.SizeSM}" />
+    <Setter Property="StrokeWidth" Value="{DynamicResource Av.Double.Loading.StrokeWidthSM}" />
+  </Style>
+  <Style Selector="local|AvLoading:size-md">
+    <Setter Property="Size" Value="{DynamicResource Av.Double.Loading.SizeMD}" />
+    <Setter Property="StrokeWidth" Value="{DynamicResource Av.Double.Loading.StrokeWidthMD}" />
+  </Style>
+  <Style Selector="local|AvLoading:size-lg">
+    <Setter Property="Size" Value="{DynamicResource Av.Double.Loading.SizeLG}" />
+    <Setter Property="StrokeWidth" Value="{DynamicResource Av.Double.Loading.StrokeWidthLG}" />
+  </Style>
+
+  <!-- ===================== G3.1 Loading Overlay（任意 Control 的 Adorner 叠加层） =====================
+       内容 = 小号圆环 + 可选提示；透明底（不遮内容光感，按目标 bounds 居中）。
+       注意：不内嵌 AvLoading 控件——其 :size-* 伪类驱动的样式重算在 Adorner 样式激活上下文中会
+       无限重入（实测栈溢出）；改用无伪类的内联 Arc（静态环，v1 无旋转，旋转动画待 AvLoading
+       伪类机制加固后接回）。 -->
+  <Style Selector="local|AvLoadingOverlay">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsHitTestVisible" Value="True"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvLoadingOverlay">
+        <Border Background="Transparent">
+          <StackPanel HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Spacing="10"
+                      Margin="12">
+            <Grid Width="20" Height="20"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center">
+              <!-- 背景整环（轨道色） -->
+              <Arc Stroke="{DynamicResource Av.Brush.Loading.StrokeBg}"
+                   StrokeThickness="2"
+                   StartAngle="0"
+                   SweepAngle="360"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch"/>
+              <!-- 前景 1/4 弧（强调色；静态，v1 无旋转） -->
+              <Arc Stroke="{DynamicResource Av.Brush.Loading.Stroke}"
+                   StrokeThickness="2"
+                   StrokeLineCap="Round"
+                   StartAngle="0"
+                   SweepAngle="90"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch"/>
+            </Grid>
+            <TextBlock x:Name="PART_Tip"
+                       Text="{TemplateBinding Tip}"
+                       Foreground="{DynamicResource Av.Brush.Loading.TextFg}"
+                       IsVisible="False"
+                       FontSize="12"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       MaxWidth="240"/>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

@@ -1,0 +1,99 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Notification.Controls">
+
+  <Style Selector="local|AvNotification">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Notification.Bg}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Notification.Border}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="16"/>
+    <Setter Property="MinWidth" Value="300"/>
+    <Setter Property="MaxWidth" Value="400"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvNotification">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}"
+                BoxShadow="{DynamicResource Av.BoxShadows.Notification}">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <PathIcon x:Name="PART_Icon"
+                      Width="20" Height="20"
+                      Margin="0,0,12,0"
+                      VerticalAlignment="Top"
+                      Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+                      Foreground="{DynamicResource Av.Brush.Notification.IconInfo}"/>
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock x:Name="PART_Title"
+                         Text="{TemplateBinding Title}"
+                         FontWeight="SemiBold"
+                         FontSize="15"
+                         Foreground="{DynamicResource Av.Brush.Notification.Title}"/>
+              <TextBlock x:Name="PART_Message"
+                         Text="{TemplateBinding Message}"
+                         TextWrapping="Wrap"
+                         Foreground="{DynamicResource Av.Brush.Notification.Message}"/>
+            </StackPanel>
+            <Button x:Name="PART_CloseButton"
+                    Grid.Column="2"
+                    Width="20" Height="20"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    IsVisible="{TemplateBinding ShowClose}"
+                    VerticalAlignment="Top"
+                    Margin="8,0,0,0">
+              <Viewbox Width="12" Height="12">
+                <!-- 关闭叉几何来自统一注册表 Av.Geometry.Icon.CloseFilled（主题/页面级可覆盖） -->
+                <Path Data="{DynamicResource Av.Geometry.Icon.CloseFilled}"
+                      Fill="{DynamicResource Av.Brush.Notification.CloseIcon}"
+                      Stretch="Uniform"/>
+              </Viewbox>
+            </Button>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- Type 变体：背景色 + 边框色 + 图标 -->
+  <Style Selector="local|AvNotification:type-info">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Notification.Type.Info.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Notification.Type.Info.Border}"/>
+  </Style>
+  <Style Selector="local|AvNotification:type-info /template/ PathIcon#PART_Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Notification.IconInfo}"/>
+  </Style>
+
+  <Style Selector="local|AvNotification:type-success">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Notification.Type.Success.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Notification.Type.Success.Border}"/>
+  </Style>
+  <Style Selector="local|AvNotification:type-success /template/ PathIcon#PART_Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Notification.IconSuccess}"/>
+    <Setter Property="Data" Value="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+  </Style>
+
+  <Style Selector="local|AvNotification:type-warning">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Notification.Type.Warning.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Notification.Type.Warning.Border}"/>
+  </Style>
+  <Style Selector="local|AvNotification:type-warning /template/ PathIcon#PART_Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Notification.IconWarning}"/>
+    <Setter Property="Data" Value="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+  </Style>
+
+  <Style Selector="local|AvNotification:type-error">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Notification.Type.Error.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Notification.Type.Error.Border}"/>
+  </Style>
+  <Style Selector="local|AvNotification:type-error /template/ PathIcon#PART_Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Notification.IconError}"/>
+    <Setter Property="Data" Value="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+  </Style>
+
+</Styles>

@@ -1,0 +1,130 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <IsAvaloniaLibrary>true</IsAvaloniaLibrary>
+    <EnableDefaultAvaloniaItems>false</EnableDefaultAvaloniaItems>
+
+    <!-- 单包分发中心：仓库内唯一产 nupkg 的项目（Directory.Build.props 已全局 IsPackable=false） -->
+    <IsPackable>true</IsPackable>
+    <PackageId>Av.Design</PackageId>
+    <Version>0.5.0</Version>
+    <Authors>Av.Design</Authors>
+    <Title>Av.Design —— Avalonia 企业应用组件库（单包）</Title>
+    <Description>Av Avalonia 组件库单包分发：39 个组件程序集 + 内置默认主题，一行 AvDesignHost.Configure() 全库可用。目标框架 net10.0（消费方项目也须为 net10.0）。XAML 用 xmlns:av="https://av.design/ui"。安装步骤与常见问题见包内 README。</Description>
+    <PackageTags>avalonia;ui;controls;desktop;design-system;theme</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>0.5.0：开源首发——源码、模板与 AI skill 托管到 https://gitee.com/zzf_1/av.-design；随包文档中的内网包源地址脱敏为占位符 `http://&lt;内网BaGet主机&gt;:9999/v3/index.json`，公开环境请按团队实际地址替换。以下为 0.4.1 及更早的变更记录。0.4.1：修复 AvTextBox 多行输入的模板缺陷——模板里补上 ScrollViewer（PART_ScrollViewer，基类 TextBox 的模板契约）：多行框现在能内部滚动，且高度受限（Height/MaxHeight/固定行高）时粘贴大段多行文本不再栈溢出崩溃（此前进程直接以 0xc00000fd 退出，清空后 Ctrl+V 粘贴私钥一类长文本必现）。单行居中与既有交互不变。0.4.0：主题落地补最后一段——新增 AvDesignHost.UseUserTheme(path) / ClearUserTheme() / UserThemePath / HasUserTheme：把主题编辑器导出的 *.user.toml 交给宿主后，SetThemeVariant() 切明暗会自动带上用户覆盖重建（此前手工 ThemeBuilder.Build 的写法会被切明暗悄悄打回默认主题）。包内新增 documentation/guides/user-theme.md（导出 → 放项目 Themes/ → 复制到输出目录 → 启动一行接入）。同时含 0.3.0 以来的组件变更：SelectTable 单选单击即选 / 多选确定提交与整行数据出口、Av.Select 嵌套弹层失焦判定、Av.DataGrid 三处缺陷、Av.Tree/Av.SelectTree 节点可选性。0.3.0：新增公开 API AvDesignHost.ThemeKeysPath / ThemesDirectory——消费方由此拿到内置主题的 keys.toml 路径，可基于它构建自定义主题（换主色 / 主题编辑器）。随包附带 documentation/（全量 API 参考 + 使用文档）。0.2.2：补齐 7 个组件的 XML 文档注释。0.2.1：修正 README 的包源说明。0.2.0：补全包元数据与 README；首次随包分发组件 XML 文档注释。</PackageReleaseNotes>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- 让 hub 的输出目录自带全部依赖程序集：tools/ApiDocGen 需要能加载组件 dll 的依赖（Avalonia 等）。
+         不影响打包——pack target 只收集 ReferenceSourceTarget=ProjectReference 的 dll。 -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 组件程序集的运行时依赖闭包（与各组件 csproj 引用一致；组件作为项目引用不产包，故在 hub 显式声明） -->
+    <PackageReference Include="Avalonia" Version="12.0.5" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.5" />
+    <PackageReference Include="ReactiveUI" Version="23.2.28" />
+    <PackageReference Include="Tomlyn" Version="2.9.0" />
+    <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+    <PackageReference Include="TinyPinyin" Version="1.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="LICENSE.txt" Pack="true" PackagePath="" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <!-- 文档随包分发：documentation/api 为生成式 API 参考，documentation/guides 为手写指南 -->
+    <None Remove="documentation\**\*" />
+    <None Include="documentation\**\*" Pack="true" PackagePath="documentation\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- AI skill 随包分发：消费方装包后在 NuGet 缓存 skill/ 目录下，一行脚本拷到 ~/.qwen/skills/ 即可 -->
+    <None Include="..\Av.Design.Skill\SKILL.md" Pack="true" PackagePath="skill\" />
+    <None Include="..\Av.Design.Skill\README.md" Pack="true" PackagePath="skill\" />
+    <None Include="..\Av.Design.Skill\references\**\*.md" Pack="true" PackagePath="skill\references\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- 单包：把全部项目引用（含传递组件，如 Av.Columns）的程序集与其 XML 文档装进包 lib/。
+       非 packable 项目引用不会自动进包，需显式收集；NuGet 包引用（Avalonia 等）被条件排除。
+       XML 与 dll 必须同目录同基名，消费方才有智能提示。 -->
+  <PropertyGroup>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackReferencedAvAssemblies</TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+  <Target Name="PackReferencedAvAssemblies" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <_AvProjOutput Include="@(ReferenceCopyLocalPaths)"
+                     Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference'
+                                and '%(ReferenceCopyLocalPaths.Extension)' == '.dll'
+                                and '%(ReferenceCopyLocalPaths.Filename)' != '$(AssemblyName)'" />
+      <!-- 项目引用的 XML 文档不随 dll 出现在 ReferenceCopyLocalPaths，按 dll 同基名派生后筛存在项 -->
+      <_AvProjDocCandidate Include="@(_AvProjOutput->'%(RootDir)%(Directory)%(Filename).xml')" />
+      <_AvProjDoc Include="@(_AvProjDocCandidate)" Condition="Exists('%(FullPath)')" />
+      <BuildOutputInPackage Include="@(_AvProjOutput)" />
+      <BuildOutputInPackage Include="@(_AvProjDoc)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- 生成式 API 参考：仅显式请求时执行（发布流程用 -p:GenerateDocs=true）。
+       钩子必须挂在 Build 之后（AfterTargets="Build"），不能挂 BeforeTargets="Pack"——
+       pack 的文件收集发生在 Pack 目标之前，挂 Pack 会让**本次**刚生成的文档赶不上本次打包
+       （实测：包内 documentation/api 落后一版）。挂在 Build 上意味着 build 与 pack 两种调用都生效。
+       注：文档项由评估期 glob 收集，因此**新增组件**的文档文件在它第一次发布的那个包里不会被收进去
+       （需再打一次包）；已有文件的**内容**更新不受影响。 -->
+  <Target Name="GenerateApiDocumentation" AfterTargets="Build" Condition="'$(GenerateDocs)' == 'true'">
+    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\tools\ApiDocGen\ApiDocGen.csproj&quot; -c $(Configuration) -v:q --nologo" />
+    <Exec Command="dotnet &quot;$(MSBuildThisFileDirectory)..\tools\ApiDocGen\bin\$(Configuration)\net10.0\ApiDocGen.dll&quot; &quot;$(MSBuildThisFileDirectory)bin\$(Configuration)\$(TargetFramework)&quot; &quot;$(MSBuildThisFileDirectory)documentation\api&quot;" />
+  </Target>
+
+  <!-- 默认主题随包嵌入：keys.toml + tokens/*.toml 构建期链接进程序集（与仓库 Themes/ 永同步） -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\Themes\**\*.toml" Link="ThemeSrc\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Av.DataGrid\Av.DataGrid.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Form\Av.Form.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Select\Av.Select.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Tree\Av.Tree.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.FormItem\Av.FormItem.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Theme\Av.Theme.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Button\Av.Button.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.TextBox\Av.TextBox.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.CheckBox\Av.CheckBox.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.RadioButton\Av.RadioButton.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Animation\Av.Animation.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.NumberInput\Av.NumberInput.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Slider\Av.Slider.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.DatePicker\Av.DatePicker.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Switch\Av.Switch.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Tooltip\Av.Tooltip.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Toast\Av.Toast.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Dialog\Av.Dialog.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Drawer\Av.Drawer.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Progress\Av.Progress.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Skeleton\Av.Skeleton.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Empty\Av.Empty.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Loading\Av.Loading.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Notification\Av.Notification.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Breadcrumb\Av.Breadcrumb.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Dropdown\Av.Dropdown.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.NavMenu\Av.NavMenu.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Steps\Av.Steps.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Tabs\Av.Tabs.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.TopMenu\Av.TopMenu.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Card\Av.Card.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Marker\Av.Marker.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Divider\Av.Divider.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Alert\Av.Alert.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.SelectTable\Av.SelectTable.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.SelectTree\Av.SelectTree.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Pagination\Av.Pagination.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Av.Columns\Av.Columns.csproj" PrivateAssets="all" />
+    <!-- 可视树调试宿主（Av.Inspector：InspectorHost.StartIfRequested，环境变量 AV_INSPECT_PORT 触发） -->
+    <ProjectReference Include="..\Av.Inspector\Av.Inspector.csproj" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,7 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Tag 主题整合入口（文档 §9.5）：引用 Resources + Template + States。 -->
+  <StyleInclude Source="avares://Av.Marker/Themes/Tag.Resources.axaml"/>
+  <StyleInclude Source="avares://Av.Marker/Themes/Tag.Template.axaml"/>
+  <StyleInclude Source="avares://Av.Marker/Themes/Tag.States.axaml"/>
+</Styles>

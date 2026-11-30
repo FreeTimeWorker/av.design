@@ -1,0 +1,97 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.Tree">
+
+	<!-- Fluent Design 风格的几何图形 -->
+	<Styles.Resources>
+		<!-- 后备字体（主题优先） -->
+		<FontFamily x:Key="Av.FontFamily.Base">Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif</FontFamily>
+
+		<!-- 展开图标（Fluent 风格） -->
+		<StreamGeometry x:Key="ExpandGeometry">M 2,1 C 2,0.4 2.4,0 3,0 C 3.3,0 3.5,0.1 3.7,0.3 L 7.7,4.3 C 8.1,4.7 8.1,5.3 7.7,5.7 L 3.7,9.7 C 3.3,10.1 2.7,10.1 2.3,9.7 C 1.9,9.3 1.9,8.7 2.3,8.3 L 5.6,5 L 2.3,1.7 C 2.1,1.5 2,1.3 2,1 Z</StreamGeometry>
+
+		<!-- 折叠图标（Fluent 风格） -->
+		<StreamGeometry x:Key="CollapseGeometry">M 1,2 C 0.4,2 0,2.4 0,3 C 0,3.3 0.1,3.5 0.3,3.7 L 4.3,7.7 C 4.7,8.1 5.3,8.1 5.7,7.7 L 9.7,3.7 C 10.1,3.3 10.1,2.7 9.7,2.3 C 9.3,1.9 8.7,1.9 8.3,2.3 L 5,5.6 L 1.7,2.3 C 1.5,2.1 1.3,2 1,2 Z</StreamGeometry>
+
+		<!-- 排序箭头（升序/降序）：几何来自统一注册表 Av.Geometry.Icon.*（键值同源 Themes/tokens/icons.toml），组件内同键兜底，主题/页面可覆盖 -->
+		<StreamGeometry x:Key="Av.Geometry.Icon.SortAscending">M 0,6 L 6,0 L 12,6 Z</StreamGeometry>
+		<StreamGeometry x:Key="Av.Geometry.Icon.SortDescending">M 0,0 L 6,6 L 12,0 Z</StreamGeometry>
+	</Styles.Resources>
+
+	<!-- Tree 控件的基础样式和属性设置 -->
+	<Style Selector="local|Tree">
+		<!-- 基础属性设置 - 使用动态资源以支持主题切换 -->
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Background}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.Border}"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Foreground}"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.Base}"/>
+		<Setter Property="FontSize" Value="{DynamicResource Av.FontSize.MD}"/>
+
+		<!-- 表头样式属性 - 使用动态资源 -->
+		<Setter Property="HeaderBackground" Value="{DynamicResource Av.Brush.Tree.Header.Background}"/>
+		<Setter Property="HeaderBorderBrush" Value="{DynamicResource Av.Brush.Tree.Header.Border}"/>
+		<Setter Property="HeaderForeground" Value="{DynamicResource Av.Brush.Tree.Header.Foreground}"/>
+		<Setter Property="HeaderFontFamily" Value="{DynamicResource Av.FontFamily.Base}"/>
+		<Setter Property="HeaderFontSize" Value="{DynamicResource Av.FontSize.MD}"/>
+		<Setter Property="HeaderFontWeight" Value="SemiBold"/>
+		<Setter Property="HeaderFontStyle" Value="Normal"/>
+		<Setter Property="HeaderRowHeight" Value="40"/>
+		<Setter Property="HeaderHorizontalAlignment" Value="Center"/>
+		<Setter Property="HeaderVerticalAlignment" Value="Center"/>
+
+		<!-- 表体样式属性 - 使用动态资源 -->
+		<Setter Property="BodyBackground" Value="{DynamicResource Av.Brush.Tree.Body.Background}"/>
+		<Setter Property="BodyForeground" Value="{DynamicResource Av.Brush.Tree.Body.Foreground}"/>
+		<Setter Property="BodyFontFamily" Value="{DynamicResource Av.FontFamily.Base}"/>
+		<Setter Property="BodyFontSize" Value="{DynamicResource Av.FontSize.MD}"/>
+		<Setter Property="BodyFontWeight" Value="Normal"/>
+		<Setter Property="BodyFontStyle" Value="Normal"/>
+		<Setter Property="BodyRowHeight" Value="36"/>
+
+		<!-- 单元格边框样式 - 使用动态资源 -->
+		<Setter Property="CellBorderBrush" Value="{DynamicResource Av.Brush.Tree.Cell.Border}"/>
+
+		<!-- 禁用节点行文字（结构级 LeafNodesOnly/SpecificLevel 不可选 + 数据级 IsSelectableMember/SelectablePredicate 判否） -->
+		<Setter Property="NodeDisabledForeground" Value="{DynamicResource Av.Brush.Tree.Node.Disabled.Foreground}"/>
+
+		<!-- 选中行样式 - 使用动态资源 -->
+		<Setter Property="SelectedRowBackground" Value="{DynamicResource Av.Brush.Tree.Row.Selected}"/>
+
+		<!-- 排序图标样式 - 使用动态资源 -->
+		<Setter Property="SortIconBrush" Value="{DynamicResource Av.Brush.Tree.Sort.Icon}"/>
+		<Setter Property="ActiveSortIconBrush" Value="{DynamicResource Av.Brush.Tree.Sort.Icon.Active}"/>
+		<Setter Property="SortIconSize" Value="12"/>
+
+		<!-- 选择列样式 -->
+		<Setter Property="SelectionColumnWidth" Value="32"/>
+
+		<!-- 树形结构属性 -->
+		<Setter Property="IdField" Value="Id"/>
+		<Setter Property="ParentIdField" Value="ParentId"/>
+		<Setter Property="ExpandAll" Value="True"/>
+		<Setter Property="IndentWidth" Value="20"/>
+		<Setter Property="TreeIconSize" Value="16"/>
+		<!-- 展开/折叠图标左右间距：主题 Double 令牌可覆盖，Tree.Resources.axaml 提供后备值 -->
+		<Setter Property="TreeIconSpacingLeft" Value="{DynamicResource Av.Double.Tree.Icon.LeftSpacing}"/>
+		<Setter Property="TreeIconSpacingRight" Value="{DynamicResource Av.Double.Tree.Icon.RightSpacing}"/>
+		<Setter Property="TreeIconBrush" Value="{DynamicResource Av.Brush.Tree.ExpandIcon}"/>
+		<Setter Property="TreeIconHoverBrush" Value="{DynamicResource Av.Brush.Tree.ExpandIcon.Hover}"/>
+
+		<!-- 树形选择样式 -->
+		<Setter Property="SelectionMode" Value="Independent"/>
+		<Setter Property="ConstrainedSelectionType" Value="MaxCount"/>
+		<Setter Property="MaxSelectionCount" Value="2147483647"/>
+		<Setter Property="SelectableSpecificLevel" Value="0"/>
+
+		<!-- 显示控制属性 -->
+		<Setter Property="RenderHeader" Value="True"/>
+
+		<!-- 默认可编辑状态 -->
+		<Setter Property="Editable" Value="True"/>
+
+		<!-- 其他默认属性 -->
+		<Setter Property="IsMultiple" Value="False"/>
+		<Setter Property="CurrentEditingRow" Value="-1"/>
+	</Style>
+</Styles>

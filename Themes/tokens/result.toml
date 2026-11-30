@@ -1,0 +1,43 @@
+# Themes/tokens/result.toml
+# Result scoped visual states（Av.Brush.Result.* / Av.Double.Result.* / Av.Thickness.Result.* / Av.Duration.Result.* / Av.Easing.Result.*）
+
+# ---- 画刷（8 个，由 ResultRule 映射） ----
+[[tokens]]
+name = "Result"
+scoped = true
+states = [
+  "Title", "Description",
+  "Icon.Success", "Icon.Info", "Icon.Warning", "Icon.Error",
+  "Icon.404", "Icon.500"
+]
+
+# ---- 尺寸（6 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Result.Icon.Size=64",
+  "Result.Icon.Stroke=2",
+  "Result.Title.FontSize=24",
+  "Result.Description.FontSize=14",
+  "Result.Spacing=16",
+  "Result.MaxWidth=480"
+]
+
+# ---- 厚度（1 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = ["Result.Padding=16"]
+
+# ---- 动画时长（1 个 duration） ----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Result.StatusChange=0:0:0.200"]
+
+# ---- 动画缓动（1 个 easing） ----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = ["Result.StatusChange=CubicOut"]

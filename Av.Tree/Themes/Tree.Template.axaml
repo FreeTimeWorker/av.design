@@ -1,0 +1,51 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.Tree">
+
+	<!-- Tree 控件模板 -->
+	<Style Selector="local|Tree">
+		<Setter Property="Template">
+			<ControlTemplate>
+				<Border BorderBrush="{TemplateBinding BorderBrush}" 
+				        BorderThickness="{TemplateBinding BorderThickness}" 
+				        Background="{TemplateBinding Background}"
+				        CornerRadius="4">
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="*"/>
+						</Grid.RowDefinitions>
+						
+						<!-- 表头区域 -->
+						<Border x:Name="HeaderBorder"
+						        Grid.Row="0"
+						        IsVisible="{TemplateBinding RenderHeader}"
+						        Background="{TemplateBinding HeaderBackground}"
+						        BorderBrush="{TemplateBinding HeaderBorderBrush}"
+						        BorderThickness="0,0,0,1">
+							<!-- HeaderGrid 高度由 RenderHeaderContent 写入的 RowDefinition(Height=HeaderRowHeight) 承载，
+							     属性变化经 ScheduleHeaderRowHeightUpdate 轻量改写行定义即可实时生效（不锁固定 Height）。 -->
+							<Grid x:Name="HeaderGrid"/>
+						</Border>
+						
+						<!-- 表体区域 -->
+						<Border x:Name="BodyBorder"
+						        Grid.Row="1"
+						        Background="{TemplateBinding BodyBackground}"
+						        BorderBrush="{TemplateBinding CellBorderBrush}">
+							<ScrollViewer x:Name="PART_ScrollViewer"
+							              HorizontalScrollBarVisibility="Auto" 
+							              VerticalScrollBarVisibility="Auto"
+							              Background="Transparent">
+								<Grid x:Name="MainGrid" 
+								      MinHeight="20"
+								      Background="Transparent"/>
+							</ScrollViewer>
+						</Border>
+					</Grid>
+				</Border>
+			</ControlTemplate>
+		</Setter>
+	</Style>
+
+</Styles>

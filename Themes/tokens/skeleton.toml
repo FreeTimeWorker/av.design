@@ -1,0 +1,16 @@
+# Skeleton scoped visual states
+
+[[tokens]]
+name = "Skeleton"
+scoped = true
+states = [
+  "Bg",
+  "BgAnimated"
+]
+
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "Skeleton=4"
+]

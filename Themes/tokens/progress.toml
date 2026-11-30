@@ -1,0 +1,46 @@
+# Progress scoped visual states (Av.Brush.Progress.* / Av.Double.Progress.* / Av.Corner.Progress.*)
+
+# ---- 画刷（12 个 state group） ----
+[[tokens]]
+name = "Progress"
+scoped = true
+states = [
+  # Line Track (4)
+  "TrackBg",
+  "TrackFill",
+  "TrackFillSuccess",
+  "TrackFillWarning",
+  "TrackFillError",
+  # Circle Track (4)
+  "CircleTrackBg",
+  "CircleTrackFill",
+  "CircleTrackFillSuccess",
+  "CircleTrackFillWarning",
+  "CircleTrackFillError",
+  # Text (3)
+  "TextFg",
+  "TextFgSuccess",
+  "TextFgError"
+]
+
+# ---- 尺寸（7 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Progress.TrackHeightSM=6",
+  "Progress.TrackHeightMD=8",
+  "Progress.TrackHeightLG=12",
+  "Progress.CircleDiameterSM=60",
+  "Progress.CircleDiameterMD=80",
+  "Progress.CircleDiameterLG=120",
+  "Progress.CircleStrokeWidth=6"
+]
+
+# ---- 圆角（1 个 radius） ----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "Progress.Track=9999"
+]

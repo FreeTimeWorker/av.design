@@ -1,0 +1,66 @@
+<!-- Form 极简样式 - 只包含布局容器 -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Form.Controls">
+
+    <!-- NewForm 控件主题 -->
+    <Style Selector="local|Form">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <!-- 极简设计：只有一个Grid容器用于布局FormItem -->
+                <Grid Name="PART_ItemsContainer"
+                      Background="{TemplateBinding Background}"
+                      Margin="{TemplateBinding Padding}">
+                    <!-- 无标题、无按钮、无装饰 -->
+                    <!-- 所有内容由FormItem填充 -->
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        
+        <!-- 默认样式保持最简 -->
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        
+        <!-- 确保控件可以获得焦点（用于响应式计算） -->
+        <Setter Property="Focusable" Value="False" />
+
+        <!-- 固定列数默认值：响应式栅格仅在 Form 上显式提供 ResponsiveColumns 时启用 -->
+        <Setter Property="Columns" Value="1" />
+        
+        <!-- 默认的Form级别属性 -->
+        <Setter Property="LabelWidth" Value="120" />
+        <Setter Property="LayoutMode" Value="Horizontal" />
+        <Setter Property="ValidationTiming" Value="OnInput" />
+        
+        <!-- 默认对齐方式 -->
+        <Setter Property="LabelHorizontalAlignment" Value="Left" />
+        <Setter Property="LabelVerticalAlignment" Value="Center" />
+        <Setter Property="ContentHorizontalAlignment" Value="Stretch" />
+        <Setter Property="ContentVerticalAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- 紧凑模式样式 -->
+    <Style Selector="local|Form.compact">
+        <Setter Property="LabelWidth" Value="80" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="ResponsiveColumns" Value="XS=1,SM=3,MD=4,LG=6,XL=8" />
+    </Style>
+
+    <!-- 宽松模式样式 -->
+    <Style Selector="local|Form.relaxed">
+        <Setter Property="LabelWidth" Value="150" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="ResponsiveColumns" Value="XS=1,SM=1,MD=2,LG=3,XL=4" />
+    </Style>
+
+    <!-- 垂直布局专用样式 -->
+    <Style Selector="local|Form.vertical">
+        <Setter Property="LayoutMode" Value="Vertical" />
+        <Setter Property="LabelWidth" Value="*" />
+        <Setter Property="LabelHorizontalAlignment" Value="Left" />
+        <Setter Property="LabelVerticalAlignment" Value="Top" />
+        <Setter Property="ResponsiveColumns" Value="XS=1,SM=2,MD=3,LG=4,XL=5" />
+    </Style>
+
+</Styles>

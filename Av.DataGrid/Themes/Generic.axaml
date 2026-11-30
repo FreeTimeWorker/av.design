@@ -1,0 +1,20 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.DataGrid">
+	<!-- 回退资源（字体/字号/行高等） -->
+	<StyleInclude Source="avares://Av.DataGrid/Themes/DataGrid.Resources.axaml"/>
+
+	<!-- 引入基础样式 -->
+	<StyleInclude Source="avares://Av.DataGrid/Themes/DataGrid.Base.axaml"/>
+	<!-- 引入控件模板 -->
+	<StyleInclude Source="avares://Av.DataGrid/Themes/DataGrid.Template.axaml"/>
+	<!-- 引入状态样式 -->
+	<StyleInclude Source="avares://Av.DataGrid/Themes/DataGrid.States.axaml"/>
+	<!-- 引入辅助样式 -->
+	<StyleInclude Source="avares://Av.DataGrid/Themes/DataGrid.Helpers.axaml"/>
+	<!-- 排序箭头：几何来自统一注册表 Av.Geometry.Icon.*（键值同源 Themes/tokens/icons.toml），组件内同键兜底，主题/页面可覆盖 -->
+	<Styles.Resources>
+		<Geometry x:Key="Av.Geometry.Icon.SortAscending">M 0,6 L 6,0 L 12,6 Z</Geometry>
+		<Geometry x:Key="Av.Geometry.Icon.SortDescending">M 0,0 L 6,6 L 12,0 Z</Geometry>
+	</Styles.Resources>
+</Styles>

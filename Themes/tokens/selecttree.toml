@@ -1,0 +1,23 @@
+# Themes/tokens/selecttree.toml
+# SelectTree 面板令牌（G2.3；契约 Document/Av.SelectTree.md §12）。
+# 复用优先：面板内树视觉全部走 Av.Tree 既有令牌（行/表头/展开图标/缩进间距）；
+# 面板仅收编自持键 —— 零 Rule（GenericComponentBrushRule 命名约定推导）。
+# 检索/命中视觉 = 树常规内容（§18#2 无专有高亮令牌），因此面板只声明：尺寸约束 + 空态文字色。
+
+# ---- 尺寸（4 个 double；§4.4 防展示失控面板层默认，SelectTree.Base.axaml DynamicResource 引用）----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "SelectTree.Panel.MinWidth=240",
+  "SelectTree.Panel.MaxWidth=560",
+  "SelectTree.Panel.MinHeight=96",
+  "SelectTree.Panel.MaxHeight=300"
+]
+
+# ---- 画刷（空态/加载态文字；GenericComponentBrushRule：TextFg → Neutral 次要文字）----
+[[tokens]]
+name = "SelectTree"
+states = [
+  "TextFg"
+]

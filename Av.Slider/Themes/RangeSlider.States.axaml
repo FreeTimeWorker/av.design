@@ -1,0 +1,137 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Slider.Controls"
+        xmlns:enums="using:Av.Slider.Enums">
+  <!--
+    AvRangeSlider 伪类样式：覆盖 RangeSlider.Base.axaml 模板元素的状态变体。
+    18 个伪类：14 共享 AvSlider + :at-min-range / :at-max-range / :overlap / :lower-dragging / :upper-dragging。
+  -->
+
+  <!-- Tick 标记默认画刷 -->
+  <Style Selector="local|AvRangeSlider /template/ Canvas#PART_TickBar > Border.tick">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TickMark}"/>
+  </Style>
+
+  <!-- ===================== Size 尺寸 ===================== -->
+  <Style Selector="local|AvRangeSlider:size-xs /template/ Border#LowerThumbOuter,
+                   local|AvRangeSlider:size-xs /template/ Border#UpperThumbOuter">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:size-sm /template/ Border#LowerThumbOuter,
+                   local|AvRangeSlider:size-sm /template/ Border#UpperThumbOuter">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterSM}"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:size-md /template/ Border#LowerThumbOuter,
+                   local|AvRangeSlider:size-md /template/ Border#UpperThumbOuter">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:size-lg /template/ Border#LowerThumbOuter,
+                   local|AvRangeSlider:size-lg /template/ Border#UpperThumbOuter">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Slider.ThumbDiameterLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.ThumbDiameterLG}"/>
+  </Style>
+
+  <Style Selector="local|AvRangeSlider:size-xs /template/ Border#PART_Track,
+                   local|AvRangeSlider:size-sm /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.TrackHeightSM}"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:size-md /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.TrackHeightMD}"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:size-lg /template/ Border#PART_Track">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Slider.TrackHeightLG}"/>
+  </Style>
+
+  <Style Selector="local|AvRangeSlider:size-xs">
+    <Setter Property="MinHeight" Value="48"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:size-sm">
+    <Setter Property="MinHeight" Value="52"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:size-md">
+    <Setter Property="MinHeight" Value="56"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:size-lg">
+    <Setter Property="MinHeight" Value="64"/>
+  </Style>
+
+  <!-- ===================== Variant 视觉变体 ===================== -->
+  <Style Selector="local|AvRangeSlider:variant-outline /template/ Border#PART_Track">
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:variant-filled /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackFillSoft}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:variant-borderless /template/ Border#PART_Track">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+
+  <!-- ===================== 朝向 ===================== -->
+  <!-- 垂直模式仅控制轨道厚度,具体位置/尺寸由代码端按 LowerValue/UpperValue 计算 -->
+  <Style Selector="local|AvRangeSlider:orientation-vertical /template/ Border#PART_Track">
+    <Setter Property="Width" Value="6"/>
+  </Style>
+
+  <!-- ===================== PointerOver ===================== -->
+  <Style Selector="local|AvRangeSlider:pointerover /template/ Ellipse#LowerThumbHalo,
+                   local|AvRangeSlider:pointerover /template/ Ellipse#UpperThumbHalo">
+    <Setter Property="Opacity" Value="1"/>
+  </Style>
+
+  <!-- ===================== Pressed ===================== -->
+  <Style Selector="local|AvRangeSlider:pressed /template/ Border#LowerThumbOuter,
+                   local|AvRangeSlider:pressed /template/ Border#UpperThumbOuter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.ThumbBorderPressed}"/>
+    <Setter Property="RenderTransform" Value="scale(0.94)"/>
+  </Style>
+
+  <!-- ===================== Focus ===================== -->
+  <!-- Focus 仅体现在 Thumb 边框变化，不在控件外部显示边框 -->
+
+  <!-- ===================== Disabled ===================== -->
+  <Style Selector="local|AvRangeSlider:disabled">
+    <Setter Property="Opacity" Value="0.5"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:disabled /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackBgDisabled}"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:disabled /template/ Border#PART_SelectedTrack">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackFillDisabled}"/>
+  </Style>
+
+  <!-- ===================== ReadOnly ===================== -->
+  <Style Selector="local|AvRangeSlider:readonly /template/ Border#PART_SelectedTrack">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackFillReadOnly}"/>
+  </Style>
+
+  <!-- ===================== Error ===================== -->
+  <Style Selector="local|AvRangeSlider:error /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.TrackError}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+
+  <!-- ===================== MinRange 触界 ===================== -->
+  <Style Selector="local|AvRangeSlider:at-min-range /template/ Border#LowerThumbOuter,
+                   local|AvRangeSlider:at-min-range /template/ Border#UpperThumbOuter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.ThumbError}"/>
+  </Style>
+
+  <!-- ===================== Overlap（Lower > Upper） ===================== -->
+  <Style Selector="local|AvRangeSlider:overlap /template/ Border#PART_SelectedTrack">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackError}"/>
+  </Style>
+
+  <!-- ===================== Dragging（拖拽中显示 Tooltip） ===================== -->
+  <!-- Tooltip 仅在拖动时显示，参考 Element Plus 设计 -->
+  <Style Selector="local|AvRangeSlider:lower-dragging /template/ Border#PART_LowerTooltip">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvRangeSlider:upper-dragging /template/ Border#PART_UpperTooltip">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+</Styles>

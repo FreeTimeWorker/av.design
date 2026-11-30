@@ -1,0 +1,83 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.5" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.5" />
+	<PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.5" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.0.5" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Av.DataGrid\Av.DataGrid.csproj" />
+    <ProjectReference Include="..\Av.Form\Av.Form.csproj" />
+    <ProjectReference Include="..\Av.Select\Av.Select.csproj" />
+    <ProjectReference Include="..\Av.Tree\Av.Tree.csproj" />
+    <ProjectReference Include="..\Av.FormItem\Av.FormItem.csproj" />
+    <ProjectReference Include="..\Av.Theme\Av.Theme.csproj" />
+    <ProjectReference Include="..\Av.Button\Av.Button.csproj" />
+    <ProjectReference Include="..\Av.TextBox\Av.TextBox.csproj" />
+    <ProjectReference Include="..\Av.CheckBox\Av.CheckBox.csproj" />
+    <ProjectReference Include="..\Av.RadioButton\Av.RadioButton.csproj" />
+    <ProjectReference Include="..\Av.Animation\Av.Animation.csproj" />
+    <ProjectReference Include="..\Av.NumberInput\Av.NumberInput.csproj" />
+    <ProjectReference Include="..\Av.Slider\Av.Slider.csproj" />
+    <ProjectReference Include="..\Av.DatePicker\Av.DatePicker.csproj" />
+    <ProjectReference Include="..\Av.Switch\Av.Switch.csproj" />
+    <ProjectReference Include="..\Av.Tooltip\Av.Tooltip.csproj" />
+    <ProjectReference Include="..\Av.Toast\Av.Toast.csproj" />
+    <ProjectReference Include="..\Av.Dialog\Av.Dialog.csproj" />
+    <ProjectReference Include="..\Av.Drawer\Av.Drawer.csproj" />
+    <ProjectReference Include="..\Av.Progress\Av.Progress.csproj" />
+    <ProjectReference Include="..\Av.Skeleton\Av.Skeleton.csproj" />
+    <ProjectReference Include="..\Av.Empty\Av.Empty.csproj" />
+    <ProjectReference Include="..\Av.Loading\Av.Loading.csproj" />
+    <ProjectReference Include="..\Av.Notification\Av.Notification.csproj" />
+    <ProjectReference Include="..\Av.Breadcrumb\Av.Breadcrumb.csproj" />
+    <ProjectReference Include="..\Av.Dropdown\Av.Dropdown.csproj" />
+    <ProjectReference Include="..\Av.NavMenu\Av.NavMenu.csproj" />
+    <ProjectReference Include="..\Av.Inspector\Av.Inspector.csproj" />
+    <ProjectReference Include="..\Av.Steps\Av.Steps.csproj" />
+    <ProjectReference Include="..\Av.Tabs\Av.Tabs.csproj" />
+    <ProjectReference Include="..\Av.TopMenu\Av.TopMenu.csproj" />
+    <ProjectReference Include="..\Av.Card\Av.Card.csproj" />
+    <ProjectReference Include="..\Av.Marker\Av.Marker.csproj" />
+    <ProjectReference Include="..\Av.Divider\Av.Divider.csproj" />
+    <ProjectReference Include="..\Av.Alert\Av.Alert.csproj" />
+    <ProjectReference Include="..\Av.SelectTable\Av.SelectTable.csproj" />
+    <ProjectReference Include="..\Av.SelectTree\Av.SelectTree.csproj" />
+    <ProjectReference Include="..\Av.Pagination\Av.Pagination.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Views\DataGridDemo\DataGridDemoView.axaml.cs">
+      <DependentUpon>DataGridDemoView.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\Themes\**\*.*">
+	<Link>Themes\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+	<ItemGroup>
+		<!-- 递归包含 ..\Document 下所有 .md 文件（含子目录） -->
+		<Content Include="..\Document\**\*.*">
+			<!-- 通过元数据把真实层级映射到项目内的 Document\... -->
+			<Link>Document\%(RecursiveDir)%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+</Project>

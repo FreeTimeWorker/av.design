@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--
+    Divider 默认回退值（文档 §12.1 七令牌；运行时值以 Themes/tokens/divider.toml + GenericComponentBrushRule 为准，
+    本文件仅作为主题字典未注入前的兜底与设计期默认值）。
+    命名避坑（文档 §5.1）：线段键用 Line.Bg 段（→中性轨道色），禁用 .Fill/.Stroke（→主色）；内容文字用 .Foreground（→主要文字）。
+  -->
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Default">
+      <!-- 画刷（2 个） -->
+      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#0F172A"/>
+
+      <!-- 尺寸（3 个 double） -->
+      <x:Double x:Key="Av.Double.Divider.Content.FontSize">14</x:Double>
+      <x:Double x:Key="Av.Double.Divider.Content.ShortLength">24</x:Double>
+      <x:Double x:Key="Av.Double.Divider.Vertical.MinHeight">16</x:Double>
+
+      <!-- 厚度（2 个 thickness） -->
+      <Thickness x:Key="Av.Thickness.Divider.Line">1</Thickness>
+      <Thickness x:Key="Av.Thickness.Divider.Content.Margin">8,0,8,0</Thickness>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <!-- 画刷（2 个）：Neutral:200（线段）/ Neutral:900（内容文字） -->
+      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#0F172A"/>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <!-- 画刷（2 个）：Neutral:700（线段）/ Neutral:50（内容文字） -->
+      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#F8FAFC"/>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

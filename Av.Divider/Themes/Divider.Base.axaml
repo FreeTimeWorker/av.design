@@ -1,0 +1,18 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Divider.Controls">
+  <!--
+    AvDivider 主题整合入口（文档 §12.3）：默认 Setter（Background / Focusable）+ Template + States。
+    线段的颜色/厚度在模板中绑定令牌（Divider.Line.Bg / Av.Thickness.Divider.Line），
+    三种 Variant 共享同一颜色——线型只改变 dash 呈现，不改变颜色（文档 §7.1 注）。
+  -->
+
+  <!-- 默认 Setter（文档 §6.1：Background=Transparent, Focusable=False） -->
+  <Style Selector="local|AvDivider">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Focusable" Value="False"/>
+  </Style>
+
+  <StyleInclude Source="avares://Av.Divider/Themes/Divider.Template.axaml"/>
+  <StyleInclude Source="avares://Av.Divider/Themes/Divider.States.axaml"/>
+</Styles>

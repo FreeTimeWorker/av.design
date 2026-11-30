@@ -1,0 +1,35 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.DataGrid">
+
+	<!-- DataGrid 辅助样式 -->
+	
+	<!-- 列调整大小手柄样式 -->
+	<Style Selector="Border.ColumnResizeHandle">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="Width" Value="6"/>
+		<Setter Property="Cursor" Value="SizeWestEast"/>
+		<Setter Property="HorizontalAlignment" Value="Right"/>
+		<Setter Property="VerticalAlignment" Value="Stretch"/>
+	</Style>
+
+	<!-- 排序按钮样式 -->
+	<Style Selector="Button.SortButton">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="Padding" Value="1,0"/>
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+	</Style>
+
+	<!-- 悬停状态的排序按钮 -->
+	<Style Selector="Button.SortButton:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.DataGrid.Sort.Button.Hover}"/>
+	</Style>
+
+	<!-- 按下状态的排序按钮 -->
+	<Style Selector="Button.SortButton:pressed">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.DataGrid.Sort.Button.Pressed}"/>
+	</Style>
+</Styles>

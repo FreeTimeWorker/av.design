@@ -1,0 +1,236 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.NumberInput.Controls"
+        xmlns:avtb="using:Av.TextBox.Controls">
+  <!--
+    AvNumberInput 状态选择器层：尺寸 / 变体 / 状态 / 伪类。
+    详细规格参见 Av.NumberInput.md §7（伪类）/ §15（伪类完整映射）。
+  -->
+
+  <!-- ============ 默认变体样式（Outline 作为默认） ============ -->
+  <!-- 注：Background/BorderBrush 等由各变体样式自己设置，这里只设置通用属性 -->
+  <Style Selector="local|AvNumberInput">
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.NumberInput}" />
+  </Style>
+
+  <!-- ============ 默认 Stepper 样式（MD 尺寸回退） ============ -->
+  <!-- Stepper 容器样式：设置宽度和整体外观 -->
+  <Style Selector="local|AvNumberInput /template/ Border#PART_StepperContainer">
+    <Setter Property="Width" Value="24" />
+  </Style>
+
+  <!-- Stepper 按钮基础样式：透明背景、居中内容 -->
+  <Style Selector="local|AvNumberInput /template/ Button#PART_StepperUp,
+                   local|AvNumberInput /template/ Button#PART_StepperDown">
+    <Setter Property="Height" Value="16" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+
+  <!-- ============ 尺寸变体：高度（与 AvTextBox 保持一致） ============ -->
+  <Style Selector="local|AvNumberInput:size-xs">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-sm">
+    <Setter Property="Height" Value="30" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-md">
+    <Setter Property="Height" Value="34" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-lg">
+    <Setter Property="Height" Value="42" />
+    <Setter Property="FontSize" Value="15" />
+  </Style>
+
+  <!-- ============ 尺寸变体：内部 TextBox Padding（与外框对齐） ============ -->
+  <Style Selector="local|AvNumberInput:size-xs /template/ avtb|AvTextBox#PART_TextBox">
+    <Setter Property="Padding" Value="8,0" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-sm /template/ avtb|AvTextBox#PART_TextBox">
+    <Setter Property="Padding" Value="10,0" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-md /template/ avtb|AvTextBox#PART_TextBox">
+    <Setter Property="Padding" Value="12,0" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-lg /template/ avtb|AvTextBox#PART_TextBox">
+    <Setter Property="Padding" Value="14,0" />
+  </Style>
+
+  <!-- ============ 尺寸变体：Stepper 宽度和按钮高度（4 档） ============ -->
+  <!-- XS 尺寸 -->
+  <Style Selector="local|AvNumberInput:size-xs /template/ Border#PART_StepperContainer">
+    <Setter Property="Width" Value="18" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-xs /template/ Button#PART_StepperUp,
+                   local|AvNumberInput:size-xs /template/ Button#PART_StepperDown">
+    <Setter Property="Height" Value="12" />
+  </Style>
+  <!-- SM 尺寸 -->
+  <Style Selector="local|AvNumberInput:size-sm /template/ Border#PART_StepperContainer">
+    <Setter Property="Width" Value="20" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-sm /template/ Button#PART_StepperUp,
+                   local|AvNumberInput:size-sm /template/ Button#PART_StepperDown">
+    <Setter Property="Height" Value="14" />
+  </Style>
+  <!-- MD 尺寸 -->
+  <Style Selector="local|AvNumberInput:size-md /template/ Border#PART_StepperContainer">
+    <Setter Property="Width" Value="24" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-md /template/ Button#PART_StepperUp,
+                   local|AvNumberInput:size-md /template/ Button#PART_StepperDown">
+    <Setter Property="Height" Value="16" />
+  </Style>
+  <!-- LG 尺寸 -->
+  <Style Selector="local|AvNumberInput:size-lg /template/ Border#PART_StepperContainer">
+    <Setter Property="Width" Value="28" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-lg /template/ Button#PART_StepperUp,
+                   local|AvNumberInput:size-lg /template/ Button#PART_StepperDown">
+    <Setter Property="Height" Value="20" />
+  </Style>
+
+  <!-- ============ 尺寸变体：Stepper 图标大小（4 档） ============ -->
+  <Style Selector="local|AvNumberInput:size-xs /template/ Button#PART_StepperUp Viewbox,
+                   local|AvNumberInput:size-xs /template/ Button#PART_StepperDown Viewbox">
+    <Setter Property="Width" Value="8" />
+    <Setter Property="Height" Value="5" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-sm /template/ Button#PART_StepperUp Viewbox,
+                   local|AvNumberInput:size-sm /template/ Button#PART_StepperDown Viewbox">
+    <Setter Property="Width" Value="8" />
+    <Setter Property="Height" Value="5" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-md /template/ Button#PART_StepperUp Viewbox,
+                   local|AvNumberInput:size-md /template/ Button#PART_StepperDown Viewbox">
+    <Setter Property="Width" Value="10" />
+    <Setter Property="Height" Value="6" />
+  </Style>
+  <Style Selector="local|AvNumberInput:size-lg /template/ Button#PART_StepperUp Viewbox,
+                   local|AvNumberInput:size-lg /template/ Button#PART_StepperDown Viewbox">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="7" />
+  </Style>
+
+  <!-- ============ 变体：Outline（默认） ============ -->
+  <Style Selector="local|AvNumberInput:variant-outline">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NumberInput.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.NumberInput}" />
+  </Style>
+  <Style Selector="local|AvNumberInput:variant-outline:pointerover /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border.Hover}" />
+  </Style>
+  <Style Selector="local|AvNumberInput:variant-outline:focus /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border.Focus}" />
+  </Style>
+
+  <!-- ============ 变体：Filled ============ -->
+  <Style Selector="local|AvNumberInput:variant-filled">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NumberInput.Background.Filled}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.NumberInput}" />
+  </Style>
+  <Style Selector="local|AvNumberInput:variant-filled:pointerover /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NumberInput.Background.Filled.Hover}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvNumberInput:variant-filled:focus /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NumberInput.Background.Filled.Focus}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <!-- ============ 变体：Underline ============ -->
+  <Style Selector="local|AvNumberInput:variant-underline">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="local|AvNumberInput:variant-underline:pointerover /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvNumberInput:variant-underline:focus /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <!-- Underline 下划线样式 -->
+  <Style Selector="local|AvNumberInput:variant-underline /template/ Border#PART_Root">
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border}" />
+  </Style>
+  <Style Selector="local|AvNumberInput:variant-underline:pointerover /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border.Hover}" />
+  </Style>
+  <Style Selector="local|AvNumberInput:variant-underline:focus /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border.Focus}" />
+  </Style>
+
+  <!-- ============ 状态：Hover（鼠标悬停 Stepper 区域） ============ -->
+  <!-- 悬停时改变容器背景 -->
+  <Style Selector="local|AvNumberInput /template/ Border#PART_StepperContainer:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NumberInput.Stepper.Background.Hover}" />
+  </Style>
+  <!-- 悬停时改变按钮前景色 -->
+  <Style Selector="local|AvNumberInput /template/ Button#PART_StepperUp:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NumberInput.Stepper.Foreground.Hover}" />
+  </Style>
+  <Style Selector="local|AvNumberInput /template/ Button#PART_StepperDown:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NumberInput.Stepper.Foreground.Hover}" />
+  </Style>
+
+  <!-- ============ 状态：Pointerover（整体悬停） ============ -->
+  <!-- 注：变体样式各自处理 pointerover 状态，这里不设置通用边框 -->
+  <!-- Filled/Underline 变体不应在 pointerover 时显示边框 -->
+
+  <!-- ============ 状态：Focus（内部 AvTextBox 聚焦） ============ -->
+  <!-- 注：变体样式各自处理 focus 状态，这里不设置通用边框 -->
+  <!-- Filled/Underline 变体不应在 focus 时显示边框 -->
+
+  <!-- ============ 状态：Error ============ -->
+  <Style Selector="local|AvNumberInput:error /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border.Error}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.NumberInput.ErrorBorder}" />
+  </Style>
+
+  <!-- ============ 状态：Disabled ============ -->
+  <Style Selector="local|AvNumberInput:disabled /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border.Disabled}" />
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+  <Style Selector="local|AvNumberInput:disabled /template/ Border#PART_StepperContainer">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NumberInput.Stepper.Background.Disabled}" />
+  </Style>
+  <Style Selector="local|AvNumberInput:disabled /template/ Button#PART_StepperUp,
+                   local|AvNumberInput:disabled /template/ Button#PART_StepperDown">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NumberInput.Stepper.Foreground.Disabled}" />
+    <Setter Property="IsEnabled" Value="False" />
+  </Style>
+
+  <!-- ============ 状态：Readonly ============ -->
+  <Style Selector="local|AvNumberInput:readonly /template/ Button#PART_StepperUp,
+                   local|AvNumberInput:readonly /template/ Button#PART_StepperDown">
+    <Setter Property="IsEnabled" Value="False" />
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+
+  <!-- ============ 状态：At-Min / At-Max（触界视觉提示，Opacity=0.4 但仍可点击） ============ -->
+  <Style Selector="local|AvNumberInput:at-min /template/ Button#PART_StepperDown">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+  <Style Selector="local|AvNumberInput:at-max /template/ Button#PART_StepperUp">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+
+  <!-- ============ 状态：Stepper-Hidden（ShowStepper=False） ============ -->
+  <Style Selector="local|AvNumberInput:stepper-hidden /template/ Border#PART_StepperContainer">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+</Styles>

@@ -1,0 +1,28 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Space.Controls">
+  <!--
+    AvSpace 伪类样式（文档 §7，全部冒号前缀）。
+    - :size-*：面板 Spacing 绑定对应间距令牌（文档 §6.3 —— Spacing 不经代码注入，
+      由 :size-* 选择器 Setter 驱动；面板 TemplatedParent = AvSpace，/template/ 选择器可命中）。
+    - :has-split：仅在代码侧设置伪类作样式挂钩；PART_Split 前景色（Av.Brush.Space.Split.TextFg）
+      由 SpaceItemContainer 内 ContentPresenter 代码绑定（Avalonia 12 中 /template/ 选择器
+      无法跨越条目容器到达 PART_Split），可见性由代码逐容器控制（§6.2）。
+  -->
+
+  <!-- 间距档位：面板 Spacing = 对应令牌（4 / 8 / 16 / 24）。
+       注：选择器中自定义类型用 local| 前缀（: 为伪类分隔符），面板位于 ItemsPanelTemplate，
+       TemplatedParent = AvSpace，故 /template/ 组合器可命中。 -->
+  <Style Selector="local|AvSpace:size-xs /template/ local|AvSpacePanel#PART_Panel">
+    <Setter Property="Spacing" Value="{DynamicResource Av.Double.Space.SizeXS}"/>
+  </Style>
+  <Style Selector="local|AvSpace:size-sm /template/ local|AvSpacePanel#PART_Panel">
+    <Setter Property="Spacing" Value="{DynamicResource Av.Double.Space.SizeSM}"/>
+  </Style>
+  <Style Selector="local|AvSpace:size-md /template/ local|AvSpacePanel#PART_Panel">
+    <Setter Property="Spacing" Value="{DynamicResource Av.Double.Space.SizeMD}"/>
+  </Style>
+  <Style Selector="local|AvSpace:size-lg /template/ local|AvSpacePanel#PART_Panel">
+    <Setter Property="Spacing" Value="{DynamicResource Av.Double.Space.SizeLG}"/>
+  </Style>
+</Styles>

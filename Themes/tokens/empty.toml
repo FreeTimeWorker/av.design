@@ -1,0 +1,9 @@
+# Empty scoped visual states
+
+[[tokens]]
+name = "Empty"
+scoped = true
+states = [
+  "Icon",
+  "Description"
+]

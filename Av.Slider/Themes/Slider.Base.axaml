@@ -1,0 +1,148 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Slider.Controls"
+        xmlns:enums="using:Av.Slider.Enums"
+        xmlns:anim="using:Av.Animation.Behaviors">
+  <!--
+    AvSlider 基础样式：默认视觉（MD 尺寸、Horizontal 朝向、Outline 变体、令牌驱动）。
+    所有画刷通过 DynamicResource 引用 Av.Brush.Slider.*，由 Av.Theme.Semantic.SliderRule 注入。
+    详细规格参见 Av.Slider.md §6（模板）/ §7（伪类）/ §14（资源令牌）。
+
+    模板结构（Av.Slider.md §6.1 视觉树）：
+      AvSlider (TemplatedControl)
+      ├── Border (PART_Root) — 容器,负责外边距、错误态红色描边、焦点环
+      │   └── Canvas (PART_TrackPanel) — 绝对定位,代码端按 Value 计算子元素位置
+      │       ├── Border (PART_Track) — 轨道背景(Stretch 填满 Canvas,中心对齐)
+      │       ├── Border (PART_TrackFill) — 已选区段,代码端按 Value 设 Left/Top/Width/Height
+      │       ├── Canvas (PART_TickBar) — Tick 标记层,IsHitTestVisible=false
+      │       ├── Thumb (PART_Thumb) — 圆形 Thumb,代码端按 Value 设 Left/Top
+      │       └── Border (PART_Tooltip) — 拖拽时显示当前值,代码端按 Thumb 位置浮于其上
+
+    注：Canvas 不会自动拉伸子元素,故子元素必须显式设 Width/Height,定位由代码端用
+    Canvas.SetLeft / Canvas.SetTop / Canvas.SetRight / Canvas.SetBottom 完成。
+  -->
+  <Style Selector="local|AvSlider">
+    <!-- 默认令牌绑定（从主题资源取值） -->
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FontSize" Value="14" />
+
+    <!-- 动画行为集成 -->
+    <Setter Property="anim:TransitionBehavior.IsEnabled" Value="True" />
+    <Setter Property="anim:TransitionBehavior.Scope" Value="Slider" />
+    <Setter Property="anim:TransitionBehavior.HoverEnterName" Value="Slider.ThumbHover" />
+    <Setter Property="anim:TransitionBehavior.HoverLeaveName" Value="Slider.ThumbHover" />
+    <Setter Property="anim:TransitionBehavior.PressName" Value="Slider.ThumbPress" />
+
+    <!-- 默认模板 -->
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvSlider">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="Transparent"
+                BorderThickness="0"
+                MinHeight="{DynamicResource Av.Double.Slider.TrackHeightLG}"
+                Margin="12,0,0,12">
+          <StackPanel Orientation="Vertical" Spacing="4">
+            <!-- Header（可选） -->
+            <TextBlock x:Name="PART_Header"
+                       Text="{TemplateBinding Header}"
+                       FontSize="14"
+                       Foreground="{DynamicResource Av.Brush.Slider.HeaderFg}"
+                       IsVisible="{TemplateBinding Header, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <!-- 使用 Grid 作为 Canvas 的容器，确保 Canvas 有正确的尺寸 -->
+            <!-- Grid 宽度绑定到控件宽度，确保 Canvas 能获得正确尺寸 -->
+            <Grid x:Name="PART_LayoutRoot"
+                  Width="{TemplateBinding Width}"
+                  MinWidth="{TemplateBinding MinWidth}"
+                  MinHeight="{TemplateBinding MinHeight}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+              <Canvas x:Name="PART_TrackPanel"
+                      Background="Transparent"
+                      ClipToBounds="False"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch">
+
+                <!-- 轨道（PART_Track）：水平模式下宽度铺满，垂直模式下高度铺满 -->
+                <Border x:Name="PART_Track"
+                        Background="{DynamicResource Av.Brush.Slider.TrackBg}"
+                        BorderBrush="{DynamicResource Av.Brush.Slider.TrackBorder}"
+                        BorderThickness="0"
+                        CornerRadius="{DynamicResource Av.Corner.Slider.Track}"
+                        Height="{DynamicResource Av.Double.Slider.TrackHeightMD}"
+                        Width="200"/>
+
+                <!-- 已选区段（PART_TrackFill）：代码端按 Value 设 Left/Top/Width/Height -->
+                <Border x:Name="PART_TrackFill"
+                        Background="{DynamicResource Av.Brush.Slider.TrackFill}"
+                        CornerRadius="{DynamicResource Av.Corner.Slider.Track}"
+                        Height="{DynamicResource Av.Double.Slider.TrackHeightMD}"
+                        Width="0"/>
+
+                <!-- Tick 标记层（PART_TickBar） -->
+                <Canvas x:Name="PART_TickBar"
+                        IsHitTestVisible="False"
+                        Background="Transparent"/>
+
+                <!-- Thumb 控件（PART_Thumb）：代码端按 Value 设 Left/Top + Width/Height -->
+                <Thumb x:Name="PART_Thumb"
+                       IsHitTestVisible="True"
+                       Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                       Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}">
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Grid>
+                        <!-- Halo 背景层（用于 hover/pressed 视觉反馈） -->
+                        <Ellipse x:Name="ThumbHalo"
+                                 Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                 Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                 Fill="{DynamicResource Av.Brush.Slider.ThumbHalo}"
+                                 Opacity="0"/>
+                        <!-- 主 Thumb（圆形边框 + 内部填充） -->
+                        <Border x:Name="ThumbOuter"
+                                Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                CornerRadius="9999"
+                                Background="{DynamicResource Av.Brush.Slider.ThumbBg}"
+                                BorderBrush="{DynamicResource Av.Brush.Slider.ThumbBorder}"
+                                BorderThickness="2">
+                          <Ellipse x:Name="ThumbInner"
+                                   Width="6" Height="6"
+                                   Fill="{DynamicResource Av.Brush.Slider.ThumbFill}"/>
+                        </Border>
+                      </Grid>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+
+                <!-- Tooltip（PART_Tooltip）：拖拽时显示当前值（默认隐藏,由 :dragging 伪类显示） -->
+                <!-- IsHitTestVisible=False 确保不遮挡下方的 Thumb -->
+                <Border x:Name="PART_Tooltip"
+                        IsVisible="False"
+                        IsHitTestVisible="False"
+                        Background="{DynamicResource Av.Brush.Slider.TooltipBg}"
+                        CornerRadius="4"
+                        Padding="8,4">
+                  <TextBlock x:Name="PART_TooltipText"
+                             Text="0"
+                             FontSize="12"
+                             Foreground="{DynamicResource Av.Brush.Slider.TooltipFg}"/>
+                </Border>
+              </Canvas>
+            </Grid>
+
+            <!-- ErrorMessage（错误态显示） -->
+            <TextBlock x:Name="PART_ErrorMessage"
+                       Text="{TemplateBinding ErrorMessage}"
+                       FontSize="12"
+                       Foreground="{DynamicResource Av.Brush.Slider.ErrorFg}"
+                       IsVisible="{TemplateBinding HasError}"/>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

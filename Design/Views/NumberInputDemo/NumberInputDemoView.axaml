@@ -1,0 +1,346 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Design.Views.NumberInputDemo"
+             xmlns:avni="clr-namespace:Av.NumberInput.Controls;assembly=Av.NumberInput"
+             xmlns:avtbEnum="clr-namespace:Av.TextBox.Enums;assembly=Av.TextBox"
+             xmlns:fi="clr-namespace:Av.FormItem.Controls;assembly=Av.FormItem"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="1500"
+             x:Class="Design.Views.NumberInputDemo.NumberInputDemoView"
+             x:DataType="vm:NumberInputDemoViewModel">
+
+  <UserControl.Resources>
+    <SolidColorBrush x:Key="CardTitleBrush" Color="#0f172a"/>
+    <SolidColorBrush x:Key="CardSubtitleBrush" Color="#64748b"/>
+    <SolidColorBrush x:Key="CardAccentBrush" Color="#0ea5e9"/>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="AvNumberInput 组件演示" FontSize="24" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                   Text="11 区演示 100% 属性覆盖：Value / Min / Max / Step / Precision / Formatter / Parser / ShowStepper / Size(XS/SM/MD/LG) / Variant(Outline/Filled/Underline) / IsReadOnly / IsClearable / Placeholder / HasError / ErrorMessage / DebounceDelay / 双向绑定 / 键盘交互 / FormItem 集成"/>
+      </StackPanel>
+
+      <!-- 操作面板 -->
+      <WrapPanel Orientation="Horizontal">
+        <Button Content="返回" Command="{Binding GoBackCommand}"
+                Background="#64748b" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="填充示例" Command="{Binding FillSampleCommand}"
+                Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="清空全部" Command="{Binding ClearAllCommand}"
+                Background="#ef4444" Foreground="White" Padding="14,6" CornerRadius="6"/>
+      </WrapPanel>
+
+      <!-- ===== 区 1：基础用法 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="Value / Placeholder / 双向绑定" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="基础绑定：" VerticalAlignment="Center" Width="120"/>
+            <avni:AvNumberInput Value="{Binding BasicValue, Mode=TwoWay}" Placeholder="请输入数字" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="{Binding BasicValue, StringFormat='当前值: {0:F0}'}"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="步进 Step=5：" VerticalAlignment="Center" Width="120"/>
+            <avni:AvNumberInput Value="{Binding StepValue, Mode=TwoWay}" Step="5" Placeholder="每次 ±5" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="{Binding StepValue, StringFormat='Value={0:F0}'}"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Placeholder：" VerticalAlignment="Center" Width="120"/>
+            <avni:AvNumberInput Value="{Binding PlaceholderValue, Mode=TwoWay}" Placeholder="仅当为空时显示占位符" MinWidth="220"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 2：Size（4 档尺寸） ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="2. Size（4 档尺寸：XS / SM / MD / LG）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="整体高度 26/30/34/42，Stepper 宽度 18/20/24/28" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <WrapPanel Orientation="Horizontal" ItemWidth="200" ItemHeight="60">
+            <StackPanel Spacing="4">
+              <TextBlock Text="XS (h=26)" FontSize="12" Foreground="#64748b"/>
+              <avni:AvNumberInput Value="{Binding SizeXs, Mode=TwoWay}" Size="XS" Placeholder="XS"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Text="SM (h=30)" FontSize="12" Foreground="#64748b"/>
+              <avni:AvNumberInput Value="{Binding SizeSm, Mode=TwoWay}" Size="SM" Placeholder="SM"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Text="MD (h=34, 默认)" FontSize="12" Foreground="#64748b"/>
+              <avni:AvNumberInput Value="{Binding SizeMd, Mode=TwoWay}" Size="MD" Placeholder="MD"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Text="LG (h=42)" FontSize="12" Foreground="#64748b"/>
+              <avni:AvNumberInput Value="{Binding SizeLg, Mode=TwoWay}" Size="LG" Placeholder="LG"/>
+            </StackPanel>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 3：Variant（3 种变体） ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="3. Variant（视觉变体：Outline / Filled / Underline）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="3 种视觉变体；Stepper 区域始终有可见背景" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="Outline（默认）：" VerticalAlignment="Center" Width="160"/>
+              <avni:AvNumberInput Value="{Binding OutlineValue, Mode=TwoWay}" Variant="Outline" MinWidth="220"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="Filled：" VerticalAlignment="Center" Width="160"/>
+              <avni:AvNumberInput Value="{Binding FilledValue, Mode=TwoWay}" Variant="Filled" MinWidth="220"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="Underline：" VerticalAlignment="Center" Width="160"/>
+              <avni:AvNumberInput Value="{Binding UnderlineValue, Mode=TwoWay}" Variant="Underline" MinWidth="220"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 4：Min/Max 边界 + Step ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="4. Min / Max 边界 + Step 步进" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                     Text="Min / Max 自动夹紧超限值；Up/Down 触界时视觉变灰（Opacity 0.4）但仍可点击；Home/End 跳到边界。"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="0~100 整数：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding RangeValue, Mode=TwoWay}" Min="0" Max="100" Step="1"
+                                Placeholder="0~100 整数" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="{Binding RangeValue, StringFormat='当前={0:F0}'}"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="-50~50 Step=5：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding SymmetricValue, Mode=TwoWay}" Min="-50" Max="50" Step="5"
+                                Placeholder="-50~50，步进 5" MinWidth="220"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="尝试越界：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding OutOfRange, Mode=TwoWay}" Min="0" Max="10"
+                                Placeholder="尝试输入 999 看看夹紧" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="{Binding OutOfRange, StringFormat='已夹紧到={0:F0}'}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 5：Precision 小数精度 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="5. Precision（精度控制）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                     Text="Precision 控制小数位数：-1 不限制，0 整数，N 保留 N 位。取整规则 MidpointRounding.AwayFromZero（四舍五入）。"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Precision=2：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding Precision2, Mode=TwoWay}" Precision="2" Step="0.1"
+                                Placeholder="保留 2 位小数" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="{Binding Precision2, StringFormat='显示={0:F2}'}"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Precision=0（货币分）：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding Precision0, Mode=TwoWay}" Precision="0" Step="1"
+                                Placeholder="强制整数（货币分）" MinWidth="220"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Precision=4（科学计算）：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding Precision4, Mode=TwoWay}" Precision="4" Step="0.0001"
+                                Placeholder="保留 4 位小数" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="{Binding Precision4, StringFormat='显示={0:F4}'}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 6：Formatter / Parser 自定义 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="6. Formatter / Parser（自定义格式）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                     Text="Formatter/Parser 实现自定义显示与解析：货币、百分比、本地化、单位后缀等。"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="货币格式 ¥：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding CurrencyValue, Mode=TwoWay}" Min="0"
+                                Formatter="{Binding CurrencyFormatter}"
+                                Parser="{Binding CurrencyParser}"
+                                Prefix="¥"
+                                Placeholder="输入金额" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#10b981"
+                       Text="{Binding CurrencyValue, StringFormat='Value={0:F2}'}"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="百分比 0~1：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding PercentValue, Mode=TwoWay}" Min="0" Max="1" Step="0.01" Precision="2"
+                                Formatter="{Binding PercentFormatter}"
+                                Parser="{Binding PercentParser}"
+                                Suffix="%"
+                                Placeholder="0.0~1.0 显示为百分比" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="{Binding PercentValue, StringFormat='Value={0:F2}'}"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="单位 kg：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding KgValue, Mode=TwoWay}" Min="0" Step="0.5"
+                                Formatter="{Binding KgFormatter}"
+                                Parser="{Binding KgParser}"
+                                Suffix="kg"
+                                Placeholder="重量（kg）" MinWidth="220"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 7：Stepper 显示控制 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="7. ShowStepper（Stepper 显隐）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="ShowStepper=False 时仅保留文本输入区域（等价于带约束的 AvTextBox）" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="显示 Stepper：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding WithStepper, Mode=TwoWay}" ShowStepper="True" MinWidth="220"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="隐藏 Stepper：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding WithoutStepper, Mode=TwoWay}" ShowStepper="False" MinWidth="220"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 8：受控/非受控 + 实时事件 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="8. 受控 / 非受控 + ValueChanged 事件" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                     Text="受控模式：ViewModel 持有 Value，双向绑定；非受控：用户自管。ValueChanged 实时捕获变更。"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="受控（双绑）：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding ControlledValue, Mode=TwoWay}" Min="0" Max="100"
+                                ValueChanged="OnControlledValueChanged"
+                                Placeholder="受控绑定" MinWidth="220"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#0ea5e9"
+                       Text="{Binding ControlledDisplay, StringFormat='最近事件: {0}'}"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="计数器（非受控）：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput x:Name="CounterInput" Value="0" Step="1" Min="0" Max="99" MinWidth="120"/>
+            <Button Content="+10" Click="OnCounterAdd" Background="#0ea5e9" Foreground="White" Padding="10,4" CornerRadius="4"/>
+            <Button Content="-5" Click="OnCounterSub" Background="#64748b" Foreground="White" Padding="10,4" CornerRadius="4"/>
+            <Button Content="清零" Click="OnCounterReset" Background="#ef4444" Foreground="White" Padding="10,4" CornerRadius="4"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 9：错误态 (HasError / ErrorMessage) ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="9. 错误态 (HasError / ErrorMessage)" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="手动控制 HasError / ErrorMessage 演示错误态（边框变红 + 加粗）" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <avni:AvNumberInput Value="{Binding ErrorValue, Mode=TwoWay}"
+                                HasError="{Binding HasError}"
+                                ErrorMessage="{Binding ErrorMessage}"
+                                Placeholder="点击右侧切换错误态" MinWidth="240"/>
+            <Button Content="切换错误态" Command="{Binding ToggleErrorCommand}"
+                    Background="#f59e0b" Foreground="White" Padding="12,6" CornerRadius="6"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <avni:AvNumberInput Value="{Binding InvalidInput, Mode=TwoWay}" Min="0" Max="10"
+                                Placeholder="输入超过 10 的值触发解析错误" MinWidth="240"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#ef4444"
+                       Text="尝试输入 999（解析后会夹紧到 10）"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 10：禁用 / 只读 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="10. 禁用 / 只读" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="IsEnabled=False 完全禁用；IsReadOnly=True 可选中但不可编辑" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="禁用（IsEnabled）：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="42" IsEnabled="False" MinWidth="220"/>
+            <TextBlock Text="Opacity 0.45" VerticalAlignment="Center" Foreground="#64748b"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="只读（IsReadOnly）：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="100" IsReadOnly="True" MinWidth="220"/>
+            <TextBlock Text="Stepper 禁用 + 选中可复制" VerticalAlignment="Center" Foreground="#64748b"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="可清空（IsClearable）：" VerticalAlignment="Center" Width="160"/>
+            <avni:AvNumberInput Value="{Binding ClearableValue, Mode=TwoWay}" IsClearable="True" Placeholder="有 × 清空按钮" MinWidth="220"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 11：FormItem 集成 + 校验 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="11. FormItem 集成 + DataAnnotations 校验" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                     Text="AvFormItem 包裹 AvNumberInput，DataAnnotations 校验规则在失焦时自动触发。Min/Max 走 Range 校验，Required 走必填。"/>
+
+          <StackPanel DataContext="{Binding FormModel}" Spacing="10">
+
+            <fi:FormItem Label="年龄" IsRequired="True" BindingPath="Age" LabelWidth="100">
+              <avni:AvNumberInput Placeholder="请输入年龄" Min="0" Max="150" Step="1" MinWidth="240"/>
+            </fi:FormItem>
+
+            <fi:FormItem Label="身高（cm）" IsRequired="True" BindingPath="Height" LabelWidth="100">
+              <avni:AvNumberInput Placeholder="身高 cm" Min="50" Max="250" Step="0.5" Precision="1" MinWidth="240"/>
+            </fi:FormItem>
+
+            <fi:FormItem Label="体重（kg）" BindingPath="Weight" LabelWidth="100">
+              <avni:AvNumberInput Placeholder="体重 kg" Min="0" Max="300" Step="0.1" Precision="1" MinWidth="240"/>
+            </fi:FormItem>
+
+            <fi:FormItem Label="月薪（K）" BindingPath="Salary" LabelWidth="100">
+              <avni:AvNumberInput Placeholder="月薪 K" Min="0" Step="0.5" Precision="1" MinWidth="240"/>
+            </fi:FormItem>
+
+            <fi:FormItem Label="折扣率" BindingPath="Discount" LabelWidth="100">
+              <avni:AvNumberInput Placeholder="0~1" Min="0" Max="1" Step="0.01" Precision="2" MinWidth="240"/>
+            </fi:FormItem>
+
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

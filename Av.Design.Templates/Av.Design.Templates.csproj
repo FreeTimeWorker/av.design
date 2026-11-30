@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- 第二个分发单元：dotnet new 模板包（仓库级 Directory.Build.props 默认 IsPackable=false） -->
+    <IsPackable>true</IsPackable>
+    <PackageId>Av.Design.Templates</PackageId>
+    <Version>0.4.0</Version>
+    <Authors>Av.Design</Authors>
+    <Title>Av.Design 应用模板与示例（dotnet new）</Title>
+    <Description>dotnet new 模板包，含两个模板：av-app 生成最小可运行应用骨架（导航壳 + 两页示例，已接好组件样式/默认主题/明暗切换）；av-gallery 生成完整的组件库示例工程（41 个组件演示页 + 主题编辑器 + 主题实验台），可运行、可照抄、可改造成业务页面。均只引用 Av.Design 单包、零项目引用。</Description>
+    <PackageTags>dotnet-new;templates;avalonia;av-design</PackageTags>
+    <PackageType>Template</PackageType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+
+    <!-- 模板内容位于本工程目录下的 content/：关闭默认项收集，否则模板源码会被编译进本程序集 -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultAvaloniaItems>false</EnableDefaultAvaloniaItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 模板内容原样进包（含 .template.config/）：nuget 安装后 dotnet new 即可发现 -->
+    <Content Include="content\**\*"
+             Exclude="content\**\bin\**;content\**\obj\**"
+             PackagePath="content\%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <!-- av-gallery 模板的工程源码就是仓库里的 Gallery/：单一事实来源，避免示例出现两份而漂移。
+         排除 bin/obj（构建产物）、以点开头的目录（.vs/.git 等本机/版本控制目录，其中 .vs 常被 IDE 占用导致打包失败）、
+         *.user（本机主题会话文件）、nuget.config（内含仓库内绝对路径，同事机器上无意义）。 -->
+    <Content Include="..\Gallery\**\*"
+             Exclude="..\Gallery\**\bin\**;..\Gallery\**\obj\**;..\Gallery\**\.*\**;..\Gallery\**\*.user;..\Gallery\nuget.config"
+             PackagePath="content\av-gallery\%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

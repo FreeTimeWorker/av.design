@@ -1,0 +1,224 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Switch.Controls">
+  <!--
+    AvSwitch 状态选择器层：尺寸 / 状态 / 伪类。
+    详细规格参见 Av.Switch.md §10 / §11。
+  -->
+
+  <!-- ============ 尺寸变体（3 档：SM / MD / LG） ============ -->
+  <Style Selector="local|AvSwitch:size-sm">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.SwitchFontSize.SM}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-sm /template/ Border#PART_Track">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Track.SM.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Track.SM.Height}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-sm /template/ Ellipse#PART_Thumb">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Thumb.SM.Size}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Thumb.SM.Size}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-sm /template/ Border#PART_FocusRing">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Track.SM.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Track.SM.Height}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-sm /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.SwitchLabelGap.SM}" />
+  </Style>
+
+  <Style Selector="local|AvSwitch:size-md">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.SwitchFontSize.MD}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-md /template/ Border#PART_Track">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Track.MD.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Track.MD.Height}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-md /template/ Ellipse#PART_Thumb">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Thumb.MD.Size}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Thumb.MD.Size}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-md /template/ Border#PART_FocusRing">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Track.MD.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Track.MD.Height}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-md /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.SwitchLabelGap.MD}" />
+  </Style>
+
+  <Style Selector="local|AvSwitch:size-lg">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.SwitchFontSize.LG}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-lg /template/ Border#PART_Track">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Track.LG.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Track.LG.Height}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-lg /template/ Ellipse#PART_Thumb">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Thumb.LG.Size}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Thumb.LG.Size}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-lg /template/ Border#PART_FocusRing">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Switch.Track.LG.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Switch.Track.LG.Height}" />
+  </Style>
+  <Style Selector="local|AvSwitch:size-lg /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.SwitchLabelGap.LG}" />
+  </Style>
+
+  <!-- ============ 状态：Hover（Off 态悬停） ============ -->
+  <Style Selector="local|AvSwitch:pointerover /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Switch.Track.Off.Hover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Switch.Border.Hover}" />
+  </Style>
+
+  <!-- ============ 状态：Pressed（轻微缩放反馈） ============ -->
+  <Style Selector="local|AvSwitch:pressed /template/ Ellipse#PART_Thumb">
+    <Setter Property="RenderTransform">
+      <ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+    </Setter>
+  </Style>
+
+  <!-- ============ 状态：Unchecked（Off 态 — Thumb 在左边） ============ -->
+  <Style Selector="local|AvSwitch:not(:checked) /template/ Ellipse#PART_Thumb">
+    <Setter Property="RenderTransform">
+      <TranslateTransform X="0" />
+    </Setter>
+  </Style>
+  <!-- ============ 状态：Checked（On 态 — Track 主色 + Thumb 右移） ============ -->
+  <Style Selector="local|AvSwitch:checked /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Switch.Track.On}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <!-- MD 尺寸默认偏移 -->
+  <Style Selector="local|AvSwitch:checked /template/ Ellipse#PART_Thumb">
+    <Setter Property="RenderTransform">
+      <TranslateTransform X="16" />
+    </Setter>
+  </Style>
+
+  <!-- Checked + Hover：更深选中态 -->
+  <Style Selector="local|AvSwitch:checked:pointerover /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Switch.Track.On.Hover}" />
+  </Style>
+
+  <!-- 不同尺寸的 Thumb 偏移量 -->
+  <Style Selector="local|AvSwitch:checked:size-sm /template/ Ellipse#PART_Thumb">
+    <Setter Property="RenderTransform">
+      <TranslateTransform X="8" />
+    </Setter>
+  </Style>
+  <Style Selector="local|AvSwitch:checked:size-lg /template/ Ellipse#PART_Thumb">
+    <Setter Property="RenderTransform">
+      <TranslateTransform X="22" />
+    </Setter>
+  </Style>
+
+  <!-- ============ 状态：Indeterminate（半选 — Off 态视觉） ============ -->
+  <Style Selector="local|AvSwitch:indeterminate /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Switch.Track.Off}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Switch.Border}" />
+  </Style>
+
+  <!-- ============ 状态：Error ============ -->
+  <Style Selector="local|AvSwitch:error /template/ Border#PART_Track">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Switch.Border.Error}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Switch.Border.Error}" />
+  </Style>
+  <Style Selector="local|AvSwitch:error">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Switch.Foreground.Error}" />
+  </Style>
+
+  <!-- ============ 状态：Focus（键盘焦点） ============ -->
+  <Style Selector="local|AvSwitch:focus /template/ Border#PART_FocusRing">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- ============ 状态：Disabled ============ -->
+  <Style Selector="local|AvSwitch:disabled /template/ Border#PART_Track">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Switch.Track.Disabled}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Switch.Border.Disabled}" />
+  </Style>
+  <Style Selector="local|AvSwitch:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.Switch.Disabled}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Switch.Foreground.Disabled}" />
+  </Style>
+  <Style Selector="local|AvSwitch:disabled /template/ Ellipse#PART_Thumb">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Switch.Thumb.Disabled}" />
+  </Style>
+  <Style Selector="local|AvSwitch:disabled /template/ ContentPresenter#PART_Label">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.Switch.Label.Disabled}" />
+  </Style>
+
+  <!-- ============ 状态：State-Loading（加载中：Thumb 半透 + Spinner 显示） ============ -->
+  <Style Selector="local|AvSwitch:state-loading /template/ Ellipse#PART_Thumb">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Switch.Thumb.DisabledOpacity}" />
+  </Style>
+  <Style Selector="local|AvSwitch:state-loading /template/ Panel#PART_LoadingRingHost">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="local|AvSwitch:state-loading /template/ Ellipse#PART_Thumb">
+    <Style.Animations>
+      <Animation Duration="0:0:1.000" IterationCount="Infinite">
+        <KeyFrame Cue="0%">
+          <Setter Property="RotateTransform.Angle" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="RotateTransform.Angle" Value="360" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- ============ 状态：State-Success（✓ 主色） ============ -->
+  <Style Selector="local|AvSwitch:state-success /template/ Path#PART_StatusIcon">
+    <Setter Property="IsVisible" Value="True" />
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Switch.SuccessIcon}" />
+    <Setter Property="Data" Value="{DynamicResource Av.Geometry.Icon.Check}" />
+  </Style>
+  <Style Selector="local|AvSwitch:state-success /template/ Ellipse#PART_Thumb">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- ============ 状态：State-Error（✕ 错误色） ============ -->
+  <Style Selector="local|AvSwitch:state-error /template/ Path#PART_StatusIcon">
+    <Setter Property="IsVisible" Value="True" />
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Switch.ErrorIcon}" />
+    <Setter Property="Data" Value="{DynamicResource Av.Geometry.Icon.Close}" />
+  </Style>
+  <Style Selector="local|AvSwitch:state-error /template/ Ellipse#PART_Thumb">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- ============ 标签位置：Left ============ -->
+  <Style Selector="local|AvSwitch:label-left /template/ Border#PART_Track">
+    <Setter Property="Grid.Column" Value="2" />
+  </Style>
+  <Style Selector="local|AvSwitch:label-left /template/ Border#PART_FocusRing">
+    <Setter Property="Grid.Column" Value="2" />
+  </Style>
+  <Style Selector="local|AvSwitch:label-left /template/ ContentPresenter#PART_Label">
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+  </Style>
+
+  <!-- ============ OnLabel / OffLabel 可见性（依赖 :checked 伪类） ============ -->
+  <Style Selector="local|AvSwitch:checked /template/ TextBlock#PART_OnLabel">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="local|AvSwitch /template/ TextBlock#PART_OffLabel">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="local|AvSwitch:checked /template/ TextBlock#PART_OffLabel">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- ============ CheckedContent / UncheckedContent 可见性 ============ -->
+  <Style Selector="local|AvSwitch:checked /template/ ContentPresenter#PART_CheckedContent">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="local|AvSwitch /template/ ContentPresenter#PART_UncheckedContent">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="local|AvSwitch:checked /template/ ContentPresenter#PART_UncheckedContent">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+</Styles>

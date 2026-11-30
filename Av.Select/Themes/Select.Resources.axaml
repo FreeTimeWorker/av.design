@@ -1,0 +1,135 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<!-- Theme dictionaries provide fallback defaults ONLY for non-semantic scalar tokens.
+	     Brush keys (Av.Brush.Select.*) are provided as fallback defaults so that controls render
+	     correctly even before ThemeManager applies semantic resources.
+	     Once ThemeManager.Apply() runs, semantic resources take precedence. -->
+
+	<ResourceDictionary.ThemeDictionaries>
+		<ResourceDictionary x:Key="Default">
+
+			<!-- 尺寸 / 字体（主题优先，此处为后备） -->
+			<Thickness x:Key="Av.Thickness.Select.Padding">12,6,12,6</Thickness>
+			<x:Double x:Key="Av.FontSize.Select">14</x:Double>
+			<FontFamily x:Key="Av.FontFamily.Select">Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif</FontFamily>
+			<x:Double x:Key="Av.Double.Select.Item.Height">32</x:Double>
+			<x:Double x:Key="Av.FontSize.Select.Item">14</x:Double>
+			<FontFamily x:Key="Av.FontFamily.Select.Item">{StaticResource Av.FontFamily.Select}</FontFamily>
+			<Thickness x:Key="Av.Thickness.Select.Item.Padding">12,6,12,6</Thickness>
+
+			<!-- 组件自有设计 Token -->
+			<CornerRadius x:Key="Av.Corner.Select">4</CornerRadius>
+			<CornerRadius x:Key="Av.Corner.Select.Popup">4</CornerRadius>
+			<Thickness x:Key="Av.Thickness.Select.Popup.Border">1</Thickness>
+
+			<!-- 颜色 / 画刷 - fallback defaults (ThemeManager semantic resources take precedence when applied) -->
+			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Background" Color="#FFFFFFFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#FFCCCCCC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#FF222222"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#66000000"/>
+
+			<SolidColorBrush x:Key="Av.Brush.Select.Option" Color="Transparent"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Hover" Color="#14000000"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#33007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#48007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Dropdown.Background" Color="#FFFFFFFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#FFE6E6E6"/>
+
+			<x:Double x:Key="Av.Double.Opacity.Select.Placeholder">0.60</x:Double>
+
+			<!-- Tag 相关 -->
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#FF007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#15007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#FF1F1F1F"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#FF666666"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#26007ACC"/>
+		</ResourceDictionary>
+
+		<!-- Light 主题 -->
+		<ResourceDictionary x:Key="Light">
+
+			<!-- 尺寸 / 字体（主题优先，此处为后备） -->
+			<Thickness x:Key="Av.Thickness.Select.Padding">12,6,12,6</Thickness>
+			<x:Double x:Key="Av.FontSize.Select">14</x:Double>
+			<FontFamily x:Key="Av.FontFamily.Select">Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif</FontFamily>
+			<x:Double x:Key="Av.Double.Select.Item.Height">32</x:Double>
+			<x:Double x:Key="Av.FontSize.Select.Item">14</x:Double>
+			<FontFamily x:Key="Av.FontFamily.Select.Item">{StaticResource Av.FontFamily.Select}</FontFamily>
+			<Thickness x:Key="Av.Thickness.Select.Item.Padding">12,6,12,6</Thickness>
+
+			<!-- 组件自有设计 Token -->
+			<CornerRadius x:Key="Av.Corner.Select">4</CornerRadius>
+			<CornerRadius x:Key="Av.Corner.Select.Popup">4</CornerRadius>
+			<Thickness x:Key="Av.Thickness.Select.Popup.Border">1</Thickness>
+
+			<!-- 颜色 / 画刷 -->
+			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Background" Color="#FFFFFFFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#FFCCCCCC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#FF222222"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#66000000"/>
+
+			<SolidColorBrush x:Key="Av.Brush.Select.Option" Color="Transparent"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Hover" Color="#14000000"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#33007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#48007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Dropdown.Background" Color="#FFFFFFFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#FFE6E6E6"/>
+
+			<x:Double x:Key="Av.Double.Opacity.Select.Placeholder">0.60</x:Double>
+
+			<!-- Tag 相关 -->
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#FF007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#15007ACC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#FF1F1F1F"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#FF666666"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#26007ACC"/>
+		</ResourceDictionary>
+
+		<!-- Dark 主题 -->
+		<ResourceDictionary x:Key="Dark">
+
+			<!-- 尺寸 / 字体（主题优先，此处为后备） -->
+			<Thickness x:Key="Av.Thickness.Select.Padding">12,6,12,6</Thickness>
+			<x:Double x:Key="Av.FontSize.Select">14</x:Double>
+			<FontFamily x:Key="Av.FontFamily.Select">Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif</FontFamily>
+			<x:Double x:Key="Av.Double.Select.Item.Height">32</x:Double>
+			<x:Double x:Key="Av.FontSize.Select.Item">14</x:Double>
+			<FontFamily x:Key="Av.FontFamily.Select.Item">{StaticResource Av.FontFamily.Select}</FontFamily>
+			<Thickness x:Key="Av.Thickness.Select.Item.Padding">12,6,12,6</Thickness>
+
+			<CornerRadius x:Key="Av.Corner.Select">4</CornerRadius>
+			<CornerRadius x:Key="Av.Corner.Select.Popup">6</CornerRadius>
+			<Thickness x:Key="Av.Thickness.Select.Popup.Border">1</Thickness>
+
+			<!-- 颜色 / 画刷 -->
+			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#3399FF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Background" Color="#FF1E1E1E"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#FF3A3A3A"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#FFEDEDED"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#FFFFFFFF"/>
+			<x:Double x:Key="Av.Double.Opacity.Select.Placeholder">0.60</x:Double>
+
+			<SolidColorBrush x:Key="Av.Brush.Select.Option" Color="Transparent"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Hover" Color="#14FFFFFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#4D3399FF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#703399FF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Dropdown.Background" Color="#FF1E1E1E"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#FF3C3C3C"/>
+
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#FF3399FF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#333399FF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#FFEDEDED"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#FFAAAAAA"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#443399FF"/>
+		</ResourceDictionary>
+	</ResourceDictionary.ThemeDictionaries>
+
+	<!-- 内置图标几何（统一图标语言）：无主题变体差异，故放字典根级（ThemeDictionaries 之外）兜底；
+	     键与 Themes keys.toml 的 Av.Geometry.Icon.* 同源同名，ThemeManager.Apply 后由主题字典覆盖 -->
+	<Geometry x:Key="Av.Geometry.Icon.Check">M 5.5 12.5 L 10.2 17.2 L 18.8 6.8</Geometry>
+	<Geometry x:Key="Av.Geometry.Icon.ArrowDropDown">M 0 2 L 4 6 L 8 2 Z</Geometry>
+	<Geometry x:Key="Av.Geometry.Icon.Close">M 6.2 6.2 L 17.8 17.8 M 17.8 6.2 L 6.2 17.8</Geometry>
+</ResourceDictionary>

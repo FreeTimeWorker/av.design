@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Design.Views.ProgressDemo"
+             xmlns:progress="using:Av.Progress.Controls"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="1200"
+             x:Class="Design.Views.ProgressDemo.ProgressDemoView"
+             x:DataType="vm:ProgressDemoViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="24">
+
+      <!-- 标题 -->
+      <TextBlock Text="Progress 进度条" FontSize="24" FontWeight="Bold"/>
+
+      <!-- 区 1：基础用法 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="线形进度条，展示操作进度" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <progress:AvProgress Value="{Binding LineValue}" Max="100"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="-10" Command="{Binding DecreaseLineCommand}"/>
+            <TextBlock Text="{Binding LineValue, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" Width="40"/>
+            <Button Content="+10" Command="{Binding IncreaseLineCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 2：圆形进度条 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="2. 圆形进度条" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Type=Circle 显示圆形进度" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <progress:AvProgress Value="{Binding CircleValue}" Max="100" Type="Circle"/>
+            <progress:AvProgress Value="100" Max="100" Type="Circle" Status="Success"/>
+            <progress:AvProgress Value="30" Max="100" Type="Circle" Status="Error"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="-10" Command="{Binding DecreaseCircleCommand}"/>
+            <TextBlock Text="{Binding CircleValue, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" Width="40"/>
+            <Button Content="+10" Command="{Binding IncreaseCircleCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 3：状态 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="3. 状态" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Active / Success / Warning / Error" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <progress:AvProgress Value="{Binding StatusValue}" Max="100" Status="{Binding CurrentStatus}"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="Active" Command="{Binding SetStatusActiveCommand}"/>
+            <Button Content="Success" Command="{Binding SetStatusSuccessCommand}"/>
+            <Button Content="Warning" Command="{Binding SetStatusWarningCommand}"/>
+            <Button Content="Error" Command="{Binding SetStatusErrorCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 4：动态进度 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="4. 动态进度" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="模拟异步任务进度" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <progress:AvProgress Value="{Binding DynamicValue}" Max="100"/>
+          <Button Content="{Binding ToggleButtonText}" Command="{Binding ToggleDynamicCommand}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 5：尺寸 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="5. 尺寸" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="SM / MD / LG" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Spacing="8">
+            <TextBlock Text="Small" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <progress:AvProgress Value="30" Max="100" Size="SM"/>
+            <TextBlock Text="Medium (default)" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <progress:AvProgress Value="50" Max="100" Size="MD"/>
+            <TextBlock Text="Large" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <progress:AvProgress Value="70" Max="100" Size="LG"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 6：隐藏文本 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="6. 隐藏文本" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="ShowText=false 隐藏百分比" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <progress:AvProgress Value="60" Max="100" ShowText="False"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 7：自定义格式 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="7. 自定义格式" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Format 属性自定义显示文本（{1}/{2} = 值/最大值）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <progress:AvProgress Value="3" Max="10" Format="{}{1}/{2}"/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

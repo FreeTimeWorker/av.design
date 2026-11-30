@@ -1,0 +1,162 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Dialog.Controls">
+
+  <!-- ═══ AvDialog 模板 ═══ -->
+
+  <Style Selector="local|AvDialog">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvDialog">
+        <Border x:Name="PART_Root"
+                Background="{DynamicResource Av.Brush.Dialog.Background}"
+                BorderBrush="{DynamicResource Av.Brush.Dialog.Border}"
+                BorderThickness="{DynamicResource Av.Thickness.Dialog.Border}"
+                CornerRadius="{DynamicResource Av.Corner.Dialog}"
+                Padding="{DynamicResource Av.Thickness.Dialog.Padding}"
+                MinHeight="{DynamicResource Av.Double.Dialog.MinHeight}"
+                Width="{DynamicResource Av.Double.Dialog.Width.MD}"
+                ClipToBounds="True"
+                BoxShadow="{DynamicResource Av.BoxShadows.Dialog}">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <!-- 标题行 -->
+            <Grid x:Name="PART_TitleRow" Grid.Row="0"
+                  Margin="{DynamicResource Av.Thickness.Dialog.Title.Margin}">
+              <TextBlock x:Name="PART_Title"
+                         Text="{TemplateBinding Title}"
+                         Foreground="{DynamicResource Av.Brush.Dialog.Title.Foreground}"
+                         FontSize="{DynamicResource Av.Double.Dialog.Title.FontSize}"
+                         FontWeight="SemiBold"
+                         VerticalAlignment="Center"/>
+              <Button x:Name="PART_CloseButton"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Center"
+                      Width="{DynamicResource Av.Double.Dialog.CloseButtonSize}"
+                      Height="{DynamicResource Av.Double.Dialog.CloseButtonSize}"
+                      Cursor="Hand"
+                      Background="Transparent"
+                      BorderBrush="Transparent"
+                      BorderThickness="0"
+                      Padding="0">
+                <!-- 关闭叉几何来自统一注册表 Av.Geometry.Icon.CloseFilled（主题/页面级可覆盖） -->
+                <Path Data="{DynamicResource Av.Geometry.Icon.CloseFilled}"
+                      Fill="{DynamicResource Av.Brush.Dialog.CloseButton.Foreground}"
+                      Stretch="Uniform"
+                      Width="14" Height="14"/>
+              </Button>
+            </Grid>
+
+            <!-- 内容 -->
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Grid.Row="1"
+                              Margin="{DynamicResource Av.Thickness.Dialog.Content.Margin}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"/>
+
+            <!-- 按钮面板 -->
+            <StackPanel x:Name="PART_ButtonPanel"
+                        Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Spacing="8"
+                        Margin="{DynamicResource Av.Thickness.Dialog.ButtonPanel.Margin}"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dialog.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dialog.Foreground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Dialog.Border}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Dialog.Border}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Dialog}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dialog.Padding}"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="False"/>
+  </Style>
+
+  <!-- ═══ AvMessageBox 模板 ═══ -->
+
+  <Style Selector="local|AvMessageBox">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvMessageBox">
+        <Border x:Name="PART_Root"
+                Background="{DynamicResource Av.Brush.Dialog.Background}"
+                BorderBrush="{DynamicResource Av.Brush.Dialog.Border}"
+                BorderThickness="{DynamicResource Av.Thickness.Dialog.Border}"
+                CornerRadius="{DynamicResource Av.Corner.Dialog}"
+                Padding="{DynamicResource Av.Thickness.Dialog.Padding}"
+                MinHeight="{DynamicResource Av.Double.Dialog.MinHeight}"
+                Width="{DynamicResource Av.Double.Dialog.Width.MD}"
+                ClipToBounds="True"
+                BoxShadow="{DynamicResource Av.BoxShadows.Dialog}">
+          <Grid RowDefinitions="Auto,Auto,Auto">
+            <!-- 标题行 -->
+            <Grid x:Name="PART_TitleRow" Grid.Row="0"
+                  Margin="{DynamicResource Av.Thickness.Dialog.Title.Margin}">
+              <TextBlock x:Name="PART_Title"
+                         Text="{TemplateBinding EffectiveTitle}"
+                         Foreground="{DynamicResource Av.Brush.Dialog.Title.Foreground}"
+                         FontSize="{DynamicResource Av.Double.Dialog.Title.FontSize}"
+                         FontWeight="SemiBold"
+                         VerticalAlignment="Center"/>
+              <Button x:Name="PART_CloseButton"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Center"
+                      Width="{DynamicResource Av.Double.Dialog.CloseButtonSize}"
+                      Height="{DynamicResource Av.Double.Dialog.CloseButtonSize}"
+                      Cursor="Hand"
+                      Background="Transparent"
+                      BorderBrush="Transparent"
+                      BorderThickness="0"
+                      Padding="0">
+                <!-- 关闭叉几何来自统一注册表 Av.Geometry.Icon.CloseFilled（主题/页面级可覆盖） -->
+                <Path Data="{DynamicResource Av.Geometry.Icon.CloseFilled}"
+                      Fill="{DynamicResource Av.Brush.Dialog.CloseButton.Foreground}"
+                      Stretch="Uniform"
+                      Width="14" Height="14"/>
+              </Button>
+            </Grid>
+
+            <!-- 消息内容（图标 + 文字） -->
+            <DockPanel Grid.Row="1"
+                       Margin="{DynamicResource Av.Thickness.Dialog.Content.Margin}">
+              <Viewbox x:Name="PART_Icon"
+                       DockPanel.Dock="Left"
+                       Width="{DynamicResource Av.Double.Dialog.IconSize}"
+                       Height="{DynamicResource Av.Double.Dialog.IconSize}"
+                       Margin="{DynamicResource Av.Thickness.Dialog.Icon.Margin}"
+                       IsVisible="{TemplateBinding ShowIcon}"
+                       VerticalAlignment="Top">
+                <Path Data="{TemplateBinding EffectiveIcon}"
+                      Fill="{DynamicResource Av.Brush.Dialog.MessageBox.Icon.Info}"
+                      Stretch="Uniform"/>
+              </Viewbox>
+              <TextBlock x:Name="PART_Message"
+                         Text="{TemplateBinding Message}"
+                         Foreground="{DynamicResource Av.Brush.Dialog.Foreground}"
+                         FontSize="{DynamicResource Av.Double.Dialog.Message.FontSize}"
+                         TextWrapping="Wrap"
+                         VerticalAlignment="Center"/>
+            </DockPanel>
+
+            <!-- 按钮面板 -->
+            <StackPanel x:Name="PART_ButtonPanel"
+                        Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Spacing="8"
+                        Margin="{DynamicResource Av.Thickness.Dialog.ButtonPanel.Margin}"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dialog.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dialog.Foreground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Dialog.Border}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Dialog.Border}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Dialog}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dialog.Padding}"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="False"/>
+  </Style>
+
+</Styles>

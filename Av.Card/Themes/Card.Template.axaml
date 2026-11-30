@@ -1,0 +1,136 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Card.Controls">
+  <!--
+    AvCard 模板（文档 §6）。
+    全部画刷/尺寸/动画经 DynamicResource 引用 Av.Brush.Card.* / Av.Double.Card.* / Av.Thickness.Card.* /
+    Av.Corner.Card.* / Av.Duration.Card.* / Av.Easing.Card.* / Av.BoxShadows.Card.* 令牌，
+    由 GenericComponentBrushRule 按命名约定自动推导，本组件不写 SemanticRule（§5）。
+    禁止硬编码颜色/字号/圆角/时长；禁止 StaticResource。
+  -->
+
+  <Style Selector="local|AvCard">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvCard">
+
+        <!-- PART_Root：模板根。圆角/背景/描边/阴影/裁切；悬停阴影过渡（§5.6 / §10.4） -->
+        <Border x:Name="PART_Root"
+                Background="{DynamicResource Av.Brush.Card.Background}"
+                BorderBrush="{DynamicResource Av.Brush.Card.Border}"
+                BorderThickness="{DynamicResource Av.Thickness.Card.Border}"
+                CornerRadius="{DynamicResource Av.Corner.Card.RadiusMD}"
+                BoxShadow="{DynamicResource Av.BoxShadows.Card}"
+                ClipToBounds="True">
+          <Border.Transitions>
+            <Transitions>
+              <!-- 悬停阴影抬升过渡（:hoverable:pointerover → Av.BoxShadows.Card.Hover） -->
+              <BoxShadowsTransition Property="BoxShadow"
+                                    Duration="{DynamicResource Av.Duration.Card.Hover}"
+                                    Easing="{DynamicResource Av.Easing.Card.Hover}"/>
+            </Transitions>
+          </Border.Transitions>
+
+          <Grid RowDefinitions="Auto,*,Auto">
+
+            <!-- Row 0：头部行（下分隔线；:has-chrome 控制整体显隐；:collapsible 时 MinHeight=44 保证点击目标，见 States） -->
+            <Border x:Name="PART_Header"
+                    Grid.Row="0"
+                    BorderThickness="0,0,0,1"
+                    BorderBrush="{DynamicResource Av.Brush.Card.Header.Border}"
+                    Padding="{DynamicResource Av.Thickness.Card.Padding.MD}"
+                    IsVisible="False">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <!-- Col 0：折叠箭头（chevron，:collapsible 显示；展开/折叠 = 代码切换 Data：
+                     Av.Geometry.Icon.ChevronDown（▾，展开态）⇄ Av.Geometry.Icon.ChevronUp（▴，折叠态），
+                     几何来自统一注册表（组件 Icons.axaml 同键兜底，主题/页面可覆盖），两态纵横比一致 +
+                     Stretch=Uniform 各自居中 → 状态切换零偏移，无控件 RenderTransform；NavMenu 同款折叠方案） -->
+                <Path x:Name="PART_CollapseIcon"
+                      Grid.Column="0"
+                      Data="{DynamicResource Av.Geometry.Icon.ChevronDown}"
+                      Stroke="{DynamicResource Av.Brush.Card.CollapseIcon}"
+                      StrokeThickness="2"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round"
+                      Stretch="Uniform"
+                      Width="{DynamicResource Av.Double.Card.CollapseIconSize}"
+                      Height="{DynamicResource Av.Double.Card.CollapseIconSize}"
+                      Margin="0,0,8,0"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center"
+                      IsHitTestVisible="False"
+                      IsVisible="False"/>
+
+                <!-- Col 1：头部内容（:has-header 控制显隐） -->
+                <ContentPresenter x:Name="PART_HeaderPresenter"
+                                  Grid.Column="1"
+                                  Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  FontSize="{DynamicResource Av.Double.Card.Header.FontSizeMD}"
+                                  FontWeight="SemiBold"
+                                  Foreground="{DynamicResource Av.Brush.Card.Foreground}"
+                                  VerticalAlignment="Center"
+                                  IsVisible="False"/>
+
+                <!-- Col 2：右上角操作区（不属于折叠点击区，§8.1；:has-extra 控制显隐） -->
+                <ContentPresenter x:Name="PART_Extra"
+                                  Grid.Column="2"
+                                  Content="{TemplateBinding Extra}"
+                                  ContentTemplate="{TemplateBinding ExtraTemplate}"
+                                  Margin="12,0,0,0"
+                                  VerticalAlignment="Center"
+                                  IsVisible="False"/>
+
+                <!-- 折叠点击区（§8.1）：透明命中层，覆盖 Col 0 + Col 1；:collapsible 时显示（见 States）。
+                     注：内部部件，不在文档 §6.3 的 10 个 PART 清单内（见 CardParts 注释）。 -->
+                <Border x:Name="PART_HeaderClickArea"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Background="Transparent"
+                        IsVisible="False"/>
+
+              </Grid>
+            </Border>
+
+            <!-- 头部键盘焦点环（:collapsible:focus-visible 显示，2px 主色；IsHitTestVisible=False 不遮点击） -->
+            <Border x:Name="PART_FocusRing"
+                    Grid.Row="0"
+                    BorderThickness="2"
+                    BorderBrush="{DynamicResource Av.Brush.Card.FocusRing}"
+                    CornerRadius="{DynamicResource Av.Corner.Card.RadiusMD}"
+                    Margin="4,3,4,3"
+                    IsHitTestVisible="False"
+                    IsVisible="False"/>
+
+            <!-- Row 1：主体容器（折叠动画对象，§8.3；:collapsed 时 Height/Padding 归零，见 States） -->
+            <Border x:Name="PART_Content"
+                    Grid.Row="1"
+                    Padding="{DynamicResource Av.Thickness.Card.Padding.MD}">
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Foreground="{DynamicResource Av.Brush.Card.Foreground}"/>
+            </Border>
+
+            <!-- Row 2：底部（上分隔线；:has-footer 控制显隐） -->
+            <Border x:Name="PART_Footer"
+                    Grid.Row="2"
+                    BorderThickness="0,1,0,0"
+                    BorderBrush="{DynamicResource Av.Brush.Card.Footer.Border}"
+                    Padding="{DynamicResource Av.Thickness.Card.Padding.MD}"
+                    IsVisible="False">
+              <ContentPresenter x:Name="PART_FooterPresenter"
+                                Content="{TemplateBinding Footer}"
+                                ContentTemplate="{TemplateBinding FooterTemplate}"
+                                Foreground="{DynamicResource Av.Brush.Card.TextFg}"
+                                VerticalAlignment="Center"/>
+            </Border>
+
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

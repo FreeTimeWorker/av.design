@@ -1,0 +1,84 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:Av.TextBox.Utils">
+  <!-- AvTextBox 基础标量令牌：尺寸、内边距、字号、图标间距、圆角、边框、不透明度、动画时长。
+       所有画刷键（Av.Brush.TextBox.*）由 ThemeManager + TextBoxRule 注入，不在此声明。 -->
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Default">
+      <!-- 尺寸（高度） -->
+      <x:Double x:Key="Av.Double.TextBoxSize.XS">26</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxSize.SM">30</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxSize.MD">34</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxSize.LG">42</x:Double>
+
+      <!-- 内边距 -->
+      <Thickness x:Key="Av.Thickness.TextBoxPadding.XS">6,2,6,2</Thickness>
+      <Thickness x:Key="Av.Thickness.TextBoxPadding.SM">8,4,8,4</Thickness>
+      <Thickness x:Key="Av.Thickness.TextBoxPadding.MD">10,6,10,6</Thickness>
+      <Thickness x:Key="Av.Thickness.TextBoxPadding.LG">14,8,14,8</Thickness>
+
+      <!-- 字号 -->
+      <x:Double x:Key="Av.Double.TextBoxFontSize.XS">12</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxFontSize.SM">13</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxFontSize.MD">14</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxFontSize.LG">15</x:Double>
+
+      <!-- 图标间距 -->
+      <x:Double x:Key="Av.Double.TextBoxIconGap.XS">4</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxIconGap.SM">5</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxIconGap.MD">6</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxIconGap.LG">8</x:Double>
+
+      <!-- 外观 -->
+      <CornerRadius x:Key="Av.Corner.TextBox">6</CornerRadius>
+      <Thickness x:Key="Av.Thickness.TextBox.Border">1</Thickness>
+      <Thickness x:Key="Av.Thickness.TextBox.UnderlineBorder">0,0,0,1</Thickness>
+
+      <!-- 不透明度 -->
+      <x:Double x:Key="Av.Double.Opacity.TextBox.Disabled">0.45</x:Double>
+      <x:Double x:Key="Av.Double.Opacity.TextBox.Placeholder">0.55</x:Double>
+      <x:Double x:Key="Av.Double.Opacity.TextBox.ReadOnly">0.85</x:Double>
+
+      <!-- 动画时长 -->
+      <x:TimeSpan x:Key="Av.Duration.TextBox.Hover">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.TextBox.Focus">0:0:0.140</x:TimeSpan>
+
+      <!-- 内部辅助：清空按钮尺寸、Underline 高度 -->
+      <x:Double x:Key="Av.Double.TextBox.ClearButton.Size">16</x:Double>
+      <x:Double x:Key="Av.Double.TextBox.Icon.Size">14</x:Double>
+      <x:Double x:Key="Av.Double.TextBox.UnderlineFocus.Thickness">2</x:Double>
+
+      <!-- 字号比例换算器：附属文本（如字数统计）按正文字号 × 比例缩放。
+           单行场景下字数列采用 0.7 倍，视觉上更轻巧。 -->
+      <local:FontSizeRatioConverter x:Key="Av.Converter.TextBox.FontSizeRatio" />
+    </ResourceDictionary>
+
+    <!-- Light 复用 Default -->
+    <ResourceDictionary x:Key="Light">
+      <StaticResource x:Key="Av.Double.TextBoxSize.MD" ResourceKey="Av.Double.TextBoxSize.MD"/>
+    </ResourceDictionary>
+
+    <!-- Dark 主要沿用默认，仅显式声明可能被覆盖的关键标量 -->
+    <ResourceDictionary x:Key="Dark">
+      <CornerRadius x:Key="Av.Corner.TextBox">6</CornerRadius>
+      <x:Double x:Key="Av.Double.TextBoxSize.XS">26</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxSize.SM">30</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxSize.MD">34</x:Double>
+      <x:Double x:Key="Av.Double.TextBoxSize.LG">42</x:Double>
+      <Thickness x:Key="Av.Thickness.TextBoxPadding.XS">6,2,6,2</Thickness>
+      <Thickness x:Key="Av.Thickness.TextBoxPadding.SM">8,4,8,4</Thickness>
+      <Thickness x:Key="Av.Thickness.TextBoxPadding.MD">10,6,10,6</Thickness>
+      <Thickness x:Key="Av.Thickness.TextBoxPadding.LG">14,8,14,8</Thickness>
+      <x:TimeSpan x:Key="Av.Duration.TextBox.Hover">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.TextBox.Focus">0:0:0.140</x:TimeSpan>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- 内置图标几何（统一图标语言）：无主题变体差异，故放字典根级（ThemeDictionaries 之外）兜底；
+       键与 Themes keys.toml 的 Av.Geometry.Icon.* 同源同名，ThemeManager.Apply 后由主题字典覆盖 -->
+  <Geometry x:Key="Av.Geometry.Icon.Close">M 6.2 6.2 L 17.8 17.8 M 17.8 6.2 L 6.2 17.8</Geometry>
+  <Geometry x:Key="Av.Geometry.Icon.Eye">M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z</Geometry>
+  <Geometry x:Key="Av.Geometry.Icon.EyeOff">M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z</Geometry>
+</ResourceDictionary>

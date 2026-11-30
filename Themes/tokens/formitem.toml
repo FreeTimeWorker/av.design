@@ -1,0 +1,22 @@
+# FormItem scoped semantic brushes
+# States 严格与 Av.Theme.Semantic.Rules.FormItemRule 保持一致，
+# KeysTomlParser 会把 state 中的 "." 拆成子段，最终派生:
+#   Av.Brush.FormItem.Label.Foreground
+#   Av.Brush.FormItem.Input.Border.Error.Disabled 等
+[[tokens]]
+name = "FormItem"
+scoped = true
+states = [
+  "Label.Foreground", "Label.Foreground.Disabled",
+  "Required.Foreground", "Required.Foreground.Disabled",
+  "Error.Foreground", "Error.Foreground.Disabled",
+  "Helper.Foreground",
+  "Input.Background", "Input.Foreground",
+  "Input.Border", "Input.Border.Disabled",
+  "Input.Border.Focus",
+  "Input.Border.Error", "Input.Border.Error.Disabled",
+  "Input.Border.Success", "Input.Border.Warning",
+  "Focus.Indicator",
+  "Validation.Success", "Validation.Warning", "Validation.Error",
+  "Content.Background", "Content.Border"
+]

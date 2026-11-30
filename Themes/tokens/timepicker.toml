@@ -1,0 +1,90 @@
+# TimePicker scoped visual states (Av.Brush.TimePicker.*)
+# AvTimePicker 主题资源键定义
+
+# 整体外观 (8)
+[[tokens]]
+name = "TimePicker"
+scoped = true
+states = [
+  "Background",
+  "Border","Border.Focus","Border.Error","Border.Disabled",
+  "Foreground","Foreground.Disabled",
+  "Placeholder"
+]
+
+# TimePicker 触发按钮图标 (4)
+[[tokens]]
+name = "TimePicker.Trigger.Icon"
+scoped = true
+states = ["Default","Hover","Pressed","Disabled"]
+
+# TimePicker 触发按钮背景 (2)
+[[tokens]]
+name = "TimePicker.Trigger.Background"
+scoped = true
+states = ["Hover","Pressed"]
+
+# TimePicker 弹出面板 (14)
+[[tokens]]
+name = "TimePicker.Panel"
+scoped = true
+states = ["Background","Border","Shadow","Divider"]
+
+# TimePicker 面板列标题 (1)
+[[tokens]]
+name = "TimePicker.Panel.Column.Header"
+scoped = true
+states = ["Foreground"]
+
+# TimePicker 面板时间项 (6)
+[[tokens]]
+name = "TimePicker.Panel.Item"
+scoped = true
+states = [
+  "Foreground",
+  "Foreground.Muted",
+  "Foreground.Disabled",
+  "Foreground.Selected",
+  "Background.Hover",
+  "Background.Selected"
+]
+
+# TimePicker 面板 Shortcut (3)
+[[tokens]]
+name = "TimePicker.Panel.Shortcut"
+scoped = true
+states = ["Foreground","Foreground.Hover","Background.Hover"]
+
+# TimePicker 触发按钮宽度
+[[tokens]]
+name = "TimePicker.TriggerButton"
+kind = "double"
+values = ["Width=40"]
+
+# TimePicker 面板尺寸
+[[tokens]]
+name = "TimePicker.Panel.Size"
+kind = "double"
+values = ["Width=240","MaxHeight=280"]
+
+# TimePicker 面板时间项高度
+[[tokens]]
+name = "TimePicker.Panel.Item"
+kind = "double"
+values = ["Height=32"]
+
+# TimePicker 面板列宽（12小时制 AM/PM 列）
+[[tokens]]
+name = "TimePicker.Panel.AmPm"
+kind = "double"
+values = ["Width=60"]
+
+# TimePicker 圆角
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "TimePicker=8",
+  "TimePicker.Panel=12",
+  "TimePicker.Item=6"
+]

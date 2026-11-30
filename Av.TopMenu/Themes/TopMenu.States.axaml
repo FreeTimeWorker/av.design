@@ -1,0 +1,116 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.TopMenu.Controls">
+
+  <!-- ======================= AvTopMenu 状态（§7.1） ======================= -->
+
+  <!-- 无可见项：隐藏项宿主（空容器） -->
+  <Style Selector="local|AvTopMenu:not(:has-items) /template/ StackPanel#PART_ItemsHost">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- ======================= AvTopMenuItem 状态（§7.2） ======================= -->
+
+  <!-- 一级项 / 子级项形态差异 -->
+  <Style Selector="local|AvTopMenuItem:root /template/ Border#PART_ItemRoot">
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.TopMenu.Item.MinWidth}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:sub /template/ Border#PART_ItemRoot">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.TopMenu.Popup.Item.Padding}"/>
+  </Style>
+
+  <!-- 行背景：悬停 / 按下 / 选中 / 选中悬停 / 焦点环 -->
+  <Style Selector="local|AvTopMenuItem /template/ Border#PART_ItemRoot">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:pointerover:not(:selected):not(:disabled) /template/ Border#PART_ItemRoot">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TopMenu.Item.Bg.Hover}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:pressed:not(:disabled) /template/ Border#PART_ItemRoot">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TopMenu.Item.Bg.Pressed}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:selected /template/ Border#PART_ItemRoot">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TopMenu.Item.Bg.Checked}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:selected:pointerover /template/ Border#PART_ItemRoot">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TopMenu.Item.Bg.Checked.Hover}"/>
+  </Style>
+  <!-- 焦点环（§15.3）：键盘焦点用 Item.Focus 描边，配合 :selected 仍可见 -->
+  <Style Selector="local|AvTopMenuItem:focus /template/ Border#PART_ItemRoot">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TopMenu.Item.Focus}"/>
+  </Style>
+  <!-- 选中项已有主色加粗文字指示，不再叠加焦点环（避免"框"感） -->
+  <Style Selector="local|AvTopMenuItem:selected:focus /template/ Border#PART_ItemRoot">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+
+  <!-- 标题前景：默认 / 选中（反白 + SemiBold）/ 禁用 -->
+  <Style Selector="local|AvTopMenuItem /template/ ContentPresenter#PART_ItemTitle">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TopMenu.Item.Foreground}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.FontSize.MD}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:selected /template/ ContentPresenter#PART_ItemTitle">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TopMenu.Item.Check}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:disabled /template/ ContentPresenter#PART_ItemTitle">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TopMenu.Item.Foreground.Disabled}"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+  </Style>
+
+  <!-- 展开箭头（Fluent 实心，Fill 着色）：默认 / 选中 / 禁用 -->
+  <Style Selector="local|AvTopMenuItem /template/ Path#PART_ItemArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.TopMenu.Item.Arrow}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:selected /template/ Path#PART_ItemArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.TopMenu.Item.Check.Icon}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:disabled /template/ Path#PART_ItemArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.TopMenu.Item.Icon.Disabled}"/>
+  </Style>
+
+  <!-- 叶子 / 无子级：隐藏箭头，标题占满行宽 -->
+  <Style Selector="local|AvTopMenuItem:leaf /template/ Path#PART_ItemArrow">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- ======================= 图标着色（代码构建的 Path/TextBlock，§6.3） ======================= -->
+  <!-- 图标为 ContentPresenter（模板子级）的 Content（逻辑子级），使用空格后代组合器匹配。 -->
+  <Style Selector="local|AvTopMenuItem Path.topmenu-icon">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.TopMenu.Item.Icon}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:selected Path.topmenu-icon">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.TopMenu.Item.Check.Icon}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:disabled Path.topmenu-icon">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.TopMenu.Item.Icon.Disabled}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem TextBlock.topmenu-icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TopMenu.Item.Icon}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.Base}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.FontSize.MD}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:selected TextBlock.topmenu-icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TopMenu.Item.Check.Icon}"/>
+  </Style>
+  <Style Selector="local|AvTopMenuItem:disabled TextBlock.topmenu-icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TopMenu.Item.Icon.Disabled}"/>
+  </Style>
+
+  <!-- ======================= 弹出面板（§12.4） ======================= -->
+  <Style Selector="Border.topmenu-popup">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TopMenu.Popup.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TopMenu.Popup.Border}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.TopMenu.Popup}"/>
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.TopMenu.Popup}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.TopMenu.Popup.Padding}"/>
+    <!-- §3.6.5 强制项：弹出面板 MaxHeight 令牌绑定 -->
+    <Setter Property="MaxHeight" Value="{DynamicResource Av.Double.TopMenu.Popup.MaxHeight}"/>
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.TopMenu.Popup.MinWidth}"/>
+  </Style>
+
+</Styles>

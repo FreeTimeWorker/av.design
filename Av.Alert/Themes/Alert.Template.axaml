@@ -1,0 +1,114 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Alert.Controls"
+        xmlns:controls="using:Av.Alert.Controls">
+  <!--
+    AvAlert 模板（文档 §6.1）。
+    全部画刷/尺寸经 DynamicResource 引用 Av.Brush.Alert.* / Av.Double.Alert.* / Av.Thickness.Alert.* / Av.Corner.Alert.* 令牌，
+    由 AlertRule 具体 Rule 映射（文档 §5.5）；无硬编码颜色/字号/圆角/时长。
+    注：PART_Icon 的位置在文档 §6.1 结构图中未显式画出，但 §2.1 属性表与 §6.4 PART 清单均要求其存在
+    （ShowIcon 直绑显隐、Type 变化刷新 Data），故置于内容列（Grid.Column=1）最前，与标题同排（对齐文档 §1 视觉概览）。
+  -->
+
+  <Style Selector="local|AvAlert">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Bg}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Alert.Border}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Alert.Border}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Alert}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Alert.Padding}"/>
+    <Setter Property="MinWidth" Value="240"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Alert.Title.FontSize}"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvAlert">
+        <!-- 容器：背景/边框/圆角/内边距，:type-* 覆盖 Background/BorderBrush（§6.1） -->
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+
+            <!-- 左强调条：宽度 = Av.Double.Alert.Accent，颜色 = 类型 Icon 色（:type-* 覆盖，§6.1 实现要点） -->
+            <Border x:Name="PART_Accent"
+                    Grid.Column="0"
+                    Width="{DynamicResource Av.Double.Alert.Accent}"
+                    CornerRadius="2"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Stretch"
+                    Background="{DynamicResource Av.Brush.Alert.Type.Info.Icon}"/>
+
+            <!-- 内容列：图标 + 标题/正文 -->
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="{DynamicResource Av.Double.Alert.Spacing}">
+              <!-- 类型图标：ShowIcon 直绑显隐（无伪类）；Data 由代码按 Type 维护（§6.4）；描边型渲染（§6.3） -->
+              <Path x:Name="PART_Icon"
+                    Width="{DynamicResource Av.Double.Alert.Icon.Size}"
+                    Height="{DynamicResource Av.Double.Alert.Icon.Size}"
+                    Stretch="Uniform"
+                    Stroke="{DynamicResource Av.Brush.Alert.Type.Info.Icon}"
+                    StrokeThickness="{DynamicResource Av.Double.Alert.Icon.Stroke}"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                    VerticalAlignment="Top"
+                    IsVisible="{TemplateBinding ShowIcon}"/>
+              <StackPanel Orientation="Vertical"
+                          Spacing="4"><!-- 标题/正文间距 = Av.Double.Alert.Spacing(8)/2（§6.1） -->
+                <!-- 标题：SemiBold 14px，:has-title 控制显隐（§6.1） -->
+                <ContentPresenter x:Name="PART_Title"
+                                  Content="{TemplateBinding Title}"
+                                  FontSize="{DynamicResource Av.Double.Alert.Title.FontSize}"
+                                  FontWeight="SemiBold"
+                                  Foreground="{DynamicResource Av.Brush.Alert.Title}"
+                                  TextWrapping="Wrap"
+                                  IsVisible="False"/>
+                <!-- 正文：13px 次级色，:has-description 控制显隐 -->
+                <ContentPresenter x:Name="PART_Description"
+                                  Content="{TemplateBinding Description}"
+                                  FontSize="{DynamicResource Av.Double.Alert.Description.FontSize}"
+                                  Foreground="{DynamicResource Av.Brush.Alert.Description}"
+                                  TextWrapping="Wrap"
+                                  IsVisible="False"/>
+              </StackPanel>
+            </StackPanel>
+
+            <!-- 右侧操作区：Action + 关闭按钮，间距 = Av.Double.Alert.Spacing -->
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        Spacing="{DynamicResource Av.Double.Alert.Spacing}"
+                        VerticalAlignment="Center">
+              <!-- 操作区：:has-action 控制显隐 -->
+              <ContentPresenter x:Name="PART_Action"
+                                Content="{TemplateBinding Action}"
+                                VerticalAlignment="Center"
+                                IsVisible="False"/>
+              <!-- 关闭按钮：20×20 命中区，Closable 直绑显隐（无伪类），点击 → Close()（§6.1 / §4） -->
+              <Button x:Name="PART_CloseButton"
+                      Width="20" Height="20"
+                      Padding="0"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      VerticalAlignment="Center"
+                      IsVisible="{TemplateBinding Closable}"
+                      AutomationProperties.Name="关闭">
+                <Viewbox Width="{DynamicResource Av.Double.Alert.CloseIcon.Size}"
+                         Height="{DynamicResource Av.Double.Alert.CloseIcon.Size}">
+                  <!-- × 图标：12 视口，Stroke=CloseIcon 色（§6.3） -->
+                  <Path Data="{x:Static controls:AvAlertIcons.Close}"
+                        Stroke="{DynamicResource Av.Brush.Alert.CloseIcon}"
+                        StrokeThickness="1.5"
+                        StrokeLineCap="Round"
+                        Stretch="Uniform"/>
+                </Viewbox>
+              </Button>
+            </StackPanel>
+
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

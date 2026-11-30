@@ -1,0 +1,185 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Design.Views.DateRangePickerDemo"
+             xmlns:avdp="clr-namespace:Av.DatePicker.Controls;assembly=Av.DatePicker"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="1000"
+             x:Class="Design.Views.DateRangePickerDemo.DateRangePickerDemoView"
+             x:DataType="vm:DateRangePickerDemoViewModel">
+
+  <UserControl.Resources>
+    <SolidColorBrush x:Key="CardTitleBrush" Color="#0f172a"/>
+    <SolidColorBrush x:Key="CardSubtitleBrush" Color="#64748b"/>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="AvDateRangePicker 组件演示" FontSize="24" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                   Text="选择日期范围，双月历面板显示。支持范围限制、快捷选项、最大天数限制等功能。"/>
+      </StackPanel>
+
+      <!-- 操作面板 -->
+      <WrapPanel Orientation="Horizontal">
+        <Button Content="返回" Command="{Binding GoBackCommand}"
+                Background="#64748b" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="填充示例" Command="{Binding FillSampleCommand}"
+                Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="清空全部" Command="{Binding ClearAllCommand}"
+                Background="#ef4444" Foreground="White" Padding="14,6" CornerRadius="6"/>
+      </WrapPanel>
+
+      <!-- ===== 区 1：基础用法 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="选择日期范围" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="受控绑定：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
+                                    EndDate="{Binding EndDate, Mode=TwoWay}"
+                                    MinWidth="280"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b">
+              <Run Text="当前: "/>
+              <Run Text="{Binding StartDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
+              <Run Text=" ~ "/>
+              <Run Text="{Binding EndDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
+            </TextBlock>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 2：格式化 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="2. 格式化（Format / Separator）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="自定义日期格式和分隔符" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="yyyy/MM/dd 至：" VerticalAlignment="Center" Width="140"/>
+            <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
+                                    EndDate="{Binding EndDate, Mode=TwoWay}"
+                                    Format="yyyy/MM/dd"
+                                    Separator=" 至 "
+                                    MinWidth="280"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 3：范围限制 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="3. 范围限制（MinDate / MaxDate）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="限制可选日期范围" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="限制一年内：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
+                                    EndDate="{Binding EndDate, Mode=TwoWay}"
+                                    MinDate="{Binding MinDate}"
+                                    MaxDate="{Binding MaxDate}"
+                                    MinWidth="280"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 4：最大天数限制 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="4. 最大天数限制（MaxRangeDays）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="限制最大选择天数" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="最大天数：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
+                                    EndDate="{Binding EndDate, Mode=TwoWay}"
+                                    MaxRangeDays="{Binding MaxRangeDays}"
+                                    MinWidth="280"/>
+            <Button Content="7天" Command="{Binding SetMaxRange7DaysCommand}" Padding="8,4" Margin="4,0"/>
+            <Button Content="30天" Command="{Binding SetMaxRange30DaysCommand}" Padding="8,4" Margin="4,0"/>
+            <Button Content="无限制" Command="{Binding ClearMaxRangeCommand}" Padding="8,4" Margin="4,0"/>
+          </StackPanel>
+          <TextBlock Text="{Binding MaxRangeDays, StringFormat='当前限制: {0} 天'}" Foreground="#64748b"/>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 5：快捷选项 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="5. 快捷选项（Shortcuts）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="预置快捷入口" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="含快捷选项：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
+                                    EndDate="{Binding EndDate, Mode=TwoWay}"
+                                    Shortcuts="{Binding Shortcuts}"
+                                    MinWidth="280"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 6：清空功能 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="6. 清空功能（IsClearable）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="显示清空按钮" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="可清空：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
+                                    EndDate="{Binding EndDate, Mode=TwoWay}"
+                                    IsClearable="True"
+                                    MinWidth="280"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 7：错误态 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="7. 错误态（HasError / ErrorMessage）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="校验失败时显示错误提示" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="错误态：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
+                                    EndDate="{Binding EndDate, Mode=TwoWay}"
+                                    HasError="{Binding HasError}"
+                                    ErrorMessage="{Binding ErrorMessage}"
+                                    MinWidth="280"/>
+            <Button Content="切换错误" Command="{Binding ToggleErrorCommand}" Padding="8,4"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 8：双向绑定演示 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="8. 双向绑定演示" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="ViewModel 与 DateRangePicker 双向同步" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="双向绑定：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
+                                    EndDate="{Binding EndDate, Mode=TwoWay}"
+                                    MinWidth="280"/>
+          </StackPanel>
+
+          <TextBlock Foreground="#64748b">
+            <Run Text="ViewModel 值: "/>
+            <Run Text="{Binding StartDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
+            <Run Text=" ~ "/>
+            <Run Text="{Binding EndDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
+          </TextBlock>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

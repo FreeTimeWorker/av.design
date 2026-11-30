@@ -1,0 +1,46 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Divider.Controls">
+  <!--
+    AvDivider 伪类样式（文档 §7，全部冒号前缀；/template/ 引用 PART 覆盖属性）。
+    - :has-content：显示内容区 + 内容与线段的间距（Horizontal：左右各 8，取 Av.Thickness.Divider.Content.Margin）
+    - :orientation-vertical：线段纵横对齐交换 + 垂直最小高度保底（Av.Double.Divider.Vertical.MinHeight）
+    - :variant-dashed / :variant-dotted：虚线参数（2,2 / 0.1,2）为结构参数，不进令牌流（文档 §7.2）
+  -->
+
+  <!-- 内容模式：显示内容区 + 内容与线段的间距（Horizontal：左右各 8） -->
+  <Style Selector="local|AvDivider:has-content /template/ ContentPresenter#PART_Content">
+    <Setter Property="IsVisible" Value="True"/>
+    <Setter Property="Margin" Value="{DynamicResource Av.Thickness.Divider.Content.Margin}"/>
+  </Style>
+
+  <!-- Vertical 方向覆盖为上下间距（0,8,0,8 为结构常量，与令牌仅方向不同，直接写死，文档 §7.2） -->
+  <Style Selector="local|AvDivider:orientation-vertical:has-content /template/ ContentPresenter#PART_Content">
+    <Setter Property="Margin" Value="0,8,0,8"/>
+  </Style>
+
+  <!-- Vertical 方向：线段横向居中（宽 = 线厚），纵向拉伸 -->
+  <Style Selector="local|AvDivider:orientation-vertical /template/ Line#PART_LineStart,
+                   local|AvDivider:orientation-vertical /template/ Line#PART_LineEnd">
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+  </Style>
+
+  <!-- Vertical 方向最小高度保底（父容器 Auto/内联场景防塌陷，文档 §8.2；父容器 Stretch 时以更大者为准） -->
+  <Style Selector="local|AvDivider:orientation-vertical">
+    <Setter Property="MinHeight" Value="{DynamicResource Av.Double.Divider.Vertical.MinHeight}"/>
+  </Style>
+
+  <!-- 虚线（StrokeDashArray = 2,2，线帽保持 Flat） -->
+  <Style Selector="local|AvDivider:variant-dashed /template/ Line#PART_LineStart,
+                   local|AvDivider:variant-dashed /template/ Line#PART_LineEnd">
+    <Setter Property="StrokeDashArray" Value="2,2"/>
+  </Style>
+
+  <!-- 点线（StrokeDashArray = 0.1,2 + Square 线帽，呈现约 1px×1px 方形点） -->
+  <Style Selector="local|AvDivider:variant-dotted /template/ Line#PART_LineStart,
+                   local|AvDivider:variant-dotted /template/ Line#PART_LineEnd">
+    <Setter Property="StrokeDashArray" Value="0.1,2"/>
+    <Setter Property="StrokeLineCap" Value="Square"/>
+  </Style>
+</Styles>

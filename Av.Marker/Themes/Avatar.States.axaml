@@ -1,0 +1,114 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Marker.Controls">
+  <!--
+    AvAvatar 伪类样式（文档 §8.3，全部冒号前缀；/template/ 引用 PART 覆盖属性）。
+    规则顺序：形状 → 尺寸 → 内容模式（后者覆盖前者，同特异性时后声明优先）。
+    底色（色板/Color）由控件代码本地值覆盖（§13 / §2.4）；此处仅处理形状/尺寸布局与内容模式可见性。
+  -->
+
+  <!-- ==================== 默认底色/文字（§12.3：代码 Color/色板 SetValue 覆盖，ClearValue 后本规则恢复） ==================== -->
+  <Style Selector="local|AvAvatar /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Avatar.Background}"/>
+  </Style>
+  <Style Selector="local|AvAvatar /template/ TextBlock#PART_Text">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Avatar.Check}"/>
+  </Style>
+
+  <!-- ==================== 形状（§8.3） ==================== -->
+  <Style Selector="local|AvAvatar:shape-circle /template/ Border#PART_Root">
+    <Setter Property="CornerRadius" Value="9999"/>
+  </Style>
+  <Style Selector="local|AvAvatar:shape-square /template/ Border#PART_Root">
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Avatar.Corner}"/>
+  </Style>
+
+  <!-- ==================== 尺寸（§8.3 / §10.3） ==================== -->
+
+  <!-- XS -->
+  <Style Selector="local|AvAvatar:size-xs /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Avatar.SizeXS}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Avatar.SizeXS}"/>
+  </Style>
+  <Style Selector="local|AvAvatar:size-xs /template/ TextBlock#PART_Text">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Avatar.FontSizeXS}"/>
+  </Style>
+  <Style Selector="local|AvAvatar:size-xs /template/ Path#PART_Icon">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Avatar.IconSizeXS}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Avatar.IconSizeXS}"/>
+  </Style>
+
+  <!-- SM -->
+  <Style Selector="local|AvAvatar:size-sm /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Avatar.SizeSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Avatar.SizeSM}"/>
+  </Style>
+  <Style Selector="local|AvAvatar:size-sm /template/ TextBlock#PART_Text">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Avatar.FontSizeSM}"/>
+  </Style>
+  <Style Selector="local|AvAvatar:size-sm /template/ Path#PART_Icon">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Avatar.IconSizeSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Avatar.IconSizeSM}"/>
+  </Style>
+
+  <!-- MD（模板默认，冗余声明以保持档位切换一致性） -->
+  <Style Selector="local|AvAvatar:size-md /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Avatar.SizeMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Avatar.SizeMD}"/>
+  </Style>
+  <Style Selector="local|AvAvatar:size-md /template/ TextBlock#PART_Text">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Avatar.FontSizeMD}"/>
+  </Style>
+  <Style Selector="local|AvAvatar:size-md /template/ Path#PART_Icon">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Avatar.IconSizeMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Avatar.IconSizeMD}"/>
+  </Style>
+
+  <!-- LG -->
+  <Style Selector="local|AvAvatar:size-lg /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Avatar.SizeLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Avatar.SizeLG}"/>
+  </Style>
+  <Style Selector="local|AvAvatar:size-lg /template/ TextBlock#PART_Text">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Avatar.FontSizeLG}"/>
+  </Style>
+  <Style Selector="local|AvAvatar:size-lg /template/ Path#PART_Icon">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Avatar.IconSizeLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Avatar.IconSizeLG}"/>
+  </Style>
+
+  <!-- ==================== 内容模式（§8.3：优先级 Source > Icon > Text 由代码伪类保证互斥） ==================== -->
+
+  <!-- :has-source → 显示图片，隐藏图标/文字 -->
+  <Style Selector="local|AvAvatar:has-source /template/ Image#PART_Image">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvAvatar:has-source /template/ Path#PART_Icon">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvAvatar:has-source /template/ TextBlock#PART_Text">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- :has-icon → 显示图标，隐藏图片/文字 -->
+  <Style Selector="local|AvAvatar:has-icon /template/ Path#PART_Icon">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvAvatar:has-icon /template/ Image#PART_Image">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvAvatar:has-icon /template/ TextBlock#PART_Text">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- :has-text → 显示文字，隐藏图片/图标 -->
+  <Style Selector="local|AvAvatar:has-text /template/ TextBlock#PART_Text">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvAvatar:has-text /template/ Image#PART_Image">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvAvatar:has-text /template/ Path#PART_Icon">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+</Styles>

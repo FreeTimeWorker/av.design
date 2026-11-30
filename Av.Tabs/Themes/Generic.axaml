@@ -1,0 +1,14 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- 内置图标几何（统一图标语言）：与 Themes keys.toml 的 Av.Geometry.Icon.* 同源同名，
+       ThemeManager.Apply 后由主题字典覆盖；无主题变体差异，故放资源作用域内 -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <Geometry x:Key="Av.Geometry.Icon.Add">M 12 5.5 V 18.5 M 5.5 12 H 18.5</Geometry>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <StyleInclude Source="avares://Av.Tabs/Themes/Tabs.Base.axaml" />
+
+</Styles>

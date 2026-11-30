@@ -1,0 +1,181 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Dialog.Controls">
+
+  <!-- ═══ AvDialog 尺寸伪类 ═══ -->
+
+  <Style Selector="local|AvDialog:size-sm /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Dialog.Width.SM}"/>
+  </Style>
+
+  <Style Selector="local|AvDialog:size-md /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Dialog.Width.MD}"/>
+  </Style>
+
+  <Style Selector="local|AvDialog:size-lg /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Dialog.Width.LG}"/>
+  </Style>
+
+  <Style Selector="local|AvDialog:size-fullwidth /template/ Border#PART_Root">
+    <Setter Property="Width" Value="NaN"/>
+    <Setter Property="MaxWidth" Value="{DynamicResource Av.Double.Dialog.MaxWidth.FullWidth}"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+  </Style>
+
+  <!-- ═══ AvDialog 标题/按钮可见性 ═══ -->
+
+  <Style Selector="local|AvDialog:has-title /template/ Grid#PART_TitleRow">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <Style Selector="local|AvDialog:no-title /template/ Grid#PART_TitleRow">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <Style Selector="local|AvDialog:has-buttons /template/ StackPanel#PART_ButtonPanel">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <Style Selector="local|AvDialog:no-buttons /template/ StackPanel#PART_ButtonPanel">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <Style Selector="local|AvDialog:closable /template/ Button#PART_CloseButton">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <Style Selector="local|AvDialog:not-closable /template/ Button#PART_CloseButton">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- ═══ AvDialog 关闭按钮悬停 ═══ -->
+
+  <Style Selector="local|AvDialog /template/ Button#PART_CloseButton:pointerover Path">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Dialog.CloseButton.Foreground.Hover}"/>
+  </Style>
+
+  <!-- ═══ AvDialog 按钮样式 ═══ -->
+
+  <Style Selector="local|AvDialog /template/ StackPanel#PART_ButtonPanel Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dialog.Button.Primary.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dialog.Button.Primary.Foreground}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Dialog.Button}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Dialog.Button.Height}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dialog.Button.Padding}"/>
+    <Setter Property="MinWidth" Value="80"/>
+    <Setter Property="HorizontalAlignment" Value="Right"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+  </Style>
+
+  <Style Selector="local|AvDialog /template/ StackPanel#PART_ButtonPanel Button:not(.primary)">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dialog.Button.Secondary.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dialog.Button.Secondary.Foreground}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Dialog.Button}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Dialog.Button.Height}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dialog.Button.Padding}"/>
+    <Setter Property="MinWidth" Value="80"/>
+    <Setter Property="HorizontalAlignment" Value="Right"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+
+  <!-- ═══ AvMessageBox 尺寸伪类 ═══ -->
+
+  <Style Selector="local|AvMessageBox:size-sm /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Dialog.Width.SM}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:size-md /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Dialog.Width.MD}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:size-lg /template/ Border#PART_Root">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Dialog.Width.LG}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:size-fullwidth /template/ Border#PART_Root">
+    <Setter Property="Width" Value="NaN"/>
+    <Setter Property="MaxWidth" Value="{DynamicResource Av.Double.Dialog.MaxWidth.FullWidth}"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+  </Style>
+
+  <!-- ═══ AvMessageBox 类型图标颜色 ═══ -->
+
+  <Style Selector="local|AvMessageBox:info /template/ Viewbox#PART_Icon Path">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Dialog.MessageBox.Icon.Info}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:warning /template/ Viewbox#PART_Icon Path">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Dialog.MessageBox.Icon.Warning}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:error /template/ Viewbox#PART_Icon Path">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Dialog.MessageBox.Icon.Error}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:question /template/ Viewbox#PART_Icon Path">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Dialog.MessageBox.Icon.Question}"/>
+  </Style>
+
+  <!-- ═══ AvMessageBox 类型边框颜色 ═══ -->
+
+  <Style Selector="local|AvMessageBox:info /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Dialog.MessageBox.Border.Info}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:warning /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Dialog.MessageBox.Border.Warning}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:error /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Dialog.MessageBox.Border.Error}"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:question /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Dialog.MessageBox.Border.Question}"/>
+  </Style>
+
+  <!-- ═══ AvMessageBox 图标可见性 ═══ -->
+
+  <Style Selector="local|AvMessageBox:has-icon /template/ Viewbox#PART_Icon">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox:not-has-icon /template/ Viewbox#PART_Icon">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- ═══ AvMessageBox 关闭按钮悬停 ═══ -->
+
+  <Style Selector="local|AvMessageBox /template/ Button#PART_CloseButton:pointerover Path">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Dialog.CloseButton.Foreground.Hover}"/>
+  </Style>
+
+  <!-- ═══ AvMessageBox 按钮样式 ═══ -->
+
+  <Style Selector="local|AvMessageBox /template/ StackPanel#PART_ButtonPanel Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dialog.Button.Primary.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dialog.Button.Primary.Foreground}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Dialog.Button}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Dialog.Button.Height}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dialog.Button.Padding}"/>
+    <Setter Property="MinWidth" Value="80"/>
+    <Setter Property="HorizontalAlignment" Value="Right"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+  </Style>
+
+  <Style Selector="local|AvMessageBox /template/ StackPanel#PART_ButtonPanel Button:not(.primary)">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dialog.Button.Secondary.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dialog.Button.Secondary.Foreground}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Dialog.Button}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Dialog.Button.Height}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dialog.Button.Padding}"/>
+    <Setter Property="MinWidth" Value="80"/>
+    <Setter Property="HorizontalAlignment" Value="Right"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+
+</Styles>

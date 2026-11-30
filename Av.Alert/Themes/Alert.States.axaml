@@ -1,0 +1,88 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Alert.Controls">
+  <!--
+    AvAlert 伪类样式（文档 §7.1，8 个伪类，全部冒号前缀；/template/ 引用 PART 覆盖属性）。
+    类型伪类互斥（同一时刻仅一个为 true，§7 说明）：背景/边框（控件级）+ 图标/强调条（PART 级）。
+    :closable 为容器级信息伪类，按钮显隐由模板 TemplateBinding Closable 直绑控制（§7.1 注），此处无视觉规则。
+  -->
+
+  <!-- ==================== 类型配色（§6.1 / §7.1） ==================== -->
+
+  <Style Selector="local|AvAlert:type-info">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Type.Info.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Alert.Type.Info.Border}"/>
+  </Style>
+  <Style Selector="local|AvAlert:type-info /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Alert.Type.Info.Icon}"/>
+  </Style>
+  <Style Selector="local|AvAlert:type-info /template/ Border#PART_Accent">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Type.Info.Icon}"/>
+  </Style>
+
+  <Style Selector="local|AvAlert:type-success">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Type.Success.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Alert.Type.Success.Border}"/>
+  </Style>
+  <Style Selector="local|AvAlert:type-success /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Alert.Type.Success.Icon}"/>
+  </Style>
+  <Style Selector="local|AvAlert:type-success /template/ Border#PART_Accent">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Type.Success.Icon}"/>
+  </Style>
+
+  <Style Selector="local|AvAlert:type-warning">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Type.Warning.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Alert.Type.Warning.Border}"/>
+  </Style>
+  <Style Selector="local|AvAlert:type-warning /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Alert.Type.Warning.Icon}"/>
+  </Style>
+  <Style Selector="local|AvAlert:type-warning /template/ Border#PART_Accent">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Type.Warning.Icon}"/>
+  </Style>
+
+  <Style Selector="local|AvAlert:type-error">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Type.Error.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Alert.Type.Error.Border}"/>
+  </Style>
+  <Style Selector="local|AvAlert:type-error /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Alert.Type.Error.Icon}"/>
+  </Style>
+  <Style Selector="local|AvAlert:type-error /template/ Border#PART_Accent">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Alert.Type.Error.Icon}"/>
+  </Style>
+
+  <!-- ==================== 内容显隐（§6.1：IsVisible 由 :has-* 控制） ==================== -->
+
+  <Style Selector="local|AvAlert:has-title /template/ ContentPresenter#PART_Title">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvAlert:has-description /template/ ContentPresenter#PART_Description">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvAlert:has-action /template/ ContentPresenter#PART_Action">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <!-- ==================== 颜色过渡（§6.1：Type 切换背景/边框/强调条；关闭透明度淡出） ==================== -->
+
+  <Style Selector="local|AvAlert /template/ Border#PART_Root">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="{DynamicResource Av.Duration.Alert.TypeChange}"/>
+        <BrushTransition Property="BorderBrush" Duration="{DynamicResource Av.Duration.Alert.TypeChange}"/>
+        <!-- 关闭淡出：文档 §6.1 写 OpacityTransition，Avalonia 12 实测该类型不在默认命名空间，
+             等价替代为 DoubleTransition Property="Opacity"（与 Av.Breadcrumb 既有用法一致），语义不变 -->
+        <DoubleTransition Property="Opacity" Duration="{DynamicResource Av.Duration.Alert.Closed}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvAlert /template/ Border#PART_Accent">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="{DynamicResource Av.Duration.Alert.TypeChange}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+</Styles>

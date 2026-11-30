@@ -1,0 +1,254 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Tabs.Controls">
+
+  <!--
+    AvTabs / AvTabItem 状态层（Av.Tabs.md §7 伪类映射）。
+    所有画刷走 DynamicResource Av.Brush.Tabs.*，键与 tabs.toml 一一对应。
+    注：Avalonia 12 模板部件选择器需带类型（/template/ 类型#名称）。
+  -->
+
+  <!-- ======================= AvTabs :position-* 布局 ======================= -->
+
+  <!-- Bottom：TabArea 下移，Content 上移 -->
+  <Style Selector="local|AvTabs:position-bottom /template/ Border#PART_TabArea">
+    <Setter Property="Grid.Row" Value="1" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+
+  <Style Selector="local|AvTabs:position-bottom /template/ ContentPresenter#PART_Content">
+    <Setter Property="Grid.Row" Value="0" />
+  </Style>
+
+  <!-- Left：TabArea 左列跨两行，Content 右列 -->
+  <Style Selector="local|AvTabs:position-left /template/ Border#PART_TabArea">
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="Grid.ColumnSpan" Value="1" />
+    <Setter Property="Grid.RowSpan" Value="2" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+  </Style>
+
+  <Style Selector="local|AvTabs:position-left /template/ ContentPresenter#PART_Content">
+    <Setter Property="Grid.Column" Value="1" />
+    <Setter Property="Grid.ColumnSpan" Value="1" />
+    <Setter Property="Grid.RowSpan" Value="2" />
+  </Style>
+
+  <!-- Right：TabArea 右列跨两行，Content 左列 -->
+  <Style Selector="local|AvTabs:position-right /template/ Border#PART_TabArea">
+    <Setter Property="Grid.Column" Value="1" />
+    <Setter Property="Grid.ColumnSpan" Value="1" />
+    <Setter Property="Grid.RowSpan" Value="2" />
+    <Setter Property="BorderThickness" Value="1,0,0,0" />
+  </Style>
+
+  <Style Selector="local|AvTabs:position-right /template/ ContentPresenter#PART_Content">
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="Grid.ColumnSpan" Value="1" />
+    <Setter Property="Grid.RowSpan" Value="2" />
+  </Style>
+
+  <!-- Top 位置的容器底边线（Line/Card） -->
+  <Style Selector="local|AvTabs:position-top /template/ Border#PART_TabArea">
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+  </Style>
+
+  <!-- Segment 变体：容器无底边线 -->
+  <Style Selector="local|AvTabs:variant-segment /template/ Border#PART_TabArea">
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <!-- Segment 轨道：TabList 作为灰色圆角轨道 -->
+  <Style Selector="local|AvTabs:variant-segment /template/ Border#PART_TabList">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.Segment.Track}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Tabs.Segment.Track}" />
+  </Style>
+
+  <!-- 纵向排列（Left/Right）的 ItemsPanel 由 AvTabs.ApplyItemsPanel 代码注入，不在样式层设置——
+       样式 Setter 设置 ItemsPanel 存在时序竞态（ItemsPresenter 面板创建后不随属性变化重建）。 -->
+
+  <!-- ======================= 指示条 :variant-* × :size-* ======================= -->
+
+  <!-- Line：厚度（宽高同值，代码动画覆盖长度轴） -->
+  <Style Selector="local|AvTabs:variant-line:size-sm /template/ Border#PART_InkBar">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tabs.InkBar.ThicknessSM}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.InkBar.ThicknessSM}" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-line:size-md /template/ Border#PART_InkBar">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tabs.InkBar.ThicknessMD}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.InkBar.ThicknessMD}" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-line:size-lg /template/ Border#PART_InkBar">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tabs.InkBar.ThicknessLG}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.InkBar.ThicknessLG}" />
+  </Style>
+
+  <!-- Segment：白色胶囊（宽高同值，代码动画覆盖长度轴） -->
+  <Style Selector="local|AvTabs:variant-segment /template/ Border#PART_InkBar">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.Segment.Thumb}" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-segment:size-sm /template/ Border#PART_InkBar">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tabs.Segment.ThumbHeightSM}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.Segment.ThumbHeightSM}" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-segment:size-md /template/ Border#PART_InkBar">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tabs.Segment.ThumbHeightMD}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.Segment.ThumbHeightMD}" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-segment:size-lg /template/ Border#PART_InkBar">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Tabs.Segment.ThumbHeightLG}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.Segment.ThumbHeightLG}" />
+  </Style>
+
+  <!-- 指示条对齐：Line 贴边 / Segment 居中 -->
+  <Style Selector="local|AvTabs:variant-line:position-bottom /template/ Border#PART_InkBar">
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-line:position-left /template/ Border#PART_InkBar">
+    <Setter Property="HorizontalAlignment" Value="Right" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-line:position-right /template/ Border#PART_InkBar">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-segment:position-top /template/ Border#PART_InkBar">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-segment:position-bottom /template/ Border#PART_InkBar">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-segment:position-left /template/ Border#PART_InkBar">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="local|AvTabs:variant-segment:position-right /template/ Border#PART_InkBar">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Card：隐藏指示条 -->
+  <Style Selector="local|AvTabs:variant-card /template/ Border#PART_InkBar">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- ======================= AvTabItem 项状态（变体/尺寸伪类由 AvTabs 代码注入各项） ======================= -->
+  <!--
+    注：Avalonia 12 不支持"祖先伪类 + 后代 + /template/"组合选择器（如 AvTabs:size-md AvTabItem /template/ PART_Root 不匹配），
+    因此变体/尺寸状态由 AvTabs 在代码中调用 AvTabItem.SyncVariantSize 注入 :variant-* / :size-* 伪类（视觉等价于文档 §6.2 方案）。
+  -->
+
+  <!-- 悬停底色（Line/Segment） -->
+  <Style Selector="local|AvTabItem:pointerover /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.Item.HoverBg}" />
+  </Style>
+
+  <!-- 选中文字 / 图标（主色） -->
+  <Style Selector="local|AvTabItem:selected /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tabs.Item.Active}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:selected /template/ ContentControl#PART_Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tabs.Item.ActiveIcon}" />
+  </Style>
+
+  <!-- 选中且悬停（文字加深） -->
+  <Style Selector="local|AvTabItem:selected:pointerover /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tabs.Item.Active.Hover}" />
+  </Style>
+
+  <!-- Segment 选中文字/图标：白胶囊（Segment.Thumb 近白）上主色文字（Primary:500 亮青）对比不足，
+       观感"没有选中色"（2026-09-03 用户反馈）。取深档主色 Primary:700（hover 再深一档）保证胶囊上对比。 -->
+  <Style Selector="local|AvTabItem:variant-segment:selected /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Primary.700}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:variant-segment:selected /template/ ContentControl#PART_Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Primary.700}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:variant-segment:selected:pointerover /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Primary.800}" />
+  </Style>
+
+  <!-- 禁用：文字 / 图标降透明 -->
+  <Style Selector="local|AvTabItem:disabled /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tabs.Item.Disabled}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:disabled /template/ ContentControl#PART_Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tabs.Item.Disabled}" />
+  </Style>
+
+  <!-- 键盘焦点指示（Focus 描边） -->
+  <Style Selector="local|AvTabItem:focus /template/ Border#PART_Root">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tabs.Focus}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- 关闭按钮：:closable 时显示 -->
+  <Style Selector="local|AvTabItem:closable /template/ Button#PART_CloseButton">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- ======================= Card 变体（项 :variant-card 伪类） ======================= -->
+
+  <!-- 未选中卡片：灰底 + 边框 -->
+  <Style Selector="local|AvTabItem:variant-card /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.CardBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tabs.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- 选中卡片：白底 + 主色边框 -->
+  <Style Selector="local|AvTabItem:variant-card:selected /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tabs.Card.Active}" />
+  </Style>
+
+  <!-- Segment 变体：项透明（让胶囊透出） -->
+  <Style Selector="local|AvTabItem:variant-segment /template/ Border#PART_Root">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <!-- ======================= Size 尺寸（项 :size-* 伪类） ======================= -->
+
+  <Style Selector="local|AvTabItem:size-sm /template/ Border#PART_Root">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.Item.HeightSM}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.Tabs.Item.MinWidthSM}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Tabs.Item.PaddingSM}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:size-sm /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Tabs.Item.FontSizeSM}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:size-md /template/ Border#PART_Root">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.Item.HeightMD}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.Tabs.Item.MinWidthMD}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Tabs.Item.PaddingMD}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:size-md /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Tabs.Item.FontSizeMD}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:size-lg /template/ Border#PART_Root">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Tabs.Item.HeightLG}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.Tabs.Item.MinWidthLG}" />
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Tabs.Item.PaddingLG}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem:size-lg /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Tabs.Item.FontSizeLG}" />
+  </Style>
+
+</Styles>

@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Design.Views.EmptyPage.EmptyPageView">
+  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+    <TextBlock Text="留空页面" FontSize="20" Foreground="Blue" HorizontalAlignment="Center"/>
+  </StackPanel>
+</UserControl>

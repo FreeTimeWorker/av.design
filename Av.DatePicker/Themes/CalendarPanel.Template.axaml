@@ -1,0 +1,497 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:avdp="clr-namespace:Av.DatePicker.Controls;assembly=Av.DatePicker"
+    xmlns:avdpe="clr-namespace:Av.DatePicker.Enums;assembly=Av.DatePicker">
+  <!--
+    Av.DatePicker / Themes / CalendarPanel.Template.axaml
+    AvCalendarPanel 完整模板，支持 Date/Week/Month/Year 四种显示模式。
+  -->
+
+  <!-- Header 按钮样式 -->
+  <Style Selector="avdp|AvCalendarPanel Button.nav-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Header.Icon}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <Style Selector="avdp|AvCalendarPanel Button.nav-btn:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Hover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Header.Icon.Hover}" />
+  </Style>
+
+  <!-- Today 按钮样式 -->
+  <Style Selector="avdp|AvCalendarPanel Button.today-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Header.Icon}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <Style Selector="avdp|AvCalendarPanel Button.today-btn:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Hover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Header.Icon.Hover}" />
+  </Style>
+
+  <!-- Weekday 标签样式 -->
+  <Style Selector="avdp|AvCalendarPanel TextBlock.weekday">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Weekday.Foreground}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,8,0,8" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+
+  <!-- 日期单元格 CalendarDayButton 样式（日模式） -->
+  <Style Selector="avdp|CalendarDayButton.day-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <!-- 非当月日期 -->
+  <Style Selector="avdp|CalendarDayButton.day-btn:other-month">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Muted}" />
+  </Style>
+
+  <!-- 今日 -->
+  <Style Selector="avdp|CalendarDayButton.day-btn:is-today">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Today}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Today}" />
+  </Style>
+
+  <!-- 选中日期 -->
+  <Style Selector="avdp|CalendarDayButton.day-btn:is-selected">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Selected}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Selected}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- 禁用日期 -->
+  <Style Selector="avdp|CalendarDayButton.day-btn:is-disabled">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Disabled}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Disabled}" />
+    <Setter Property="IsEnabled" Value="False" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+
+  <!-- Hover 状态 -->
+  <Style Selector="avdp|CalendarDayButton.day-btn:not(:is-selected):not(:is-disabled):pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Hover}" />
+  </Style>
+
+  <!-- 范围高亮 -->
+  <Style Selector="avdp|CalendarDayButton.day-btn:in-range">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Range}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Range}" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.day-btn:range-start">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Selected}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Selected}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="CornerRadius" Value="6,0,0,6" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.day-btn:range-end">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Selected}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Selected}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="CornerRadius" Value="0,6,6,0" />
+  </Style>
+
+  <!-- 范围起始和结束同时是同一天 -->
+  <Style Selector="avdp|CalendarDayButton.day-btn:range-start:range-end">
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.day-btn:in-range:not(:range-start):not(:range-end)">
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+
+  <!-- 月份/年份单元格样式 -->
+  <Style Selector="avdp|CalendarDayButton.month-year-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="MinWidth" Value="60" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.month-year-btn:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Hover}" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.month-year-btn:is-today">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Today}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Today}" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.month-year-btn:is-selected">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Selected}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Selected}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.month-year-btn:is-disabled">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Disabled}" />
+    <Setter Property="IsEnabled" Value="False" />
+  </Style>
+
+  <!-- 周单元格样式 -->
+  <Style Selector="avdp|CalendarDayButton.week-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DatePicker.Panel.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="8,8" />
+    <Setter Property="MinHeight" Value="50" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.week-btn:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Hover}" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.week-btn:is-today">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Today}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Today}" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.week-btn:is-selected">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Selected}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Background.Selected}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="avdp|CalendarDayButton.week-btn:is-disabled">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Disabled}" />
+    <Setter Property="IsEnabled" Value="False" />
+  </Style>
+
+  <!-- ==================== 主模板 ==================== -->
+  <Style Selector="avdp|AvCalendarPanel">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                Padding="{TemplateBinding Padding}">
+          <Grid RowDefinitions="Auto,Auto,*">
+            <!-- Header -->
+            <Grid x:Name="PART_Header"
+                  Grid.Row="0"
+                  ColumnDefinitions="Auto,*,Auto,Auto"
+                  Margin="0,0,0,8">
+              <Button x:Name="PART_PrevButton"
+                      Grid.Column="0"
+                      Classes="nav-btn">
+                <Path Data="{DynamicResource Av.Geometry.Icon.ChevronLeft}"
+                      Width="12"
+                      Height="12"
+                      Stretch="Uniform"
+                      Stroke="{Binding $parent[Button].Foreground}"
+                      StrokeThickness="2"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round" />
+              </Button>
+              <TextBlock x:Name="PART_HeaderText"
+                         Grid.Column="1"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         FontSize="15"
+                         FontWeight="SemiBold"
+                         Foreground="{DynamicResource Av.Brush.DatePicker.Panel.Header.Foreground}" />
+              <Button x:Name="PART_NextButton"
+                      Grid.Column="2"
+                      Classes="nav-btn">
+                <Path Data="{DynamicResource Av.Geometry.Icon.ChevronRight}"
+                      Width="12"
+                      Height="12"
+                      Stretch="Uniform"
+                      Stroke="{Binding $parent[Button].Foreground}"
+                      StrokeThickness="2"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round" />
+              </Button>
+              <Button x:Name="PART_TodayButton"
+                      Grid.Column="3"
+                      Classes="today-btn"
+                      Content="今天"
+                      Margin="8,0,0,0"
+                      IsVisible="{TemplateBinding ShowToday}" />
+              <!-- 本周按钮（Week 模式） -->
+              <Button x:Name="PART_ThisWeekButton"
+                      Grid.Column="3"
+                      Classes="today-btn"
+                      Content="本周"
+                      Margin="8,0,0,0"
+                      IsVisible="False" />
+              <!-- 本月按钮（Month 模式） -->
+              <Button x:Name="PART_ThisMonthButton"
+                      Grid.Column="3"
+                      Classes="today-btn"
+                      Content="本月"
+                      Margin="8,0,0,0"
+                      IsVisible="False" />
+              <!-- 本年按钮（Year 模式） -->
+              <Button x:Name="PART_ThisYearButton"
+                      Grid.Column="3"
+                      Classes="today-btn"
+                      Content="本年"
+                      Margin="8,0,0,0"
+                      IsVisible="False" />
+            </Grid>
+
+            <!-- WeekdayRow：星期行（Date 模式显示） -->
+            <ItemsControl x:Name="PART_WeekdayRow"
+                          Grid.Row="1"
+                          ItemsSource="{TemplateBinding WeekdayLabels}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="7" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="sys:String">
+                  <TextBlock Classes="weekday" Text="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- DayGrid：日期网格 (7x6) - Date 模式 -->
+            <ItemsControl x:Name="PART_DayGrid7x6"
+                          Grid.Row="2"
+                          ItemsSource="{TemplateBinding DayCells}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="7" Rows="6" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="avdp:DayCell">
+                  <avdp:CalendarDayButton CellType="day"
+                                          Content="{Binding DisplayText}"
+                                          Date="{Binding Date}"
+                                          Tag="{Binding Date}"
+                                          IsEnabled="{Binding !IsDisabled}"
+                                          IsSelected="{Binding IsSelected}"
+                                          IsToday="{Binding IsToday}"
+                                          IsCurrentMonth="{Binding IsCurrentMonth}"
+                                          IsDateDisabled="{Binding IsDisabled}"
+                                          IsInRange="{Binding IsInRange}"
+                                          IsRangeStart="{Binding IsRangeStart}"
+                                          IsRangeEnd="{Binding IsRangeEnd}">
+                  </avdp:CalendarDayButton>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- WeekGrid：周网格 (2列x3行) - Week 模式 -->
+            <ItemsControl x:Name="PART_WeekGrid"
+                          Grid.Row="2"
+                          ItemsSource="{TemplateBinding DayCells}"
+                          IsVisible="False">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="2" Rows="3" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="avdp:DayCell">
+                  <avdp:CalendarDayButton CellType="week"
+                                          Tag="{Binding Date}"
+                                          IsEnabled="{Binding !IsDisabled}"
+                                          IsSelected="{Binding IsSelected}"
+                                          IsToday="{Binding IsToday}"
+                                          IsCurrentMonth="{Binding IsCurrentMonth}"
+                                          IsDateDisabled="{Binding IsDisabled}"
+                                          HorizontalAlignment="Stretch"
+                                          Margin="4">
+                    <StackPanel Orientation="Vertical" Spacing="2">
+                      <TextBlock Text="{Binding DisplayText}"
+                                 FontSize="14"
+                                 FontWeight="SemiBold"
+                                 HorizontalAlignment="Center" />
+                      <TextBlock Text="{Binding SecondaryText}"
+                                 FontSize="11"
+                                 Foreground="{DynamicResource Av.Brush.DatePicker.Panel.Day.Foreground.Muted}"
+                                 HorizontalAlignment="Center" />
+                    </StackPanel>
+                  </avdp:CalendarDayButton>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Month/Year Grid (4x3) - Month/Year 模式 -->
+            <ItemsControl x:Name="PART_DayGrid4x3"
+                          Grid.Row="2"
+                          ItemsSource="{TemplateBinding DayCells}"
+                          IsVisible="False">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="4" Rows="3" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="avdp:DayCell">
+                  <avdp:CalendarDayButton CellType="month-year"
+                                          Content="{Binding DisplayText}"
+                                          Tag="{Binding Date}"
+                                          IsEnabled="{Binding !IsDisabled}"
+                                          IsSelected="{Binding IsSelected}"
+                                          IsToday="{Binding IsToday}"
+                                          IsCurrentMonth="{Binding IsCurrentMonth}"
+                                          IsDateDisabled="{Binding IsDisabled}">
+                  </avdp:CalendarDayButton>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- ==================== 伪类控制 ==================== -->
+
+  <!-- Date 模式：显示 WeekdayRow + 7x6 网格 + 今天按钮 -->
+  <Style Selector="avdp|AvCalendarPanel:mode-date /template/ ItemsControl#PART_WeekdayRow">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-date /template/ ItemsControl#PART_DayGrid7x6">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-date /template/ ItemsControl#PART_WeekGrid">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-date /template/ ItemsControl#PART_DayGrid4x3">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-date /template/ Button#PART_TodayButton">
+    <Setter Property="IsVisible" Value="{Binding ShowToday, RelativeSource={RelativeSource TemplatedParent}}" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-date /template/ Button#PART_ThisWeekButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-date /template/ Button#PART_ThisMonthButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-date /template/ Button#PART_ThisYearButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- Week 模式：隐藏 WeekdayRow，显示 WeekGrid + 本周按钮 -->
+  <Style Selector="avdp|AvCalendarPanel:mode-week /template/ ItemsControl#PART_WeekdayRow">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-week /template/ ItemsControl#PART_DayGrid7x6">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-week /template/ ItemsControl#PART_WeekGrid">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-week /template/ ItemsControl#PART_DayGrid4x3">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-week /template/ Button#PART_TodayButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-week /template/ Button#PART_ThisWeekButton">
+    <Setter Property="IsVisible" Value="{Binding ShowToday, RelativeSource={RelativeSource TemplatedParent}}" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-week /template/ Button#PART_ThisMonthButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-week /template/ Button#PART_ThisYearButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- Month 模式：隐藏 WeekdayRow，显示 4x3 网格 + 本月按钮 -->
+  <Style Selector="avdp|AvCalendarPanel:mode-month /template/ ItemsControl#PART_WeekdayRow">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-month /template/ ItemsControl#PART_DayGrid7x6">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-month /template/ ItemsControl#PART_WeekGrid">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-month /template/ ItemsControl#PART_DayGrid4x3">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-month /template/ Button#PART_TodayButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-month /template/ Button#PART_ThisWeekButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-month /template/ Button#PART_ThisMonthButton">
+    <Setter Property="IsVisible" Value="{Binding ShowToday, RelativeSource={RelativeSource TemplatedParent}}" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-month /template/ Button#PART_ThisYearButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- Year 模式：隐藏 WeekdayRow，显示 4x3 网格 + 本年按钮 -->
+  <Style Selector="avdp|AvCalendarPanel:mode-year /template/ ItemsControl#PART_WeekdayRow">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-year /template/ ItemsControl#PART_DayGrid7x6">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-year /template/ ItemsControl#PART_WeekGrid">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-year /template/ ItemsControl#PART_DayGrid4x3">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-year /template/ Button#PART_TodayButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-year /template/ Button#PART_ThisWeekButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-year /template/ Button#PART_ThisMonthButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="avdp|AvCalendarPanel:mode-year /template/ Button#PART_ThisYearButton">
+    <Setter Property="IsVisible" Value="{Binding ShowToday, RelativeSource={RelativeSource TemplatedParent}}" />
+  </Style>
+
+</Styles>

@@ -1,0 +1,63 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Alert.Controls">
+  <!--
+    AvResult 伪类样式（文档 §7.2，10 个伪类，全部冒号前缀；/template/ 引用 PART 覆盖属性）。
+    状态伪类互斥（同一时刻仅一个为 true）：图标描边色 + 无障碍播报文案（§12.2）。
+    :has-custom-icon 为信息伪类（几何已由代码写入 PART_Icon.Data），供样式/测试区分，无独立视觉规则。
+  -->
+
+  <!-- ==================== 状态：大图标描边色 + 无障碍名称（§6.2 / §7.2 / §12.2） ==================== -->
+
+  <Style Selector="local|AvResult:status-success /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Result.Icon.Success}"/>
+    <Setter Property="AutomationProperties.Name" Value="成功"/>
+  </Style>
+
+  <Style Selector="local|AvResult:status-info /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Result.Icon.Info}"/>
+    <Setter Property="AutomationProperties.Name" Value="信息"/>
+  </Style>
+
+  <Style Selector="local|AvResult:status-warning /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Result.Icon.Warning}"/>
+    <Setter Property="AutomationProperties.Name" Value="警告"/>
+  </Style>
+
+  <Style Selector="local|AvResult:status-error /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Result.Icon.Error}"/>
+    <Setter Property="AutomationProperties.Name" Value="错误"/>
+  </Style>
+
+  <Style Selector="local|AvResult:status-404 /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Result.Icon.404}"/>
+    <Setter Property="AutomationProperties.Name" Value="页面不存在"/>
+  </Style>
+
+  <Style Selector="local|AvResult:status-500 /template/ Path#PART_Icon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Result.Icon.500}"/>
+    <Setter Property="AutomationProperties.Name" Value="服务器错误"/>
+  </Style>
+
+  <!-- ==================== 内容显隐（§6.2：IsVisible 由 :has-* 控制） ==================== -->
+
+  <Style Selector="local|AvResult:has-title /template/ ContentPresenter#PART_Title">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvResult:has-description /template/ ContentPresenter#PART_Description">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvResult:has-extra /template/ ContentPresenter#PART_Extra">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <!-- ==================== 图标颜色过渡（§6.2：Status 切换时 Stroke 走令牌时长） ==================== -->
+
+  <Style Selector="local|AvResult /template/ Path#PART_Icon">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Stroke" Duration="{DynamicResource Av.Duration.Result.StatusChange}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+</Styles>

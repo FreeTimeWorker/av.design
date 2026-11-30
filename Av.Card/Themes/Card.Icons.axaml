@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--
+    Card.Icons.axaml：Av.Card 折叠箭头两态几何兜底。几何来自统一注册表（键同源 Themes/tokens/icons.toml 的
+    Av.Geometry.Icon.*），此处组件内给同键兜底；主题/页面级可整体覆盖（重定义同键资源即换图标风格）。
+    展开态（▾ = Av.Geometry.Icon.ChevronDown，指向下，内容可见，点击可折叠）/ 折叠态（▴ = Av.Geometry.Icon.ChevronUp，
+    指向上，点击可展开）由代码按状态切换 Path.Data（见 AvCard.UpdateCollapseIcon，§6.1）。
+    两态几何同宽（12）同高（6）、纵横比一致，Path Stretch=Uniform 各自居中缩放 → 两状态渲染带一致，切换零偏移；
+    不使用控件 RenderTransform 旋转——旋转轴心与几何中心的任何偏差都会让状态切换产生视觉偏移。
+  -->
+
+  <!-- 展开态（默认 ▾，指向下）：24 画布描边风格，值照抄统一注册表 -->
+  <StreamGeometry x:Key="Av.Geometry.Icon.ChevronDown">M 6 9.5 L 12 15.5 L 18 9.5</StreamGeometry>
+
+  <!-- 折叠态（▴，指向上）：同上注册表同源 -->
+  <StreamGeometry x:Key="Av.Geometry.Icon.ChevronUp">M 6 14.5 L 12 8.5 L 18 14.5</StreamGeometry>
+
+</ResourceDictionary>

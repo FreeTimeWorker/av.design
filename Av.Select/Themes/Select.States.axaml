@@ -1,0 +1,221 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.Select">
+
+	<!-- Select 控件的状态样式 -->
+
+	<!-- 主边框样式 -->
+	<!-- 单元格/容器填充契约：PART_MainBorder 外壳不再锁定固定高度（Height/MaxHeight 曾用下拉项高度 token 锁死 32px，
+	     导致 DataGrid 等宿主把控件盒子拉伸到行高时外壳仍停在 32px）。仅保留 MinHeight 作为下限，
+	     让外壳既能随容器高度增长，又不会在内容过小时缩得过窄。 -->
+	<Style Selector="local|Select /template/ Border#PART_MainBorder">
+		<Setter Property="MinHeight" Value="{DynamicResource Av.Double.Select.Item.Height}"/>
+		<Setter Property="ClipToBounds" Value="True"/>
+		<Setter Property="UseLayoutRounding" Value="True"/>
+	</Style>
+	
+	<!-- 键盘焦点状态 -->
+	<Style Selector="local|Select /template/ Border#PART_MainBorder.focused">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Select.Accent}"/>
+		<Setter Property="BorderThickness" Value="1,1,1,1"/>
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Background}"/>
+	</Style>
+
+	<!-- 水印颜色（单选 TextBox） -->
+	<Style Selector="local|Select /template/ TextBox#PART_SingleModeTextBox:empty /template/ TextBlock#PART_Watermark">
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Select.Watermark}"/>
+	</Style>
+	<!-- 水印颜色（多选过滤 TextBox） -->
+	<Style Selector="local|Select /template/ TextBox#PART_FilterTextBox:empty /template/ TextBlock#PART_Watermark">
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Select.Watermark}"/>
+	</Style>
+	<!-- 多选占位符统一颜色 -->
+	<Style Selector="local|Select /template/ TextBlock#PART_MultiSelectPlaceholder">
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Select.Watermark}"/>
+		<Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.Select.Placeholder}"/>
+	</Style>
+	
+	<!-- 单选模式TextBox样式 -->
+	<Style Selector="local|Select /template/ TextBox#PART_SingleModeTextBox">
+		<Setter Property="VerticalAlignment" Value="Stretch"/>
+		<Setter Property="HorizontalAlignment" Value="Stretch"/>
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="Padding" Value="8,0,0,0"/>
+		<Setter Property="Margin" Value="0"/>
+		<Setter Property="MinHeight" Value="0"/>
+		<Setter Property="AcceptsTab" Value="False"/>
+		<Setter Property="AcceptsReturn" Value="False"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Select.Foreground}"/>
+	</Style>
+
+	<Style Selector="local|Select /template/ TextBox#PART_TagScrollViewer /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+	
+	<!-- 覆盖TextBox内部Border元素的样式 -->
+	<Style Selector="local|Select /template/ TextBox#PART_SingleModeTextBox /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+
+	<!-- 覆盖TextBox所有状态的边框 -->
+	<Style Selector="local|Select /template/ TextBox#PART_SingleModeTextBox:focus /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+
+	<Style Selector="local|Select /template/ TextBox#PART_SingleModeTextBox:pointerover /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+
+	<Style Selector="local|Select /template/ TextBox#PART_SingleModeTextBox:focus-within /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+
+	<!-- 多选模式筛选TextBox样式 -->
+	<Style Selector="local|Select /template/ TextBox#PART_FilterTextBox">
+		<Setter Property="VerticalAlignment" Value="Stretch"/>
+		<Setter Property="HorizontalAlignment" Value="Stretch"/>
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="Padding" Value="4,0"/>
+		<Setter Property="Margin" Value="2,2,8,2"/>
+		<Setter Property="MinHeight" Value="0"/>
+		<Setter Property="AcceptsTab" Value="False"/>
+		<Setter Property="AcceptsReturn" Value="False"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Select.Foreground}"/>
+	</Style>
+
+	<!-- 覆盖多选TextBox内部Border元素的样式 -->
+	<Style Selector="local|Select /template/ TextBox#PART_FilterTextBox /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+
+	<Style Selector="local|Select /template/ TextBox#PART_FilterTextBox:focus /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+
+	<Style Selector="local|Select /template/ TextBox#PART_FilterTextBox:pointerover /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+
+	<Style Selector="local|Select /template/ TextBox#PART_FilterTextBox:focus-within /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+
+	<!-- 使用!important等效方式 - 通过具体化选择器 -->
+	<Style Selector="local|Select[IsMultiSelect=false] /template/ TextBox#PART_SingleModeTextBox /template/ Border">
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="Background" Value="Transparent"/>
+	</Style>
+	<!-- 下拉框对齐样式 - 左对齐（默认） -->
+	<Style Selector="local|Select[DropDownHorizontalAlignment=Left] /template/ Popup#PART_Popup">
+		<Setter Property="Placement" Value="BottomEdgeAlignedLeft"/>
+	</Style>
+
+	<!-- 下拉框对齐样式 - 居中对齐 -->
+	<Style Selector="local|Select[DropDownHorizontalAlignment=Center] /template/ Popup#PART_Popup">
+		<Setter Property="Placement" Value="Bottom"/>
+	</Style>
+
+	<!-- 下拉框对齐样式 - 右对齐 -->
+	<Style Selector="local|Select[DropDownHorizontalAlignment=Right] /template/ Popup#PART_Popup">
+		<Setter Property="Placement" Value="BottomEdgeAlignedRight"/>
+	</Style>
+
+	<!-- 下拉框对齐样式 - 拉伸对齐 -->
+	<Style Selector="local|Select[DropDownHorizontalAlignment=Stretch] /template/ Popup#PART_Popup">
+		<Setter Property="Placement" Value="BottomEdgeAlignedLeft"/>
+	</Style>
+
+	<!-- 拉伸模式下设置弹出框宽度与主控件相同 -->
+	<Style Selector="local|Select[DropDownHorizontalAlignment=Stretch] /template/ Border#PART_PopupBorder">
+		<Setter Property="MinWidth" Value="{Binding $parent[local:Select].Bounds.Width}"/>
+	</Style>
+
+	<!-- 鼠标悬停状态 -->
+	<Style Selector="local|Select:pointerover /template/ Border#PART_MainBorder">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Background}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Select.Border}"/>
+	</Style>
+	
+	<!-- 禁用状态 -->
+	<Style Selector="local|Select:disabled /template/ Border#PART_MainBorder">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Background}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Select.Border}"/>
+	</Style>
+
+	<!-- 下拉框打开状态 -->
+	<Style Selector="local|Select[IsDropDownOpen=true] /template/ Path#PART_DropDownGlyph">
+		<Setter Property="RenderTransform">
+			<RotateTransform Angle="180"/>
+		</Setter>
+	</Style>
+
+	<!-- 下拉框打开状态-->
+	<Style Selector="local|Select[IsDropDownOpen=true] /template/ Border#PART_MainBorder">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Select.Accent}"/>
+		<Setter Property="BorderThickness" Value="1,1,1,1"/>
+	</Style>
+	<!-- 底部装饰边框 - 动画 -->
+	<Style Selector="local|Select[IsDropDownOpen=true] /template/ Border#PART_BottomAccentBorder">
+		<Style.Animations>
+			<Animation Duration="0:0:0.4" FillMode="Forward" Easing="CircularEaseOut">
+				<KeyFrame Cue="0%">
+					<Setter Property="Width" Value="0"/>
+					<Setter Property="Height" Value="0"/>
+					<Setter Property="Opacity" Value="0"/>
+					<Setter Property="Margin" Value="0,0,0,0"/>
+				</KeyFrame>
+				<KeyFrame Cue="30%">
+					<Setter Property="Opacity" Value="1"/>
+					<Setter Property="Height" Value="1"/>
+				</KeyFrame>
+				<KeyFrame Cue="100%">
+					<Setter Property="Width" Value="{Binding $parent[local:Select].Bounds.Width}"/>
+					<Setter Property="Height" Value="2"/>
+					<Setter Property="Opacity" Value="1"/>
+				</KeyFrame>
+			</Animation>
+		</Style.Animations>
+	</Style>
+
+	<!-- 关闭时的收缩动画 -->
+	<Style Selector="local|Select[IsDropDownOpen=false] /template/ Border#PART_BottomAccentBorder">
+		<Style.Animations>
+			<Animation Duration="0:0:0.1" FillMode="Forward" Easing="QuadraticEaseIn">
+				<KeyFrame Cue="0%">
+					<Setter Property="Width" Value="{Binding $parent[local:Select].Bounds.Width}"/>
+					<Setter Property="Height" Value="2"/>
+				</KeyFrame>
+				<KeyFrame Cue="100%">
+					<Setter Property="Width" Value="0"/>
+					<Setter Property="Height" Value="0"/>
+					<Setter Property="Opacity" Value="0"/>
+					<Setter Property="Margin" Value="0,0,0,0"/>
+				</KeyFrame>
+			</Animation>
+		</Style.Animations>
+	</Style>
+	
+</Styles>

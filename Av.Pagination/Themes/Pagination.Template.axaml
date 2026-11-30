@@ -1,0 +1,89 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Pagination.Controls"
+        xmlns:av="https://av.design/ui">
+  <!--
+    AvPagination 模板（文档 §7）。
+    全部画刷/尺寸经 DynamicResource 引用 Av.Brush.Pagination.* / Av.Double.Pagination.*，
+    由 PaginationRule（显式）接管推导；页号与省略号容器 PART_Pages 由代码生成子项（复用池）。
+  -->
+  <Style Selector="local|AvPagination">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.Base}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Pagination.Item.FontSize}"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvPagination">
+        <!-- 整体对齐跟随控件的 HorizontalAlignment（默认 Left；右对齐设 HorizontalAlignment=Right，文档 §12.4） -->
+        <StackPanel x:Name="PART_Root"
+                    Orientation="Horizontal"
+                    Spacing="{DynamicResource Av.Double.Pagination.Item.Spacing}"
+                    HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                    VerticalAlignment="Center">
+
+          <!-- 共 N 条（ShowTotal） -->
+          <TextBlock x:Name="PART_Total"
+                     Classes="pagination-total"
+                     Margin="0,0,8,0"
+                     VerticalAlignment="Center"/>
+
+          <!-- 每页条数（ShowSizeChanger）：Av.Select 复用组件库下拉 -->
+          <StackPanel x:Name="PART_SizeChanger"
+                      Orientation="Horizontal"
+                      Spacing="{DynamicResource Av.Double.Pagination.Item.Spacing}"
+                      Margin="0,0,8,0"
+                      VerticalAlignment="Center">
+            <TextBlock Classes="pagination-label" Text="每页" VerticalAlignment="Center"/>
+            <av:Select x:Name="PART_PageSizeBox"
+                       Width="{DynamicResource Av.Double.Pagination.SizeChanger.Width}"/>
+            <TextBlock Classes="pagination-label" Text="条" VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <!-- 上一页 -->
+          <Button x:Name="PART_Prev" Classes="pagination-nav" Margin="0,0,4,0">
+            <Path Data="{StaticResource PaginationPrevIconGeometry}"
+                  Stroke="{Binding $parent[Button].Foreground}"
+                  StrokeThickness="{DynamicResource Av.Double.Pagination.Item.IconStroke}"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  Width="{DynamicResource Av.Double.Pagination.Item.IconSize}"
+                  Height="{DynamicResource Av.Double.Pagination.Item.IconSize}"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"/>
+          </Button>
+
+          <!-- 页号 + 省略号（代码生成：RebuildPages） -->
+          <StackPanel x:Name="PART_Pages"
+                      Orientation="Horizontal"
+                      Spacing="{DynamicResource Av.Double.Pagination.Item.Spacing}"
+                      VerticalAlignment="Center"/>
+
+          <!-- 下一页 -->
+          <Button x:Name="PART_Next" Classes="pagination-nav" Margin="4,0,0,0">
+            <Path Data="{StaticResource PaginationNextIconGeometry}"
+                  Stroke="{Binding $parent[Button].Foreground}"
+                  StrokeThickness="{DynamicResource Av.Double.Pagination.Item.IconStroke}"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  Width="{DynamicResource Av.Double.Pagination.Item.IconSize}"
+                  Height="{DynamicResource Av.Double.Pagination.Item.IconSize}"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"/>
+          </Button>
+
+          <!-- 快速跳页（ShowQuickJumper） -->
+          <StackPanel x:Name="PART_QuickJumper"
+                      Orientation="Horizontal"
+                      Spacing="{DynamicResource Av.Double.Pagination.Item.Spacing}"
+                      Margin="8,0,0,0"
+                      VerticalAlignment="Center">
+            <TextBlock Classes="pagination-label" Text="跳至" VerticalAlignment="Center"/>
+            <av:AvTextBox x:Name="PART_JumpBox"
+                          Width="{DynamicResource Av.Double.Pagination.QuickJumper.Width}"/>
+            <TextBlock Classes="pagination-label" Text="页" VerticalAlignment="Center"/>
+          </StackPanel>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

@@ -1,0 +1,69 @@
+# Themes/tokens/tag.toml
+# Tag scoped visual states (Av.Brush.Tag.* / Av.Double.Tag.* / Av.Corner.Tag.* / Av.Thickness.Tag.* / Av.Duration.Tag.* / Av.Easing.Tag.*)
+
+# ---- 画刷（6 个） ----
+[[tokens]]
+name = "Tag"
+scoped = true
+states = [
+  # 实底（默认主色底 + 白字）
+  "Solid.Fill",
+  "Solid.Check",
+  # 中性默认（Soft 淡底 / Outline 边框 / 默认文字）
+  "Background",
+  "Border",
+  "Foreground",
+  # 关闭按钮
+  "Close.Icon"
+]
+
+# ---- 尺寸（20 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Tag.HeightXS=18",
+  "Tag.HeightSM=22",
+  "Tag.HeightMD=26",
+  "Tag.HeightLG=32",
+  "Tag.FontSizeXS=11",
+  "Tag.FontSizeSM=12",
+  "Tag.FontSizeMD=13",
+  "Tag.FontSizeLG=15",
+  "Tag.Close.IconXS=10",
+  "Tag.Close.IconSM=12",
+  "Tag.Close.IconMD=14",
+  "Tag.Close.IconLG=16",
+  "Tag.PaddingHXS=6",
+  "Tag.PaddingHSM=8",
+  "Tag.PaddingHMD=10",
+  "Tag.PaddingHLG=12",
+  "Tag.GapXS=4",
+  "Tag.GapSM=4",
+  "Tag.GapMD=6",
+  "Tag.GapLG=6"
+]
+
+# ---- 圆角（1 个 radius） ----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Tag.Corner=4"]
+
+# ---- 厚度（1 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = ["Tag.Border=1"]
+
+# ---- 动画时长（1 个 duration） ----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Tag.StateChange=0:0:0.150"]
+
+# ---- 动画缓动（1 个 easing） ----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = ["Tag.StateChange=CubicOut"]

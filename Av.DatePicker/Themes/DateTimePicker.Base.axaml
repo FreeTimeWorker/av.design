@@ -1,0 +1,21 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.DatePicker.Controls"
+        xmlns:avtb="using:Av.TextBox.Controls">
+  <!--
+    Av.DatePicker / Themes / DateTimePicker.Base.axaml
+    AvDateTimePicker 基础样式（默认属性值）。
+    复用 DatePicker 和 TimePicker 的主题令牌。
+  -->
+
+  <Style Selector="local|AvDateTimePicker">
+    <!-- 默认令牌绑定（复用 DatePicker 令牌） -->
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DatePicker.Border}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Foreground}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.DatePicker}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Focusable" Value="True" />
+  </Style>
+</Styles>

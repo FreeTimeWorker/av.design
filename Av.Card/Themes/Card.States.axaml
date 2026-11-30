@@ -1,0 +1,143 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Card.Controls">
+  <!--
+    AvCard 伪类样式（文档 §7，13 个伪类；全部冒号前缀；/template/ 引用 PART 覆盖属性）。
+    规则顺序说明（同特异性时后声明优先）：
+      尺寸 :size-* → 边框/悬停 → 可折叠/折叠态（:collapsed 须在 :size-* 之后，以覆盖 PART_Content 内边距）
+      → 区域可见性 :has-* → 焦点环。
+    全部引用 DynamicResource 令牌，无硬编码颜色/字号/圆角/时长。
+  -->
+
+  <!-- ==================== 尺寸：内边距 / 头部字号 / 圆角（§11 规格表） ==================== -->
+
+  <!-- XS：内边距 8 / 头部字号 12 / 圆角 4 -->
+  <Style Selector="local|AvCard:size-xs /template/ Border#PART_Header">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.XS}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-xs /template/ Border#PART_Content">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.XS}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-xs /template/ Border#PART_Footer">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.XS}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-xs /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Card.Header.FontSizeXS}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-xs /template/ Border#PART_Root">
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Card.RadiusXS}"/>
+  </Style>
+
+  <!-- SM：内边距 12 / 头部字号 14 / 圆角 6 -->
+  <Style Selector="local|AvCard:size-sm /template/ Border#PART_Header">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.SM}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-sm /template/ Border#PART_Content">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.SM}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-sm /template/ Border#PART_Footer">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.SM}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-sm /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Card.Header.FontSizeSM}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-sm /template/ Border#PART_Root">
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Card.RadiusSM}"/>
+  </Style>
+
+  <!-- MD（默认）：内边距 16 / 头部字号 16 / 圆角 8（模板基线即 MD，此处显式声明保持规格完备） -->
+  <Style Selector="local|AvCard:size-md /template/ Border#PART_Header">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.MD}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-md /template/ Border#PART_Content">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.MD}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-md /template/ Border#PART_Footer">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.MD}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-md /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Card.Header.FontSizeMD}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-md /template/ Border#PART_Root">
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Card.RadiusMD}"/>
+  </Style>
+
+  <!-- LG：内边距 20 / 头部字号 18 / 圆角 12 -->
+  <Style Selector="local|AvCard:size-lg /template/ Border#PART_Header">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.LG}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-lg /template/ Border#PART_Content">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.LG}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-lg /template/ Border#PART_Footer">
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Card.Padding.LG}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-lg /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Card.Header.FontSizeLG}"/>
+  </Style>
+  <Style Selector="local|AvCard:size-lg /template/ Border#PART_Root">
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Card.RadiusLG}"/>
+  </Style>
+
+  <!-- ==================== 边框 / 悬停（§7.1） ==================== -->
+
+  <!-- :borderless：隐藏描边（仅影响描边，不影响背景与阴影） -->
+  <Style Selector="local|AvCard:borderless /template/ Border#PART_Root">
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+
+  <!-- :hoverable:pointerover：切换更高层级阴影（Av.BoxShadows.Card.Hover，§5.6）；过渡在模板 PART_Root 上 -->
+  <Style Selector="local|AvCard:hoverable:pointerover /template/ Border#PART_Root">
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Card.Hover}"/>
+  </Style>
+
+  <!-- ==================== 可折叠 / 折叠态（§7.1 / §8） ==================== -->
+
+  <!-- :collapsible：头部最小高度（WCAG 2.5.8 点击目标 ≥ 44px，§12.7）；箭头与点击区显示 -->
+  <Style Selector="local|AvCard:collapsible /template/ Border#PART_Header">
+    <Setter Property="MinHeight" Value="{DynamicResource Av.Double.Card.Header.MinHeight}"/>
+  </Style>
+  <Style Selector="local|AvCard:collapsible /template/ Path#PART_CollapseIcon">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvCard:collapsible /template/ Border#PART_HeaderClickArea">
+    <Setter Property="IsVisible" Value="True"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+  <!-- :collapsed：主体折叠（Height=0 / Padding=0，§7.1 / §8.3）。
+       声明于 :size-* 之后以覆盖 PART_Content 的内边距；高度动画由代码驱动（AvCard.Collapse.cs）。 -->
+  <Style Selector="local|AvCard:collapsed /template/ Border#PART_Content">
+    <Setter Property="Height" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
+  </Style>
+
+  <!-- ==================== 区域可见性（§6.4 映射） ==================== -->
+
+  <!-- :has-header：显示头部内容区 -->
+  <Style Selector="local|AvCard:has-header /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <!-- :has-extra：显示右上角操作区 -->
+  <Style Selector="local|AvCard:has-extra /template/ ContentPresenter#PART_Extra">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <!-- :has-footer：显示底部区 -->
+  <Style Selector="local|AvCard:has-footer /template/ Border#PART_Footer">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <!-- :has-chrome：显示头部行整体（含仅剩箭头/仅剩 Extra 的场景，§7.1） -->
+  <Style Selector="local|AvCard:has-chrome /template/ Border#PART_Header">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <!-- ==================== 焦点环（§9 / §12.5） ==================== -->
+
+  <!-- :collapsible:focus-visible：2px 主色焦点环（Av.Brush.Card.FocusRing），不依赖颜色单通道 -->
+  <Style Selector="local|AvCard:collapsible:focus-visible /template/ Border#PART_FocusRing">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+</Styles>

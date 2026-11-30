@@ -1,0 +1,273 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Steps.Controls">
+  <!--
+    AvStepItem 伪类样式（文档 §9.2，全部冒号前缀；/template/ 引用 PART 覆盖属性）。
+    规则顺序说明：状态 → 方向/标签 → 尺寸 → Dot → Navigation → 尾步/焦点环，
+    后者覆盖前者（同特异性时后声明优先）。
+  -->
+
+  <!-- ==================== 状态：圈填充 / 边框 / 内容（§6.3 视觉对照） ==================== -->
+
+  <!-- Wait：白底 + 灰边框，序号灰（§7.4 避坑：Wait 圈用 .Background/.Border/.Icon 段） -->
+  <Style Selector="local|AvStepItem:status-wait /template/ Border#PART_Circle">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Circle.Wait.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Steps.Circle.Wait.Border}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:status-wait /template/ TextBlock#PART_Number">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Circle.Wait.Icon}"/>
+  </Style>
+
+  <!-- Process：主色填充 + 白序号（序号基础前景已是 Circle.Check，§7.4：彩色圈内容用 .Check 段） -->
+  <Style Selector="local|AvStepItem:status-process /template/ Border#PART_Circle">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Circle.Process.Fill}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+
+  <!-- Finish：主色填充 + 白对勾，尾部连线主色（§6.2 关键点 4） -->
+  <Style Selector="local|AvStepItem:status-finish /template/ Border#PART_Circle">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Circle.Finish.Fill}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="local|AvStepItem:status-finish /template/ TextBlock#PART_Number">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:status-finish /template/ Path#PART_Check">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvStepItem:status-finish /template/ Border#PART_Line">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Line.Fill}"/>
+  </Style>
+
+  <!-- Error：错误色填充 + 白错误图标，标题/描述红（Error 步出线保持中性，与 Ant 一致） -->
+  <Style Selector="local|AvStepItem:status-error /template/ Border#PART_Circle">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Circle.Error.Fill}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="local|AvStepItem:status-error /template/ TextBlock#PART_Number">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:status-error /template/ Path#PART_ErrorIcon">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvStepItem:status-error /template/ TextBlock#PART_Title">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Title.ForegroundError}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:status-error /template/ TextBlock#PART_Description">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Description.ForegroundError}"/>
+  </Style>
+
+  <!-- 自定义图标：替代默认序号/对勾/错误图标（§8.3，声明在状态规则之后以覆盖之） -->
+  <Style Selector="local|AvStepItem:has-custom-icon /template/ ContentPresenter#PART_CustomIcon">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvStepItem:has-custom-icon /template/ TextBlock#PART_Number">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:has-custom-icon /template/ Path#PART_Check">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:has-custom-icon /template/ Path#PART_ErrorIcon">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 禁用：文字/圈弱化（与状态正交，§6.2 关键点 5） -->
+  <Style Selector="local|AvStepItem:disabled /template/ StackPanel#PART_CircleLabel">
+    <Setter Property="Opacity" Value="0.5"/>
+  </Style>
+  <Style Selector="local|AvStepItem:disabled /template/ TextBlock#PART_Title">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Title.ForegroundDisabled}"/>
+  </Style>
+
+  <!-- 点击反馈：仅 :clickable:not(:disabled) 生效（§9.2 注），Opacity 过渡走 StatusChange 令牌 -->
+  <Style Selector="local|AvStepItem:clickable:not(:disabled)">
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style Selector="local|AvStepItem:clickable:not(:disabled):pointerover">
+    <Setter Property="Opacity" Value="0.9"/>
+  </Style>
+  <Style Selector="local|AvStepItem:clickable:not(:disabled):pressed">
+    <Setter Property="Opacity" Value="0.75"/>
+  </Style>
+
+  <!-- ==================== 方向：连线走向（§8.2） ==================== -->
+  <!-- 垂直：连线在圈下方（行 1 列 0），水平居中，下伸（高 = Item.Spacing） -->
+  <Style Selector="local|AvStepItem:direction-vertical /template/ Border#PART_Line">
+    <Setter Property="Grid.Row" Value="1"/>
+    <Setter Property="Grid.Column" Value="0"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="VerticalAlignment" Value="Top"/>
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Line.Thickness}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Item.Spacing}"/>
+  </Style>
+
+  <!-- 标签位置：:label-vertical → 圈与标签纵向排布，整体水平居中（标题在圈下） -->
+  <Style Selector="local|AvStepItem:label-vertical /template/ StackPanel#PART_CircleLabel">
+    <Setter Property="Orientation" Value="Vertical"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+  </Style>
+
+  <!-- 纵向 + 标签在下：连线挪到标签右侧，避免与标签同格 -->
+  <Style Selector="local|AvStepItem:direction-vertical:label-vertical /template/ Border#PART_Line">
+    <Setter Property="Grid.Row" Value="1"/>
+    <Setter Property="Grid.Column" Value="1"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Item.Spacing}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Line.Thickness}"/>
+  </Style>
+
+  <!-- ==================== 尺寸：圈直径 / 序号字号（§9.1 Size 三档） ==================== -->
+  <Style Selector="local|AvStepItem:size-sm /template/ Border#PART_Circle">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Circle.SizeSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Circle.SizeSM}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:size-sm /template/ TextBlock#PART_Number">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Steps.Circle.FontSizeSM}"/>
+  </Style>
+  <!-- 对勾随档位缩放（宿主 Grid 限定尺寸，Path 布局 = 缩放后几何 → 居中；MD 为模板基准无需覆盖） -->
+  <Style Selector="local|AvStepItem:size-sm /template/ Grid#PART_CheckHost">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Circle.CheckSizeSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Circle.CheckSizeSM}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:size-sm /template/ Path#PART_Check">
+    <Setter Property="StrokeThickness" Value="{DynamicResource Av.Double.Steps.Circle.CheckStrokeSM}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:size-md /template/ Border#PART_Circle">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Circle.SizeMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Circle.SizeMD}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:size-md /template/ TextBlock#PART_Number">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Steps.Circle.FontSizeMD}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:size-lg /template/ Border#PART_Circle">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Circle.SizeLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Circle.SizeLG}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:size-lg /template/ TextBlock#PART_Number">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Steps.Circle.FontSizeLG}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:size-lg /template/ Grid#PART_CheckHost">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Circle.CheckSizeLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Circle.CheckSizeLG}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:size-lg /template/ Path#PART_Check">
+    <Setter Property="StrokeThickness" Value="{DynamicResource Av.Double.Steps.Circle.CheckStrokeLG}"/>
+  </Style>
+
+  <!-- ==================== Dot 变体：圆点 + 隐藏全部圈内容（§8.3 / §6.3） ==================== -->
+  <Style Selector="local|AvStepItem:variant-dot /template/ Border#PART_Circle">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Dot.SizeMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Dot.SizeMD}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-dot:size-sm /template/ Border#PART_Circle">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Dot.SizeSM}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Dot.SizeSM}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-dot:size-md /template/ Border#PART_Circle">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Dot.SizeMD}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Dot.SizeMD}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-dot:size-lg /template/ Border#PART_Circle">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.Steps.Dot.SizeLG}"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Dot.SizeLG}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-dot /template/ TextBlock#PART_Number">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-dot /template/ Path#PART_Check">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-dot /template/ Path#PART_ErrorIcon">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-dot /template/ ContentPresenter#PART_CustomIcon">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- ==================== Navigation 变体：箭头分段（§8.2 连线→箭头，§7.1 分段令牌） ==================== -->
+
+  <!-- 分段底色（Process/Finish 主色段、Wait 中性段、Error 复用错误色） -->
+  <Style Selector="local|AvStepItem:variant-navigation /template/ Border#PART_Segment">
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Navigation.Height}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-wait /template/ Border#PART_Segment">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Navigation.Bg}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-process /template/ Border#PART_Segment">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Navigation.Fill}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-finish /template/ Border#PART_Segment">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Navigation.Fill}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-error /template/ Border#PART_Segment">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Circle.Error.Fill}"/>
+  </Style>
+
+  <!-- 分段内容：圈与描述隐藏，圈+标签容器居中且横跨两列 -->
+  <Style Selector="local|AvStepItem:variant-navigation /template/ Border#PART_Circle">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation /template/ TextBlock#PART_Description">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation /template/ StackPanel#PART_CircleLabel">
+    <Setter Property="Grid.Column" Value="0"/>
+    <Setter Property="Grid.ColumnSpan" Value="2"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+  <!-- 连线 → 箭头（PART_Line 退化为箭头容器，右对齐；箭头填充 = 分段色） -->
+  <Style Selector="local|AvStepItem:variant-navigation /template/ Border#PART_Line">
+    <Setter Property="HorizontalAlignment" Value="Right"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Width" Value="18"/>
+    <Setter Property="Height" Value="{DynamicResource Av.Double.Steps.Navigation.Height}"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation /template/ Path#PART_LineArrow">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-wait /template/ Path#PART_LineArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Steps.Navigation.Bg}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-process /template/ Path#PART_LineArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Steps.Navigation.Fill}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-finish /template/ Path#PART_LineArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Steps.Navigation.Fill}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-error /template/ Path#PART_LineArrow">
+    <Setter Property="Fill" Value="{DynamicResource Av.Brush.Steps.Circle.Error.Fill}"/>
+  </Style>
+
+  <!-- 分段标题文字：主色段白字（Navigation.Check），Wait 段深字（Navigation.Foreground） -->
+  <Style Selector="local|AvStepItem:variant-navigation:status-wait /template/ TextBlock#PART_Title">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Navigation.Foreground}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-process /template/ TextBlock#PART_Title">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Navigation.Check}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-finish /template/ TextBlock#PART_Title">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Navigation.Check}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:status-error /template/ TextBlock#PART_Title">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Navigation.Check}"/>
+  </Style>
+
+  <!-- ==================== 尾步无连线（§8.3 要点 4）/ 焦点环（§8.3 要点 5） ==================== -->
+  <Style Selector="local|AvStepItem:last /template/ Border#PART_Line">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 键盘焦点环：可点击项 :focus-visible 时圈/分段套 1px FocusRing 边框（§11 / §12） -->
+  <Style Selector="local|AvStepItem:focus-visible /template/ Border#PART_Circle">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Steps.Circle.FocusRing}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector="local|AvStepItem:variant-navigation:focus-visible /template/ Border#PART_Segment">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Steps.Circle.FocusRing}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+</Styles>

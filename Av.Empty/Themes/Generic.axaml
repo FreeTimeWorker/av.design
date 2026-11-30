@@ -1,0 +1,26 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Empty.Controls">
+  <Style Selector="local|AvEmpty">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvEmpty">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+          <ContentControl Content="{TemplateBinding Icon}"
+                          HorizontalAlignment="Center"
+                          FontSize="48"
+                          Foreground="{DynamicResource Av.Brush.Empty.Icon}"/>
+          <TextBlock Text="{TemplateBinding Description}"
+                     HorizontalAlignment="Center"
+                     FontSize="14"
+                     Foreground="{DynamicResource Av.Brush.Empty.Description}"/>
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            HorizontalAlignment="Center"/>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

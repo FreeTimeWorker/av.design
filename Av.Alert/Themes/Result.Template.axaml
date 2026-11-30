@@ -1,0 +1,74 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Alert.Controls">
+  <!--
+    AvResult 模板（文档 §6.2）。
+    全部画刷/尺寸经 DynamicResource 引用 Av.Brush.Result.* / Av.Double.Result.* / Av.Thickness.Result.* 令牌，
+    由 ResultRule 具体 Rule 映射（文档 §5.5）；无硬编码颜色/字号/圆角/时长。
+    注：PART_Root 文档标注为 StackPanel，但 StackPanel 无 Padding 属性，故内边距由外层 Border 承载（§6.2 结构微调）。
+  -->
+
+  <Style Selector="local|AvResult">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="MaxWidth" Value="{DynamicResource Av.Double.Result.MaxWidth}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Result.Padding}"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvResult">
+        <!-- 内边距/最大宽度承载层（StackPanel 无 Padding，见文件头注释） -->
+        <Border Padding="{TemplateBinding Padding}"
+                MaxWidth="{TemplateBinding MaxWidth}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+          <StackPanel x:Name="PART_Root"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Spacing="{DynamicResource Av.Double.Result.Spacing}"
+                      MaxWidth="{TemplateBinding MaxWidth}">
+
+            <!-- 大图标：64px，描边型，Data 由代码按 EffectiveIcon 维护（§6.2），:status-* 覆盖描边色 -->
+            <Path x:Name="PART_Icon"
+                  Width="{DynamicResource Av.Double.Result.Icon.Size}"
+                  Height="{DynamicResource Av.Double.Result.Icon.Size}"
+                  Stretch="Uniform"
+                  Stroke="{DynamicResource Av.Brush.Result.Icon.Success}"
+                  StrokeThickness="{DynamicResource Av.Double.Result.Icon.Stroke}"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  HorizontalAlignment="Center"/>
+
+            <!-- 标题：SemiBold 24px 居中，:has-title 控制显隐（§6.2） -->
+            <ContentPresenter x:Name="PART_Title"
+                              Content="{TemplateBinding Title}"
+                              FontSize="{DynamicResource Av.Double.Result.Title.FontSize}"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource Av.Brush.Result.Title}"
+                              TextWrapping="Wrap"
+                              TextAlignment="Center"
+                              HorizontalAlignment="Center"
+                              IsVisible="False"/>
+
+            <!-- 描述：14px 次级色居中，:has-description 控制显隐 -->
+            <ContentPresenter x:Name="PART_Description"
+                              Content="{TemplateBinding Description}"
+                              FontSize="{DynamicResource Av.Double.Result.Description.FontSize}"
+                              Foreground="{DynamicResource Av.Brush.Result.Description}"
+                              TextWrapping="Wrap"
+                              TextAlignment="Center"
+                              HorizontalAlignment="Center"
+                              IsVisible="False"/>
+
+            <!-- 操作区：:has-extra 控制显隐 -->
+            <ContentPresenter x:Name="PART_Extra"
+                              Content="{TemplateBinding Extra}"
+                              HorizontalAlignment="Center"
+                              IsVisible="False"/>
+
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

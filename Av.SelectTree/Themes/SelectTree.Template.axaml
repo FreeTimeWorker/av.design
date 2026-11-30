@@ -1,0 +1,41 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.SelectTree"
+        xmlns:avtree="clr-namespace:Av.Tree;assembly=Av.Tree">
+
+	<!-- AvSelectTree 面板模板（G2.2 骨架 + G2.3）
+	     结构：PART_TreeHost（Row0，内部 Av.Tree 虚拟化树——Tree 自身主题由 Av.Tree.Generic 提供，
+	     外壳高度封顶联动 = 宿主 MaxHeight 取 min(外壳 MaxDropDownHeight, 面板约束)，代码 UpdateEffectiveHostCap）+
+	     覆盖层 PART_EmptyText（空态：无数据 / 检索无命中共用，文字键 Av.Brush.SelectTree.TextFg）。
+	     命中视觉 = 重建后的树内容本身（§18#2：无行/文字级高亮令牌）。 -->
+	<Style Selector="local|AvSelectTree">
+		<Setter Property="Template">
+			<ControlTemplate>
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="*"/>
+					</Grid.RowDefinitions>
+
+					<Grid Grid.Row="0" x:Name="PART_TreeHost">
+						<avtree:Tree x:Name="PART_Tree"
+									 BorderThickness="0"
+									 CornerRadius="0"
+									 Editable="False"/>
+
+						<!-- 空态（无数据 / 检索无命中共用） -->
+						<TextBlock x:Name="PART_EmptyText"
+								   Text="{TemplateBinding EmptyText}"
+								   Foreground="{DynamicResource Av.Brush.SelectTree.TextFg}"
+								   IsVisible="False"
+								   IsHitTestVisible="False"
+								   HorizontalAlignment="Center"
+								   VerticalAlignment="Center"
+								   TextWrapping="Wrap"
+								   TextAlignment="Center"
+								   Margin="12,0"/>
+					</Grid>
+				</Grid>
+			</ControlTemplate>
+		</Setter>
+	</Style>
+</Styles>

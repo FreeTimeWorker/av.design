@@ -1,0 +1,91 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Theme dictionaries provide fallback defaults ONLY for non-semantic scalar tokens.
+       Brush keys (Av.Brush.Button.*) are removed so that ThemeManager injected semantic
+       resources take effect. If a theme does not supply them, buttons will inherit
+       standard Foreground/Background from application styles. -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Default">
+      <!-- Size tokens represent comfortable minimum heights; will expand if content needs more -->
+      <x:Double x:Key="Av.Double.ButtonSize.XS">28</x:Double>
+      <x:Double x:Key="Av.Double.ButtonSize.SM">32</x:Double>
+      <x:Double x:Key="Av.Double.ButtonSize.MD">36</x:Double>
+      <x:Double x:Key="Av.Double.ButtonSize.LG">44</x:Double>
+
+      <!-- Paddings tuned so visual height ~= token value with FontSize 14 -->
+      <Thickness x:Key="Av.Thickness.ButtonPadding.XS">6,2,6,2</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonPadding.SM">8,4,8,4</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonPadding.MD">10,6,10,6</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonPadding.LG">14,8,14,8</Thickness>
+
+      <!-- Font sizes per size variant -->
+      <x:Double x:Key="Av.Double.ButtonFontSize.XS">13</x:Double>
+      <x:Double x:Key="Av.Double.ButtonFontSize.SM">14</x:Double>
+      <x:Double x:Key="Av.Double.ButtonFontSize.MD">14</x:Double>
+      <x:Double x:Key="Av.Double.ButtonFontSize.LG">15</x:Double>
+
+      <!-- Margins (outer spacing) -->
+      <Thickness x:Key="Av.Thickness.ButtonMargin.XS">0</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonMargin.SM">2</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonMargin.MD">4</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonMargin.LG">6</Thickness>
+
+      <!-- Icon gap per size -->
+      <x:Double x:Key="Av.Double.ButtonIconGap.XS">4</x:Double>
+      <x:Double x:Key="Av.Double.ButtonIconGap.SM">5</x:Double>
+      <x:Double x:Key="Av.Double.ButtonIconGap.MD">6</x:Double>
+      <x:Double x:Key="Av.Double.ButtonIconGap.LG">8</x:Double>
+
+      <CornerRadius x:Key="Av.Corner.Button">8</CornerRadius>
+
+      <!-- BoxShadow 层级（elevation）-->
+      <BoxShadows x:Key="Av.BoxShadows.Button.None">0 0 0 0 Transparent</BoxShadows>
+      <BoxShadows x:Key="Av.BoxShadows.Button.Base">0 1 2 0 #26000000</BoxShadows>
+      <BoxShadows x:Key="Av.BoxShadows.Button.Hover">0 2 6 0 #33000000</BoxShadows>
+      <BoxShadows x:Key="Av.BoxShadows.Button.Pressed">0 1 1 0 #1F000000</BoxShadows>
+
+      <!-- Loading spinner 尺寸 -->
+      <x:Double x:Key="Av.Double.Button.Spinner.Size">14</x:Double>
+      <x:Double x:Key="Av.Double.Button.SpinnerDot.Size">6</x:Double>
+
+      <!-- Opacity (double) -->
+      <x:Double x:Key="Av.Double.Opacity.Button.Disabled">0.45</x:Double>
+      <x:Double x:Key="Av.Double.Opacity.Button.Loading">0.65</x:Double>
+
+      <!-- Elevation numeric placeholders -->
+      <x:Double x:Key="Av.Double.Elevation.Button.Base">2</x:Double>
+      <x:Double x:Key="Av.Double.Elevation.Button.Hover">3</x:Double>
+      <x:Double x:Key="Av.Double.Elevation.Button.Pressed">1</x:Double>
+      <x:Double x:Key="Av.Double.Elevation.Button.Focus">3</x:Double>
+
+      <!-- Durations converted to TimeSpan for use in future animations -->
+      <x:TimeSpan x:Key="Av.Duration.Button.Hover">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Button.Press">0:0:0.080</x:TimeSpan>
+
+      <!-- Press scale factor -->
+      <x:Double x:Key="Av.Double.Button.PressScale">0.94</x:Double>
+    </ResourceDictionary>
+
+    <!-- Light duplicates Default for now (keep minimal) -->
+    <ResourceDictionary x:Key="Light">
+      <StaticResource x:Key="Av.Double.ButtonSize.XS" ResourceKey="Av.Double.ButtonSize.XS"/>
+    </ResourceDictionary>
+
+    <!-- Dark theme overrides (only scalar fallbacks) -->
+    <ResourceDictionary x:Key="Dark">
+      <CornerRadius x:Key="Av.Corner.Button">8</CornerRadius>
+      <x:Double x:Key="Av.Double.ButtonSize.MD">36</x:Double>
+      <x:Double x:Key="Av.Double.ButtonFontSize.XS">13</x:Double>
+      <x:Double x:Key="Av.Double.ButtonFontSize.SM">14</x:Double>
+      <x:Double x:Key="Av.Double.ButtonFontSize.MD">14</x:Double>
+      <x:Double x:Key="Av.Double.ButtonFontSize.LG">15</x:Double>
+      <Thickness x:Key="Av.Thickness.ButtonPadding.XS">6,2,6,2</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonPadding.SM">8,4,8,4</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonPadding.MD">10,6,10,6</Thickness>
+      <Thickness x:Key="Av.Thickness.ButtonPadding.LG">14,8,14,8</Thickness>
+      <x:TimeSpan x:Key="Av.Duration.Button.Hover">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Button.Press">0:0:0.080</x:TimeSpan>
+      <x:Double x:Key="Av.Double.Button.PressScale">0.94</x:Double>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

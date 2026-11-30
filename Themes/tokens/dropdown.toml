@@ -1,0 +1,90 @@
+# Themes/tokens/dropdown.toml
+# Dropdown scoped visual states（Av.Brush.Dropdown.*）
+# 颜色由 GenericComponentBrushRule 按命名约定自动推导，无需手写 Rule
+
+# ── 画刷（18 个 state；state 不含 Brush. 前缀） ──
+[[tokens]]
+name = "Dropdown"
+scoped = true
+states = [
+  # Menu 容器 (4)
+  "Menu.Background",
+  "Menu.Border",
+  "Menu.Foreground",
+  "Menu.Shadow",
+  # Item (10)
+  "Item.Background",
+  "Item.Background.Disabled",
+  "Item.Bg.Hover",
+  "Item.Bg.Pressed",
+  "Item.Foreground",
+  "Item.Foreground.Disabled",
+  "Item.Icon",
+  "Item.Icon.Disabled",
+  "Item.Checked",
+  "Item.Focus",
+  # SubMenu (2)
+  "SubMenu.Bg.Hover",
+  "SubMenu.Icon",
+  # Separator / GroupHeader (2)
+  "Separator",
+  "GroupHeader.Label"
+]
+
+# ── 尺寸（9 个 double） ──
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Dropdown.Panel.Size.MinWidth=160",
+  "Dropdown.Panel.Size.MaxHeight=360",
+  "Dropdown.Panel.Offset=4",
+  "Dropdown.Item.Size.Height=32",
+  "Dropdown.Item.Size.IconSize=16",
+  "Dropdown.Item.Size.Gap=8",
+  "Dropdown.SubMenu.Size.ArrowSize=8",
+  "Dropdown.FontSize=13",
+  "Dropdown.GroupHeader.FontSize=12"
+]
+
+# ── 厚度（5 个 thickness） ──
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "Dropdown.Panel.Padding=4,4,4,4",
+  "Dropdown.Border=1,1,1,1",
+  "Dropdown.Item.Padding=12,0,12,0",
+  "Dropdown.Separator.Margin=12,4,12,4",
+  "Dropdown.GroupHeader.Margin=12,8,12,4"
+]
+
+# ── 圆角（2 个 radius） ──
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "Dropdown.Panel=6",
+  "Dropdown.Item=4"
+]
+
+# ── 动画时长（4 个 duration） ──
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "Dropdown.Panel.Show=0:0:0.150",
+  "Dropdown.Panel.Hide=0:0:0.100",
+  "Dropdown.Item.Background=0:0:0.080",
+  "Dropdown.SubMenu.Show=0:0:0.100"
+]
+
+# ── 动画缓动（3 个 easing） ──
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = [
+  "Dropdown.Panel.Show=CubicEaseOut",
+  "Dropdown.Panel.Hide=CubicEaseIn",
+  "Dropdown.SubMenu.Show=CubicEaseOut"
+]

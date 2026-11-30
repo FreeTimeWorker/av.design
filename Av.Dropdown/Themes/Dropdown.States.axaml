@@ -1,0 +1,197 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Dropdown.Controls">
+
+  <!-- ============================================================
+       基础默认样式（见 Av.Dropdown.md §7）
+       ============================================================ -->
+
+  <!-- AvDropdown 触发器默认属性 -->
+  <Style Selector="local|AvDropdown">
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="True"/>
+  </Style>
+
+  <!-- AvMenuItem 默认属性 -->
+  <Style Selector="local|AvMenuItem">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+  </Style>
+
+  <!-- AvSubMenu 默认属性 -->
+  <Style Selector="local|AvSubMenu">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+  </Style>
+
+  <!-- AvMenuSeparator 默认属性 -->
+  <Style Selector="local|AvMenuSeparator">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+  </Style>
+
+  <!-- ============================================================
+       AvDropdown 状态（见 §7.1）
+       ============================================================ -->
+
+  <!-- 面板开合动画（§13.2）由代码驱动（见 AvDropdown.Interaction.ApplyPanelTransitions/Targets）：
+       展开 Scale 0.95→1 + Opacity 0→1（150ms CubicEaseOut）/ 收起 Scale 1→0.95 + Opacity 1→0（100ms CubicEaseIn）；
+       时长经 Av.Animation 运行时解析（MotionScale 感知，ReducedMotion=0 瞬时切换）。 -->
+
+  <!-- 缩放原点：从触发器侧边缘"生长"出来（§13.2） -->
+  <Style Selector="local|AvDropdown:placement-top /template/ Border#PART_MenuPanel">
+    <Setter Property="RenderTransformOrigin" Value="0.5,1"/>
+  </Style>
+  <Style Selector="local|AvDropdown:placement-bottom /template/ Border#PART_MenuPanel">
+    <Setter Property="RenderTransformOrigin" Value="0.5,0"/>
+  </Style>
+  <Style Selector="local|AvDropdown:placement-left /template/ Border#PART_MenuPanel">
+    <Setter Property="RenderTransformOrigin" Value="1,0.5"/>
+  </Style>
+  <Style Selector="local|AvDropdown:placement-right /template/ Border#PART_MenuPanel">
+    <Setter Property="RenderTransformOrigin" Value="0,0.5"/>
+  </Style>
+
+  <!-- 触发模式：点击模式手型光标 -->
+  <Style Selector="local|AvDropdown:trigger-click">
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+  <!-- 整体禁用 -->
+  <Style Selector="local|AvDropdown:disabled">
+    <Setter Property="Opacity" Value="0.5"/>
+  </Style>
+
+  <!-- ============================================================
+       AvMenuItem 状态（见 §7.2）
+       ============================================================ -->
+
+  <!-- 悬停 / 键盘高亮背景 -->
+  <Style Selector="local|AvMenuItem:pointerover /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.Item.Bg.Hover}"/>
+  </Style>
+  <Style Selector="local|AvMenuItem:highlighted /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.Item.Focus}"/>
+  </Style>
+
+  <!-- 勾选标记：:checked 可见（Item.Checked 色）；:unchecked / :indeterminate 隐藏但保留槽位 -->
+  <Style Selector="local|AvMenuItem:checked /template/ Path#PART_CheckIcon">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <!-- 子菜单箭头：:submenu 可见 -->
+  <Style Selector="local|AvMenuItem:submenu /template/ Path#PART_Arrow">
+    <Setter Property="IsVisible" Value="True"/>
+  </Style>
+
+  <!-- 图标与标题间距（§7.2）：有图标（:has-icon）时标题左侧留 8px（与 Gap 令牌一致），避免图标文字贴脸 -->
+  <Style Selector="local|AvMenuItem:has-icon /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="Margin" Value="8,0,0,0"/>
+  </Style>
+
+  <!-- 禁用项：Item.*.Disabled 全部半透明（§7.2） -->
+  <Style Selector="local|AvMenuItem:disabled /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.Item.Background.Disabled}"/>
+  </Style>
+  <Style Selector="local|AvMenuItem:disabled /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="TextBlock.Foreground" Value="{DynamicResource Av.Brush.Dropdown.Item.Foreground.Disabled}"/>
+  </Style>
+  <Style Selector="local|AvMenuItem:disabled /template/ ContentPresenter#PART_IconPresenter">
+    <Setter Property="Opacity" Value="0.5"/>
+  </Style>
+
+  <!-- 分隔线项（:separator）：呈现为 1px 分隔线，忽略其他内容（§2.4 / §12.2） -->
+  <Style Selector="local|AvMenuItem:separator /template/ Border#PART_Root">
+    <Setter Property="MinHeight" Value="1"/>
+    <Setter Property="Height" Value="1"/>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.Separator}"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Margin" Value="{DynamicResource Av.Thickness.Dropdown.Separator.Margin}"/>
+  </Style>
+  <Style Selector="local|AvMenuItem:separator /template/ Grid">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- ============================================================
+       AvSubMenu 状态（见 §7.3）
+       ============================================================ -->
+
+  <!-- 标题行悬停/高亮/展开背景 -->
+  <Style Selector="local|AvSubMenu:pointerover /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.SubMenu.Bg.Hover}"/>
+  </Style>
+  <Style Selector="local|AvSubMenu:highlighted /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.SubMenu.Bg.Hover}"/>
+  </Style>
+  <Style Selector="local|AvSubMenu:open /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.SubMenu.Bg.Hover}"/>
+  </Style>
+
+  <!-- 嵌入模式（作为 AvMenuItem 子菜单，§6.3）：标题行仅保留为子面板定位锚点，视觉透明——
+       父项标题已在根菜单呈现，再渲染会出现重复的"二级标题"。独立使用（IsEmbedded=false）不受影响。 -->
+  <Style Selector="local|AvSubMenu:embedded /template/ Border#PART_Root">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="IsHitTestVisible" Value="False"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="Height" Value="0"/>
+  </Style>
+  <Style Selector="local|AvSubMenu:embedded /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="local|AvSubMenu:embedded /template/ Path#PART_Arrow">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+
+  <!-- 子面板开合（§13.2）：展开 Scale 0.95→1 + Opacity 0→1（100ms CubicEaseOut） -->
+  <Style Selector="local|AvSubMenu:open /template/ Border#PART_MenuPanel">
+    <Style.Animations>
+      <Animation Duration="0:0:0.100" FillMode="Forward" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0"/>
+          <Setter Property="ScaleTransform.ScaleX" Value="0.95"/>
+          <Setter Property="ScaleTransform.ScaleY" Value="0.95"/>
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1"/>
+          <Setter Property="ScaleTransform.ScaleX" Value="1"/>
+          <Setter Property="ScaleTransform.ScaleY" Value="1"/>
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- ============================================================
+       呈现层辅助样式
+       ============================================================ -->
+
+  <!-- 附加属性模式面板（AvDropdown.Attached 动态创建，见 §2.3） -->
+  <Style Selector="Border.dropdown-attached-panel">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.Menu.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Dropdown.Menu.Border}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource Av.Thickness.Dropdown.Border}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Dropdown.Panel}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dropdown.Panel.Padding}"/>
+    <Setter Property="MinWidth" Value="{DynamicResource Av.Double.Dropdown.Panel.Size.MinWidth}"/>
+    <Setter Property="MaxHeight" Value="{DynamicResource Av.Double.Dropdown.Panel.Size.MaxHeight}"/>
+    <Setter Property="BoxShadow" Value="{DynamicResource Dropdown.Panel.BoxShadow}"/>
+  </Style>
+
+  <!-- 内置默认模板：分组头（GroupHeaderItem，见 §12.2） -->
+  <Style Selector="TextBlock.dropdown-group-header">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dropdown.GroupHeader.Label}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Dropdown.GroupHeader.FontSize}"/>
+    <Setter Property="Margin" Value="{DynamicResource Av.Thickness.Dropdown.GroupHeader.Margin}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+  <!-- 内置默认模板：纯文本项（非 IMenuItem 的 ToString 兜底，见 §12.2.3） -->
+  <Style Selector="TextBlock.dropdown-text-item">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dropdown.Item.Foreground}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.Dropdown.FontSize}"/>
+    <Setter Property="MinHeight" Value="{DynamicResource Av.Double.Dropdown.Item.Size.Height}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dropdown.Item.Padding}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+</Styles>

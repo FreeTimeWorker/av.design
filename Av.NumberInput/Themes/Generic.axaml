@@ -1,0 +1,16 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Av.NumberInput/Themes/Colors/NumberInput.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <!-- 内置图标几何（统一图标语言）：与 Themes keys.toml 的 Av.Geometry.Icon.* 同源同名，
+           ThemeManager.Apply 后由主题字典覆盖；无主题变体差异，故放资源作用域内（不入 Colors 主题字典） -->
+      <Geometry x:Key="Av.Geometry.Icon.ChevronUp">M 6 14.5 L 12 8.5 L 18 14.5</Geometry>
+      <Geometry x:Key="Av.Geometry.Icon.ChevronDown">M 6 9.5 L 12 15.5 L 18 9.5</Geometry>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <StyleInclude Source="avares://Av.NumberInput/Themes/NumberInput.Base.axaml"/>
+  <StyleInclude Source="avares://Av.NumberInput/Themes/NumberInput.States.axaml"/>
+</Styles>

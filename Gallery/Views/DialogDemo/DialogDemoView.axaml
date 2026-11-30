@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AvGallery.Views.DialogDemo"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="1200"
+             x:Class="AvGallery.Views.DialogDemo.DialogDemoView"
+             x:DataType="vm:DialogDemoViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="24">
+
+      <!-- 标题 -->
+      <TextBlock Text="Dialog 对话框" FontSize="24" FontWeight="Bold"/>
+
+      <!-- 结果显示 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16"
+              IsVisible="{Binding LastResult, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding LastResult}" FontSize="13" Foreground="{DynamicResource TextForegroundSecondary}"/>
+      </Border>
+
+      <!-- 区 1：基础用法 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="AlertAsync / ConfirmAsync 便捷方法" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="Alert 提示" Command="{Binding ShowAlertCommand}"/>
+            <Button Content="Confirm 确认" Command="{Binding ShowConfirmCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 2：消息类型 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="2. 消息类型" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="4 种消息类型：Info / Warning / Error / Question" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="Info 信息" Command="{Binding ShowInfoCommand}"/>
+            <Button Content="Warning 警告" Command="{Binding ShowWarningCommand}"/>
+            <Button Content="Error 错误" Command="{Binding ShowErrorCommand}"/>
+            <Button Content="Question 询问" Command="{Binding ShowQuestionCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 3：按钮组 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="3. 按钮组" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="OK / OKCancel / YesNo / YesNoCancel" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="OK" Command="{Binding ShowOKCommand}"/>
+            <Button Content="OKCancel" Command="{Binding ShowOKCancelCommand}"/>
+            <Button Content="YesNo" Command="{Binding ShowYesNoCommand}"/>
+            <Button Content="YesNoCancel" Command="{Binding ShowYesNoCancelCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 4：尺寸 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="4. 尺寸" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="SM / MD / LG / FullWidth" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="SM 小" Command="{Binding ShowSizeSMCommand}"/>
+            <Button Content="MD 中" Command="{Binding ShowSizeMDCommand}"/>
+            <Button Content="LG 大" Command="{Binding ShowSizeLGCommand}"/>
+            <Button Content="FullWidth 全宽" Command="{Binding ShowSizeFullWidthCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 5：自定义内容 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="5. 自定义内容" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="ShowAsync 传入任意内容" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <Button Content="自定义内容对话框" Command="{Binding ShowCustomContentCommand}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 6：自定义按钮 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="6. 自定义按钮" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="通过 DialogButton 配置多个按钮 + 回调" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <Button Content="自定义按钮对话框" Command="{Binding ShowCustomButtonsCommand}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 7：遮罩关闭 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="7. 遮罩关闭" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="CloseOnMask 控制点击遮罩是否关闭" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="可关闭" Command="{Binding ShowMaskClosableCommand}"/>
+            <Button Content="不可关闭" Command="{Binding ShowMaskNotClosableCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 8：ESC 关闭 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="8. ESC 关闭" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="CloseOnEscape 控制按 ESC 是否关闭" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="ESC 可关闭" Command="{Binding ShowEscapeClosableCommand}"/>
+            <Button Content="ESC 不可关闭" Command="{Binding ShowEscapeNotClosableCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 9：无标题 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="9. 无标题" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Title=null 时隐藏标题行" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <Button Content="无标题对话框" Command="{Binding ShowNoTitleCommand}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 10：无关闭按钮 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="10. 无关闭按钮" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="ShowCloseButton=false 隐藏右上角关闭按钮" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <Button Content="无关闭按钮对话框" Command="{Binding ShowNoCloseButtonCommand}"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 区 11：异步等待 -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="16">
+          <TextBlock Text="11. 异步等待" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="await ShowAsync() 返回 DialogResult" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <Button Content="异步等待结果" Command="{Binding ShowAsyncAwaitCommand}"/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

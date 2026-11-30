@@ -1,0 +1,79 @@
+# TextBox scoped visual states（Av.Brush.TextBox.*）
+[[tokens]]
+name = "TextBox"
+scoped = true
+states = [
+  "Background","Background.Hover","Background.Focus","Background.Disabled",
+  "Background.Filled","Background.Filled.Hover","Background.Filled.Focus",
+  "Border","Border.Hover","Border.Focus","Border.Error","Border.Disabled",
+  "Foreground","Foreground.Disabled",
+  "Placeholder",
+  "Icon","Icon.Hover",
+  "Caret","Selection",
+  "Count","Count.Overflow"
+]
+
+# TextBox 尺寸（高度）
+[[tokens]]
+name = "TextBoxSize"
+kind = "double"
+values = ["XS=26","SM=30","MD=34","LG=42"]
+
+# TextBox 内边距
+[[tokens]]
+name = "TextBoxPadding"
+kind = "thickness"
+values = ["XS=6,2,6,2","SM=8,4,8,4","MD=10,6,10,6","LG=14,8,14,8"]
+
+# TextBox 字号
+[[tokens]]
+name = "TextBoxFontSize"
+kind = "double"
+values = ["XS=12","SM=13","MD=14","LG=15"]
+
+# TextBox 图标间距
+[[tokens]]
+name = "TextBoxIconGap"
+kind = "double"
+values = ["XS=4","SM=5","MD=6","LG=8"]
+
+# TextBox 圆角
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["TextBox=6"]
+
+# TextBox 边框
+[[tokens]]
+name = "TextBox"
+kind = "thickness"
+values = ["Border=1","UnderlineBorder=0,0,0,1"]
+
+# TextBox 组件尺寸（清除按钮/图标/下划线）
+[[tokens]]
+name = "TextBox"
+kind = "double"
+values = ["ClearButton.Size=16","Icon.Size=14","UnderlineFocus.Thickness=2"]
+
+# TextBox 不透明度
+[[tokens]]
+name = "Opacity"
+kind = "double"
+values = ["TextBox.Disabled=0.45","TextBox.Placeholder=0.55","TextBox.ReadOnly=0.85"]
+
+# TextBox 动画时长
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["TextBox.Hover=100","TextBox.Focus=140"]
+
+# TextBox 组件过渡
+[[tokens]]
+name = "Transition"
+kind = "transition"
+values = [
+  "TextBox.Hover=Color:TextBox.Hover:Linear",
+  "TextBox.HoverLeave=Color:TextBox.Hover:Decelerate",
+  "TextBox.Focus=Color:TextBox.Focus:Standard+ScaleX:TextBox.Focus:Decelerate",
+  "TextBox.Blur=Color:TextBox.Focus:Decelerate"
+]

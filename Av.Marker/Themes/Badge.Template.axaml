@@ -1,0 +1,53 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Marker.Controls">
+  <!--
+    AvBadge 模板（文档 §7.2）。
+    全部画刷/尺寸经 DynamicResource 引用 Av.Brush.Badge.* / Av.Double.Badge.* / Av.Thickness.Badge.* / Av.Corner.Badge.*，
+    由 GenericComponentBrushRule 按命名约定自动推导，本组件不写 SemanticRule（§6）。
+    注：PART_Badge 的水平内边距令牌（Av.Double.Badge.PaddingX，double）与定位负 Margin 由控件代码维护
+    （§11.4，见 AvBadge.Position.cs）；PART_Text 文本由代码写入 DisplayText（§5）。
+    独立模式与 OnHost 模式共用本模板：OnHost 实例经 AdornerLayer 铺满宿主 bounds（§11.3）。
+  -->
+
+  <Style Selector="local|AvBadge">
+    <Setter Property="Focusable" Value="False"/>
+    <!-- 半身外溢（§11.4）：ContentControl 默认 ClipToBounds=true，会裁掉超出控件边界的溢出部分 → 显式关闭。
+         类静态构造已 OverrideDefaultValue(false)，此处 Setter 双保险（防样式宿主覆盖默认值）。 -->
+    <Setter Property="ClipToBounds" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvBadge">
+        <!-- 透明根：内容 + 右上角徽标（同一单元格重叠布局） -->
+        <Grid x:Name="PART_Root">
+
+          <!-- 被包裹内容（独立用法）；OnHost 模式 Content = null → 不占空间（§7.2） -->
+          <ContentPresenter x:Name="PART_Content"
+                            Content="{TemplateBinding Content}"/>
+
+          <!-- 徽标本体：默认隐藏（:has-value 显示）；锚定右上角 + 代码负 Margin 半身外溢（§11.4）。
+               注：Background 不在模板写 DynamicResource（Avalonia 12 中模板 DynamicResource 绑定压过代码 SetValue，
+               §2.2 彩色底色由代码合成），默认 Fill / Dot 模式 Dot.Fill 由 States :has-value / :dot 规则提供；
+               BorderThickness / CornerRadius / Min 尺寸仍走模板 DynamicResource（代码不干预）。 -->
+          <Border x:Name="PART_Badge"
+                  IsVisible="False"
+                  MinWidth="{DynamicResource Av.Double.Badge.Height}"
+                  MinHeight="{DynamicResource Av.Double.Badge.Height}"
+                  BorderBrush="{DynamicResource Av.Brush.Badge.Border}"
+                  BorderThickness="{DynamicResource Av.Thickness.Badge.Border}"
+                  CornerRadius="{DynamicResource Av.Corner.Badge.Corner}"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Top">
+
+            <!-- 徽标文字：DisplayText 由代码写入（§5）；前景默认 Badge.Check 由 States :has-value 提供（代码亮度判定，§12.3） -->
+            <TextBlock x:Name="PART_Text"
+                       Text="0"
+                       FontSize="{DynamicResource Av.Double.Badge.FontSize}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+          </Border>
+
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

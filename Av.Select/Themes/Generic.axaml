@@ -1,0 +1,28 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<!-- 引入基础样式 -->
+	<StyleInclude Source="avares://Av.Select/Themes/Select.Base.axaml"/>
+	
+	<!-- 引入控件模板 -->
+	<StyleInclude Source="avares://Av.Select/Themes/Select.Template.axaml"/>
+	
+	<!-- 引入状态样式 -->
+	<StyleInclude Source="avares://Av.Select/Themes/Select.States.axaml"/>
+	
+	<!-- 引入 SelectItem 样式 -->
+	<StyleInclude Source="avares://Av.Select/Themes/SelectItem.axaml"/>
+
+	<!-- 引入下拉项容器样式 -->
+	<StyleInclude Source="avares://Av.Select/Themes/Select.Container.axaml"/>
+
+	<!-- 引入资源模板 -->
+	<Styles.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceInclude Source="avares://Av.Select/Themes/Select.Resources.axaml"/>
+				<ResourceInclude Source="avares://Av.Select/Themes/Templates.axaml"/>
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Styles.Resources>
+</Styles>

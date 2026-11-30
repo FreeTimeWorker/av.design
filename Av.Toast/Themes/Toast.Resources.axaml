@@ -1,0 +1,124 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Default">
+      <!-- 画刷 -->
+      <SolidColorBrush x:Key="Av.Brush.Toast.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#3B82F6"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#22C55E"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#F59E0B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#EF4444"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#94A3B8"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#3B82F6"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#22C55E"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#F59E0B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#EF4444"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#EFF6FF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#F0FDF4"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#FFFBEB"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#FEF2F2"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#BFDBFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#BBF7D0"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#FDE68A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#FECACA"/>
+
+      <!-- 尺寸 -->
+      <x:Double x:Key="Av.Double.Toast.FontSize.SM">12</x:Double>
+      <x:Double x:Key="Av.Double.Toast.FontSize.MD">13</x:Double>
+      <x:Double x:Key="Av.Double.Toast.FontSize.LG">14</x:Double>
+      <x:Double x:Key="Av.Double.Toast.IconSize.SM">14</x:Double>
+      <x:Double x:Key="Av.Double.Toast.IconSize.MD">16</x:Double>
+      <x:Double x:Key="Av.Double.Toast.IconSize.LG">18</x:Double>
+      <x:Double x:Key="Av.Double.Toast.CloseButtonSize">20</x:Double>
+      <x:Double x:Key="Av.Double.Toast.MaxWidth">400</x:Double>
+      <x:Double x:Key="Av.Double.Toast.MinHeight">40</x:Double>
+      <x:Double x:Key="Av.Double.Toast.ProgressBarHeight">3</x:Double>
+      <x:Double x:Key="Av.Double.Toast.Spacing">12</x:Double>
+      <x:Double x:Key="Av.Double.Toast.Offset">24</x:Double>
+
+      <!-- 厚度 -->
+      <Thickness x:Key="Av.Thickness.Toast.Padding.SM">8,8,8,8</Thickness>
+      <Thickness x:Key="Av.Thickness.Toast.Padding.MD">10,10,10,10</Thickness>
+      <Thickness x:Key="Av.Thickness.Toast.Padding.LG">12,12,12,12</Thickness>
+      <Thickness x:Key="Av.Thickness.Toast.Border">1,1,1,1</Thickness>
+      <Thickness x:Key="Av.Thickness.Toast.Shadow">0,4,12,0</Thickness>
+      <Thickness x:Key="Av.Thickness.Toast.IconMargin">0,0,8,0</Thickness>
+      <Thickness x:Key="Av.Thickness.Toast.CloseButtonMargin">8,0,0,0</Thickness>
+
+      <!-- 圆角 -->
+      <CornerRadius x:Key="Av.Corner.Toast">8</CornerRadius>
+
+      <!-- 阴影 -->
+      <BoxShadows x:Key="Av.BoxShadows.Toast">0 4 12 0 #1A000000</BoxShadows>
+
+      <!-- 动画时长 -->
+      <x:TimeSpan x:Key="Av.Duration.Toast.Show">0:0:0.300</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Toast.Hide">0:0:0.250</x:TimeSpan>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Av.Brush.Toast.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#3B82F6"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#22C55E"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#F59E0B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#EF4444"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#94A3B8"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#3B82F6"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#22C55E"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#F59E0B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#EF4444"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#EFF6FF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#F0FDF4"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#FFFBEB"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#FEF2F2"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#BFDBFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#BBF7D0"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#FDE68A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#FECACA"/>
+      <CornerRadius x:Key="Av.Corner.Toast">8</CornerRadius>
+      <BoxShadows x:Key="Av.BoxShadows.Toast">0 4 12 0 #1A000000</BoxShadows>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Av.Brush.Toast.Background" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#60A5FA"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#4ADE80"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#FBBF24"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#F87171"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#64748B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#60A5FA"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#4ADE80"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#FBBF24"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#F87171"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#1E3A5F"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#1A3A2A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#3A2E1A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#3A1A1A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#1D4ED8"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#16A34A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#D97706"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#DC2626"/>
+      <CornerRadius x:Key="Av.Corner.Toast">8</CornerRadius>
+      <BoxShadows x:Key="Av.BoxShadows.Toast">0 4 12 0 #1A000000</BoxShadows>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- 内置图标几何（统一图标语言，无主题变体差异）：根级兜底，键值同源 icons.toml 的 Av.Geometry.Icon.*，ThemeManager.Apply 后由主题字典覆盖 -->
+  <Geometry x:Key="Av.Geometry.Icon.CloseFilled">M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z</Geometry>
+</ResourceDictionary>

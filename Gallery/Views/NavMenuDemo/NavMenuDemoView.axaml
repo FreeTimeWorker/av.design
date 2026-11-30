@@ -1,0 +1,250 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AvGallery.Views.NavMenuDemo"
+             xmlns:av="using:Av.NavMenu.Controls"
+             xmlns:models="using:Av.NavMenu.Models"
+             mc:Ignorable="d" d:DesignWidth="1080" d:DesignHeight="1600"
+             x:Class="AvGallery.Views.NavMenuDemo.NavMenuDemoView"
+             x:DataType="vm:NavMenuDemoViewModel">
+
+  <UserControl.Resources>
+    <!-- 区 7：Geometry 图标（自定义 IconTemplate 演示） -->
+    <StreamGeometry x:Key="DemoStarGeometry">M 10 1 L 12.5 6.5 L 18.5 7.2 L 14 11.4 L 15.3 17.3 L 10 14.3 L 4.7 17.3 L 6 11.4 L 1.5 7.2 L 7.5 6.5 Z</StreamGeometry>
+    <StreamGeometry x:Key="DemoCircleGeometry">M 10 1 A 9 9 0 1 1 9.99 1 Z</StreamGeometry>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="24">
+
+      <!-- 标题 -->
+      <TextBlock Text="NavMenu 导航菜单" FontSize="24" FontWeight="Bold"/>
+
+      <!-- ============ 区 1：基础多级导航 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="1. 基础多级导航" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Mode=Inline 三层菜单，点击父项展开/折叠（Height 动画），叶子点击选中" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <Border Width="260" CornerRadius="4" ClipToBounds="True">
+            <av:AvNavMenu ItemsSource="{Binding BasicMenuItems}"
+                          SelectedKey="{Binding SelectedKey}"
+                          OpenKeys="{Binding OpenKeys}"
+                          Height="360"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 2：默认展开 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="2. 默认展开" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="OpenKeys 初始值预展开（d-2）+ AutoExpandParent 自动展开祖先路径（程序化选中深层节点验证）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <Border Width="260" CornerRadius="4" ClipToBounds="True">
+              <av:AvNavMenu ItemsSource="{Binding DefaultOpenMenuItems}"
+                            OpenKeys="{Binding DefaultOpenKeys}"
+                            SelectedKey="{Binding DefaultSelectedKey}"
+                            AutoExpandParent="{Binding AutoExpandParent}"
+                            Height="300"/>
+            </Border>
+            <StackPanel Spacing="8" VerticalAlignment="Top">
+              <CheckBox Content="AutoExpandParent" IsChecked="{Binding AutoExpandParent}"/>
+              <Button Content="程序化选中深层节点 d-2-2-1" Command="{Binding SelectDeepNodeCommand}"/>
+              <Button Content="清空展开集合" Command="{Binding ClearOpenKeysCommand}"/>
+              <TextBlock Text="选中后应自动展开 d-2 → d-2-2 祖先链并高亮目标" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap" MaxWidth="260"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 3：折叠模式 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="3. 折叠模式（图标条）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="IsCollapsed 图标条 + CollapsedWidth + 底部折叠开关；悬停顶层父项弹出子菜单" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <Border Height="320" CornerRadius="4" ClipToBounds="True">
+              <av:AvNavMenu ItemsSource="{Binding CollapsedMenuItems}"
+                            IsCollapsed="{Binding IsCollapsed}"
+                            CollapsedWidth="{Binding CollapsedWidth}"
+                            Height="320"/>
+            </Border>
+            <StackPanel Spacing="8" VerticalAlignment="Top" Width="220">
+              <CheckBox Content="IsCollapsed 折叠" IsChecked="{Binding IsCollapsed}"/>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="宽度"/>
+                <Slider Minimum="48" Maximum="80" Value="{Binding CollapsedWidth}"/>
+              </StackPanel>
+              <Button Content="切换折叠" Command="{Binding ToggleCollapsedCommand}"/>
+              <TextBlock Text="折叠时标题/箭头隐藏、图标居中；悬停父项飞出子菜单；折叠不改变 SelectedKey/OpenKeys" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 4：选中态与事件 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="4. 选中态与事件" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="SelectedKey 双向绑定 + SelectionChanged 事件（Old / New / Source）+ 禁用项" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <Border Width="260" CornerRadius="4" ClipToBounds="True">
+              <av:AvNavMenu ItemsSource="{Binding BasicMenuItems}"
+                            SelectedKey="{Binding SelectedKey}"
+                            OpenKeys="{Binding OpenKeys}"
+                            SelectionChanged="OnMenuSelectionChanged"
+                            Height="360"/>
+            </Border>
+            <StackPanel Spacing="8" VerticalAlignment="Top">
+              <TextBlock Text="选中键："/>
+              <TextBox Text="{Binding SelectedKey}" Width="200"/>
+              <TextBlock Text="事件日志：" FontWeight="SemiBold"/>
+              <Border BorderBrush="{DynamicResource TextForegroundSecondary}" BorderThickness="1" CornerRadius="4" Padding="8" MinWidth="280">
+                <TextBlock Text="{Binding EventLog}" TextWrapping="Wrap" FontSize="13"/>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 5：禁用与隐藏项 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="5. 禁用与隐藏项" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="IsDisabled 视觉淡化 + 不可选中/不可点击；IsVisible=false 整棵子树不渲染" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <Border Width="260" CornerRadius="4" ClipToBounds="True">
+            <av:AvNavMenu ItemsSource="{Binding DisabledMenuItems}" Height="360"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 6：键盘导航 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="6. 键盘导航" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Tab 进入菜单（焦点落在选中项/首项），↑↓←→ / Enter / Space / Home / End 全协议；焦点环 = Av.Brush.NavMenu.Item.Focus" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <Border Width="240" CornerRadius="4" ClipToBounds="True">
+              <av:AvNavMenu ItemsSource="{Binding KeyboardMenuItems}" Height="360"/>
+            </Border>
+            <StackPanel Spacing="4" VerticalAlignment="Top">
+              <TextBlock Text="↑ / ↓：上/下一个可见项（跳过禁用）"/>
+              <TextBlock Text="→：展开 / 进入第一个子项；已展开 → 进入子级"/>
+              <TextBlock Text="←：折叠 / 回到父级"/>
+              <TextBlock Text="Enter / Space：选中 + 执行命令"/>
+              <TextBlock Text="Home / End：首 / 末项"/>
+              <TextBlock Text="Tab：焦点移出菜单（不拦截）"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 7：自定义图标与模板 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="7. 自定义图标与模板" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="IconTemplate（DataContext = Icon 对象）+ ItemTemplate（DataContext = 菜单项）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <StackPanel Spacing="8">
+              <TextBlock Text="IconTemplate：Geometry 分派" FontSize="13" FontWeight="SemiBold"/>
+              <Border Width="220" CornerRadius="4" ClipToBounds="True">
+                <av:AvNavMenu ItemsSource="{Binding IconMenuItems}" Height="280">
+                  <av:AvNavMenu.IconTemplate>
+                    <DataTemplate>
+                      <Path Data="{Binding}" Stretch="Uniform"
+                            Fill="{DynamicResource Av.Brush.NavMenu.Item.Icon}"
+                            Width="16" Height="16"/>
+                    </DataTemplate>
+                  </av:AvNavMenu.IconTemplate>
+                </av:AvNavMenu>
+              </Border>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Path Data="{StaticResource DemoStarGeometry}" Stretch="Uniform" Fill="{DynamicResource TextForegroundSecondary}" Width="16" Height="16"/>
+                <Path Data="{StaticResource DemoCircleGeometry}" Stretch="Uniform" Fill="{DynamicResource TextForegroundSecondary}" Width="16" Height="16"/>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Spacing="8">
+              <TextBlock Text="ItemTemplate：自定义整项渲染" FontSize="13" FontWeight="SemiBold"/>
+              <Border Width="220" CornerRadius="4" ClipToBounds="True">
+                <av:AvNavMenu ItemsSource="{Binding CustomTemplateMenuItems}" Height="280">
+                  <av:AvNavMenu.ItemTemplate>
+                    <DataTemplate x:DataType="models:IHierarchicalMenuItem">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding Title}" VerticalAlignment="Center" FontSize="13"/>
+                        <Border Grid.Column="1" Background="{DynamicResource Av.Brush.NavMenu.Item.Bg.Hover}"
+                                CornerRadius="10" Padding="6,1,6,1" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Tag}" FontSize="10" Foreground="{DynamicResource Av.Brush.NavMenu.Item.Foreground}"/>
+                        </Border>
+                      </Grid>
+                    </DataTemplate>
+                  </av:AvNavMenu.ItemTemplate>
+                </av:AvNavMenu>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 8：路由集成 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="8. 路由集成" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="SelectedKey + Tag 路由 → NavigationService.NavigateTo 页面切换（§16.1 推荐模式）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <Border Width="260" CornerRadius="4" ClipToBounds="True">
+              <av:AvNavMenu ItemsSource="{Binding RouteMenuItems}"
+                            SelectedKey="{Binding RouteSelectedKey}"
+                            SelectionChanged="OnRouteMenuSelectionChanged"
+                            Height="360"/>
+            </Border>
+            <StackPanel Spacing="4" VerticalAlignment="Top">
+              <TextBlock Text="选中叶子项将跳转到对应演示页（如 Button / Tooltip / 数据中心…）" TextWrapping="Wrap" MaxWidth="300"/>
+              <TextBlock Text="父项点击 = 展开/折叠；叶子点击 = 选中 + 导航" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 9：主题切换 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="9. 主题切换" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="ThemeMode=Auto/Light/Dark（仅作用于菜单表面）+ 全局主题热切换联动（Auto 跟随）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <Border Width="240" CornerRadius="4" ClipToBounds="True">
+              <av:AvNavMenu ItemsSource="{Binding BasicMenuItems}"
+                            SelectedKey="{Binding SelectedKey}"
+                            ThemeMode="{Binding ThemeMode}"
+                            Height="320"/>
+            </Border>
+            <StackPanel Spacing="8" VerticalAlignment="Top">
+              <StackPanel Orientation="Horizontal" Spacing="16">
+                <RadioButton Content="Auto" IsChecked="{Binding IsThemeModeAuto}"/>
+                <RadioButton Content="Light" IsChecked="{Binding IsThemeModeLight}"/>
+                <RadioButton Content="Dark" IsChecked="{Binding IsThemeModeDark}"/>
+              </StackPanel>
+              <Button Content="切换全局主题" Command="{Binding ToggleGlobalThemeCommand}"/>
+              <TextBlock Text="{Binding IsDarkTheme, StringFormat=全局暗色：{0}}" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12"/>
+              <TextBlock Text="Auto 模式跟随全局主题热切换；Light/Dark 置位 :theme-light / :theme-dark 伪类" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap" MaxWidth="280"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ============ 区 10：Vertical 模式 ============ -->
+      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+        <StackPanel Spacing="12">
+          <TextBlock Text="10. Vertical 模式（悬停飞出）" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="Mode=Vertical：悬停父项飞出子菜单（级联面板、阴影、MaxHeight 令牌绑定），点击父项可执行命令" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <Border Width="260" CornerRadius="4" ClipToBounds="True">
+            <av:AvNavMenu ItemsSource="{Binding VerticalMenuItems}"
+                          Mode="{Binding MenuMode}"
+                          Height="360"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

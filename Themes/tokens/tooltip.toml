@@ -1,0 +1,49 @@
+# Tooltip scoped visual states（Av.Brush.Tooltip.*）
+[[tokens]]
+name = "Tooltip"
+scoped = true
+states = [
+  "Background",
+  "Foreground",
+  "Border",
+  "Arrow",
+  "Accent",
+  "Shadow"
+]
+
+# Tooltip 尺寸令牌
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Tooltip.FontSize.SM=12",
+  "Tooltip.FontSize.MD=13",
+  "Tooltip.FontSize.LG=14",
+  "Tooltip.ArrowSize=6",
+  "Tooltip.MaxWidth=300",
+  "Tooltip.Offset=8",
+  "Tooltip.LineHeight=1.5"
+]
+
+# Tooltip 厚度令牌
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = [
+  "Tooltip.Padding.SM=4,4,4,4",
+  "Tooltip.Padding.MD=6,6,6,6",
+  "Tooltip.Padding.LG=8,8,8,8",
+  "Tooltip.Border=1,1,1,1"
+]
+
+# Tooltip 圆角令牌
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Tooltip=6"]
+
+# Tooltip 动画时长
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Tooltip.Show=0:0:0.150","Tooltip.Hide=0:0:0.100"]

@@ -1,0 +1,167 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Switch.Controls"
+        xmlns:anim="using:Av.Animation.Behaviors">
+  <!--
+    AvSwitch 基础样式：默认视觉（MD 尺寸、令牌驱动）。
+    所有画刷通过 DynamicResource 引用 Av.Brush.Switch.*，由 Av.Theme.Semantic.SwitchRule 注入。
+  -->
+  <Style Selector="local|AvSwitch">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Switch.Track.Off}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Switch.Border}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Switch.Foreground}" />
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.SwitchFontSize.MD}" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="IsThreeState" Value="False" />
+
+    <!-- 动画行为集成（与 Av.Animation 联动） -->
+    <Setter Property="anim:TransitionBehavior.IsEnabled" Value="True" />
+    <Setter Property="anim:TransitionBehavior.Scope" Value="Switch" />
+
+    <!--
+      控件模板：
+      Root(Grid) / Track(Border) / LoadingRingHost(Panel) / StatusIcon(Path) /
+      OnLabel(TextBlock) / OffLabel(TextBlock) / UncheckedContent(ContentPresenter) /
+      Thumb(Ellipse) / CheckedContent(ContentPresenter) / FocusRing(Border) /
+      Label(ContentPresenter)
+      所有画刷/颜色通过 DynamicResource 引用 Av.Brush.Switch.*。
+    -->
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvSwitch">
+        <Grid x:Name="PART_Root"
+              Background="Transparent"
+              ColumnDefinitions="Auto,Auto,*"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Left">
+
+          <!-- Track 容器（Column 0；LabelPlacement=Left 时切换到 Column 2） -->
+          <Border x:Name="PART_Track"
+                  Grid.Column="0"
+                  Width="{DynamicResource Av.Double.Switch.Track.MD.Width}"
+                  Height="{DynamicResource Av.Double.Switch.Track.MD.Height}"
+                  Background="{DynamicResource Av.Brush.Switch.Track.Off}"
+                  BorderBrush="{DynamicResource Av.Brush.Switch.Border}"
+                  BorderThickness="{DynamicResource Av.Thickness.Switch.Border}"
+                  CornerRadius="{DynamicResource Av.Corner.Switch.Track}"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  RenderTransformOrigin="0.5,0.5">
+
+            <Panel>
+              <!-- Loading 旋转环宿主：承载 Arc；:state-loading 可见 -->
+              <Panel x:Name="PART_LoadingRingHost"
+                     Width="{DynamicResource Av.Double.Switch.LoadingRing.Radius}"
+                     Height="{DynamicResource Av.Double.Switch.LoadingRing.Radius}"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     IsVisible="False">
+                <Arc Stroke="{DynamicResource Av.Brush.Switch.LoadingRing}"
+                     StrokeThickness="{DynamicResource Av.Double.Switch.LoadingRing.Stroke}"
+                     StartAngle="0"
+                     SweepAngle="270"
+                     Width="{DynamicResource Av.Double.Switch.LoadingRing.Radius}"
+                     Height="{DynamicResource Av.Double.Switch.LoadingRing.Radius}" />
+              </Panel>
+
+              <!-- Success / Error 状态图标：:state-success / :state-error 可见 -->
+              <Path x:Name="PART_StatusIcon"
+                    Data="M 4 12 L 10 18 L 20 6"
+                    Stroke="{DynamicResource Av.Brush.Switch.SuccessIcon}"
+                    StrokeThickness="2"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                    Width="24"
+                    Height="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsVisible="False" />
+
+              <!-- OnLabel / OffLabel：开 / 关态分别显示在 Track 末端 -->
+              <TextBlock x:Name="PART_OnLabel"
+                         Text="{TemplateBinding OnLabel}"
+                         FontSize="{DynamicResource Av.Double.SwitchFontSize.SM}"
+                         Foreground="{DynamicResource Av.Brush.Switch.Foreground}"
+                         HorizontalAlignment="Right"
+                         VerticalAlignment="Center"
+                         Margin="0,0,4,0"
+                         IsVisible="False" />
+              <TextBlock x:Name="PART_OffLabel"
+                         Text="{TemplateBinding OffLabel}"
+                         FontSize="{DynamicResource Av.Double.SwitchFontSize.SM}"
+                         Foreground="{DynamicResource Av.Brush.Switch.Foreground}"
+                         HorizontalAlignment="Left"
+                         VerticalAlignment="Center"
+                         Margin="4,0,0,0"
+                         IsVisible="False" />
+
+              <!-- UncheckedContent：关态富内容 -->
+              <ContentPresenter x:Name="PART_UncheckedContent"
+                                Content="{TemplateBinding UncheckedContent}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsVisible="False" />
+
+              <!-- Thumb 容器：Grid 承载 Ellipse + CheckedContent（Ellipse 不可包含子元素） -->
+              <Grid x:Name="PART_ThumbHost"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
+                <!-- Thumb：圆形滑块，承载 TranslateX 0 ↔ Offset 动画 -->
+                <Ellipse x:Name="PART_Thumb"
+                         Width="{DynamicResource Av.Double.Switch.Thumb.MD.Size}"
+                         Height="{DynamicResource Av.Double.Switch.Thumb.MD.Size}"
+                         Fill="{DynamicResource Av.Brush.Switch.Thumb}"
+                         HorizontalAlignment="Left"
+                         VerticalAlignment="Center"
+                         Margin="2,0,0,0"
+                         RenderTransformOrigin="0.5,0.5">
+                  <Ellipse.RenderTransform>
+                    <TranslateTransform X="0" />
+                  </Ellipse.RenderTransform>
+                </Ellipse>
+                <!-- CheckedContent：开态富内容（Thumb 居中，绝对定位对齐 Thumb 中心） -->
+                <ContentPresenter x:Name="PART_CheckedContent"
+                                  Content="{TemplateBinding CheckedContent}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  IsVisible="False" />
+              </Grid>
+            </Panel>
+          </Border>
+
+          <!-- 焦点环叠层：与 PART_Track 共用 Column 0，通过 Margin 溢出到 Track 外形成环 -->
+          <Border x:Name="PART_FocusRing"
+                  Grid.Column="0"
+                  BorderBrush="{DynamicResource Av.Brush.Switch.Focus}"
+                  BorderThickness="{DynamicResource Av.Thickness.Switch.Border.Focus}"
+                  CornerRadius="{DynamicResource Av.Corner.Switch.Track}"
+                  Width="{DynamicResource Av.Double.Switch.Track.MD.Width}"
+                  Height="{DynamicResource Av.Double.Switch.Track.MD.Height}"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  IsVisible="False"
+                  IsHitTestVisible="False" />
+
+          <!-- 分隔间距（Column 1） -->
+          <Border x:Name="PART_LabelSpacer"
+                  Grid.Column="1"
+                  Width="{DynamicResource Av.Double.SwitchLabelGap.MD}" />
+
+          <!-- 标签（Column 2；默认使用 Label 属性） -->
+          <ContentPresenter x:Name="PART_Label"
+                            Grid.Column="2"
+                            Content="{TemplateBinding Label}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            FontSize="{TemplateBinding FontSize}"
+                            FontFamily="{TemplateBinding FontFamily}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            IsVisible="{Binding Label, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

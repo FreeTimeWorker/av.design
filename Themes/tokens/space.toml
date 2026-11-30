@@ -1,0 +1,23 @@
+# Themes/tokens/space.toml
+# Space scoped visual states (Av.Brush.Space.* / Av.Double.Space.*)
+
+# ---- 画刷（1 个） ----
+[[tokens]]
+name = "Space"
+scoped = true
+states = [
+  # 分隔符文字颜色（含 TextFg → 次要文字；避坑：不可用 Foreground 段，否则推导为主文字）
+  "Split.TextFg"
+]
+
+# ---- 尺寸（5 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Space.SizeXS=4",
+  "Space.SizeSM=8",
+  "Space.SizeMD=16",
+  "Space.SizeLG=24",
+  "Space.Split.Gap=8"
+]

@@ -1,0 +1,180 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Slider.Controls"
+        xmlns:enums="using:Av.Slider.Enums"
+        xmlns:anim="using:Av.Animation.Behaviors">
+  <!--
+    AvRangeSlider 基础样式：双拇指范围选择器。
+    模板结构（Av.RangeSlider.md §6.1 视觉树）：
+      AvRangeSlider (TemplatedControl)
+      ├── Border (PART_Root) — 容器
+      │   └── Canvas (PART_TrackPanel) — 绝对定位,代码端按 LowerValue / UpperValue 计算子元素位置
+      │       ├── Border (PART_Track) — 轨道背景(铺满 Canvas)
+      │       ├── Border (PART_SelectedTrack) — 选中区段,代码端按 (upperPx - lowerPx) + thumbD/2 设 Width
+      │       ├── Canvas (PART_TickBar) — Tick 标记层
+      │       ├── Thumb (PART_LowerThumb) — 下限拇指
+      │       ├── Thumb (PART_UpperThumb) — 上限拇指
+      │       ├── Border (PART_LowerTooltip) — Lower 拖拽时显示
+      │       └── Border (PART_UpperTooltip) — Upper 拖拽时显示
+
+    全部资源令牌复用 Av.Brush.Slider.*,由 SliderRule 注入。
+  -->
+  <Style Selector="local|AvRangeSlider">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FontSize" Value="14" />
+
+    <Setter Property="anim:TransitionBehavior.IsEnabled" Value="True" />
+    <Setter Property="anim:TransitionBehavior.Scope" Value="Slider" />
+    <Setter Property="anim:TransitionBehavior.HoverEnterName" Value="Slider.ThumbHover" />
+    <Setter Property="anim:TransitionBehavior.HoverLeaveName" Value="Slider.ThumbHover" />
+    <Setter Property="anim:TransitionBehavior.PressName" Value="Slider.ThumbPress" />
+
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvRangeSlider">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="Transparent"
+                BorderThickness="0"
+                MinHeight="{DynamicResource Av.Double.Slider.TrackHeightLG}"
+                Margin="12,0,0,12">
+          <StackPanel Orientation="Vertical" Spacing="4">
+            <!-- Header（可选） -->
+            <TextBlock x:Name="PART_Header"
+                       Text="{TemplateBinding Header}"
+                       FontSize="14"
+                       Foreground="{DynamicResource Av.Brush.Slider.HeaderFg}"
+                       IsVisible="{TemplateBinding Header, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <!-- 使用 Grid 作为 Canvas 的容器，确保 Canvas 有正确的尺寸 -->
+            <!-- Grid 宽度绑定到控件宽度，确保 Canvas 能获得正确尺寸 -->
+            <Grid x:Name="PART_LayoutRoot"
+                  Width="{TemplateBinding Width}"
+                  MinWidth="{TemplateBinding MinWidth}"
+                  MinHeight="{TemplateBinding MinHeight}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+              <Canvas x:Name="PART_TrackPanel"
+                      Background="Transparent"
+                      ClipToBounds="False"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch">
+
+                <!-- 轨道 -->
+                <Border x:Name="PART_Track"
+                        Background="{DynamicResource Av.Brush.Slider.TrackBg}"
+                        BorderBrush="{DynamicResource Av.Brush.Slider.TrackBorder}"
+                        BorderThickness="0"
+                        CornerRadius="{DynamicResource Av.Corner.Slider.Track}"
+                        Height="{DynamicResource Av.Double.Slider.TrackHeightMD}"
+                        Width="200"/>
+
+                <!-- 选中区段（Lower-Upper 之间）：代码端按 (upperPx - lowerPx) + thumbD/2 设 Width -->
+                <Border x:Name="PART_SelectedTrack"
+                        Background="{DynamicResource Av.Brush.Slider.TrackFill}"
+                        CornerRadius="{DynamicResource Av.Corner.Slider.Track}"
+                        Height="{DynamicResource Av.Double.Slider.TrackHeightMD}"
+                        Width="0"/>
+
+                <!-- Tick 标记层 -->
+                <Canvas x:Name="PART_TickBar"
+                        IsHitTestVisible="False"
+                        Background="Transparent"/>
+
+                <!-- Lower Thumb -->
+                <Thumb x:Name="PART_LowerThumb"
+                       IsHitTestVisible="True"
+                       Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                       Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}">
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Grid>
+                        <Ellipse x:Name="LowerThumbHalo"
+                                 Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                 Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                 Fill="{DynamicResource Av.Brush.Slider.ThumbHalo}"
+                                 Opacity="0"/>
+                        <Border x:Name="LowerThumbOuter"
+                                Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                CornerRadius="9999"
+                                Background="{DynamicResource Av.Brush.Slider.ThumbBg}"
+                                BorderBrush="{DynamicResource Av.Brush.Slider.ThumbBorder}"
+                                BorderThickness="2">
+                          <Ellipse Width="6" Height="6"
+                                   Fill="{DynamicResource Av.Brush.Slider.ThumbFill}"/>
+                        </Border>
+                      </Grid>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+
+                <!-- Upper Thumb -->
+                <Thumb x:Name="PART_UpperThumb"
+                       IsHitTestVisible="True"
+                       Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                       Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}">
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Grid>
+                        <Ellipse x:Name="UpperThumbHalo"
+                                 Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                 Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                 Fill="{DynamicResource Av.Brush.Slider.ThumbHalo}"
+                                 Opacity="0"/>
+                        <Border x:Name="UpperThumbOuter"
+                                Width="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                Height="{DynamicResource Av.Double.Slider.ThumbDiameterMD}"
+                                CornerRadius="9999"
+                                Background="{DynamicResource Av.Brush.Slider.ThumbBg}"
+                                BorderBrush="{DynamicResource Av.Brush.Slider.ThumbBorder}"
+                                BorderThickness="2">
+                          <Ellipse Width="6" Height="6"
+                                   Fill="{DynamicResource Av.Brush.Slider.ThumbFill}"/>
+                        </Border>
+                      </Grid>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+
+                <!-- Lower Tooltip -->
+                <Border x:Name="PART_LowerTooltip"
+                        IsVisible="False"
+                        IsHitTestVisible="False"
+                        Background="{DynamicResource Av.Brush.Slider.TooltipBg}"
+                        CornerRadius="4"
+                        Padding="8,4">
+                  <TextBlock x:Name="PART_LowerTooltipText"
+                             Text="0"
+                             FontSize="12"
+                             Foreground="{DynamicResource Av.Brush.Slider.TooltipFg}"/>
+                </Border>
+
+                <!-- Upper Tooltip -->
+                <Border x:Name="PART_UpperTooltip"
+                        IsVisible="False"
+                        IsHitTestVisible="False"
+                        Background="{DynamicResource Av.Brush.Slider.TooltipBg}"
+                        CornerRadius="4"
+                        Padding="8,4">
+                  <TextBlock x:Name="PART_UpperTooltipText"
+                             Text="0"
+                             FontSize="12"
+                             Foreground="{DynamicResource Av.Brush.Slider.TooltipFg}"/>
+                </Border>
+              </Canvas>
+            </Grid>
+
+            <!-- ErrorMessage（错误态显示） -->
+            <TextBlock x:Name="PART_ErrorMessage"
+                       Text="{TemplateBinding ErrorMessage}"
+                       FontSize="12"
+                       Foreground="{DynamicResource Av.Brush.Slider.ErrorFg}"
+                       IsVisible="{TemplateBinding HasError}"/>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

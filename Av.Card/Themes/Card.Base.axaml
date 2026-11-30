@@ -1,0 +1,16 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Card.Controls">
+  <!--
+    Card.Base.axaml：AvCard 主题默认设置（文档 §2.3）+ 模板与状态整合入口（§10.3）。
+  -->
+
+  <!-- §2.3 主题默认设置：卡片整体不可聚焦（仅 IsCollapsible = true 时头部可聚焦，§9）；背景由 PART_Root 承担 -->
+  <Style Selector="local|AvCard">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Focusable" Value="False"/>
+  </Style>
+
+  <StyleInclude Source="avares://Av.Card/Themes/Card.Template.axaml"/>
+  <StyleInclude Source="avares://Av.Card/Themes/Card.States.axaml"/>
+</Styles>

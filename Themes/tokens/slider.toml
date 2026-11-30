@@ -1,0 +1,79 @@
+# Slider scoped visual states (Av.Brush.Slider.* / Av.Double.Slider.* / Av.Duration.Slider.* / Av.Corner.Slider.*)
+# RangeSlider 完全复用本文件的 41 个令牌（参见 Av.RangeSlider.md §5.2 不新增令牌）
+
+# ---- 画刷（24 个 state group；与 TextBox/Button/CheckBox 约定一致：state 不含 Brush. 前缀） ----
+[[tokens]]
+name = "Slider"
+scoped = true
+states = [
+  # Track (8)
+  "TrackBg",
+  "TrackFill",
+  "TrackFillSoft",
+  "TrackBorder",
+  "TrackFillDisabled",
+  "TrackBgDisabled",
+  "TrackFillReadOnly",
+  "TrackError",
+  # Thumb (10)
+  "ThumbBg",
+  "ThumbBorder",
+  "ThumbBorderHover",
+  "ThumbBorderPressed",
+  "ThumbBorderFocus",
+  "ThumbBorderDisabled",
+  "ThumbFill",
+  "ThumbHalo",
+  "ThumbHaloPressed",
+  "ThumbError",
+  # Tick (4)
+  "TickMark",
+  "TickMarkActive",
+  "TickMarkDisabled",
+  "TickLabel",
+  # Focus / Tooltip (3)
+  "FocusRing",
+  "TooltipBg",
+  "TooltipFg",
+  # Header / Error 前景 (2)
+  "HeaderFg",
+  "ErrorFg"
+]
+
+# ---- 尺寸（11 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Slider.TrackHeightSM=4",
+  "Slider.TrackHeightMD=6",
+  "Slider.TrackHeightLG=8",
+  "Slider.ThumbDiameterSM=14",
+  "Slider.ThumbDiameterMD=18",
+  "Slider.ThumbDiameterLG=22",
+  "Slider.TickLengthSM=6",
+  "Slider.TickLengthMD=8",
+  "Slider.TickLengthLG=10",
+  "Slider.TickThickness=2",
+  "Slider.HitAreaPadding=12"
+]
+
+# ---- 动画时长（4 个 duration，单位 ms） ----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = [
+  "Slider.ThumbHover=150",
+  "Slider.ThumbPress=80",
+  "Slider.TrackFill=120",
+  "Slider.FocusRing=100"
+]
+
+# ---- 圆角（2 个 radius） ----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = [
+  "Slider.Track=3",
+  "Slider.Thumb=9999"
+]

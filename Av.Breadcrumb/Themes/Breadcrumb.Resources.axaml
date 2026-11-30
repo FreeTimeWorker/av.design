@@ -1,0 +1,56 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Breadcrumb.Controls">
+  <!--
+    Breadcrumb.Resources.axaml：AvBreadcrumb / AvBreadcrumbItem 基础样式（私有资源层）。
+    所有画刷/尺寸/时长/缓动均通过 DynamicResource 引用 Av.* 令牌（由 toml 声明 + GenericComponentBrushRule 推导），
+    无硬编码色值、无 StaticResource，支持 Light/Dark 热切换。
+  -->
+
+  <!-- AvBreadcrumb 基础：可编程聚焦（省略号移除时归还焦点，§11.3）但不进入 Tab 链 -->
+  <Style Selector="local|AvBreadcrumb">
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <!-- 默认水平项面板（§8.1）；项间距由分隔符 Margin 承担 -->
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"/>
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+
+  <!-- AvBreadcrumbItem 基础：悬停淡化作用于文本/图标区（States 收窄后的目标控件），过渡时长走 Av.Duration.Breadcrumb.Color -->
+  <Style Selector="local|AvBreadcrumbItem">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+  <!-- 悬停/离开过渡：作用于 :pointerover 会改 Opacity 的三个模板目标，整项/分隔符不参与 -->
+  <Style Selector="local|AvBreadcrumbItem /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity"
+                          Duration="{DynamicResource Av.Duration.Breadcrumb.Color}"
+                          Easing="{DynamicResource Av.Easing.Breadcrumb.Color}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvBreadcrumbItem /template/ ContentControl#PART_Icon">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity"
+                          Duration="{DynamicResource Av.Duration.Breadcrumb.Color}"
+                          Easing="{DynamicResource Av.Easing.Breadcrumb.Color}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvBreadcrumbItem /template/ Path#PART_IconPath">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity"
+                          Duration="{DynamicResource Av.Duration.Breadcrumb.Color}"
+                          Easing="{DynamicResource Av.Easing.Breadcrumb.Color}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+</Styles>

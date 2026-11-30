@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Design.Views.ThemeDemo.IncludeTomlEditorWindow"
+        Width="900" Height="700"
+        CanResize="True"
+        WindowStartupLocation="CenterOwner"
+        Title="TOML 编辑">
+  <Grid RowDefinitions="Auto,* ,Auto" Margin="12" RowSpacing="8">
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <TextBlock Text="文件:" FontWeight="Bold"/>
+      <TextBlock x:Name="FilePathBlock" Text="(加载中)" TextWrapping="Wrap"/>
+      <Button x:Name="ReloadBtn" Content="重新加载" FontSize="11"/>
+      <TextBlock x:Name="StatusBlock" FontSize="11" Foreground="Green"/>
+    </StackPanel>
+    <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="4">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <TextBox x:Name="EditorBox" AcceptsReturn="True" FontFamily="Consolas" FontSize="13" TextWrapping="NoWrap"/>
+      </ScrollViewer>
+    </Border>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button x:Name="ValidateBtn" Content="语法校验"/>
+      <Button x:Name="SaveBtn" Content="保存 (Ctrl+S)"/>
+      <Button x:Name="CloseBtn" Content="关闭"/>
+    </StackPanel>
+  </Grid>
+</Window>

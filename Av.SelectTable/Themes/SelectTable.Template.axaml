@@ -1,0 +1,79 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.SelectTable"
+        xmlns:d="clr-namespace:Av.DataGrid;assembly=Av.DataGrid">
+
+	<!-- AvSelectTable 面板模板（G1.2② 骨架 + G1.3 服务端状态层 + G1.4 状态层视觉令牌化 + G1.5 L2 条件筛选表单区）
+	     结构：PART_FilterFormHost（Row0 常驻表单区——使用方自建内容经 FilterFormContent 注入，§18#7 表单所有权归
+	     使用方，有内容才占位；G1.5）+ PART_PanelHeader（Row1 服务端"共 N 条"信息条）+ PART_DataGridHost
+	     （Row2 表格，代码控制 MaxHeight = min(外壳 MaxDropDownHeight, 面板约束)，见契约 §4.4）+
+	     覆盖层：PART_EmptyText / PART_LoadingText / PART_ErrorText（三态互斥由代码按 加载>错误>空 优先级切换）。
+	     面板状态层文字键（selecttable.toml，零 Rule）：信息条/加载/空态 = Av.Brush.SelectTable.TextFg（次要文字），
+	     错误覆盖层 = Av.Brush.SelectTable.ErrorText（Error 色阶）；弱化由色值承载，不再用 Opacity 魔法数。 -->
+	<Style Selector="local|AvSelectTable">
+		<Setter Property="Template">
+			<ControlTemplate>
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="Auto"/>
+						<RowDefinition Height="*"/>
+					</Grid.RowDefinitions>
+
+					<!-- 面板顶区：L2 条件筛选表单（使用方自建内容，FilterFormContent），有内容才占位 -->
+					<ContentPresenter x:Name="PART_FilterFormHost" Grid.Row="0"
+									  Content="{TemplateBinding FilterFormContent}"
+									  IsVisible="False"/>
+
+					<!-- 服务端"共 N 条"信息条，非服务端/未加载时隐藏 -->
+					<Border x:Name="PART_PanelHeader" Grid.Row="1" IsVisible="False"
+							Padding="8,3">
+						<TextBlock x:Name="PART_InfoText"
+								   Foreground="{DynamicResource Av.Brush.SelectTable.TextFg}"
+								   VerticalAlignment="Center"
+								   TextTrimming="CharacterEllipsis"/>
+					</Border>
+
+					<Grid Grid.Row="2" x:Name="PART_DataGridHost">
+						<d:DataGrid x:Name="PART_DataGrid"
+									Background="Transparent"
+									BorderThickness="0"
+									CornerRadius="0"
+									Editable="False"/>
+
+						<!-- 空态（无数据 / 过滤无结果共用） -->
+						<TextBlock x:Name="PART_EmptyText"
+								   Text="{TemplateBinding EmptyText}"
+								   Foreground="{DynamicResource Av.Brush.SelectTable.TextFg}"
+								   IsVisible="False"
+								   IsHitTestVisible="False"
+								   HorizontalAlignment="Center"
+								   VerticalAlignment="Center"
+								   TextWrapping="Wrap"
+								   TextAlignment="Center"
+								   Margin="12,0"/>
+						<!-- 加载态（服务端查询中） -->
+						<TextBlock x:Name="PART_LoadingText"
+								   Text="加载中…"
+								   Foreground="{DynamicResource Av.Brush.SelectTable.TextFg}"
+								   IsVisible="False"
+								   IsHitTestVisible="False"
+								   HorizontalAlignment="Center"
+								   VerticalAlignment="Center"/>
+						<!-- 错误态（Loader 异常 / 缺 ItemsLoader 配置） -->
+						<TextBlock x:Name="PART_ErrorText"
+								   Foreground="{DynamicResource Av.Brush.SelectTable.ErrorText}"
+								   IsVisible="False"
+								   IsHitTestVisible="False"
+								   HorizontalAlignment="Center"
+								   VerticalAlignment="Center"
+								   TextWrapping="Wrap"
+								   TextAlignment="Center"
+								   MaxWidth="420"
+								   Margin="12,0"/>
+					</Grid>
+				</Grid>
+			</ControlTemplate>
+		</Setter>
+	</Style>
+</Styles>

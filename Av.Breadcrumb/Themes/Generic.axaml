@@ -1,0 +1,6 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Generic.axaml：组件主题入口（avares:// 绝对 URI，参照 Av.CheckBox / Av.Progress） -->
+  <StyleInclude Source="avares://Av.Breadcrumb/Themes/Breadcrumb.Resources.axaml"/>
+  <StyleInclude Source="avares://Av.Breadcrumb/Themes/Breadcrumb.Base.axaml"/>
+</Styles>

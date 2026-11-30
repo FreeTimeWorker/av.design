@@ -1,0 +1,186 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:AvGallery.Views.DateTimePickerDemo"
+             xmlns:avdp="clr-namespace:Av.DatePicker.Controls;assembly=Av.DatePicker"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="1400"
+             x:Class="AvGallery.Views.DateTimePickerDemo.DateTimePickerDemoView"
+             x:DataType="vm:DateTimePickerDemoViewModel">
+
+  <UserControl.Resources>
+    <SolidColorBrush x:Key="CardTitleBrush" Color="#0f172a"/>
+    <SolidColorBrush x:Key="CardSubtitleBrush" Color="#64748b"/>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="AvDateTimePicker 组件演示" FontSize="24" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                   Text="一次性选择日期+时间，左侧日历面板 + 右侧时间面板。支持格式化、12/24小时制、步长、范围限制、快捷选择等。"/>
+      </StackPanel>
+
+      <!-- 操作面板 -->
+      <WrapPanel Orientation="Horizontal">
+        <Button Content="返回" Command="{Binding GoBackCommand}"
+                Background="#64748b" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="填充示例" Command="{Binding FillSampleCommand}"
+                Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="清空全部" Command="{Binding ClearAllCommand}"
+                Background="#ef4444" Foreground="White" Padding="14,6" CornerRadius="6"/>
+      </WrapPanel>
+
+      <!-- ===== 区 1：基础用法 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="一次性选择日期+时间" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="受控绑定：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateTimePicker SelectedDateTime="{Binding BasicDateTime, Mode=TwoWay}" MinWidth="260"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                       Text="{Binding BasicDateTime, StringFormat='当前: {0:yyyy-MM-dd HH:mm}'}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 2：格式化 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="2. 格式化（DateFormat / TimeFormat）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="自定义日期和时间显示格式" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="yyyy/MM/dd HH:mm：" VerticalAlignment="Center" Width="160"/>
+            <avdp:AvDateTimePicker SelectedDateTime="{Binding FormatDateTime, Mode=TwoWay}"
+                                   DateFormat="yyyy/MM/dd" TimeFormat="HH:mm" MinWidth="260"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 3：12/24 小时制 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="3. 12/24 小时制（Use12Hours）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="切换时间显示模式" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Use12Hours：" VerticalAlignment="Center" Width="120"/>
+            <ToggleSwitch IsChecked="{Binding Use12Hours}" OnContent="12小时制" OffContent="24小时制"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="当前模式：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateTimePicker SelectedDateTime="{Binding TwelveHourDateTime, Mode=TwoWay}"
+                                   Use12Hours="{Binding Use12Hours}" MinWidth="260"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 4：步长设置 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="4. 步长设置（MinuteStep）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="分钟列仅显示步长的整数倍值" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="MinuteStep=15：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateTimePicker SelectedDateTime="{Binding StepDateTime, Mode=TwoWay}"
+                                   MinuteStep="15" MinWidth="260"/>
+            <TextBlock VerticalAlignment="Center" Foreground="#64748b" Text="分钟: 0/15/30/45"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 5：日期范围 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="5. 日期范围（MinDate / MaxDate）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="限制可选日期范围" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="未来 3 个月：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateTimePicker SelectedDateTime="{Binding RangeBoundedDateTime, Mode=TwoWay}"
+                                   MinDate="{Binding MinDate}" MaxDate="{Binding MaxDate}" MinWidth="260"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 6：时间范围 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="6. 时间范围（MinTime / MaxTime）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="限制可选时间范围（工作时间 9:00~18:00）" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="工作时间：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateTimePicker SelectedDateTime="{Binding TimeRangeDateTime, Mode=TwoWay}"
+                                   MinTime="{Binding MinTime}" MaxTime="{Binding MaxTime}" MinWidth="260"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 7：快捷选择 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="7. 快捷选择（DateShortcuts / TimeShortcuts）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="预置快捷入口" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="含 Shortcuts：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateTimePicker x:Name="ShortcutPicker"
+                                   SelectedDateTime="{Binding ShortcutDateTime, Mode=TwoWay}"
+                                   DateShortcuts="{Binding DateShortcuts}"
+                                   TimeShortcuts="{Binding TimeShortcuts}" MinWidth="260"
+                                   DateTimeSelected="OnDateTimeSelected"/>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="事件日志：" FontWeight="SemiBold" Foreground="#475569"/>
+            <Border Background="#f8fafc" BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="6" Padding="12,8">
+              <TextBlock Text="{Binding ShortcutLog}" Foreground="#0f172a" FontFamily="Consolas,monospace"/>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 8：错误态 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="8. 错误态（HasError / ErrorMessage）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="校验失败时显示错误提示" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="错误态：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateTimePicker SelectedDateTime="{Binding ErrorDateTime, Mode=TwoWay}"
+                                   HasError="{Binding HasError}"
+                                   ErrorMessage="{Binding ErrorMessage}" MinWidth="260"/>
+            <Button Content="切换错误" Command="{Binding ToggleErrorCommand}" Padding="8,4"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 9：双向绑定演示 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="9. 双向绑定演示" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="ViewModel 与 DateTimePicker 双向同步" Foreground="{StaticResource CardSubtitleBrush}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="双向绑定：" VerticalAlignment="Center" Width="120"/>
+            <avdp:AvDateTimePicker SelectedDateTime="{Binding BoundDateTime, Mode=TwoWay}" MinWidth="260"/>
+            <Button Content="设为当前时间" Command="{Binding SetCurrentDateTimeCommand}" Padding="8,4"/>
+          </StackPanel>
+
+          <TextBlock Foreground="#64748b"
+                     Text="{Binding BoundDateTime, StringFormat='ViewModel 值: {0:yyyy-MM-dd HH:mm:ss}'}"/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

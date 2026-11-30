@@ -1,0 +1,50 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:au="using:Avalonia.Automation"
+        xmlns:local="using:Av.Divider.Controls">
+  <!--
+    AvDivider 模板（文档 §6.1）：
+    Grid(PART_Root) + PART_LineStart(Line) + PART_Content(ContentPresenter) + PART_LineEnd(Line)。
+    行列定义由代码维护（§6.2，Horizontal → 3 列 / Vertical → 3 行）；
+    线段坐标由代码维护（§6.3，Y 取线厚一半防亚像素模糊）；
+    线厚同样由代码按令牌维护（§6.3 适配，见 AvDivider.Layout.cs 注释）。
+    全部画刷/尺寸经 DynamicResource 引用 Av.Brush.Divider.* / Av.Double.Divider.* / Av.Thickness.Divider.*。
+  -->
+
+  <Style Selector="local|AvDivider">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvDivider">
+        <Grid x:Name="PART_Root">
+
+          <!-- 短侧线段（Horizontal 左侧 / Vertical 上侧；无内容或位置 Center 时所在列/行宽高为 0，自然不可见） -->
+          <Line x:Name="PART_LineStart"
+                Stroke="{DynamicResource Av.Brush.Divider.Line.Bg}"
+                StrokeThickness="1"
+                StrokeLineCap="Flat"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Stretch"
+                IsHitTestVisible="False"
+                au:AutomationProperties.AccessibilityView="Raw"/>
+
+          <!-- 内容承载（默认隐藏，:has-content 时显示并应用 Margin 令牌） -->
+          <ContentPresenter x:Name="PART_Content"
+                            Content="{TemplateBinding Content}"
+                            Foreground="{DynamicResource Av.Brush.Divider.Content.Foreground}"
+                            FontSize="{DynamicResource Av.Double.Divider.Content.FontSize}"
+                            IsVisible="False"/>
+
+          <!-- 长侧线段（Horizontal 右侧 / Vertical 下侧；无内容模式占满全宽/全高） -->
+          <Line x:Name="PART_LineEnd"
+                Stroke="{DynamicResource Av.Brush.Divider.Line.Bg}"
+                StrokeThickness="1"
+                StrokeLineCap="Flat"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Stretch"
+                IsHitTestVisible="False"
+                au:AutomationProperties.AccessibilityView="Raw"/>
+
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

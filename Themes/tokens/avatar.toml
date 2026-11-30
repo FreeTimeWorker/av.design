@@ -1,0 +1,44 @@
+# Themes/tokens/avatar.toml
+# Avatar scoped visual states (Av.Brush.Avatar.* / Av.Double.Avatar.* / Av.Corner.Avatar.* / Av.Thickness.Avatar.*)
+
+# ---- 画刷（4 个） ----
+[[tokens]]
+name = "Avatar"
+scoped = true
+states = [
+  "Background",  # 图标/无内容模式默认底色（中性容器）
+  "Check",       # 色板/暗底上的白色文字
+  "Foreground",  # 彩色亮底上的深色文字（§12.2 亮度判定）
+  "Icon"         # 图标模式图标色
+]
+
+# ---- 尺寸（12 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Avatar.SizeXS=24",
+  "Avatar.SizeSM=32",
+  "Avatar.SizeMD=40",
+  "Avatar.SizeLG=48",
+  "Avatar.FontSizeXS=12",
+  "Avatar.FontSizeSM=14",
+  "Avatar.FontSizeMD=16",
+  "Avatar.FontSizeLG=18",
+  "Avatar.IconSizeXS=14",
+  "Avatar.IconSizeSM=18",
+  "Avatar.IconSizeMD=22",
+  "Avatar.IconSizeLG=26"
+]
+
+# ---- 圆角（1 个 radius） ----
+[[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Avatar.Corner=6"]
+
+# ---- 厚度（1 个 thickness） ----
+[[tokens]]
+name = "Thickness"
+kind = "thickness"
+values = ["Avatar.Border=1"]

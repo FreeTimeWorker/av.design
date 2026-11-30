@@ -1,0 +1,245 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.TextBox.Controls"
+        xmlns:anim="using:Av.Animation.Behaviors">
+  <!-- AvTextBox 控件模板：
+       Root/LayoutRoot/InputRow/(Prefix/PrefixIcon)/TextPresenter/(PasswordToggle)/(ClearButton)/(Suffix/SuffixIcon)/Footer/(ErrorText/CountText)/(Underline)。
+       视觉外观（背景/边框/文本颜色）由 TemplateBinding + States 层控制，动画由 TransitionBehavior 附加属性驱动。 -->
+  <Style Selector="local|AvTextBox">
+    <!-- 动画行为集成 -->
+    <Setter Property="anim:TransitionBehavior.IsEnabled" Value="True" />
+    <Setter Property="anim:TransitionBehavior.Scope" Value="TextBox" />
+    <Setter Property="anim:TransitionBehavior.HoverEnterName" Value="TextBox.Hover" />
+    <Setter Property="anim:TransitionBehavior.HoverLeaveName" Value="TextBox.HoverLeave" />
+
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvTextBox">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}"
+                Margin="{TemplateBinding Margin}">
+          <Grid x:Name="PART_LayoutRoot" RowDefinitions="*,Auto">
+
+            <!-- 主输入行 -->
+            <DockPanel x:Name="PART_InputRow"
+                       Grid.Row="0"
+                       LastChildFill="True">
+
+              <!-- Prefix：ContentPresenter（string/图标/任意控件）
+                   ContentPresenter 自身 VerticalAlignment=Center 只决定"它自己"在 DockPanel 内的位置；
+                   它内部内容（例如 Content 是 string 时自动生成的 TextBlock）需要 VerticalContentAlignment=Center
+                   才会在 ContentPresenter 高度内居中。这里同时把水平内容对齐设为 Left，保证字符串前缀左对齐。 -->
+              <ContentPresenter x:Name="PART_Prefix"
+                                DockPanel.Dock="Left"
+                                Content="{TemplateBinding Prefix}"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"
+                                VerticalContentAlignment="Center"
+                                HorizontalContentAlignment="Left"
+                                IsVisible="{Binding Prefix, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+              <!-- Prefix 矢量图标快捷通道 -->
+              <Path x:Name="PART_PrefixIcon"
+                    DockPanel.Dock="Left"
+                    Data="{TemplateBinding PrefixIcon}"
+                    Fill="{DynamicResource Av.Brush.TextBox.Icon}"
+                    Width="{DynamicResource Av.Double.TextBox.Icon.Size}"
+                    Height="{DynamicResource Av.Double.TextBox.Icon.Size}"
+                    Stretch="Uniform"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Left"
+                    Margin="0,0,6,0"
+                    IsVisible="{Binding PrefixIcon, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+              <!-- 后缀图标快捷通道（Suffix 右侧） -->
+              <Path x:Name="PART_SuffixIcon"
+                    DockPanel.Dock="Right"
+                    Data="{TemplateBinding SuffixIcon}"
+                    Fill="{DynamicResource Av.Brush.TextBox.Icon}"
+                    Width="{DynamicResource Av.Double.TextBox.Icon.Size}"
+                    Height="{DynamicResource Av.Double.TextBox.Icon.Size}"
+                    Stretch="Uniform"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    Margin="6,0,0,0"
+                    IsVisible="{Binding SuffixIcon, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+              <!-- Suffix ContentPresenter：同 Prefix，VerticalContentAlignment=Center 让内部 TextBlock/任意控件居中 -->
+              <ContentPresenter x:Name="PART_Suffix"
+                                DockPanel.Dock="Right"
+                                Content="{TemplateBinding Suffix}"
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
+                                VerticalContentAlignment="Center"
+                                HorizontalContentAlignment="Right"
+                                IsVisible="{Binding Suffix, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+              <!-- 密码切换（眼睛图标）
+                   注意：Button/ToggleButton 有默认 Chrome/MinHeight/Padding，需要 MinWidth/MinHeight=0
+                   + Padding=0 + ClipToBounds=True，才能让内部 Path 真正在按钮几何中心。
+                   同时用样式清掉 pointerover/pressed 的背景填充。
+                   图标结构：外层 Grid 为 16×16 方形容器；内部叠放两个 Path（睁眼/闭眼），
+                   默认显示闭眼（PART_EyeClosed），ToggleButton :checked 时切换为睁眼（PART_EyeOpen）。
+                   源 SVG 使用 24×24 视口 + Stretch=Uniform，Path 自动在方形容器内水平垂直几何居中。 -->
+              <ToggleButton x:Name="PART_PasswordToggle"
+                            DockPanel.Dock="Right"
+                            Width="{DynamicResource Av.Double.TextBox.ClearButton.Size}"
+                            Height="{DynamicResource Av.Double.TextBox.ClearButton.Size}"
+                            MinWidth="0"
+                            MinHeight="0"
+                            Padding="0"
+                            Margin="4,0,0,0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            HorizontalContentAlignment="Center"
+                            IsVisible="False"
+                            Focusable="False">
+                <Grid Width="{DynamicResource Av.Double.TextBox.ClearButton.Size}"
+                      Height="{DynamicResource Av.Double.TextBox.ClearButton.Size}">
+                  <!-- 闭眼图标（默认）：几何来自统一注册表 Av.Geometry.Icon.EyeOff（可整体覆盖） -->
+                  <Path x:Name="PART_EyeClosed"
+                        Data="{DynamicResource Av.Geometry.Icon.EyeOff}"
+                        Fill="{DynamicResource Av.Brush.TextBox.Icon}"
+                        Width="14" Height="14"
+                        Stretch="Uniform"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+                  <!-- 睁眼图标（:checked 时显示）：几何来自统一注册表 Av.Geometry.Icon.Eye（可整体覆盖） -->
+                  <Path x:Name="PART_EyeOpen"
+                        Data="{DynamicResource Av.Geometry.Icon.Eye}"
+                        Fill="{DynamicResource Av.Brush.TextBox.Icon}"
+                        Width="14" Height="14"
+                        Stretch="Uniform"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsVisible="False"/>
+                </Grid>
+              </ToggleButton>
+
+              <!-- 清空按钮 -->
+              <Button x:Name="PART_ClearButton"
+                      DockPanel.Dock="Right"
+                      Width="{DynamicResource Av.Double.TextBox.ClearButton.Size}"
+                      Height="{DynamicResource Av.Double.TextBox.ClearButton.Size}"
+                      MinWidth="0"
+                      MinHeight="0"
+                      Padding="0"
+                      Margin="4,0,0,0"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      VerticalContentAlignment="Center"
+                      HorizontalContentAlignment="Center"
+                      IsVisible="False"
+                      Focusable="False">
+                <Path Data="{DynamicResource Av.Geometry.Icon.Close}"
+                      Stroke="{DynamicResource Av.Brush.TextBox.Icon}"
+                      StrokeThickness="1.4"
+                      StrokeLineCap="Round"
+                      Width="10" Height="10" Stretch="Uniform"
+                      VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              </Button>
+
+              <!-- 字数统计：单行场景使用（嵌在 InputRow 内作为最右列，与输入文本同高）
+                   容器 2-row 布局（上 0.5 行空 + 下 0.5 行装字数），让字数文字物理上位于输入框右下角。
+                   字号按正文字号的 0.7 倍缩放；多行场景下隐藏，由 PART_MultilineCountText 接管。 -->
+              <Grid x:Name="PART_CountText"
+                    DockPanel.Dock="Right"
+                    RowDefinitions="*,*"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Stretch"
+                    Margin="4,0,2,0"
+                    IsVisible="False">
+                <TextBlock Grid.Row="1"
+                           Text="{TemplateBinding DisplayCountText}"
+                           Foreground="{DynamicResource Av.Brush.TextBox.Count}"
+                           FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Av.Converter.TextBox.FontSizeRatio}, ConverterParameter=0.7}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"/>
+              </Grid>
+
+
+              <!-- 文本呈现 + 占位提示（叠加显示，Empty 时显示 Placeholder）
+                   对齐要点：
+                   1) 外层 Grid 用 Background="Transparent" + VerticalAlignment="Stretch" 撑满输入行，
+                      透明背景参与 hit test，鼠标在输入行任意 y 位置按下/拖动都能命中；
+                   2) TextPresenter 用 VerticalAlignment="Center" 让文字视觉垂直居中；
+                      TextPresenter 内部文本渲染是 top-align，Stretch 会让文字贴上，Center 才真正居中；
+                   3) 基类 VerticalContentAlignment=Center 对 TextPresenter 行内渲染不起作用；
+                   4) 拖选已由 AvTextBox 控件层自定义接管（OnPointerMoved 等），不依赖基类命中处理。
+
+                   ScrollViewer（PART_ScrollViewer）是基类 TextBox 的模板契约：
+                   多行文本要靠它给 TextPresenter 提供"无高度约束的测量 + 视口滚动"。
+                   缺了它，高度受限（Height/MaxHeight/父容器固定行高）的多行框在粘贴大段文本时，
+                   TextPresenter 会用旧布局算出错误光标，与基类 CaretIndex/SelectionStart/SelectionEnd
+                   的双向绑定互相改写，最终栈溢出（0xc00000fd）。
+                   同时它也是多行框能出现内部滚动条的唯一途径（TextPresenter 实现 ILogicalScrollable）。 -->
+              <ScrollViewer x:Name="PART_ScrollViewer"
+                            HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                            VerticalScrollBarVisibility="Auto"
+                            Padding="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent">
+                  <TextPresenter x:Name="PART_TextPresenter"
+                                 Text="{TemplateBinding Text, Mode=TwoWay}"
+                                 CaretIndex="{TemplateBinding CaretIndex, Mode=TwoWay}"
+                                 SelectionStart="{TemplateBinding SelectionStart, Mode=TwoWay}"
+                                 SelectionEnd="{TemplateBinding SelectionEnd, Mode=TwoWay}"
+                                 TextWrapping="{TemplateBinding TextWrapping}"
+                                 PasswordChar="{TemplateBinding PasswordChar}"
+                                 RevealPassword="{TemplateBinding RevealPassword}"
+                                 CaretBrush="{DynamicResource Av.Brush.TextBox.Caret}"
+                                 SelectionBrush="{DynamicResource Av.Brush.TextBox.Selection}"
+                                 SelectionForegroundBrush="{TemplateBinding Foreground}"
+                                 TextAlignment="Left"
+                                 VerticalAlignment="Center"
+                                 HorizontalAlignment="Stretch"/>
+                  <TextBlock x:Name="PART_Watermark"
+                             Text="{TemplateBinding Placeholder}"
+                             Foreground="{DynamicResource Av.Brush.TextBox.Placeholder}"
+                             Opacity="{DynamicResource Av.Double.Opacity.TextBox.Placeholder}"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             TextAlignment="Left"
+                             IsHitTestVisible="False"
+                             IsVisible="False"/>
+                </Grid>
+              </ScrollViewer>
+            </DockPanel>
+
+            <!-- 字数统计：多行场景使用（Grid.Row=1 独立成行，贴输入框底部）
+                 单行场景下隐藏（PART_CountText 在 InputRow 内显示，RowDefinitions 的 Auto 行被折叠为 0 高度），
+                 多行场景下由 :multiline 伪类设置 IsVisible=True。 -->
+            <TextBlock x:Name="PART_MultilineCountText"
+                       Grid.Row="1"
+                       Text="{TemplateBinding DisplayCountText}"
+                       Foreground="{DynamicResource Av.Brush.TextBox.Count}"
+                       FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Av.Converter.TextBox.FontSizeRatio}, ConverterParameter=0.7}"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0,2,2,2"
+                       IsVisible="False"/>
+
+            <!-- Underline 变体底部下划线（默认显示，颜色由 States 控制） -->
+            <Border x:Name="PART_Underline"
+                    Grid.Row="0"
+                    Height="{DynamicResource Av.Double.TextBox.UnderlineFocus.Thickness}"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Stretch"
+                    IsVisible="False"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

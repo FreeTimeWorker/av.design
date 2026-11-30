@@ -1,0 +1,225 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.CheckBox.Controls">
+
+  <!-- ============ 尺寸变体（3 档：SM / MD / LG） ============ -->
+  <Style Selector="local|AvCheckBox:size-sm">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.CheckBoxFontSize.SM}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-sm /template/ Border#PART_Box">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.SM}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.SM}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-sm /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxLabelGap.SM}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-sm /template/ Viewbox#PART_IndeterminateViewbox">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.SM}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.SM}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-sm /template/ Border#PART_FocusRing">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.SM}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.SM}" />
+  </Style>
+
+  <Style Selector="local|AvCheckBox:size-md">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.CheckBoxFontSize.MD}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-md /template/ Border#PART_Box">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.MD}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.MD}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-md /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxLabelGap.MD}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-md /template/ Viewbox#PART_IndeterminateViewbox">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.MD}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.MD}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-md /template/ Border#PART_FocusRing">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.MD}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.MD}" />
+  </Style>
+
+  <Style Selector="local|AvCheckBox:size-lg">
+    <Setter Property="FontSize" Value="{DynamicResource Av.Double.CheckBoxFontSize.LG}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-lg /template/ Border#PART_Box">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.LG}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.LG}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-lg /template/ Border#PART_LabelSpacer">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxLabelGap.LG}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-lg /template/ Viewbox#PART_IndeterminateViewbox">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.LG}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.LG}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:size-lg /template/ Border#PART_FocusRing">
+    <Setter Property="Width" Value="{DynamicResource Av.Double.CheckBoxIcon.LG}" />
+    <Setter Property="Height" Value="{DynamicResource Av.Double.CheckBoxIcon.LG}" />
+  </Style>
+
+  <!-- ============ 状态：Hover ============ -->
+  <Style Selector="local|AvCheckBox:pointerover /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Hover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.CheckBox.Border.Hover}" />
+  </Style>
+
+  <!-- ============ 状态：Pressed（轻微缩放反馈） ============ -->
+  <Style Selector="local|AvCheckBox:pressed /template/ Border#PART_Box">
+    <Setter Property="RenderTransform">
+      <ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+    </Setter>
+  </Style>
+
+  <!-- ============ 状态：Checked（勾选态） ============ -->
+  <Style Selector="local|AvCheckBox:checked /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Checked}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.CheckBox.Border.Checked}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:checked /template/ Path#PART_CheckIcon">
+    <Setter Property="IsVisible" Value="True" />
+    <Style.Animations>
+      <!-- 勾入 Scale 动画：从 0 → 1 弹性放大 -->
+      <Animation Duration="0:0:0.14" FillMode="Forward" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="ScaleTransform.ScaleX" Value="0" />
+          <Setter Property="ScaleTransform.ScaleY" Value="0" />
+          <Setter Property="Opacity" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="60%">
+          <Setter Property="ScaleTransform.ScaleX" Value="1.15" />
+          <Setter Property="ScaleTransform.ScaleY" Value="1.15" />
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="ScaleTransform.ScaleX" Value="1" />
+          <Setter Property="ScaleTransform.ScaleY" Value="1" />
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Checked + Hover：更深的选中态背景 -->
+  <Style Selector="local|AvCheckBox:checked:pointerover /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Checked.Hover}" />
+  </Style>
+
+  <!-- ============ 状态：Indeterminate（半选态） ============ -->
+  <Style Selector="local|AvCheckBox:indeterminate /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Checked}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.CheckBox.Border.Checked}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:indeterminate /template/ Path#PART_IndeterminateIcon">
+    <Setter Property="IsVisible" Value="True" />
+    <Style.Animations>
+      <Animation Duration="0:0:0.12" FillMode="Forward" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <!-- 半选态时隐藏勾图 -->
+  <Style Selector="local|AvCheckBox:indeterminate /template/ Path#PART_CheckIcon">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- ============ 状态：Error ============ -->
+  <Style Selector="local|AvCheckBox:error /template/ Border#PART_Box">
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.CheckBox.Border.Error}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:error">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.CheckBox.Foreground.Error}" />
+  </Style>
+
+  <!-- ============ 状态：Focus（键盘焦点） ============ -->
+  <Style Selector="local|AvCheckBox:focus /template/ Border#PART_FocusRing">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- ============ 状态：Disabled ============ -->
+  <Style Selector="local|AvCheckBox:disabled /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Disabled}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.CheckBox.Border.Disabled}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.CheckBox.Disabled}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.CheckBox.Foreground.Disabled}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:disabled /template/ Path#PART_CheckIcon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.CheckBox.Check.Disabled}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:disabled /template/ Path#PART_IndeterminateIcon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.CheckBox.Check.Disabled}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:disabled:checked /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Checked.Disabled}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:disabled:indeterminate /template/ Border#PART_Box">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Checked.Disabled}" />
+  </Style>
+  <Style Selector="local|AvCheckBox:disabled /template/ ContentPresenter#PART_Label">
+    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.CheckBox.Label.Disabled}" />
+  </Style>
+
+  <!-- ============ 标签位置：Left / Right（默认 Right） ============ -->
+  <!-- Label Right（默认）：Box(Col 0) / Spacer(Col 1) / Label(Col 2)。由模板给定，无需覆盖 -->
+
+  <!-- Label Left：交换 Box 与 Label 的列位置 -->
+  <Style Selector="local|AvCheckBox:label-left /template/ Border#PART_Box">
+    <Setter Property="Grid.Column" Value="2" />
+  </Style>
+  <Style Selector="local|AvCheckBox:label-left /template/ Border#PART_FocusRing">
+    <Setter Property="Grid.Column" Value="2" />
+  </Style>
+  <Style Selector="local|AvCheckBox:label-left /template/ ContentPresenter#PART_Label">
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+  </Style>
+
+  <!-- ============ AvCheckBoxGroup 布局 ============ -->
+  <!-- 水平流式布局（默认） -->
+  <Style Selector="local|AvCheckBoxGroup:orientation-horizontal">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <WrapPanel Orientation="Horizontal" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+
+  <!-- 垂直堆叠布局 -->
+  <Style Selector="local|AvCheckBoxGroup:orientation-vertical">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Vertical" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+
+  <!-- 网格布局（Columns > 0 时启用 UniformGrid） -->
+  <Style Selector="local|AvCheckBoxGroup:grid">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <UniformGrid />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+
+  <!-- 组子项间距（通过 Margin 生效） -->
+  <Style Selector="local|AvCheckBoxGroup:orientation-horizontal &gt; local|AvCheckBox">
+    <Setter Property="Margin" Value="0,0,12,0" />
+  </Style>
+  <Style Selector="local|AvCheckBoxGroup:orientation-vertical &gt; local|AvCheckBox">
+    <Setter Property="Margin" Value="0,0,0,8" />
+  </Style>
+  <Style Selector="local|AvCheckBoxGroup:grid &gt; local|AvCheckBox">
+    <Setter Property="Margin" Value="0,0,12,8" />
+  </Style>
+
+</Styles>

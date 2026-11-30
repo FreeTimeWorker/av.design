@@ -1,0 +1,265 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Tabs.Controls">
+
+  <!--
+    AvTabs / AvTabItem 模板层（Av.Tabs.md §6）。
+    布局位置（Grid.Row/Column）由 States.axaml 的 :position-* 伪类 setter 驱动，
+    因此模板内不写死行列值；模板 PART 名称与 Models/TabsParts.cs 常量一一对应。
+    注：Avalonia 12 模板部件选择器需带类型（/template/ 类型#名称）。
+
+    图标 Path 坐标系约定：Path 的几何 Data 以其承载 Border 的 0..W 局部坐标绘制
+    （Shape 在 Stretch=None 时不做任何几何平移）。因此 Path 必须保持默认 Stretch 布局填满
+    按钮 Border，禁止设置 HorizontalAlignment/VerticalAlignment=Center——Center 会按几何 AABB
+    收缩布局槽位而几何仍从原点绘制，内容将偏移 AABB.Position（2026-09-03：AddButton「＋」曾偏
+    右下 3px、CloseButton「×」同理，删除 Center 对齐后内容中心与按钮中心重合）。
+  -->
+
+  <!-- ======================= AvTabs 主样式 ======================= -->
+
+  <Style Selector="local|AvTabs">
+
+    <Setter Property="Focusable" Value="False" />
+
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:AvTabs">
+
+          <Grid x:Name="PART_Root">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 标签区：背景 / 边框（位置与边框方向由 :position-* 伪类决定） -->
+            <Border x:Name="PART_TabArea"
+                    Background="{DynamicResource Av.Brush.Tabs.Background}"
+                    BorderBrush="{DynamicResource Av.Brush.Tabs.Border}"
+                    BorderThickness="0">
+
+              <ScrollViewer x:Name="PART_ScrollViewer"
+                            HorizontalScrollBarVisibility="Disabled"
+                            VerticalScrollBarVisibility="Disabled">
+
+                <!-- TabList：Segment 变体作为圆角轨道（Border 承载 CornerRadius） -->
+                <Border x:Name="PART_TabList"
+                        Padding="{DynamicResource Av.Thickness.Tabs.TabList.Padding}">
+
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 项与指示条层：指示条位于项下层（ZIndex 0 &lt; 项 ZIndex 1）。
+                         指示条包在 Canvas 内：Canvas 子元素不参与布局测量，
+                         避免指示条显式宽度反哺自动尺寸网格造成布局取整死循环（§12.1/§12.3）。
+                         注：ItemsPanel 在此直接声明（默认横向），方向由 AvTabs.ApplyItemsPanel
+                         按 Position 代码注入——样式 Setter 设置 ItemsPanel 存在时序竞态（面板创建后
+                         不随属性变化重建），与 Av.Steps 的 ItemsHost 维护方式一致。 -->
+                    <Grid Grid.Column="0">
+                      <ItemsPresenter x:Name="PART_ItemsPresenter" ZIndex="1">
+                        <ItemsPresenter.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                          </ItemsPanelTemplate>
+                        </ItemsPresenter.ItemsPanel>
+                      </ItemsPresenter>
+
+                      <Canvas ZIndex="0" IsHitTestVisible="False">
+                        <!--
+                          指示条 / Segment 胶囊（Line: 底部主色条；Segment: 居中白胶囊；Card: 隐藏）。
+                          长度轴（Width/Height）与位移（TranslateTransform）由 AvTabs.InkBar.cs 代码维护，
+                          厚度轴由 States.axaml 按 :variant-*:size-* 注入。
+                        -->
+                        <Border x:Name="PART_InkBar"
+                                Width="0"
+                                Height="0">
+                          <Border.RenderTransform>
+                            <TranslateTransform />
+                          </Border.RenderTransform>
+                        </Border>
+                      </Canvas>
+                    </Grid>
+
+                    <!-- 添加按钮（+）：点击触发 AddRequested，可见性跟随 AddButton -->
+                    <Button x:Name="PART_AddButton"
+                            Grid.Column="1"
+                            Width="24"
+                            Height="24"
+                            Margin="4,0,0,0"
+                            VerticalAlignment="Center"
+                            Focusable="True"
+                            IsVisible="{TemplateBinding AddButton}">
+                      <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ Border#PART_AddButtonBg">
+                          <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.AddHoverBg}" />
+                        </Style>
+                      </Button.Styles>
+                      <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                          <Border x:Name="PART_AddButtonBg"
+                                  Width="24"
+                                  Height="24"
+                                  Background="Transparent"
+                                  CornerRadius="{DynamicResource Av.Corner.Tabs.AddButton}">
+                            <Path Data="{DynamicResource Av.Geometry.Icon.Add}"
+                                  Stroke="{DynamicResource Av.Brush.Tabs.AddIcon}"
+                                  StrokeThickness="1.5"
+                                  StrokeLineCap="Round" />
+                          </Border>
+                        </ControlTemplate>
+                      </Button.Template>
+                    </Button>
+
+                  </Grid>
+                </Border>
+              </ScrollViewer>
+            </Border>
+
+            <!-- 内容区：呈现选中项 Content（代码维护，LazyLoad 时延迟） -->
+            <ContentPresenter x:Name="PART_Content"
+                              Padding="{DynamicResource Av.Thickness.Tabs.Content.Padding}" />
+
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+
+  </Style>
+
+  <!-- ======================= AvTabItem 主样式 ======================= -->
+
+  <Style Selector="local|AvTabItem">
+
+    <Setter Property="Focusable" Value="True" />
+
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="local:AvTabItem">
+
+          <!-- PART_Root：背景 / 圆角 / 边框；尺寸（Height/MinWidth/Padding/FontSize）由
+               AvTabs:size-* 后代选择器注入（States.axaml） -->
+          <Border x:Name="PART_Root"
+                  Background="Transparent"
+                  BorderThickness="0">
+
+            <!-- 内容布局：图标 + 标签头组成内容组在 * 列水平居中，关闭按钮占右侧 Auto 列。
+                 修复（2026-09-03）：旧 Grid Auto,*,Auto 布局把 HeaderHost 直接置于 * 列并被拉伸占满整列，
+                 文本按左对齐绘制——项 MinWidth 越大（md 80 / lg 96）剩余空白越多，无图标时文字明显偏左
+                 不居中。内容组 StackPanel 以 HorizontalAlignment=Center 收缩于 * 列：无图标时文字即组内容，
+                 字形中心 = 项中心；有图标时图标 + 文字成组居中，互不挤压；关闭按钮不参与组居中。 -->
+            <Grid ColumnDefinitions="*,Auto">
+
+              <!-- 图标 + 标签头内容组 -->
+              <StackPanel Grid.Column="0"
+                          Orientation="Horizontal"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+
+                <!-- 图标槽：Icon 为 null 时隐藏 -->
+                <ContentControl x:Name="PART_Icon"
+                                Content="{TemplateBinding Icon}"
+                                VerticalAlignment="Center"
+                                Margin="0,0,6,0"
+                                IsVisible="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+                <!-- 标签头：Content=Header（Foreground 由伪类样式驱动） -->
+                <ContentPresenter x:Name="PART_HeaderHost"
+                                  Content="{TemplateBinding Header}"
+                                  VerticalAlignment="Center" />
+
+              </StackPanel>
+
+              <!-- 关闭按钮（×）：仅 :closable 伪类有效时可见；右侧固定，不参与内容组居中 -->
+              <Button x:Name="PART_CloseButton"
+                      Grid.Column="1"
+                      Width="20"
+                      Height="20"
+                      Margin="6,0,0,0"
+                      VerticalAlignment="Center"
+                      Focusable="False">
+                <Button.Styles>
+                  <Style Selector="Button:pointerover /template/ Border#PART_CloseButtonBg">
+                    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.CloseHoverBg}" />
+                  </Style>
+                </Button.Styles>
+                <Button.Template>
+                  <ControlTemplate TargetType="Button">
+                    <Border x:Name="PART_CloseButtonBg"
+                            Width="20"
+                            Height="20"
+                            Background="Transparent"
+                            CornerRadius="{DynamicResource Av.Corner.Tabs.CloseButton}">
+                      <Path Data="M 5,5 L 15,15 M 15,5 L 5,15"
+                            Stroke="{DynamicResource Av.Brush.Tabs.CloseIcon}"
+                            StrokeThickness="1.5"
+                            StrokeLineCap="Round" />
+                    </Border>
+                  </ControlTemplate>
+                </Button.Template>
+              </Button>
+
+            </Grid>
+          </Border>
+
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+
+  </Style>
+
+  <!-- ======================= 模板部件基础样式（无伪类，供 States 覆盖） ======================= -->
+
+  <!-- 位置布局默认值（Top）：TabArea 在第 0 行跨两列，Content 在第 1 行跨两列 -->
+  <Style Selector="local|AvTabs /template/ Border#PART_TabArea">
+    <Setter Property="Grid.Row" Value="0" />
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="Grid.ColumnSpan" Value="2" />
+  </Style>
+
+  <Style Selector="local|AvTabs /template/ ContentPresenter#PART_Content">
+    <Setter Property="Grid.Row" Value="1" />
+    <Setter Property="Grid.Column" Value="0" />
+    <Setter Property="Grid.ColumnSpan" Value="2" />
+  </Style>
+
+  <!-- 指示条基础：底部左对齐（Top 默认）；颜色/圆角随变体覆盖 -->
+  <Style Selector="local|AvTabs /template/ Border#PART_InkBar">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.InkBar.Active}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Tabs.Segment.Thumb}" />
+  </Style>
+
+  <!-- 滚动条默认禁用（IsScrollable=true 时由代码按位置启用） -->
+  <Style Selector="local|AvTabs /template/ ScrollViewer#PART_ScrollViewer">
+    <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+  </Style>
+
+  <!-- 项基础：透明底 + 无边框（Card/Segment 变体由 States 覆盖） -->
+  <Style Selector="local|AvTabItem /template/ Border#PART_Root">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <!-- 项文字 / 图标基础前景（:selected / :disabled 由 States 覆盖） -->
+  <Style Selector="local|AvTabItem /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tabs.Item.Foreground}" />
+  </Style>
+
+  <Style Selector="local|AvTabItem /template/ ContentControl#PART_Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tabs.Item.Icon}" />
+  </Style>
+
+  <!-- 关闭按钮默认隐藏（:closable 时显示） -->
+  <Style Selector="local|AvTabItem /template/ Button#PART_CloseButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+</Styles>

@@ -1,0 +1,112 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Av.Button.Controls" xmlns:behaviors="using:Av.Button.Behaviors" xmlns:anim="using:Av.Animation.Behaviors">
+  <Style Selector="local|AvButton">
+    <!-- Enable animation behavior (migrated from AttachAnimationBehavior) -->
+    <Setter Property="anim:TransitionBehavior.IsEnabled" Value="True" />
+    <Setter Property="anim:TransitionBehavior.Scope" Value="Button" />
+    <Setter Property="anim:TransitionBehavior.PressName" Value="Button.Press" />
+    <Setter Property="anim:TransitionBehavior.ReleaseName" Value="Button.Release" />
+    <Setter Property="anim:TransitionBehavior.HoverEnterName" Value="Button.Hover" />
+    <Setter Property="anim:TransitionBehavior.HoverLeaveName" Value="Button.HoverLeave" />
+    <Setter Property="anim:TransitionBehavior.RippleName" Value="Button.Ripple" />
+    <Setter Property="anim:TransitionBehavior.WaveName" Value="Button.Wave" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvButton">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}"
+                Margin="{TemplateBinding Margin}"
+                BoxShadow="{DynamicResource Av.BoxShadows.Button.None}">
+          <Grid x:Name="PART_TransformHost" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+              <ScaleTransform ScaleX="1" ScaleY="1" />
+            </Grid.RenderTransform>
+            <StackPanel x:Name="PART_InnerStack"
+                        Orientation="Horizontal"
+                        Spacing="{DynamicResource Av.Double.ButtonIconGap.MD}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+              <!-- 三点跳动 spinner：非 loading 隐藏 -->
+              <StackPanel x:Name="PART_LoaderOverlay"
+                          Orientation="Horizontal"
+                          Spacing="3"
+                          VerticalAlignment="Center"
+                          IsVisible="False">
+                <Ellipse x:Name="PART_Dot1"
+                         Width="{DynamicResource Av.Double.Button.SpinnerDot.Size}"
+                         Height="{DynamicResource Av.Double.Button.SpinnerDot.Size}"
+                         Fill="{TemplateBinding Foreground}"
+                         Opacity="0.3" />
+                <Ellipse x:Name="PART_Dot2"
+                         Width="{DynamicResource Av.Double.Button.SpinnerDot.Size}"
+                         Height="{DynamicResource Av.Double.Button.SpinnerDot.Size}"
+                         Fill="{TemplateBinding Foreground}"
+                         Opacity="0.3" />
+                <Ellipse x:Name="PART_Dot3"
+                         Width="{DynamicResource Av.Double.Button.SpinnerDot.Size}"
+                         Height="{DynamicResource Av.Double.Button.SpinnerDot.Size}"
+                         Fill="{TemplateBinding Foreground}"
+                         Opacity="0.3" />
+              </StackPanel>
+              <Path x:Name="PART_GeometryIcon" Data="{TemplateBinding GeometryIcon}" Fill="{TemplateBinding Foreground}" Width="16" Height="16" Stretch="Uniform" />
+              <Image x:Name="PART_ImageIcon" Source="{TemplateBinding ImageIcon}" Width="16" Height="16" Stretch="Uniform" />
+              <TextBlock x:Name="PART_Glyph" Text="{TemplateBinding Glyph}" FontFamily="{TemplateBinding GlyphFontFamily}" FontSize="{TemplateBinding GlyphFontSize}" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}"/>
+              <TextBlock x:Name="PART_Content" Text="{TemplateBinding Content}" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- Loading 时显示三点 spinner -->
+  <Style Selector="local|AvButton:loading /template/ StackPanel#PART_LoaderOverlay">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <!-- Loading 时隐藏图标（节省空间） -->
+  <Style Selector="local|AvButton:loading /template/ Path#PART_GeometryIcon">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="local|AvButton:loading /template/ Image#PART_ImageIcon">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="local|AvButton:loading /template/ TextBlock#PART_Glyph">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- 三点跳动动画：每个点相位错开 0 / 160ms / 320ms -->
+  <Style Selector="local|AvButton:loading /template/ Ellipse#PART_Dot1">
+    <Style.Animations>
+      <Animation Duration="0:0:1" IterationCount="INFINITE">
+        <KeyFrame Cue="0%">   <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+        <KeyFrame Cue="30%">  <Setter Property="Opacity" Value="1.0" /></KeyFrame>
+        <KeyFrame Cue="60%">  <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+        <KeyFrame Cue="100%"> <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="local|AvButton:loading /template/ Ellipse#PART_Dot2">
+    <Style.Animations>
+      <Animation Duration="0:0:1" IterationCount="INFINITE" Delay="0:0:0.16">
+        <KeyFrame Cue="0%">   <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+        <KeyFrame Cue="30%">  <Setter Property="Opacity" Value="1.0" /></KeyFrame>
+        <KeyFrame Cue="60%">  <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+        <KeyFrame Cue="100%"> <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="local|AvButton:loading /template/ Ellipse#PART_Dot3">
+    <Style.Animations>
+      <Animation Duration="0:0:1" IterationCount="INFINITE" Delay="0:0:0.32">
+        <KeyFrame Cue="0%">   <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+        <KeyFrame Cue="30%">  <Setter Property="Opacity" Value="1.0" /></KeyFrame>
+        <KeyFrame Cue="60%">  <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+        <KeyFrame Cue="100%"> <Setter Property="Opacity" Value="0.3" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Removed old pseudo-class pressed scale styles to avoid conflicting with ani mation runtime -->
+</Styles>

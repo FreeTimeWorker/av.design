@@ -1,0 +1,37 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.DataGrid">
+
+	<!-- DataGrid 状态样式 -->
+	
+	<!-- 悬停状态 -->
+	<Style Selector="local|DataGrid:pointerover">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Border.Hover}"/>
+	</Style>
+
+	<!-- 焦点状态 -->
+	<Style Selector="local|DataGrid:focus">
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Border.Focus}"/>
+	</Style>
+
+	<!-- 禁用状态 -->
+	<Style Selector="local|DataGrid:disabled">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Background}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Border}"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Foreground}"/>
+		<Setter Property="HeaderBackground" Value="{DynamicResource Av.Brush.DataGrid.Header.Background}"/>
+		<Setter Property="HeaderForeground" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Foreground}"/>
+		<Setter Property="BodyBackground" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Background}"/>
+		<Setter Property="BodyForeground" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Foreground}"/>
+	</Style>
+
+	<!-- 只读状态的特殊样式 -->
+	<Style Selector="local|DataGrid[Editable=False]">
+		<Setter Property="BodyBackground" Value="{DynamicResource Av.Brush.DataGrid.Body.Background}"/>
+	</Style>
+
+	<!-- 多选模式的样式调整 -->
+	<Style Selector="local|DataGrid[IsMultiple=True]">
+		<!-- 可以在这里添加多选模式特有的样式 -->
+	</Style>
+</Styles>

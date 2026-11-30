@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAvaloniaLibrary>true</IsAvaloniaLibrary>
+    <EnableDefaultAvaloniaItems>false</EnableDefaultAvaloniaItems>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Av.Divider</RootNamespace>
+    <AssemblyName>Av.Divider</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Themes\**" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,278 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Design.Views.TextBoxDemo"
+             xmlns:avtb="clr-namespace:Av.TextBox.Controls;assembly=Av.TextBox"
+             xmlns:avtbEnum="clr-namespace:Av.TextBox.Enums;assembly=Av.TextBox"
+             xmlns:fi="clr-namespace:Av.FormItem.Controls;assembly=Av.FormItem"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="900"
+             x:Class="Design.Views.TextBoxDemo.TextBoxDemoView"
+             x:DataType="vm:TextBoxDemoViewModel">
+
+  <UserControl.Resources>
+    <!-- 常用矢量图标（Material 系）供 PrefixIcon / SuffixIcon 使用 -->
+    <StreamGeometry x:Key="IconSearch">M9.5,3 A6.5,6.5 0 1 1 3,9.5 A6.5,6.5 0 0 1 9.5,3 M9.5,5 A4.5,4.5 0 1 0 14,9.5 A4.5,4.5 0 0 0 9.5,5 M14.5,14 L20,19.5 L19.5,20 L14,14.5 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconUser">M12,4 A4,4 0 1 1 8,8 A4,4 0 0 1 12,4 M12,14 C15.3,14 20,15.7 20,19 L20,20 L4,20 L4,19 C4,15.7 8.7,14 12,14</StreamGeometry>
+    <StreamGeometry x:Key="IconMail">M4,6 L20,6 L20,18 L4,18 Z M4,6 L12,12 L20,6</StreamGeometry>
+    <StreamGeometry x:Key="IconLock">M12,2 A5,5 0 0 1 17,7 L17,10 L18,10 C19.1,10 20,10.9 20,12 L20,20 C20,21.1 19.1,22 18,22 L6,22 C4.9,22 4,21.1 4,20 L4,12 C4,10.9 4.9,10 6,10 L7,10 L7,7 A5,5 0 0 1 12,2 M12,4 A3,3 0 0 0 9,7 L9,10 L15,10 L15,7 A3,3 0 0 0 12,4</StreamGeometry>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="20">
+
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="AvTextBox 组件演示" FontSize="24" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                   Text="100% 属性覆盖：Text/Placeholder/IsReadOnly/IsClearable/MaxLength/InputType/ShowCount/Prefix/Suffix/PrefixIcon/SuffixIcon/HasError/ErrorMessage/Size/Variant/DebounceDelay/AcceptsReturn"/>
+      </StackPanel>
+
+      <!-- 操作面板 -->
+      <WrapPanel Orientation="Horizontal">
+        <Button Content="返回" Command="{Binding GoBackCommand}"
+                Background="#64748b" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="填充示例" Command="{Binding FillSampleCommand}"
+                Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
+        <Button Content="清空全部" Command="{Binding ClearAllCommand}"
+                Background="#ef4444" Foreground="White" Padding="14,6" CornerRadius="6"/>
+      </WrapPanel>
+
+      <!-- ===== 区 1：基础功能 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="1. 基础功能" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock Text="Text / Placeholder / IsReadOnly / IsClearable / MaxLength / InputType / AcceptsReturn" Foreground="#64748b"/>
+
+          <StackPanel Spacing="10">
+
+            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Left">
+              <TextBlock Text="基础绑定：" VerticalAlignment="Center" Width="120"/>
+              <avtb:AvTextBox Text="{Binding BasicText, Mode=TwoWay}" Placeholder="请输入基础文本" MinWidth="260"/>
+              <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+                         Text="{Binding BasicText, StringFormat='当前值: {0}'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="Placeholder：" VerticalAlignment="Center" Width="120"/>
+              <avtb:AvTextBox Text="{Binding PlaceholderText, Mode=TwoWay}"
+                              Placeholder="仅当为空时显示占位符" MinWidth="260"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="IsReadOnly：" VerticalAlignment="Center" Width="120"/>
+              <avtb:AvTextBox Text="{Binding ReadOnlyText, Mode=TwoWay}" IsReadOnly="True" MinWidth="260"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="IsClearable：" VerticalAlignment="Center" Width="120"/>
+              <avtb:AvTextBox Text="{Binding ClearableText, Mode=TwoWay}" IsClearable="True"
+                              Placeholder="有内容时显示 × 图标" MinWidth="260"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="AcceptsReturn：" VerticalAlignment="Center" Width="120"/>
+              <avtb:AvTextBox Text="{Binding MultilineText, Mode=TwoWay}" AcceptsReturn="True"
+                              TextWrapping="Wrap" MinWidth="260" MinHeight="80"
+                              Placeholder="按 Enter 换行"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="InputType=Password：" VerticalAlignment="Center" Width="120"/>
+              <avtb:AvTextBox Text="{Binding PasswordText, Mode=TwoWay}"
+                              InputType="Password" Placeholder="密码，右侧可切换可见性" MinWidth="260"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="InputType=Number：" VerticalAlignment="Center" Width="120"/>
+              <avtb:AvTextBox Text="{Binding NumberText, Mode=TwoWay}"
+                              InputType="Number" Placeholder="仅允许数字" MinWidth="260"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="InputType=Email：" VerticalAlignment="Center" Width="120"/>
+              <avtb:AvTextBox Text="{Binding EmailText, Mode=TwoWay}"
+                              InputType="Email" Placeholder="foo@bar.com" MinWidth="260"/>
+            </StackPanel>
+
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 2：Variant ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="2. Variant（视觉变体）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock Text="Outline / Filled / Underline — 三种视觉变体" Foreground="#64748b"/>
+
+          <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="Outline（默认）：" VerticalAlignment="Center" Width="140"/>
+              <avtb:AvTextBox Variant="Outline" Text="{Binding OutlineText, Mode=TwoWay}"
+                              Placeholder="边框描边样式" MinWidth="260"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="Filled：" VerticalAlignment="Center" Width="140"/>
+              <avtb:AvTextBox Variant="Filled" Text="{Binding FilledText, Mode=TwoWay}"
+                              Placeholder="填充背景样式" MinWidth="260"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="Underline：" VerticalAlignment="Center" Width="140"/>
+              <avtb:AvTextBox Variant="Underline" Text="{Binding UnderlineText, Mode=TwoWay}"
+                              Placeholder="下划线样式" MinWidth="260"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 3：Size ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="3. Size（尺寸）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock Text="XS / SM / MD（默认） / LG — 四种尺寸" Foreground="#64748b"/>
+
+          <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="XS：" VerticalAlignment="Center" Width="60"/>
+              <avtb:AvTextBox Size="XS" Text="{Binding SizeXsText, Mode=TwoWay}" 
+                              Placeholder="超小尺寸" MinWidth="240"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="SM：" VerticalAlignment="Center" Width="60"/>
+              <avtb:AvTextBox Size="SM" Text="{Binding SizeSmText, Mode=TwoWay}"
+                              Placeholder="小尺寸" MinWidth="240"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="MD：" VerticalAlignment="Center" Width="60"/>
+              <avtb:AvTextBox Size="MD" Text="{Binding SizeMdText, Mode=TwoWay}"
+                              Placeholder="中尺寸（默认）" MinWidth="240"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="LG：" VerticalAlignment="Center" Width="60"/>
+              <avtb:AvTextBox Size="LG" Text="{Binding SizeLgText, Mode=TwoWay}"
+                              Placeholder="大尺寸" MinWidth="240"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 4：前后缀 + 计数 + 防抖 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="4. 前后缀 / 图标 / 字符计数 / 防抖" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock Text="Prefix / Suffix / PrefixIcon / SuffixIcon / MaxLength / ShowCount / DebounceDelay" Foreground="#64748b"/>
+
+          <StackPanel Spacing="10">
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="Prefix（文本）：" VerticalAlignment="Center" Width="140"/>
+              <avtb:AvTextBox Text="{Binding PrefixText, Mode=TwoWay}" Placeholder="用户名" MinWidth="240">
+                <avtb:AvTextBox.Prefix>
+                  <TextBlock Text="@" Foreground="#64748b"/>
+                </avtb:AvTextBox.Prefix>
+              </avtb:AvTextBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="Suffix（文本）：" VerticalAlignment="Center" Width="140"/>
+              <avtb:AvTextBox Text="{Binding SuffixText, Mode=TwoWay}" Placeholder="金额" MinWidth="240">
+                <avtb:AvTextBox.Suffix>
+                  <TextBlock Text=".00 元" Foreground="#64748b"/>
+                </avtb:AvTextBox.Suffix>
+              </avtb:AvTextBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="PrefixIcon + SuffixIcon：" VerticalAlignment="Center" Width="140"/>
+              <avtb:AvTextBox Text="{Binding IconAffixText, Mode=TwoWay}"
+                              PrefixIcon="{StaticResource IconSearch}"
+                              SuffixIcon="{StaticResource IconUser}"
+                              IsClearable="True" Placeholder="带前后图标的搜索框" MinWidth="260"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="ShowCount + MaxLength=20：" VerticalAlignment="Center" Width="180"/>
+              <avtb:AvTextBox Text="{Binding CountText, Mode=TwoWay}"
+                              ShowCount="True" MaxLength="20"
+                              Placeholder="右下角显示 x/20" MinWidth="260"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="DebounceDelay=500ms：" VerticalAlignment="Center" Width="180"/>
+              <avtb:AvTextBox Text="{Binding DebounceText, Mode=TwoWay}"
+                              DebounceDelay="500"
+                              Placeholder="停止输入 500ms 后才通知" MinWidth="260"/>
+              <TextBlock Text="{Binding DebounceOutput}" VerticalAlignment="Center"
+                         Foreground="#0ea5e9" FontFamily="Consolas"/>
+            </StackPanel>
+
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== 区 5：校验错误 + FormItem 集成 ===== -->
+      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+        <StackPanel Spacing="14">
+          <TextBlock Text="5. 校验错误（HasError / ErrorMessage + FormItem 集成）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+                     Text="上半区：手动控制 HasError/ErrorMessage；下半区：AvTextBox + Av.FormItem 联动 DataAnnotations 校验。"/>
+
+          <!-- 手动错误 -->
+          <StackPanel Spacing="8">
+            <TextBlock Text="① 手动 HasError + ErrorMessage" FontWeight="SemiBold" Foreground="#334155"/>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <avtb:AvTextBox Text="{Binding ManualErrorText, Mode=TwoWay}"
+                              HasError="{Binding ManualHasError}"
+                              ErrorMessage="{Binding ManualErrorMessage}"
+                              Placeholder="点击右侧按钮切换错误态" MinWidth="280"/>
+              <Button Content="切换错误态" Command="{Binding ToggleManualErrorCommand}"
+                      Background="#f59e0b" Foreground="White" Padding="12,6" CornerRadius="6"/>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- FormItem 集成 -->
+          <StackPanel Spacing="8" Margin="0,12,0,0">
+            <TextBlock Text="② FormItem + AvTextBox 校验联动（LostFocus 触发校验）" FontWeight="SemiBold" Foreground="#334155"/>
+
+            <StackPanel DataContext="{Binding FormModel}" Spacing="10">
+
+              <fi:FormItem Label="用户名" IsRequired="True" BindingPath="UserName" LabelWidth="90">
+                <avtb:AvTextBox Placeholder="3-20 字符" MinWidth="260"/>
+              </fi:FormItem>
+
+              <fi:FormItem Label="邮箱" IsRequired="True" BindingPath="Email" LabelWidth="90">
+                <avtb:AvTextBox InputType="Email"
+                                PrefixIcon="{StaticResource IconMail}"
+                                Placeholder="foo@bar.com" MinWidth="260"/>
+              </fi:FormItem>
+
+              <fi:FormItem Label="密码" IsRequired="True" BindingPath="Password" LabelWidth="90">
+                <avtb:AvTextBox InputType="Password"
+                                PrefixIcon="{StaticResource IconLock}"
+                                Placeholder="6-32 字符" MinWidth="260"/>
+              </fi:FormItem>
+
+              <fi:FormItem Label="手机号" BindingPath="Phone" LabelWidth="90">
+                <avtb:AvTextBox InputType="Number" MaxLength="11" ShowCount="True"
+                                Placeholder="1[3-9]xxxxxxxxx" MinWidth="260"/>
+              </fi:FormItem>
+
+              <fi:FormItem Label="个人主页" BindingPath="Website" LabelWidth="90">
+                <avtb:AvTextBox IsClearable="True" Placeholder="https://..." MinWidth="260"/>
+              </fi:FormItem>
+
+              <fi:FormItem Label="简介" BindingPath="Bio" LabelWidth="90">
+                <avtb:AvTextBox AcceptsReturn="True" TextWrapping="Wrap"
+                                ShowCount="True" MaxLength="100"
+                                Placeholder="多行简介，最多 100 字" MinWidth="360" MinHeight="80"/>
+              </fi:FormItem>
+
+            </StackPanel>
+          </StackPanel>
+
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

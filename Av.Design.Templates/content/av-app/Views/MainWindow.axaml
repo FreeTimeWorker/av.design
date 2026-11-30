@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:av="https://av.design/ui"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="780"
+        x:Class="AvApp.Views.MainWindow"
+        Width="1200" Height="780" MinWidth="980" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource CardBackground}"
+        Title="Av.Design 应用骨架">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- 顶栏：品牌 + 深色开关 -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource CardBackground}"
+                BorderBrush="{DynamicResource ShellBorder}"
+                BorderThickness="0,0,0,1"
+                Padding="16,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Border Width="26" Height="26" CornerRadius="6"
+                            BorderBrush="{DynamicResource ShellBorder}" BorderThickness="1">
+                        <TextBlock Text="Av" FontSize="12" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Av.Design 应用骨架" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <TextBlock Text="仅引用 NuGet：Av.Design" FontSize="12" Opacity="0.55" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <TextBlock Text="深色模式" FontSize="13" VerticalAlignment="Center"/>
+                    <av:AvSwitch IsChecked="{Binding IsDark, Mode=TwoWay}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 主体：左侧导航 + 内容区
+             侧栏列宽随导航折叠态切换（Auto 列 + Border 绑定宽度）：展开 240（令牌）+ 内边距 16，
+             折叠 64 + 16，右区自动撑满。导航模板内置纵向 ScrollViewer，故不外套（外套会裁切 240 宽菜单）。 -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+
+            <Border Grid.Column="0"
+                    Width="{Binding SidebarWidth}"
+                    Padding="8,10"
+                    Background="{DynamicResource ShellSidebar}"
+                    BorderBrush="{DynamicResource ShellBorder}"
+                    BorderThickness="0,1,0,0">
+                <av:AvNavMenu ItemsSource="{Binding MenuItems}"
+                              SelectedKey="{Binding SelectedKey, Mode=TwoWay}"
+                              IsCollapsed="{Binding IsNavCollapsed, Mode=TwoWay}"/>
+            </Border>
+
+            <!-- 内容区：DataTemplate 按 ViewModel 切换页面（新页面在 MainWindowViewModel 的 switch 里登记） -->
+            <Border Grid.Column="1" Padding="20,16">
+                <ContentControl Content="{Binding CurrentPage}"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

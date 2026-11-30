@@ -1,0 +1,18 @@
+# Notification scoped visual states
+
+[[tokens]]
+name = "Notification"
+scoped = true
+states = [
+  "Bg", "Border", "Title", "Message", "CloseIcon",
+  "IconInfo", "IconSuccess", "IconWarning", "IconError",
+  "Type.Info.Background", "Type.Info.Border",
+  "Type.Success.Background", "Type.Success.Border",
+  "Type.Warning.Background", "Type.Warning.Border",
+  "Type.Error.Background", "Type.Error.Border"
+]
+
+[[tokens]]
+name = "BoxShadows"
+kind = "boxshadow"
+values = ["Notification=0 4 12 0 #1A000000"]

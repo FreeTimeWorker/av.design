@@ -1,0 +1,38 @@
+# Themes/tokens/pagination.toml
+# Pagination scoped visual states (Av.Brush.Pagination.* / Av.Double.Pagination.*)
+
+# ---- 画刷（19 个） ----
+[[tokens]]
+name = "Pagination"
+scoped = true
+states = [
+  "Item.Background", "Item.Foreground", "Item.Border",
+  "Item.Background.Hover", "Item.Background.Pressed",
+  "Item.Background.Active", "Item.Background.Active.Hover",
+  "Item.Foreground.Active", "Item.Border.Active",
+  "Item.Icon", "Item.Icon.Hover",
+  "Total.Foreground", "Ellipsis.Foreground",
+  "SizeChanger.Label", "QuickJumper.Label",
+  "Focus",
+  "Disabled.Foreground", "Disabled.Background", "Disabled.Border"
+]
+
+# ---- 尺寸（13 个 double） ----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Pagination.Item.Size=32",
+  "Pagination.Item.SizeSM=24",
+  "Pagination.Item.SizeLG=40",
+  "Pagination.Item.MinWidth=32",
+  "Pagination.Item.FontSize=14",
+  "Pagination.Item.FontSizeSM=12",
+  "Pagination.Item.FontSizeLG=16",
+  "Pagination.Item.IconSize=12",
+  "Pagination.Item.IconStroke=2",
+  "Pagination.Item.Spacing=8",
+  "Pagination.QuickJumper.Width=48",
+  "Pagination.SizeChanger.Width=88",
+  "Pagination.Focus.RingThickness=1"
+]

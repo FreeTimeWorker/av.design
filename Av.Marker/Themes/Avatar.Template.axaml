@@ -1,0 +1,55 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Marker.Controls">
+  <!--
+    AvAvatar 模板（文档 §7.3）。
+    全部画刷/尺寸经 DynamicResource 引用 Av.Brush.Avatar.* / Av.Double.Avatar.* / Av.Corner.Avatar.*，
+    由 GenericComponentBrushRule 按命名约定自动推导，本组件不写 SemanticRule（§6）。
+    注：PART_Root 的圆角裁剪（RectangleGeometry）与底色（色板/Color）由控件代码维护（§7.3 / §13，
+    见 AvAvatar.Appearance.cs——Avalonia 12 的 Border 不自动把子元素裁剪到圆角，实测 Clip 恒为 null）。
+  -->
+
+  <Style Selector="local|AvAvatar">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvAvatar">
+        <!-- 容器：直径 = SizeMD（:size-* 覆盖）、圆角 = 9999（:shape-* 覆盖）。
+             注：Background 不在模板写 DynamicResource（Avalonia 12 中模板 DynamicResource 绑定压过代码 SetValue，
+             色板/Color 底色由代码合成，§13），默认底色 Avatar.Background 由 States 规则提供；
+             PART_Text 前景同理（代码亮度判定，§12.2）。 -->
+        <Border x:Name="PART_Root"
+                Width="{DynamicResource Av.Double.Avatar.SizeMD}"
+                Height="{DynamicResource Av.Double.Avatar.SizeMD}"
+                CornerRadius="9999"
+                HorizontalAlignment="Left">
+
+          <Grid>
+            <!-- 图片（:has-source 显示）：UniformToFill 填满并被 PART_Root 圆角裁剪 -->
+            <Image x:Name="PART_Image"
+                   Source="{TemplateBinding Source}"
+                   Stretch="UniformToFill"
+                   IsVisible="False"/>
+
+            <!-- 图标（:has-icon 显示）：填充 Avatar.Icon，尺寸 = IconSizeMD（:size-* 覆盖），居中 -->
+            <Path x:Name="PART_Icon"
+                  Data="{TemplateBinding Icon}"
+                  Fill="{DynamicResource Av.Brush.Avatar.Icon}"
+                  Width="{DynamicResource Av.Double.Avatar.IconSizeMD}"
+                  Height="{DynamicResource Av.Double.Avatar.IconSizeMD}"
+                  Stretch="Uniform"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  IsVisible="False"/>
+
+            <!-- 文字（:has-text 显示）：首字符由代码写入（§2.4），字号 = FontSizeMD（:size-* 覆盖），居中 -->
+            <TextBlock x:Name="PART_Text"
+                       FontSize="{DynamicResource Av.Double.Avatar.FontSizeMD}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       IsVisible="False"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

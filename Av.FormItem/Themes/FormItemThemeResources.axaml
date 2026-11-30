@@ -1,0 +1,63 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- =============================================== -->
+  <!-- FormItem 主题资源（非 Brush 字面量）-->
+  <!-- Brush（Av.Brush.FormItem.*）由 Av.Theme 主题系统注入 -->
+  <!-- 详见 Themes/tokens/formitem.toml 与 Av.Theme.Semantic.Rules.FormItemRule -->
+  <!-- =============================================== -->
+
+  <!-- FormItem 容器边距 -->
+  <Thickness x:Key="FormItemMargin">0,8,0,0</Thickness>
+  <Thickness x:Key="FormItemMarginCompact">0,6,0,0</Thickness>
+  <Thickness x:Key="FormItemMarginVertical">0,0,0,4</Thickness>
+
+  <!-- 标签文本样式 -->
+  <system:Double x:Key="FormItemLabelFontSize">14</system:Double>
+  <system:Double x:Key="FormItemLabelFontSizeCompact">13</system:Double>
+  <FontWeight x:Key="FormItemLabelFontWeight">Medium</FontWeight>
+
+  <!-- 标签区域边距 -->
+  <Thickness x:Key="FormItemLabelMarginHorizontal">0,0,8,0</Thickness>
+  <Thickness x:Key="FormItemLabelMarginVertical">0,0,0,4</Thickness>
+
+  <!-- 必填标识 -->
+  <system:String x:Key="FormItemRequiredIndicatorText">*</system:String>
+  <Thickness x:Key="FormItemRequiredIndicatorMargin">4,0,0,0</Thickness>
+
+  <!-- 错误消息样式 -->
+  <system:Double x:Key="FormItemErrorMessageFontSize">12</system:Double>
+  <system:Double x:Key="FormItemErrorMessageFontSizeCompact">11</system:Double>
+  <Thickness x:Key="FormItemErrorMessageMarginHorizontal">0,4,0,0</Thickness>
+  <Thickness x:Key="FormItemErrorMessageMarginVertical">0,4,0,0</Thickness>
+
+  <!-- 编辑控件边框厚度 / 圆角 -->
+  <Thickness x:Key="FormItemInputBorderThickness">1</Thickness>
+  <CornerRadius x:Key="FormItemInputCornerRadius">4</CornerRadius>
+  <Thickness x:Key="FormItemInputBorderThicknessFocused">1</Thickness>
+  <Thickness x:Key="FormItemInputBorderThicknessError">1</Thickness>
+  <Thickness x:Key="FormItemInputBorderThicknessSuccess">1</Thickness>
+  <Thickness x:Key="FormItemInputBorderThicknessWarning">1</Thickness>
+
+  <!-- 响应式布局 -->
+  <GridLength x:Key="FormItemResponsiveLabelWidthSmall">100</GridLength>
+  <GridLength x:Key="FormItemResponsiveLabelWidthMedium">120</GridLength>
+  <GridLength x:Key="FormItemResponsiveLabelWidthLarge">140</GridLength>
+
+  <Thickness x:Key="FormItemResponsiveMarginSmall">0,6,0,0</Thickness>
+  <Thickness x:Key="FormItemResponsiveMarginMedium">0,8,0,0</Thickness>
+  <Thickness x:Key="FormItemResponsiveMarginLarge">0,10,0,0</Thickness>
+
+  <!-- 状态样式 -->
+  <system:Double x:Key="FormItemDisabledOpacity">0.6</system:Double>
+  <Thickness x:Key="FormItemFocusIndicatorThickness">2</Thickness>
+
+  <!-- 状态动画时长 -->
+  <system:TimeSpan x:Key="FormItemStateTransitionDuration">0:0:0.2</system:TimeSpan>
+  <system:TimeSpan x:Key="FormItemFocusTransitionDuration">0:0:0.15</system:TimeSpan>
+
+  <!-- 最小点击区域 -->
+  <system:Double x:Key="FormItemMinimumTouchTarget">44</system:Double>
+
+</ResourceDictionary>

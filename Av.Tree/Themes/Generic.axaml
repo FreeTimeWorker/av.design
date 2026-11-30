@@ -1,0 +1,122 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Av.Tree">
+
+	<Styles.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceInclude Source="avares://Av.Tree/Themes/Tree.Resources.axaml"/>
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Styles.Resources>
+
+	<!-- 引入基础样式 -->
+	<StyleInclude Source="avares://Av.Tree/Themes/Tree.Base.axaml"/>
+	
+	<!-- 引入控件模板 -->
+	<StyleInclude Source="avares://Av.Tree/Themes/Tree.Template.axaml"/>
+	
+	<!-- 引入状态样式 -->
+	<StyleInclude Source="avares://Av.Tree/Themes/Tree.States.axaml"/>
+
+	<!-- Tree 控件模板（如果不在单独的模板文件中） -->
+	<Style Selector="local|Tree">
+		<!-- 确保主题适应性的前景色 -->
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Foreground}"/>
+		
+		<Setter Property="Template">
+			<ControlTemplate>
+				<Border BorderBrush="{TemplateBinding BorderBrush}" 
+				        BorderThickness="{TemplateBinding BorderThickness}" 
+				        Background="{TemplateBinding Background}"
+				        CornerRadius="4">
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="*"/>
+						</Grid.RowDefinitions>
+						<!-- 表头固定 -->
+						<Grid x:Name="HeaderGrid" Grid.Row="0" 
+						      IsVisible="{TemplateBinding RenderHeader}"/>
+						<!-- 表体可滚动 -->
+						<ScrollViewer Grid.Row="1" 
+						              HorizontalScrollBarVisibility="Auto" 
+						              VerticalScrollBarVisibility="Auto" 
+						              x:Name="PART_ScrollViewer">
+							<Grid x:Name="MainGrid" MinHeight="20" />
+						</ScrollViewer>
+					</Grid>
+				</Border>
+			</ControlTemplate>
+		</Setter>
+	</Style>
+
+	<Style Selector="Button.SortButton:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.ColumnHeader.Hover}"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Header.Foreground}"/>
+	</Style>
+
+	<Style Selector="Button.SortButton:pressed">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.ColumnHeader.Pressed}"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Header.Foreground}"/>
+	</Style>
+
+	<!-- 列拖拽手柄样式 - 使用动态资源 -->
+	<Style Selector="Border.ColumnResizeHandle">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="Width" Value="6"/>
+		<Setter Property="Cursor" Value="SizeWestEast"/>
+	</Style>
+
+	<Style Selector="Border.ColumnResizeHandle:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Hover}"/>
+	</Style>
+	<!-- 树形节点展开/折叠按钮样式 -->
+	<Style Selector="Button.TreeToggleButton">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="BorderThickness" Value="0"/>
+		<Setter Property="Padding" Value="2"/>
+		<Setter Property="Margin" Value="2"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.ExpandIcon}"/>
+	</Style>
+
+	<Style Selector="Button.TreeToggleButton:pointerover">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.ExpandIcon.Hover}"/>
+	</Style>
+
+	<Style Selector="Button.TreeToggleButton:pressed">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Hover}"/>
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.ExpandIcon.Hover}"/>
+	</Style>
+
+	<!-- 选择框样式 -->
+	<Style Selector="CheckBox.TreeSelectionCheckBox">
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Foreground}"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+	</Style>
+
+	<Style Selector="CheckBox.TreeSelectionCheckBox:pointerover">
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Hover}"/>
+	</Style>
+
+	<!-- Tree 控件在暗色主题下的特殊处理 -->
+	<Style Selector="local|Tree /template/ TextBlock">
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Foreground}"/>
+	</Style>
+
+	<!-- Tree 控件内的所有 TextBlock 确保使用正确的前景色 -->
+	<Style Selector="local|Tree TextBlock">
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Foreground}"/>
+	</Style>
+
+	<!-- Tree 控件内的边框确保使用正确的前景色 -->
+	<Style Selector="local|Tree Border TextBlock">
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Foreground}"/>
+	</Style>
+
+</Styles>

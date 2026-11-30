@@ -1,0 +1,103 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Default">
+      <!-- 画刷 -->
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Background" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#F8FAFC"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#334155"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Arrow" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#3B82F6"/>
+
+      <!-- 尺寸 -->
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.SM">12</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.MD">13</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.LG">14</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.ArrowSize">6</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.MaxWidth">300</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.Offset">8</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.LineHeight">1.5</x:Double>
+
+      <!-- 厚度 -->
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.SM">4,4,4,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.MD">6,6,6,6</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.LG">8,8,8,8</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Border">1,1,1,1</Thickness>
+
+      <!-- 圆角 -->
+      <CornerRadius x:Key="Av.Corner.Tooltip">6</CornerRadius>
+
+      <!-- 动画时长 -->
+      <x:TimeSpan x:Key="Av.Duration.Tooltip.Show">0:0:0.150</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Tooltip.Hide">0:0:0.100</x:TimeSpan>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <!-- 画刷 -->
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Background" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#E2E8F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Arrow" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#3B82F6"/>
+
+      <!-- 尺寸 -->
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.SM">12</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.MD">13</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.LG">14</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.ArrowSize">6</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.MaxWidth">300</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.Offset">8</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.LineHeight">1.5</x:Double>
+
+      <!-- 厚度 -->
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.SM">4,4,4,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.MD">6,6,6,6</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.LG">8,8,8,8</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Border">1,1,1,1</Thickness>
+
+      <!-- 圆角 -->
+      <CornerRadius x:Key="Av.Corner.Tooltip">6</CornerRadius>
+
+      <!-- 动画时长 -->
+      <x:TimeSpan x:Key="Av.Duration.Tooltip.Show">0:0:0.150</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Tooltip.Hide">0:0:0.100</x:TimeSpan>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <!-- 画刷 -->
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Background" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#F1F5F9"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Arrow" Color="#1E293B"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#60A5FA"/>
+
+      <!-- 尺寸 -->
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.SM">12</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.MD">13</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.FontSize.LG">14</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.ArrowSize">6</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.MaxWidth">300</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.Offset">8</x:Double>
+      <x:Double x:Key="Av.Double.Tooltip.LineHeight">1.5</x:Double>
+
+      <!-- 厚度 -->
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.SM">4,4,4,4</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.MD">6,6,6,6</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Padding.LG">8,8,8,8</Thickness>
+      <Thickness x:Key="Av.Thickness.Tooltip.Border">1,1,1,1</Thickness>
+
+      <!-- 圆角 -->
+      <CornerRadius x:Key="Av.Corner.Tooltip">6</CornerRadius>
+
+      <!-- 动画时长 -->
+      <x:TimeSpan x:Key="Av.Duration.Tooltip.Show">0:0:0.150</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Tooltip.Hide">0:0:0.100</x:TimeSpan>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

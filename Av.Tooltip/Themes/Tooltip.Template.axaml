@@ -1,0 +1,47 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Av.Tooltip.Controls">
+
+  <Style Selector="local|AvTooltipPopup">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="local:AvTooltipPopup">
+        <Border x:Name="PART_Layout" ClipToBounds="False">
+          <Grid ClipToBounds="False">
+            <!-- 气泡形状（主体 + 箭头融合） -->
+            <Path x:Name="PART_Bubble"
+                  Fill="{DynamicResource Av.Brush.Tooltip.Background}"
+                  Stroke="{DynamicResource Av.Brush.Tooltip.Accent}"
+                  StrokeThickness="1"
+                  Stretch="None"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Top"/>
+            <!-- 内容容器 -->
+            <Border x:Name="PART_Root"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CornerRadius="{DynamicResource Av.Corner.Tooltip}"
+                    Padding="{DynamicResource Av.Thickness.Tooltip.Padding.MD}"
+                    MaxWidth="{TemplateBinding MaxWidth}"
+                    ClipToBounds="False">
+              <ContentPresenter x:Name="PART_Content"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                TextBlock.Foreground="{TemplateBinding Foreground}"
+                                TextBlock.FontSize="{DynamicResource Av.Double.Tooltip.FontSize.MD}"/>
+            </Border>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Tooltip.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tooltip.Foreground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tooltip.Accent}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Tooltip}"/>
+    <Setter Property="MaxWidth" Value="{DynamicResource Av.Double.Tooltip.MaxWidth}"/>
+    <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Tooltip.Padding.MD}"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+  </Style>
+
+</Styles>

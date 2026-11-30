@@ -1,0 +1,36 @@
+# Loading scoped visual states
+
+[[tokens]]
+name = "Loading"
+scoped = true
+states = [
+  "Stroke",
+  "StrokeBg",
+  # G3.1 Overlay 提示文案（GenericComponentBrushRule：TextFg → 次要文字 Neutral 300/600）
+  "TextFg"
+]
+
+# ---- 尺寸（6 个 double）----
+[[tokens]]
+name = "Double"
+kind = "double"
+values = [
+  "Loading.SizeSM=24",
+  "Loading.SizeMD=32",
+  "Loading.SizeLG=48",
+  "Loading.StrokeWidthSM=2",
+  "Loading.StrokeWidthMD=3",
+  "Loading.StrokeWidthLG=4"
+]
+
+# ---- 动画时长（1 个 duration）----
+[[tokens]]
+name = "Duration"
+kind = "duration"
+values = ["Loading.Spin=0:0:1.000"]
+
+# ---- 动画缓动（1 个 easing）----
+[[tokens]]
+name = "Easing"
+kind = "easing"
+values = ["Loading.Spin=LinearEasing"]

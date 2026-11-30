@@ -1,0 +1,12 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Av.Slider 主题聚合入口：把 Base + States 串起来。
+    <para>App.axaml 引用此文件即可一次性加载 AvSlider + AvRangeSlider 两套样式。</para>
+    <para>详细规格参见 Av.Slider.md / Av.RangeSlider.md §6（模板）/ §7（伪类）。</para>
+  -->
+  <StyleInclude Source="avares://Av.Slider/Themes/Slider.Base.axaml"/>
+  <StyleInclude Source="avares://Av.Slider/Themes/Slider.States.axaml"/>
+  <StyleInclude Source="avares://Av.Slider/Themes/RangeSlider.Base.axaml"/>
+  <StyleInclude Source="avares://Av.Slider/Themes/RangeSlider.States.axaml"/>
+</Styles>

@@ -1,0 +1,84 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    AvSwitch 组件资源令牌：尺寸、外观、不透明度、动画时长。
+    所有画刷键（Av.Brush.Switch.*）由 Av.Theme.Semantic.SwitchRule 注入，不在此声明。
+    详细规格参见 Av.Switch.md §8。
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Default">
+      <!-- ============ 尺寸令牌：Track 宽×高 ============ -->
+      <x:Double x:Key="Av.Double.Switch.Track.SM.Width">24</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Track.SM.Height">14</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Track.MD.Width">36</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Track.MD.Height">20</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Track.LG.Width">48</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Track.LG.Height">28</x:Double>
+
+      <!-- ============ 尺寸令牌：Thumb 直径 ============ -->
+      <x:Double x:Key="Av.Double.Switch.Thumb.SM.Size">12</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Thumb.MD.Size">16</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Thumb.LG.Size">22</x:Double>
+
+      <!-- ============ 尺寸令牌：Thumb 位移上限（TrackWidth - ThumbDiameter） ============ -->
+      <x:Double x:Key="Av.Double.Switch.Thumb.SM.Offset">12</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Thumb.MD.Offset">20</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Thumb.LG.Offset">26</x:Double>
+
+      <!-- ============ 尺寸令牌：字号 ============ -->
+      <x:Double x:Key="Av.Double.SwitchFontSize.SM">12</x:Double>
+      <x:Double x:Key="Av.Double.SwitchFontSize.MD">14</x:Double>
+      <x:Double x:Key="Av.Double.SwitchFontSize.LG">15</x:Double>
+
+      <!-- ============ 尺寸令牌：开关与标签间距 ============ -->
+      <x:Double x:Key="Av.Double.SwitchLabelGap.SM">6</x:Double>
+      <x:Double x:Key="Av.Double.SwitchLabelGap.MD">8</x:Double>
+      <x:Double x:Key="Av.Double.SwitchLabelGap.LG">10</x:Double>
+
+      <!-- ============ 外观令牌 ============ -->
+      <CornerRadius x:Key="Av.Corner.Switch.Track">9999</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Switch.Thumb">9999</CornerRadius>
+      <Thickness x:Key="Av.Thickness.Switch.Border">1</Thickness>
+      <Thickness x:Key="Av.Thickness.Switch.Border.Focus">2</Thickness>
+      <Thickness x:Key="Av.Thickness.Switch.Border.Error">1.5</Thickness>
+
+      <!-- ============ Loading 旋转环 ============ -->
+      <x:Double x:Key="Av.Double.Switch.LoadingRing.Stroke">2</x:Double>
+      <x:Double x:Key="Av.Double.Switch.LoadingRing.Radius">8</x:Double>
+
+      <!-- ============ 不透明度 ============ -->
+      <x:Double x:Key="Av.Double.Switch.Thumb.DisabledOpacity">0.5</x:Double>
+      <x:Double x:Key="Av.Double.Opacity.Switch.Disabled">0.45</x:Double>
+      <x:Double x:Key="Av.Double.Opacity.Switch.Label.Disabled">0.55</x:Double>
+
+      <!-- ============ 动画时长 ============ -->
+      <x:TimeSpan x:Key="Av.Duration.Switch.Slide">0:0:0.200</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Switch.Color">0:0:0.180</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Switch.Hover">0:0:0.100</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Switch.Press">0:0:0.060</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Switch.LoadingSpin">0:0:1.000</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Switch.StatusFlash">0:0:1.200</x:TimeSpan>
+    </ResourceDictionary>
+
+    <!-- Light 沿用 Default（确保所有令牌在 Light 主题下也有定义） -->
+    <ResourceDictionary x:Key="Light">
+      <CornerRadius x:Key="Av.Corner.Switch.Track">9999</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Switch.Thumb">9999</CornerRadius>
+      <x:Double x:Key="Av.Double.Switch.Track.MD.Width">36</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Track.MD.Height">20</x:Double>
+      <x:TimeSpan x:Key="Av.Duration.Switch.Slide">0:0:0.200</x:TimeSpan>
+    </ResourceDictionary>
+
+    <!-- Dark 显式声明关键标量以便未来主题差异化 -->
+    <ResourceDictionary x:Key="Dark">
+      <CornerRadius x:Key="Av.Corner.Switch.Track">9999</CornerRadius>
+      <CornerRadius x:Key="Av.Corner.Switch.Thumb">9999</CornerRadius>
+      <x:Double x:Key="Av.Double.Switch.Track.MD.Width">36</x:Double>
+      <x:Double x:Key="Av.Double.Switch.Track.MD.Height">20</x:Double>
+      <x:TimeSpan x:Key="Av.Duration.Switch.Slide">0:0:0.200</x:TimeSpan>
+      <x:TimeSpan x:Key="Av.Duration.Switch.LoadingSpin">0:0:1.000</x:TimeSpan>
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
