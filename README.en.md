@@ -212,18 +212,18 @@ Import a custom theme file in `App.axaml`:
 
 For detailed usage documentation, please refer to the [Av.Design.Skill](Av.Design.Skill/) directory:
 
-- [Component Quick Reference Guide](./references/00-type-inventory.md)
-- [Integration & Global Conventions](./references/01-setup-and-conventions.md)
-- [Input Controls](./references/02-input-controls.md)
-- [Date & Time Controls](./references/03-date-controls.md)
-- [Data Selection Controls](./references/04-select-and-dropdown.md)
-- [Forms & Validation](./references/05-form.md)
-- [Data Display](./references/06-data-display.md)
-- [Navigation Controls](./references/07-navigation.md)
-- [Feedback Components](./references/08-feedback.md)
-- [Status & Layout](./references/09-status-and-layout.md)
-- [Theme Customization](./references/10-theme.md)
-- [Animation System](./references/11-animation.md)
+- [Component Quick Reference Guide](Av.Design.Skill/references/00-type-inventory.md)
+- [Integration & Global Conventions](Av.Design.Skill/references/01-setup-and-conventions.md)
+- [Input Controls](Av.Design.Skill/references/02-input-controls.md)
+- [Date & Time Controls](Av.Design.Skill/references/03-date-controls.md)
+- [Data Selection Controls](Av.Design.Skill/references/04-select-and-dropdown.md)
+- [Forms & Validation](Av.Design.Skill/references/05-form.md)
+- [Data Display](Av.Design.Skill/references/06-data-display.md)
+- [Navigation Controls](Av.Design.Skill/references/07-navigation.md)
+- [Feedback Components](Av.Design.Skill/references/08-feedback.md)
+- [Status & Layout](Av.Design.Skill/references/09-status-and-layout.md)
+- [Theme Customization](Av.Design.Skill/references/10-theme.md)
+- [Animation System](Av.Design.Skill/references/11-animation.md)
 
 ## Development Templates
 

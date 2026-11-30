@@ -212,18 +212,18 @@ Avalonia.Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
 
 详细使用文档请参考 [Av.Design.Skill](Av.Design.Skill/) 目录：
 
-- [组件速查指南](./references/00-type-inventory.md)
-- [接入与全局约定](./references/01-setup-and-conventions.md)
-- [输入类控件](./references/02-input-controls.md)
-- [日期时间控件](./references/03-date-controls.md)
-- [数据选择控件](./references/04-select-and-dropdown.md)
-- [表单与校验](./references/05-form.md)
-- [数据展示](./references/06-data-display.md)
-- [导航控件](./references/07-navigation.md)
-- [反馈组件](./references/08-feedback.md)
-- [状态与布局](./references/09-status-and-layout.md)
-- [主题定制](./references/10-theme.md)
-- [动画系统](./references/11-animation.md)
+- [组件速查指南](Av.Design.Skill/references/00-type-inventory.md)
+- [接入与全局约定](Av.Design.Skill/references/01-setup-and-conventions.md)
+- [输入类控件](Av.Design.Skill/references/02-input-controls.md)
+- [日期时间控件](Av.Design.Skill/references/03-date-controls.md)
+- [数据选择控件](Av.Design.Skill/references/04-select-and-dropdown.md)
+- [表单与校验](Av.Design.Skill/references/05-form.md)
+- [数据展示](Av.Design.Skill/references/06-data-display.md)
+- [导航控件](Av.Design.Skill/references/07-navigation.md)
+- [反馈组件](Av.Design.Skill/references/08-feedback.md)
+- [状态与布局](Av.Design.Skill/references/09-status-and-layout.md)
+- [主题定制](Av.Design.Skill/references/10-theme.md)
+- [动画系统](Av.Design.Skill/references/11-animation.md)
 
 ## 开发模板
 
