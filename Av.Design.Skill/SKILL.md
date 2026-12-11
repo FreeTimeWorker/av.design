@@ -39,7 +39,7 @@ Av.Design 是一套**单 NuGet 包分发**的 Avalonia 组件库（39 个组件 
 ```xml
 <!-- 项目文件：TFM 必须 net10.0 -->
 <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
-<ItemGroup><PackageReference Include="Av.Design" Version="0.5.0" /></ItemGroup>
+<ItemGroup><PackageReference Include="Av.Design" Version="0.5.1" /></ItemGroup>
 ```
 
 ```xml

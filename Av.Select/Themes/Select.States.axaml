@@ -159,10 +159,13 @@
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Select.Border}"/>
 	</Style>
 	
-	<!-- 禁用状态 -->
+	<!-- 禁用状态：底 / 边 / 文字换成实色禁用画刷（此前沿用正常色，禁用后看起来仍可点） -->
+	<Style Selector="local|Select:disabled">
+		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Select.Foreground.Disabled}"/>
+	</Style>
 	<Style Selector="local|Select:disabled /template/ Border#PART_MainBorder">
-		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Background}"/>
-		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Select.Border}"/>
+		<Setter Property="Background" Value="{DynamicResource Av.Brush.Select.Background.Disabled}"/>
+		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Select.Border.Disabled}"/>
 	</Style>
 
 	<!-- 下拉框打开状态 -->

@@ -60,8 +60,8 @@ internal sealed class TreeRule : ISemanticRule
                 "CellEditor.Border" => new SemanticResource(key, "palette:Primary:500"),
 
                 // 禁用态
-                "Disabled.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.6),
-                "Disabled.Background" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100", 0.5),
+                "Disabled.Foreground" => DisabledTone.Foreground(key, dark),
+                "Disabled.Background" => DisabledTone.Fill(key, dark),
                 _ => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:300")
             };
             return true;

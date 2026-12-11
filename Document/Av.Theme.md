@@ -215,7 +215,7 @@ public interface IContrastAdjuster
 2. 以 `L > 0.55` 为浅底/深底分界
 3. 浅底 → 深色文本 (Primary≈0.18 / Secondary≈0.32)
 4. 深底 → 浅色文本 (Primary≈0.87 / Secondary≈0.74)
-5. Inverse 与 Primary 对调；Disabled 在 Secondary 基础上加 alpha=0.45
+5. Inverse 与 Primary 对调；Disabled 在 Secondary 基础上加 alpha=0.7（0.45 时浅底上仅 ~2.4:1）
 6. Chroma 固定 0.02（近中性灰），Hue 复用主题 PrimaryHue
 
 **输出格式：** `oklch:L:C:H` + 可选 Alpha

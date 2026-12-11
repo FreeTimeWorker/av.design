@@ -46,10 +46,7 @@ kind = "thickness"
 values = ["Border=1","Border.Focus=2","Border.Error=1.5"]
 
 # Switch 不透明度
-[[tokens]]
-name = "Opacity"
-kind = "double"
-values = ["Switch.Disabled=0.45","Switch.Label.Disabled=0.55"]
+# Switch 禁用态不设整体不透明度（由 *Disabled 画刷实色表达）
 
 # Switch 动画时长
 [[tokens]]

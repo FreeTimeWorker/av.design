@@ -43,9 +43,7 @@
       <x:Double x:Key="Av.Double.RadioGroup.Button.PaddingY">6</x:Double>
       <x:Double x:Key="Av.Double.RadioGroup.Button.MinWidth">72</x:Double>
 
-      <!-- 不透明度 -->
-      <x:Double x:Key="Av.Double.Opacity.RadioButton.Disabled">0.45</x:Double>
-      <x:Double x:Key="Av.Double.Opacity.RadioButton.Label.Disabled">0.55</x:Double>
+      <!-- 不透明度（禁用态不设整体透明度：由 *Disabled 画刷实色表达，见 DisabledTone） -->
 
       <!-- 动画时长 -->
       <x:TimeSpan x:Key="Av.Duration.RadioButton.Hover">0:0:0.100</x:TimeSpan>

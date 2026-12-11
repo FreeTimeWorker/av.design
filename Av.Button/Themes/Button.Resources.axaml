@@ -48,8 +48,7 @@
       <x:Double x:Key="Av.Double.Button.Spinner.Size">14</x:Double>
       <x:Double x:Key="Av.Double.Button.SpinnerDot.Size">6</x:Double>
 
-      <!-- Opacity (double) -->
-      <x:Double x:Key="Av.Double.Opacity.Button.Disabled">0.45</x:Double>
+      <!-- Opacity (double)：禁用态不设整体透明度（由 *Disabled 画刷实色表达） -->
       <x:Double x:Key="Av.Double.Opacity.Button.Loading">0.65</x:Double>
 
       <!-- Elevation numeric placeholders -->

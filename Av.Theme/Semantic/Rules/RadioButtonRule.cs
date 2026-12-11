@@ -22,27 +22,27 @@ internal sealed class RadioButtonRule : ISemanticRule
                 // ---- Background (未选中态：透明或极浅) ----
                 "Background" => new SemanticResource(key, dark ? "palette:Neutral:100" : "palette:Neutral:50"),
                 "Background.Hover" => new SemanticResource(key, dark ? "palette:Neutral:200" : "palette:Primary:50"),
-                "Background.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:200" : "palette:Neutral:100", 0.6),
+                "Background.Disabled" => DisabledTone.Fill(key, dark),
 
                 // ---- Background (选中态：主色填充外环) ----
                 "Background.Checked" => new SemanticResource(key, "palette:Primary:500"),
                 "Background.Checked.Hover" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:600"),
-                "Background.Checked.Disabled" => new SemanticResource(key, dark ? "palette:Primary:600" : "palette:Primary:300", 0.6),
+                "Background.Checked.Disabled" => DisabledTone.CheckedFill(key, dark),
 
                 // ---- Border ----
                 "Border" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300"),
                 "Border.Hover" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
                 "Border.Checked" => new SemanticResource(key, "palette:Primary:500"),
                 "Border.Error" => new SemanticResource(key, "palette:Error:500"),
-                "Border.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300", 0.5),
+                "Border.Disabled" => DisabledTone.Border(key, dark),
 
                 // ---- Dot (内部圆点：白/反色) ----
                 "Dot" => new SemanticResource(key, "palette:Neutral:50"),
-                "Dot.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:50", 0.7),
+                "Dot.Disabled" => DisabledTone.OnCheckedFill(key, dark),
 
                 // ---- Foreground (标签文字) ----
                 "Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
-                "Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.6),
+                "Foreground.Disabled" => DisabledTone.Foreground(key, dark),
                 "Foreground.Error" => new SemanticResource(key, "palette:Error:500"),
 
                 // ---- Focus (焦点环) ----

@@ -1,10 +1,10 @@
 # NumberInput scoped visual states (Av.Brush.NumberInput.*)
-# 整体外观 (13) - 包含 Filled 变体背景
+# 整体外观 (14) - 包含 Filled 变体背景与禁用底色
 [[tokens]]
 name = "NumberInput"
 scoped = true
 states = [
-  "Background",
+  "Background","Background.Disabled",
   "Background.Filled","Background.Filled.Hover","Background.Filled.Focus",
   "Border","Border.Hover","Border.Focus","Border.Error","Border.Disabled",
   "Foreground","Foreground.Disabled",

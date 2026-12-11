@@ -109,12 +109,13 @@
   </Style>
 
   <!-- ============ 状态：Disabled ============ -->
+  <!-- 禁用外观全部由实色画刷表达（背景 / 边框 / 圆点 / 标签前景），
+       不叠整体 Opacity——与画刷内置 alpha 相乘会把圆点和文字一起压没。 -->
   <Style Selector="local|AvRadioButton:disabled /template/ Border#PART_Box">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Background.Disabled}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.RadioButton.Border.Disabled}" />
   </Style>
   <Style Selector="local|AvRadioButton:disabled">
-    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.RadioButton.Disabled}" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.RadioButton.Foreground.Disabled}" />
   </Style>
   <Style Selector="local|AvRadioButton:disabled /template/ Ellipse#PART_Dot">
@@ -122,9 +123,6 @@
   </Style>
   <Style Selector="local|AvRadioButton:disabled:checked /template/ Border#PART_Box">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Background.Checked.Disabled}" />
-  </Style>
-  <Style Selector="local|AvRadioButton:disabled /template/ ContentPresenter#PART_Label">
-    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.RadioButton.Label.Disabled}" />
   </Style>
 
   <!-- ============ 标签位置：Left / Right（默认 Right） ============ -->
@@ -224,11 +222,14 @@
     <Setter Property="IsVisible" Value="False" />
   </Style>
 
-  <!-- 禁用态：透明度衰减 + 禁用前景色 -->
-  <Style Selector="local|AvRadioGroup:variant-button &gt; local|AvRadioButton:disabled">
-    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.RadioButton.Disabled}" />
+  <!-- 禁用并且选中：主色换成中性灰、文字用深一档中性（Dot.Disabled 即"选中填充上的前景"色阶），
+       否则禁用项仍保持主色填充 + 白字，看起来像可点的当前项 -->
+  <Style Selector="local|AvRadioGroup:variant-button &gt; local|AvRadioButton:disabled:checked">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.RadioButton.Background.Checked.Disabled}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.RadioButton.Dot.Disabled}" />
   </Style>
 
+  <!-- 禁用态：分段按钮的禁用色同样由画刷表达（不叠整体透明度，见上方 Disabled 说明） -->
   <!-- 水平分段（首项左圆角 / 末项右圆角 / 中项无圆角） -->
   <Style Selector="local|AvRadioGroup:variant-button:orientation-horizontal">
     <Setter Property="ItemsPanel">

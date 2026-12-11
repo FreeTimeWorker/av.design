@@ -50,7 +50,7 @@ internal sealed class PaginationRule : ISemanticRule
 
                 // ---- 焦点环 / 禁用 ----
                 "Focus" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500", 0.5),
-                "Disabled.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:400", 0.6),
+                "Disabled.Foreground" => DisabledTone.Foreground(key, dark),
                 "Disabled.Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "palette:Neutral:100"),
                 "Disabled.Border" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:200"),
 

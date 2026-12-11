@@ -409,11 +409,14 @@ for (int i = 0; i < count; i++)
 | `Steps.Circle.Error.Fill` | 含 `Error` → 错误色 | `palette:Error:500` | `palette:Error:400` | Error 圈填充 |
 | `Steps.Circle.Check` | 含 `Check` → 浅色前景 | `palette:Neutral:50` | `palette:Neutral:50` | **彩色圈上的内容**（Process 序号 / Finish 对勾 / Error 图标，共用，白） |
 | `Steps.Circle.FocusRing` | 含 `Focus` → 主色半透明 | `palette:Primary:500`（α 0.5） | `palette:Primary:400`（α 0.5） | 可点击项 `:focus-visible` 焦点环 |
+| `Steps.Circle.Disabled.Background` | 含 `Background` → 中性容器 | `palette:Neutral:100` | `palette:Neutral:700` | 禁用圈底色 |
+| `Steps.Circle.Disabled.Border` | 含 `Border` → 中性边框 | `palette:Neutral:300` | `palette:Neutral:400` | 禁用圈边框 |
+| `Steps.Circle.Disabled.Foreground` | 含 `Foreground` → 中性实色 | `palette:Neutral:600` | `palette:Neutral:200` | 禁用圈内序号 / 勾 / 错误图标 |
 | `Steps.Line.Bg` | 含 `Bg` → 中性基底 | `palette:Neutral:200` | `palette:Neutral:700` | 未完成连线 |
 | `Steps.Line.Fill` | 含 `Fill` → 主色 | `palette:Primary:500` | `palette:Primary:400` | 已完成连线 |
 | `Steps.Title.Foreground` | 含 `Foreground` → 主要文字 | `palette:Neutral:900` | `palette:Neutral:50` | 标题默认色 |
 | `Steps.Title.ForegroundError` | 含 `Error` → 错误色 | `palette:Error:500` | `palette:Error:400` | Error 步标题 |
-| `Steps.Title.ForegroundDisabled` | 含 `Disabled` → 中性 α0.5 | `palette:Neutral:300`（α 0.5） | `palette:Neutral:600`（α 0.5） | 禁用步标题 |
+| `Steps.Title.ForegroundDisabled` | 含 `Disabled` → 中性实色 | `palette:Neutral:600`（实色） | `palette:Neutral:200`（实色） | 禁用步标题 |
 | `Steps.Description.Foreground` | 含 `Description` → 说明文字 | `palette:Neutral:500` | `palette:Neutral:400` | 描述默认色 |
 | `Steps.Description.ForegroundError` | 含 `Error` → 错误色 | `palette:Error:500` | `palette:Error:400` | Error 步描述 |
 | `Steps.Navigation.Fill` | 含 `Fill` → 主色 | `palette:Primary:500` | `palette:Primary:400` | Navigation 段底色（Process/Finish 段） |
@@ -576,7 +579,7 @@ public static class StepItemParts
 | `:status-finish` | `Status == Finish` | 圈 = Finish.Fill，对勾白，**连线主色** |
 | `:status-error` | `Status == Error` | 圈 = Error.Fill，错误图标白，标题/描述红 |
 | `:clickable` | `IsClickable == true` | 显示点击反馈（悬停/按下），可聚焦 |
-| `:disabled` | `IsDisabled == true` | 内容弱化（标题 α0.5），不可点击不聚焦 |
+| `:disabled` | `IsDisabled == true` | 圈与标题换成禁用灰（`Circle.Disabled.*` / `Title.ForegroundDisabled`），不可点击不聚焦 |
 | `:last` | `IsLast == true` | 隐藏尾部连线 |
 | `:has-custom-icon` | `Icon != null` | 显示 PART_CustomIcon，隐藏默认序号/图标 |
 | `:direction-horizontal` | `Direction == Horizontal` | 连线向右 |

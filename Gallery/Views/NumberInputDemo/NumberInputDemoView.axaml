@@ -292,7 +292,7 @@
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
             <TextBlock Text="禁用（IsEnabled）：" VerticalAlignment="Center" Width="160"/>
             <avni:AvNumberInput Value="42" IsEnabled="False" MinWidth="220"/>
-            <TextBlock Text="Opacity 0.45" VerticalAlignment="Center" Foreground="#64748b"/>
+            <TextBlock Text="禁用：实色禁用画刷（不叠透明度）" VerticalAlignment="Center" Foreground="#64748b"/>
           </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">

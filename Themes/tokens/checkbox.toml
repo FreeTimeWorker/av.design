@@ -54,10 +54,7 @@ kind = "double"
 values = ["CheckStroke=1.6","IndeterminateStroke=2"]
 
 # CheckBox 不透明度
-[[tokens]]
-name = "Opacity"
-kind = "double"
-values = ["CheckBox.Disabled=0.45","CheckBox.Label.Disabled=0.55"]
+# CheckBox 禁用态不设整体不透明度（由 *Disabled 画刷实色表达）
 
 # CheckBox 动画时长
 [[tokens]]

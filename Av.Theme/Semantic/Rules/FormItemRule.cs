@@ -21,15 +21,16 @@ internal sealed class FormItemRule : ISemanticRule
             {
                 // 标签
                 "Label.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:100" : "palette:Neutral:800"),
-                "Label.Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.6),
+                // 禁用标签：实色可读（模板层已不再对整项套 Opacity，这里再叠 alpha 会掉到 1.5:1）
+                "Label.Foreground.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // 必填标识
                 "Required.Foreground" => new SemanticResource(key, "palette:Error:500"),
-                "Required.Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.6),
+                "Required.Foreground.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // 错误消息
                 "Error.Foreground" => new SemanticResource(key, "palette:Error:500"),
-                "Error.Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.6),
+                "Error.Foreground.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // 辅助说明文字
                 "Helper.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:500"),
@@ -38,14 +39,14 @@ internal sealed class FormItemRule : ISemanticRule
                 "Input.Background" => new SemanticResource(key, dark ? "palette:Neutral:200" : "palette:Neutral:50"),
                 "Input.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:800"),
                 "Input.Border" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300"),
-                "Input.Border.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:300", 0.6),
+                "Input.Border.Disabled" => DisabledTone.Border(key, dark),
 
                 // 输入框 - 聚焦状态
                 "Input.Border.Focus" => new SemanticResource(key, "palette:Primary:500"),
 
                 // 输入框 - 错误状态
                 "Input.Border.Error" => new SemanticResource(key, "palette:Error:500"),
-                "Input.Border.Error.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:300", 0.6),
+                "Input.Border.Error.Disabled" => DisabledTone.Border(key, dark),
 
                 // 输入框 - 成功状态
                 "Input.Border.Success" => new SemanticResource(key, "palette:Success:500"),

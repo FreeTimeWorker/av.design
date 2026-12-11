@@ -94,9 +94,7 @@
   <!-- Focus 仅体现在 Thumb 边框变化，不在控件外部显示边框 -->
 
   <!-- ===================== Disabled ===================== -->
-  <Style Selector="local|AvRangeSlider:disabled">
-    <Setter Property="Opacity" Value="0.5"/>
-  </Style>
+  <!-- 禁用外观由轨道实色禁用色表达，不叠整体 Opacity -->
   <Style Selector="local|AvRangeSlider:disabled /template/ Border#PART_Track">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.Slider.TrackBgDisabled}"/>
   </Style>

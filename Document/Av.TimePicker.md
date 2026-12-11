@@ -351,6 +351,7 @@ public enum TimeChangeSource
 |----------|------|
 | **整体** | |
 | `Av.Brush.TimePicker.Background` | 输入框背景色 |
+| `Av.Brush.TimePicker.Background.Disabled` | 禁用态输入框背景色（实色灰面） |
 | `Av.Brush.TimePicker.Border` | 外边框色 |
 | `Av.Brush.TimePicker.Border.Focus` | 聚焦态边框色 |
 | `Av.Brush.TimePicker.Border.Error` | 错误态边框色 |

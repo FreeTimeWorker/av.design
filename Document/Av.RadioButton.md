@@ -155,7 +155,7 @@
 - `Checked → Unchecked`：圆点 `Scale 1→0` 120ms
 - `Hover`：边框色过渡到 `Av.Brush.RadioButton.Border.Hover`（100ms）
 - `Pressed`：圆环 `Scale 0.94`（60ms 内），松开后回弹到 `1.0`
-- `Disabled`：整体透明度 `0.45`，禁用交互
+- `Disabled`：圆环底/边/圆点与标签前景全部换成实色禁用画刷（不叠整体透明度，禁用文字对底色约 3.5:1）；分段变体禁用并选中时主色换中性灰
 - `Error`：边框色改为 `Av.Brush.RadioButton.Border.Error`，Hover/Focus 派生色相应变更
 
 ### Button 变体（分段选择器）
@@ -512,10 +512,8 @@ private void OnSelectionChanging(RadioGroupSelectionChangingEventArgs e)
 
 ### 不透明度令牌
 
-| 资源 Key | 默认值 | 说明 |
-|----------|--------|------|
-| `Av.Double.Opacity.RadioButton.Disabled` | `0.45` | 禁用态整体不透明度 |
-| `Av.Double.Opacity.RadioButton.Label.Disabled` | `0.55` | 禁用态标签额外衰减 |
+> 禁用态不设整体不透明度：由 `Background.Disabled` / `Background.Checked.Disabled` / `Border.Disabled` /
+> `Dot.Disabled` / `Foreground.Disabled` 五个实色画刷表达（取值口径见 `DisabledTone`）。
 
 ### 动画时长令牌
 

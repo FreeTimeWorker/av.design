@@ -440,9 +440,12 @@ AvTextBox 通过 `Av.Animation.Behaviors.TransitionBehavior` 附加属性集成�
 
 | 资源 Key | 默认值 | 说明 |
 |----------|--------|------|
-| `Av.Double.Opacity.TextBox.Disabled` | `0.45` | 禁用态不透明度 |
 | `Av.Double.Opacity.TextBox.Placeholder` | `0.55` | 占位提示不透明度 |
 | `Av.Double.Opacity.TextBox.ReadOnly` | `0.85` | 只读态不透明度 |
+
+> 禁用态不设整体不透明度：由 `Av.Brush.TextBox.Background.Disabled` / `Border.Disabled` / `Foreground.Disabled`
+> 三个实色画刷表达（禁用文字对其禁用底色对比度约 3.5:1）。再叠一层整体 `Opacity` 会把文字压到与底色
+> 几乎同色（实测 1.2:1），这也是早期禁用态"看不清内容"的原因。
 
 ### 动画时长令牌
 

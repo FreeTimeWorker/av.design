@@ -64,7 +64,6 @@
 - FormItemErrorMessageFontSizeCompact      (紧凑模式错误消息字体大小)
 
 ### 状态相关
-- FormItemDisabledOpacity                  (禁用状态透明度)
 - FormItemFocusIndicatorBrush              (聚焦指示器画刷)
 - FormItemFocusIndicatorThickness          (聚焦指示器厚度)
 - FormItemValidationSuccessBrush           (验证成功颜色)

@@ -23,22 +23,22 @@ internal sealed class SwitchRule : ISemanticRule
                 "Track.Off.Hover" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400"),
                 "Track.On" => new SemanticResource(key, "palette:Primary:500"),
                 "Track.On.Hover" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:600"),
-                "Track.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:200"),
+                "Track.Disabled" => DisabledTone.Track(key, dark),
 
                 // ---- Border（边框）----
                 "Border" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300"),
                 "Border.Hover" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400"),
                 "Border.Error" => new SemanticResource(key, "palette:Error:500"),
-                "Border.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:200"),
+                "Border.Disabled" => DisabledTone.Track(key, dark),
 
                 // ---- Foreground（前景/文字）----
                 "Foreground" => new SemanticResource(key, dark ? "palette:Neutral:100" : "palette:Neutral:700"),
                 "Foreground.Error" => new SemanticResource(key, "palette:Error:500"),
-                "Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400"),
+                "Foreground.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // ---- Thumb（滑块）----
                 "Thumb" => new SemanticResource(key, "palette:Neutral:50"),
-                "Thumb.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:100"),
+                "Thumb.Disabled" => DisabledTone.Thumb(key, dark),
 
                 // ---- Focus / LoadingRing / StatusIcon ----
                 "Focus" => new SemanticResource(key, "palette:Primary:500", 0.4),

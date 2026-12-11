@@ -10,7 +10,7 @@ namespace Av.Theme.Contrast;
 ///  1. 以 Neutral 调色板中 (Light=50 / Dark=700) 的 L 作为代表背景亮度 backgroundL。
 ///  2. 若 backgroundL > 0.55 视为“浅底”→ 采用深色文字基准 (Primary≈0.18 / Secondary≈0.32)。
 ///     否则视为“深底”→ 采用浅色文字基准 (Primary≈0.87 / Secondary≈0.74)。
-///  3. Inverse 取与 Primary 相反的明度端；Disabled 在 Secondary 基础上附加 alpha=0.45 衰减。
+///  3. Inverse 取与 Primary 相反的明度端；Disabled 在 Secondary 基础上附加 alpha=0.7 衰减（仍保持 ≥3:1 可读）。
 ///  4. Chroma 固定 0.02（近中性灰，保证可读），Hue 复用主题 PrimaryHue 保持协调。
 ///  5. 结果以 source 表达式 oklch:L:C:H + Alpha 输出，由 ThemeManager 解析生成颜色 / Brush。
 /// </summary>
@@ -41,7 +41,7 @@ public sealed class DefaultContrastAdjuster : IContrastAdjuster
         double primaryL = lightBackground ? 0.18 : 0.87;
         double secondaryL = lightBackground ? 0.32 : 0.74; // Secondary 更靠近背景，层级更低
         double inversePrimaryL = lightBackground ? 0.87 : 0.18; // Inverse 与 Primary 对调
-        double disabledAlpha = 0.45; // Disabled 透明度衰减
+        double disabledAlpha = 0.7; // Disabled 透明度衰减（0.45 时浅底上只剩 ~2.4:1，内容不可辨）
 
         double chosenL;      // 选中的目标明度
         double? alpha = null; // 可选透明度

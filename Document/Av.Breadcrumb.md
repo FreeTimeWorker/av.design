@@ -300,7 +300,7 @@ private static object? GetPathValue(object obj, string? path)
 | `Av.Brush.Breadcrumb.Item.Foreground` | `palette:Neutral:900` | `palette:Neutral:50` | 含 `Foreground` → 主要文字 | 普通项文字色 |
 | `Av.Brush.Breadcrumb.Item.Foreground.Hover` | `palette:Neutral:900` | `palette:Neutral:50` | 含 `Foreground`（Hover 不偏移 Neutral 系） | 悬停项文字色（与基础同色，悬停反馈由 Opacity 过渡 + 下划线承担，见 7.5） |
 | `Av.Brush.Breadcrumb.Item.Foreground.Active` | `palette:Primary:500` | `palette:Primary:400` | 含 `Active` → 主色 | 当前页（`IsCurrent` / 最后一项）文字色 |
-| `Av.Brush.Breadcrumb.Item.Foreground.Disabled` | `palette:Neutral:300`（alpha 0.5） | `palette:Neutral:600`（alpha 0.5） | 含 `Disabled` → Neutral 淡化 | 禁用项文字色 |
+| `Av.Brush.Breadcrumb.Item.Foreground.Disabled` | `palette:Neutral:600`（实色） | `palette:Neutral:200`（实色） | 含 `Disabled` → 实色中性灰（约 3.5:1，模板不再叠 Opacity） | 禁用项文字色 |
 | `Av.Brush.Breadcrumb.Separator.TextFg` | `palette:Neutral:600` | `palette:Neutral:300` | 含 `TextFg` → 次要文字 | 分隔符颜色（比正文弱） |
 | `Av.Brush.Breadcrumb.Item.Icon` | `palette:Neutral:300` | `palette:Neutral:600` | 含 `Icon` → 图标色 | 项图标颜色 |
 

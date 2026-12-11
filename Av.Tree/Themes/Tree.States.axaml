@@ -9,9 +9,8 @@
 		<Setter Property="Opacity" Value="1"/>
 	</Style>
 
-	<!-- 禁用状态 -->
+	<!-- 禁用状态：文字用实色禁用前景，不再对整棵树套 Opacity（会与行内文字色相乘） -->
 	<Style Selector="local|Tree:disabled">
-		<Setter Property="Opacity" Value="0.6"/>
 		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Disabled.Foreground}"/>
 	</Style>
 

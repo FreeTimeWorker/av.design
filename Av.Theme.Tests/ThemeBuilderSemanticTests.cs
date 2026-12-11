@@ -135,7 +135,7 @@ public class ThemeBuilderSemanticTests
     {
         var light = BuildInline(false);
         Assert.StartsWith("oklch:0.1800", light.Semantic["Av.Brush.Text.Primary"].Source); // 浅底 → 深色文字
-        Assert.Equal(0.45, light.Semantic["Av.Brush.Text.Disabled"].Alpha);
+        Assert.Equal(0.7, light.Semantic["Av.Brush.Text.Disabled"].Alpha); // 0.45 时浅底上只剩 ~2.4:1
 
         var dark = BuildInline(true);
         Assert.StartsWith("oklch:0.8700", dark.Semantic["Av.Brush.Text.Primary"].Source); // 深底 → 浅色文字

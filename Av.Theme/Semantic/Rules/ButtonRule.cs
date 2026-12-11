@@ -22,7 +22,8 @@ internal sealed class ButtonRule : ISemanticRule
                 "Background" => new SemanticResource(key, "palette:Primary:500"),
                 "Background.Hover" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:600"),
                 "Background.Pressed" => new SemanticResource(key, dark ? "palette:Primary:500" : "palette:Primary:700"),
-                "Background.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300", 0.45),
+                // 禁用态：实色画刷表达（模板层不叠整体 Opacity，取值口径见 DisabledTone）
+                "Background.Disabled" => DisabledTone.Fill(key, dark),
                 "Background.Secondary" => new SemanticResource(key, "palette:Secondary:500"),
                 "Background.Secondary.Hover" => new SemanticResource(key, dark ? "palette:Secondary:400" : "palette:Secondary:600"),
                 "Background.Secondary.Pressed" => new SemanticResource(key, dark ? "palette:Secondary:500" : "palette:Secondary:700"),
@@ -35,7 +36,7 @@ internal sealed class ButtonRule : ISemanticRule
                 "Border" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
                 "Border.Hover" => new SemanticResource(key, dark ? "palette:Primary:300" : "palette:Primary:600"),
                 "Border.Pressed" => new SemanticResource(key, dark ? "palette:Primary:500" : "palette:Primary:700"),
-                "Border.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300", 0.5),
+                "Border.Disabled" => DisabledTone.Border(key, dark),
                 "Border.Danger" => new SemanticResource(key, "palette:Error:500"),
                 "Border.Secondary" => new SemanticResource(key, dark ? "palette:Secondary:400" : "palette:Secondary:500"),
                 "Border.Secondary.Hover" => new SemanticResource(key, dark ? "palette:Secondary:300" : "palette:Secondary:600"),
@@ -43,14 +44,14 @@ internal sealed class ButtonRule : ISemanticRule
                 // 前景
                 "Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
                 "Foreground.Hover" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
-                "Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:600", 0.6),
+                "Foreground.Disabled" => DisabledTone.Foreground(key, dark),
                 "Foreground.Danger" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:50"),
 
                 // Content text (separate to allow variant overrides later)
                 "Content" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
                 "Content.Hover" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
                 "Content.Pressed" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
-                "Content.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:600", 0.6),
+                "Content.Disabled" => DisabledTone.Foreground(key, dark),
                 "Content.Danger" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:50"),
                 // Variant-specific content colors (always high-contrast against filled backgrounds)
                 "Content.OnPrimary" => new SemanticResource(key, "palette:Neutral:50"),

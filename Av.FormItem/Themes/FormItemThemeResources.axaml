@@ -49,8 +49,7 @@
   <Thickness x:Key="FormItemResponsiveMarginMedium">0,8,0,0</Thickness>
   <Thickness x:Key="FormItemResponsiveMarginLarge">0,10,0,0</Thickness>
 
-  <!-- 状态样式 -->
-  <system:Double x:Key="FormItemDisabledOpacity">0.6</system:Double>
+  <!-- 状态样式（禁用态不再整项降透明度，见 Generic.axaml 中的说明） -->
   <Thickness x:Key="FormItemFocusIndicatorThickness">2</Thickness>
 
   <!-- 状态动画时长 -->

@@ -135,9 +135,7 @@
   </Style>
 
   <!-- ===================== Disabled ===================== -->
-  <Style Selector="local|AvSlider:disabled">
-    <Setter Property="Opacity" Value="0.5"/>
-  </Style>
+  <!-- 禁用外观由轨道 / 滑块边框的实色禁用色表达，不叠整体 Opacity -->
   <Style Selector="local|AvSlider:disabled /template/ Border#ThumbOuter">
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Slider.ThumbBorderDisabled}"/>
   </Style>

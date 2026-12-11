@@ -156,7 +156,7 @@
 - `Indeterminate` 状态与 `Checked` 使用相同背景，仅图标差异（横线代替勾）
 - `Hover`：边框色过渡到 `Av.Brush.CheckBox.Border.Hover`（100ms）
 - `Pressed`：图标 `Scale 0.9`（10ms 内），松开后回弹到 `1.0`
-- `Disabled`：整体透明度 `0.45`，禁用交互
+- `Disabled`：勾选框底/边/勾与标签前景全部换成实色禁用画刷（不叠整体透明度，禁用文字对底色约 3.5:1）
 - `Error`：边框色改为 `Av.Brush.CheckBox.Border.Error`，Hover/Focus 派生色相应变更
 
 ---
@@ -431,10 +431,9 @@ public sealed class CheckBoxOption
 
 ### 不透明度令牌
 
-| 资源 Key | 默认值 | 说明 |
-|----------|--------|------|
-| `Av.Double.Opacity.CheckBox.Disabled` | `0.45` | 禁用态整体不透明度 |
-| `Av.Double.Opacity.CheckBox.Label.Disabled` | `0.55` | 禁用态标签额外衰减 |
+> 禁用态不设整体不透明度：由 `Background.Disabled` / `Background.Checked.Disabled` / `Border.Disabled` /
+> `Check.Disabled` / `Foreground.Disabled` 五个实色画刷表达（取值口径见 `DisabledTone`）。
+> 早期 `Opacity.CheckBox.Disabled=0.45` + `Label.Disabled=0.55` 与画刷 alpha 相乘后，禁用文字几乎与底色同色。
 
 ### 动画时长令牌
 

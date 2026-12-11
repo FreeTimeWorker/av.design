@@ -12,6 +12,8 @@ states = [
   "Menu.Border",
   "Menu.Foreground",
   "Menu.Shadow",
+  # 触发器整体（禁用时只换成禁用前景色，不再整体降透明度）
+  "Foreground.Disabled",
   # Item (10)
   "Item.Background",
   "Item.Background.Disabled",

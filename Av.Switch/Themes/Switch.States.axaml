@@ -133,19 +133,17 @@
   </Style>
 
   <!-- ============ 状态：Disabled ============ -->
+  <!-- 禁用外观全部由实色画刷表达（轨道 / 边框 / 圆钮 / 标签前景），
+       不叠整体 Opacity——与画刷内置 alpha 相乘会把圆钮和文字一起压没。 -->
   <Style Selector="local|AvSwitch:disabled /template/ Border#PART_Track">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.Switch.Track.Disabled}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Switch.Border.Disabled}" />
   </Style>
   <Style Selector="local|AvSwitch:disabled">
-    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.Switch.Disabled}" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Switch.Foreground.Disabled}" />
   </Style>
   <Style Selector="local|AvSwitch:disabled /template/ Ellipse#PART_Thumb">
     <Setter Property="Fill" Value="{DynamicResource Av.Brush.Switch.Thumb.Disabled}" />
-  </Style>
-  <Style Selector="local|AvSwitch:disabled /template/ ContentPresenter#PART_Label">
-    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.Switch.Label.Disabled}" />
   </Style>
 
   <!-- ============ 状态：State-Loading（加载中：Thumb 半透 + Spinner 显示） ============ -->

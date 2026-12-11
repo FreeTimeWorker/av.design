@@ -42,8 +42,8 @@ internal sealed class TopMenuRule : ISemanticRule
                 "Item.Check.Icon" => new SemanticResource(key, dark ? "palette:Primary:200" : "palette:Primary:600"),
 
                 // ---- 禁用 ----
-                "Item.Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:400", 0.6),
-                "Item.Icon.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:400", 0.6),
+                "Item.Foreground.Disabled" => DisabledTone.Foreground(key, dark),
+                "Item.Icon.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // ---- 弹出面板（浮层） ----
                 "Popup.Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),

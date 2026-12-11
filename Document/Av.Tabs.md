@@ -255,7 +255,7 @@ public class TabClosedEventArgs : RoutedEventArgs
 | `Av.Brush.Tabs.Item.HoverBg` | `Bg` → 轨道/基底 | `palette:Neutral:200` | `palette:Neutral:700` | 标签悬停底色（Line/Segment） |
 | `Av.Brush.Tabs.Item.Active` | `Active` → 强调（主色） | `palette:Primary:500` | `palette:Primary:400` | 选中标签文字（Line/Card）；Segment 白胶囊上由静态选择器覆盖为深档 `Av.Brush.Primary.700`（hover `Primary:800`）保证对比（2026-09-03） |
 | `Av.Brush.Tabs.Item.Active.Hover` | `Active` + `Hover` 偏移 | `palette:Primary:600` | `palette:Primary:300` | 选中且悬停时的文字色 |
-| `Av.Brush.Tabs.Item.Disabled` | `Disabled` → 禁用 | `palette:Neutral:300`（α 0.5） | `palette:Neutral:600`（α 0.5） | 禁用标签文字/图标 |
+| `Av.Brush.Tabs.Item.Disabled` | `Disabled` → 禁用 | `palette:Neutral:600`（实色） | `palette:Neutral:200`（实色） | 禁用标签文字/图标 |
 | `Av.Brush.Tabs.Item.Icon` | `Icon` → 图标 | `palette:Neutral:300` | `palette:Neutral:600` | 未选中标签图标 |
 | `Av.Brush.Tabs.Item.ActiveIcon` | `Active`（优先于 Icon） | `palette:Primary:500` | `palette:Primary:400` | 选中标签图标（主色） |
 | `Av.Brush.Tabs.InkBar.Active` | `Active` → 强调 | `palette:Primary:500` | `palette:Primary:400` | Line 变体指示条颜色 |
@@ -608,7 +608,7 @@ values = [
 | `Item.HoverBg` | `Bg` | Light `Neutral:200` / Dark `Neutral:700` |
 | `Item.Active` | `Active` | Light `Primary:500` / Dark `Primary:400` |
 | `Item.Active.Hover` | `Active` + `Hover` 偏移 | Light `Primary:600` / Dark `Primary:300` |
-| `Item.Disabled` | `Disabled` | Light `Neutral:300` α0.5 / Dark `Neutral:600` α0.5 |
+| `Item.Disabled` | `Disabled` | Light `Neutral:600` 实色 / Dark `Neutral:200` 实色 |
 | `Item.Icon` | `Icon` | Light `Neutral:300` / Dark `Neutral:600` |
 | `Item.ActiveIcon` | `Active`（先于 `Icon` 命中） | Light `Primary:500` / Dark `Primary:400` |
 | `InkBar.Active` | `Active` | Light `Primary:500` / Dark `Primary:400` |

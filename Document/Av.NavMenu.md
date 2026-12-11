@@ -297,8 +297,8 @@ public class NavMenuSubMenuEventArgs : RoutedEventArgs
 | `Av.Brush.NavMenu.Item.Bg.Checked.Hover` | SolidColorBrush | `palette:Primary:200` | `palette:Primary:700` | 选中项悬停背景（比选中底深一档） |
 | `Av.Brush.NavMenu.Item.Check` | SolidColorBrush | `palette:Primary:600` | `palette:Primary:200` | 选中项文字（浅主色底上的主色前景 + SemiBold） |
 | `Av.Brush.NavMenu.Item.Check.Icon` | SolidColorBrush | `palette:Primary:600` | `palette:Primary:200` | 选中项图标（同上） |
-| `Av.Brush.NavMenu.Item.Foreground.Disabled` | SolidColorBrush | `palette:Neutral:400` α0.6 | `palette:Neutral:600` α0.6 | 禁用项文字 |
-| `Av.Brush.NavMenu.Item.Icon.Disabled` | SolidColorBrush | `palette:Neutral:400` α0.6 | `palette:Neutral:600` α0.6 | 禁用项图标 |
+| `Av.Brush.NavMenu.Item.Foreground.Disabled` | SolidColorBrush | `palette:Neutral:600` 实色 | `palette:Neutral:200` 实色 | 禁用项文字 |
+| `Av.Brush.NavMenu.Item.Icon.Disabled` | SolidColorBrush | `palette:Neutral:600` 实色 | `palette:Neutral:200` 实色 | 禁用项图标 |
 | `Av.Brush.NavMenu.Popup.Background` | SolidColorBrush | `#FFFFFF` | `palette:Neutral:800` | 飞出面板背景 |
 | `Av.Brush.NavMenu.Popup.Border` | SolidColorBrush | `palette:Neutral:300` | `palette:Neutral:600` | 飞出面板边框 |
 | `Av.Brush.NavMenu.Popup.Shadow` | SolidColorBrush | `#1A000000` | `#1A000000` | 飞出面板阴影（固定键 Shadow） |

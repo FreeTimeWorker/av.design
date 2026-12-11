@@ -303,6 +303,7 @@ internalTextBox.TextChanged += ...;          // ⚠️ 同时监听会导致重�
 | 资源 Key | 用途 |
 |----------|------|
 | `Av.Brush.NumberInput.Background` | 整体背景色（包含 AvTextBox + Stepper） |
+| `Av.Brush.NumberInput.Background.Disabled` | 禁用态整体背景色 |
 | `Av.Brush.NumberInput.Border` | 外边框色（默认 / Hover / Focus） |
 | `Av.Brush.NumberInput.Border.Focus` | 聚焦态边框色（通常为主题主色） |
 | `Av.Brush.NumberInput.Border.Error` | 错误态边框色 |
@@ -1201,6 +1202,7 @@ private void OnQuantityChanged(object sender, ValueChangedEventArgs e)
 | 资源 Key | 用途 |
 |----------|------|
 | `Av.Brush.NumberInput.Background` | 整体背景色（包含 AvTextBox + Stepper） |
+| `Av.Brush.NumberInput.Background.Disabled` | 禁用态整体背景色 |
 | `Av.Brush.NumberInput.Border` | 外边框色（默认） |
 | `Av.Brush.NumberInput.Border.Hover` | 外边框悬停色 |
 | `Av.Brush.NumberInput.Border.Focus` | 外边框聚焦色 |

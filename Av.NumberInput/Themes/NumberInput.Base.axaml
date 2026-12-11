@@ -174,11 +174,13 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
   </Style>
-  <!-- 覆盖禁用状态：禁用外观由 NumberInput 统一管理（PART_Root 已应用 Opacity=0.45 + Border.Disabled），
-       内部 TextBox 不再二次变淡（否则 0.45×0.45≈0.20 双重透明度叠加导致文字几乎不可见），
+  <!-- 覆盖禁用状态：禁用外观由 NumberInput 统一管理（PART_Root 上的实色 Background/Border + 下面的禁用前景色），
+       内部 TextBox 不得再画自己的禁用底色/边框，也不得二次变淡（否则文字与底色一起被压没），
        文字改用 NumberInput 自己的禁用前景色 -->
   <Style Selector="local|AvNumberInput:disabled /template/ avtb|AvTextBox#PART_TextBox">
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.NumberInput.Foreground.Disabled}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="Opacity" Value="1" />
   </Style>
 

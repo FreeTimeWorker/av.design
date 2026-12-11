@@ -439,7 +439,7 @@ public class UserDetailViewModel : ObservableObject
     public DateTime CreatedAt { get; init; }
 }
 ```
-> 只读展示**不要**用 `IsEnabled="False"`（那是"禁用"语义：主题会把整个 FormItem 降到 `Opacity 0.6` 并灰化标签）；也不要用输入控件假装只读。要"看起来是表单、实际上不可编辑"的禁用态，才用 `IsEnabled="False"`。
+> 只读展示**不要**用 `IsEnabled="False"`（那是"禁用"语义：主题会灰化标签，输入控件自己走禁用画刷——不整体降透明度）；也不要用输入控件假装只读。要"看起来是表单、实际上不可编辑"的禁用态，才用 `IsEnabled="False"`。
 
 ## 十、伪类与样式类清单
 
@@ -448,7 +448,7 @@ public class UserDetailViewModel : ObservableObject
 | `Form` | 无 | `new-form`（自带）、`compact` / `relaxed` / `vertical`（内置主题提供默认 Setter，`Classes="compact"` 即生效） |
 | `FormItem` | 无 | `error`（**控件自动维护**，有 `ErrorMessage` 就加、清空就移除，别手动增删）、`compact`（消费方加：收紧边距、字号 13/11） |
 
-- `FormItem` 只有 Avalonia 内建伪类 `:disabled`（主题用它切换 `Opacity 0.6`、标签/必填标记灰色、错误边框的禁用色）。**没有 `:error`**——定制错误外观请用选择器 `FormItem.error`。
+- `FormItem` 只有 Avalonia 内建伪类 `:disabled`（主题用它灰化标签/必填标记、给错误边框换禁用色；**整项不再降 `Opacity`**——再叠一层会让里边的禁用输入框文字与底色一起变淡到看不清）。**没有 `:error`**——定制错误外观请用选择器 `FormItem.error`。
 - 错误外观链路：`FormItem.error` → 主题给原生 `TextBox`/`ComboBox`/`NumericUpDown`/`DatePicker`/`TimePicker`/`AutoCompleteBox`/`Slider` 画红框，给 `av:Select` 画 `PART_MainBorder` 红框；`Av` 系列输入控件（`AvTextBox`/`AvNumberInput`/`AvDatePicker`/`AvSwitch`/`AvSlider`/`AvCheckBoxGroup`/`AvRadioGroup`… 共 13 个带 `HasError` 的控件）由 FormItem 把 `HasError=true` 同步进去，走控件自身的错误视觉。**`av:Select` 没有 `HasError`**，只能靠主题规则。
 
 ## 十一、坑（按踩中概率排序）

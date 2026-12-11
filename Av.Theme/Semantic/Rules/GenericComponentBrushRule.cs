@@ -54,7 +54,7 @@ internal sealed class GenericComponentBrushRule : ISemanticRule
         if (path.Contains("Focus", StringComparison.OrdinalIgnoreCase))
             return new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500", 0.5);
         if (path.Contains("Disabled", StringComparison.OrdinalIgnoreCase))
-            return new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300", 0.5);
+            return Disabled(key, path, dark);
         if (path.Contains("ReadOnly", StringComparison.OrdinalIgnoreCase))
             return new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300");
         if (path.Contains("Checked", StringComparison.OrdinalIgnoreCase) || SegmentEquals(path, "On"))
@@ -104,6 +104,47 @@ internal sealed class GenericComponentBrushRule : ISemanticRule
         // ---- 4. 默认兜底 ----
         return new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300");
     }
+
+    /// <summary>
+    /// 通用禁用色：先看键名末段是哪一类元素，再套 <see cref="DisabledTone"/> 的统一色阶。
+    /// <para>此前一律输出"Neutral:300/600 @0.5"，导致禁用文字（对比度 1.5:1）、
+    /// 禁用项底色（整块灰色）都不可用。</para>
+    /// </summary>
+    private static SemanticResource Disabled(string key, string path, bool dark)
+    {
+        // 取"元素类别"：优先取 Disabled 前一段（Check.Disabled / Background.Disabled），
+        // 其次取末段（Tree.Node.Disabled.Foreground / Title.ForegroundDisabled）。
+        var parts = path.Split('.');
+        var kind = parts.Length >= 2 && parts[^1].Equals("Disabled", StringComparison.OrdinalIgnoreCase)
+            ? parts[^2]
+            : parts[^1];
+
+        // 文字 / 图标 / 序号：可读的深一档中性灰
+        if (ContainsAny(kind, "Foreground", "Title", "TextFg", "Label", "Description", "Message", "Icon", "Color"))
+            return DisabledTone.Foreground(key, dark);
+
+        // 边框 / 描边 / 分隔
+        if (ContainsAny(kind, "Border", "Stroke", "Divider", "Separator"))
+            return DisabledTone.Border(key, dark);
+
+        // 填充 / 底色 / 轨道
+        if (ContainsAny(kind, "Background", "Bg", "Fill", "Track"))
+            return DisabledTone.Fill(key, dark);
+
+        // 选中填充（勾选框 / 单选框选中且禁用）
+        if (kind.Contains("Checked", StringComparison.OrdinalIgnoreCase))
+            return DisabledTone.CheckedFill(key, dark);
+
+        // 勾 / 圆点 / 圆钮：落在"选中填充"上的前景
+        if (ContainsAny(kind, "Check", "Dot", "Thumb"))
+            return DisabledTone.OnCheckedFill(key, dark);
+
+        // 无类别线索（如 Tabs.Item.Disabled）：按文字处理
+        return DisabledTone.Foreground(key, dark);
+    }
+
+    private static bool ContainsAny(string path, params string[] fragments)
+        => fragments.Any(f => path.Contains(f, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>
     /// 基础色 + Hover/Pressed 阶偏移：

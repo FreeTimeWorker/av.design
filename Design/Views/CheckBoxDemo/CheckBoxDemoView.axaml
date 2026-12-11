@@ -239,7 +239,7 @@
       <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
         <StackPanel Spacing="14">
           <TextBlock Text="4. 禁用与 Error 态" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock Text="IsEnabled=false 触发 :disabled 伪类（透明度 0.45）；HasError 触发 :error 伪类（边框/前景变红）"
+          <TextBlock Text="IsEnabled=false 触发 :disabled 伪类（底/边/勾/标签均换成实色禁用画刷，不叠整体透明度）；HasError 触发 :error 伪类（边框/前景变红）"
                      Foreground="{StaticResource CardSubtitleBrush}"/>
 
           <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">

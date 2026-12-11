@@ -330,10 +330,8 @@ private async Task SaveAsync()
 
 ### 8.3 不透明度令牌
 
-| 资源 Key | 默认值 | 说明 |
-|----------|--------|------|
-| `Av.Double.Opacity.Switch.Disabled` | `0.45` | 禁用态整体不透明度 |
-| `Av.Double.Opacity.Switch.Label.Disabled` | `0.55` | 禁用态标签额外衰减 |
+> 禁用态不设整体不透明度：由 `Track.Disabled` / `Border.Disabled` / `Thumb.Disabled` / `Foreground.Disabled`
+> 实色画刷表达（取值口径见 `DisabledTone`）。仅加载态仍保留 `Av.Double.Switch.Thumb.DisabledOpacity`。
 
 ### 8.4 动画时长令牌
 
@@ -467,7 +465,7 @@ Grid (PART_Root)
 - **On → Off**：上述反向
 - **Hover**：Track 背景色过渡到 `*.Hover`（100ms）
 - **Pressed**：Thumb `Scale 0.94`（60ms 内），松开后回弹
-- **Disabled**：整体透明度 `0.45`，禁用交互
+- **Disabled**：Track / 边框 / 圆钮 / 标签前景全部换成实色禁用画刷（不叠整体透明度）
 - **Error**：Track 边框色改为 `Border.Error`（180ms），标签色改为 `Foreground.Error`
 - **Loading**：Thumb 透明度 `0.5`（瞬时），Spinner 旋转（1s 线性循环）
 

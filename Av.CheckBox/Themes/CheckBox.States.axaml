@@ -144,12 +144,13 @@
   </Style>
 
   <!-- ============ 状态：Disabled ============ -->
+  <!-- 禁用外观全部由实色画刷表达（背景 / 边框 / 勾 / 标签前景），
+       不叠整体 Opacity——与画刷内置 alpha 相乘会把勾和文字一起压没。 -->
   <Style Selector="local|AvCheckBox:disabled /template/ Border#PART_Box">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Disabled}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.CheckBox.Border.Disabled}" />
   </Style>
   <Style Selector="local|AvCheckBox:disabled">
-    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.CheckBox.Disabled}" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.CheckBox.Foreground.Disabled}" />
   </Style>
   <Style Selector="local|AvCheckBox:disabled /template/ Path#PART_CheckIcon">
@@ -163,9 +164,6 @@
   </Style>
   <Style Selector="local|AvCheckBox:disabled:indeterminate /template/ Border#PART_Box">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.CheckBox.Background.Checked.Disabled}" />
-  </Style>
-  <Style Selector="local|AvCheckBox:disabled /template/ ContentPresenter#PART_Label">
-    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.CheckBox.Label.Disabled}" />
   </Style>
 
   <!-- ============ 标签位置：Left / Right（默认 Right） ============ -->

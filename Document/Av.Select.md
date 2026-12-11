@@ -409,7 +409,9 @@ Select 组件使用的主题资源令牌列表：
 | 资源键 | 说明 |
 |--------|------|
 | `Av.Brush.Select.Background` | 控件背景色 |
+| `Av.Brush.Select.Background.Disabled` | 禁用态控件背景色（实色灰面） |
 | `Av.Brush.Select.Border` | 控件边框色 |
+| `Av.Brush.Select.Border.Disabled` | 禁用态控件边框色 |
 | `Av.Brush.Select.Accent` | 聚焦状态强调色边框 |
 | `Av.Brush.Select.DropDown.Background` | 下拉面板背景色 |
 | `Av.Brush.Select.DropDown.Border` | 下拉面板边框色 |
@@ -419,6 +421,7 @@ Select 组件使用的主题资源令牌列表：
 | 资源键 | 说明 |
 |--------|------|
 | `Av.Brush.Select.Foreground` | 控件文字颜色 |
+| `Av.Brush.Select.Foreground.Disabled` | 禁用态控件文字颜色（实色，对禁用底色约 3.5:1） |
 | `Av.Brush.Select.Watermark` | 占位符文字颜色 |
 
 ### 下拉选项

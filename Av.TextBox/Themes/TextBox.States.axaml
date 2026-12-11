@@ -112,11 +112,20 @@
   <!-- 注：自包含错误消息显示已移除，由 FormItem 等外部容器负责展示错误信息 -->
 
   <!-- ============ 状态：禁用 ============ -->
+  <!-- 只用禁用画刷表达"灰而不糊"：禁用底色 / 边框 / 文字都是实色（见 TextBoxRule），
+       这里不再叠加整体 Opacity——与画刷自带透明度相乘会把文字压到 1.2:1 对比度，肉眼无法分辨。 -->
   <Style Selector="local|AvTextBox:disabled">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Background.Disabled}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.TextBox.Border.Disabled}" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.TextBox.Foreground.Disabled}" />
-    <Setter Property="Opacity" Value="{DynamicResource Av.Double.Opacity.TextBox.Disabled}" />
+  </Style>
+  <!-- Underline 变体禁用：不填底色，只把下划线换成禁用灰，保持"下划线输入框"的形状 -->
+  <Style Selector="local|AvTextBox:variant-underline:disabled">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="local|AvTextBox:variant-underline:disabled /template/ Border#PART_Underline">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.TextBox.Border.Disabled}" />
   </Style>
 
   <!-- ============ 状态：只读 ============ -->

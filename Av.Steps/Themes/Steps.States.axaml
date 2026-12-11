@@ -71,9 +71,20 @@
     <Setter Property="IsVisible" Value="False"/>
   </Style>
 
-  <!-- 禁用：文字/圈弱化（与状态正交，§6.2 关键点 5） -->
-  <Style Selector="local|AvStepItem:disabled /template/ StackPanel#PART_CircleLabel">
-    <Setter Property="Opacity" Value="0.5"/>
+  <!-- 禁用：文字弱化 + 圈灰化（底 / 边 / 序号与勾），不叠整体 Opacity——
+       圆圈里的序号 0.5 透明度压在白底上几乎读不出 -->
+  <Style Selector="local|AvStepItem:disabled /template/ Border#PART_Circle">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Steps.Circle.Disabled.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Steps.Circle.Disabled.Border}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:disabled /template/ TextBlock#PART_Number">
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Circle.Disabled.Foreground}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:disabled /template/ Path#PART_Check">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Steps.Circle.Disabled.Foreground}"/>
+  </Style>
+  <Style Selector="local|AvStepItem:disabled /template/ Path#PART_ErrorIcon">
+    <Setter Property="Stroke" Value="{DynamicResource Av.Brush.Steps.Circle.Disabled.Foreground}"/>
   </Style>
   <Style Selector="local|AvStepItem:disabled /template/ TextBlock#PART_Title">
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Steps.Title.ForegroundDisabled}"/>

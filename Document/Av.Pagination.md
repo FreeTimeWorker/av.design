@@ -261,7 +261,7 @@ public static readonly RoutedEvent<PaginationChangedEventArgs> PageChangedEvent;
 | `SizeChanger.Label` | "每页"标签 | `Neutral:600` | `Neutral:300` |
 | `QuickJumper.Label` | "跳至/页"标签 | `Neutral:600` | `Neutral:300` |
 | `Focus` | 焦点环 | `Primary:500`（50% 透明） | `Primary:400`（50%） |
-| `Disabled.Foreground` | 禁用文字 | `Neutral:400` | `Neutral:600` |
+| `Disabled.Foreground` | 禁用文字 | `Neutral:600` | `Neutral:200` |
 | `Disabled.Background` | 禁用底 | `Neutral:100` | `Neutral:800` |
 | `Disabled.Border` | 禁用描边 | `Neutral:200` | `Neutral:700` |
 

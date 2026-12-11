@@ -294,14 +294,15 @@ public class ItemClickedEventArgs : RoutedEventArgs
 | `Av.Brush.Dropdown.Menu.Border` | SolidColorBrush | `Neutral:300` / `Neutral:600` | 菜单面板边框 |
 | `Av.Brush.Dropdown.Menu.Foreground` | SolidColorBrush | `Neutral:900` / `Neutral:50` | 面板默认文字色（含 Foreground → 主要文字） |
 | `Av.Brush.Dropdown.Menu.Shadow` | SolidColorBrush | `#1A000000` / `#1A000000` | 面板阴影（含 Shadow → 固定半透明黑） |
+| `Av.Brush.Dropdown.Foreground.Disabled` | SolidColorBrush | `Neutral:600`(实色) / `Neutral:200`(实色) | 触发器禁用态文字色（`:disabled` 时仅换前景，不再整体降透明度） |
 | `Av.Brush.Dropdown.Item.Background` | SolidColorBrush | `Neutral:0` / `Neutral:800` | 菜单项默认背景（与面板同色，视觉透明） |
-| `Av.Brush.Dropdown.Item.Background.Disabled` | SolidColorBrush | `Neutral:300`(α0.5) / `Neutral:600`(α0.5) | 禁用项背景（含 Disabled → 中性半透明） |
+| `Av.Brush.Dropdown.Item.Background.Disabled` | SolidColorBrush | `Neutral:100`(实色) / `Neutral:700`(实色) | 禁用项背景（组件样式已不再使用，禁用项只灰化文字/图标） |
 | `Av.Brush.Dropdown.Item.Bg.Hover` | SolidColorBrush | `Neutral:200` / `Neutral:700` | 悬停/指针悬停高亮（含 Bg → 中性轨道色；命名用 `Bg` 而非 `Background.Hover`，保证自动推导出与默认背景不同的高亮色） |
 | `Av.Brush.Dropdown.Item.Bg.Pressed` | SolidColorBrush | `Neutral:200` / `Neutral:700` | 按下高亮（自动推导中性系无 Pressed 阶偏移，与悬停同色，实现上允许省略） |
 | `Av.Brush.Dropdown.Item.Foreground` | SolidColorBrush | `Neutral:900` / `Neutral:50` | 菜单项文字 |
-| `Av.Brush.Dropdown.Item.Foreground.Disabled` | SolidColorBrush | `Neutral:300`(α0.5) / `Neutral:600`(α0.5) | 禁用项文字 |
+| `Av.Brush.Dropdown.Item.Foreground.Disabled` | SolidColorBrush | `Neutral:600`(实色) / `Neutral:200`(实色) | 禁用项文字 |
 | `Av.Brush.Dropdown.Item.Icon` | SolidColorBrush | `Neutral:300` / `Neutral:600` | 菜单项图标（含 Icon → 中性图标色） |
-| `Av.Brush.Dropdown.Item.Icon.Disabled` | SolidColorBrush | `Neutral:300`(α0.5) / `Neutral:600`(α0.5) | 禁用项图标 |
+| `Av.Brush.Dropdown.Item.Icon.Disabled` | SolidColorBrush | `Neutral:600`(实色) / `Neutral:200`(实色) | 禁用项图标 |
 | `Av.Brush.Dropdown.Item.Checked` | SolidColorBrush | `Primary:500` / `Primary:400` | 选中标记（勾选图标）颜色（含 Checked → 主色） |
 | `Av.Brush.Dropdown.Item.Focus` | SolidColorBrush | `Primary:500`(α0.5) / `Primary:400`(α0.5) | 键盘导航高亮背景（含 Focus → 主色半透明） |
 | `Av.Brush.Dropdown.SubMenu.Bg.Hover` | SolidColorBrush | `Neutral:200` / `Neutral:700` | 子菜单标题悬停背景 |

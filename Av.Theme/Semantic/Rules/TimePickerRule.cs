@@ -21,19 +21,21 @@ internal sealed class TimePickerRule : ISemanticRule
             {
                 // ---- 触发器整体外观（TimePicker 段） ----
                 "Background"          => new SemanticResource(key, dark ? "palette:Neutral:100" : "palette:Neutral:50"),
+                // 禁用态：实色画刷表达（模板层不叠整体 Opacity，取值口径见 DisabledTone）
+                "Background.Disabled" => DisabledTone.Fill(key, dark),
                 "Foreground"          => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
-                "Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.6),
+                "Foreground.Disabled" => DisabledTone.Foreground(key, dark),
                 "Border"              => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300"),
                 "Border.Focus"        => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
                 "Border.Error"        => new SemanticResource(key, "palette:Error:500"),
-                "Border.Disabled"     => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300", 0.5),
+                "Border.Disabled"     => DisabledTone.Border(key, dark),
                 "Placeholder"         => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:400", 0.7),
 
                 // ---- 触发按钮：图标颜色 (Trigger.Icon 段) ----
                 "Trigger.Icon.Default"  => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:600"),
                 "Trigger.Icon.Hover"    => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
                 "Trigger.Icon.Pressed"  => new SemanticResource(key, "palette:Primary:500"),
-                "Trigger.Icon.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.5),
+                "Trigger.Icon.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // ---- 触发按钮：背景 (Trigger.Background 段) ----
                 "Trigger.Background.Hover"   => new SemanticResource(key, dark ? "palette:Neutral:200" : "palette:Neutral:100"),
@@ -51,7 +53,7 @@ internal sealed class TimePickerRule : ISemanticRule
                 // ---- 面板时间项 ----
                 "Panel.Item.Foreground"           => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
                 "Panel.Item.Foreground.Muted"     => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.7),
-                "Panel.Item.Foreground.Disabled"  => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300", 0.6),
+                "Panel.Item.Foreground.Disabled"  => DisabledTone.Foreground(key, dark),
                 "Panel.Item.Foreground.Selected"  => new SemanticResource(key, "#FFFFFF"),
                 "Panel.Item.Background.Hover"     => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100"),
                 "Panel.Item.Background.Selected"  => new SemanticResource(key, "palette:Primary:500"),

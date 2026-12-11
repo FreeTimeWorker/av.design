@@ -182,8 +182,8 @@ public enum TopMenuTrigger
 | `Av.Brush.TopMenu.Item.Bg.Checked.Hover` | SolidColorBrush | `palette:Primary:600` | `palette:Primary:300` | 选中项悬停背景（Checked + Hover 阶偏移） |
 | `Av.Brush.TopMenu.Item.Check` | SolidColorBrush | `palette:Neutral:50` | `palette:Neutral:50` | 选中项文字（Primary 底上的浅色前景） |
 | `Av.Brush.TopMenu.Item.Check.Icon` | SolidColorBrush | `palette:Neutral:50` | `palette:Neutral:50` | 选中项图标（同上） |
-| `Av.Brush.TopMenu.Item.Foreground.Disabled` | SolidColorBrush | `palette:Neutral:300` α0.5 | `palette:Neutral:600` α0.5 | 禁用项文字 |
-| `Av.Brush.TopMenu.Item.Icon.Disabled` | SolidColorBrush | `palette:Neutral:300` α0.5 | `palette:Neutral:600` α0.5 | 禁用项图标 |
+| `Av.Brush.TopMenu.Item.Foreground.Disabled` | SolidColorBrush | `palette:Neutral:600` 实色 | `palette:Neutral:200` 实色 | 禁用项文字 |
+| `Av.Brush.TopMenu.Item.Icon.Disabled` | SolidColorBrush | `palette:Neutral:600` 实色 | `palette:Neutral:200` 实色 | 禁用项图标 |
 | `Av.Brush.TopMenu.Popup.Background` | SolidColorBrush | `palette:Neutral:0` | `palette:Neutral:800` | 弹出面板背景 |
 | `Av.Brush.TopMenu.Popup.Border` | SolidColorBrush | `palette:Neutral:300` | `palette:Neutral:600` | 弹出面板边框 |
 | `Av.Brush.TopMenu.Popup.Shadow` | SolidColorBrush | `#1A000000` | `#1A000000` | 弹出面板阴影（固定键 Shadow） |

@@ -38,9 +38,9 @@ internal sealed class DataGridRule : ISemanticRule
                 "Sort.Icon.Active" => new SemanticResource(key, "palette:Primary:500"),
                 "Sort.Button.Hover" => new SemanticResource(key, dark ? "palette:Primary:600" : "palette:Primary:100", 0.6),
                 "Sort.Button.Pressed" => new SemanticResource(key, dark ? "palette:Primary:700" : "palette:Primary:200", 0.6),
-                "Disabled.Background" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100", 0.5),
-                "Disabled.Border" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300", 0.5),
-                "Disabled.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:400", 0.6),
+                "Disabled.Background" => DisabledTone.Fill(key, dark),
+                "Disabled.Border" => DisabledTone.Border(key, dark),
+                "Disabled.Foreground" => DisabledTone.Foreground(key, dark),
                 _ => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:300")
             };
             return true;

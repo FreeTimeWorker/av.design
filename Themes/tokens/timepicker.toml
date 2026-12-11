@@ -6,7 +6,7 @@
 name = "TimePicker"
 scoped = true
 states = [
-  "Background",
+  "Background","Background.Disabled",
   "Border","Border.Focus","Border.Error","Border.Disabled",
   "Foreground","Foreground.Disabled",
   "Placeholder"

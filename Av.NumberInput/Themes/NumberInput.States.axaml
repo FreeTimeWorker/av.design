@@ -201,9 +201,17 @@
   </Style>
 
   <!-- ============ 状态：Disabled ============ -->
+  <!-- 禁用外观由实色画刷表达（Background/Border/Foreground + Stepper 各自），不叠加整体 Opacity：
+       与画刷内置透明度相乘会把文字压到肉眼无法分辨。 -->
+  <Style Selector="local|AvNumberInput:disabled">
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.NumberInput.Background.Disabled}" />
+  </Style>
   <Style Selector="local|AvNumberInput:disabled /template/ Border#PART_Root">
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.NumberInput.Border.Disabled}" />
-    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+  <!-- Underline 变体禁用：不填底色，只留禁用灰下划线 -->
+  <Style Selector="local|AvNumberInput:variant-underline:disabled">
+    <Setter Property="Background" Value="Transparent" />
   </Style>
   <Style Selector="local|AvNumberInput:disabled /template/ Border#PART_StepperContainer">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.NumberInput.Stepper.Background.Disabled}" />

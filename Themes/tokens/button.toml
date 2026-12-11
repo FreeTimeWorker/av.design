@@ -48,7 +48,7 @@ values = ["Button.Base=2","Button.Hover=3","Button.Pressed=1","Button.Focus=3"]
 [[tokens]]
 name = "Opacity"
 kind = "double"
-values = ["Button.Disabled=0.45","Button.Loading=0.65"]
+values = ["Button.Loading=0.65"]
 
 # Corner extension for button radius
 [[tokens]]

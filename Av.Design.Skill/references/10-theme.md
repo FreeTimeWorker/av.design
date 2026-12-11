@@ -275,6 +275,15 @@ if (Application.Current?.Resources is Avalonia.Controls.ResourceDictionary rd)
 
 组件模板一律用 `DynamicResource` 引用 → 换主题即时生效、不必重建控件。自定义控件想跟随主题，也照这套命名（`Av.Brush.<你的组件>.<语义>`）并在 keys.toml 的 include 链里补上你的令牌文件。
 
+### 禁用态契约（自定义主题时别踩）
+
+禁用外观只由**实色画刷**表达，模板层（以及外层容器）**不得**再设置 `Opacity`：
+
+- 统一取值口径在 `Av.Theme/Semantic/Rules/DisabledTone.cs`：前景 `Neutral:600`（暗色 `Neutral:200`）、填充 `Neutral:100`（暗 `Neutral:700`）、边框 `Neutral:300`（暗 `Neutral:400`）——全部不带 alpha。
+- 目标：禁用文字对其禁用底色的对比度 **≈3.5:1**（正常文字 ≈10:1），既一眼看出"不可用"、又能读清内容。
+- 反面教材：早期是"浅色阶 + alpha 0.6，再叠控件 `Opacity 0.45`（FormItem 再 ×0.6）"，三层相乘后浅色主题只剩 **1.2:1**，肉眼无法分辨——这也是 0.5.1 修的问题。
+- 自定义主题覆盖 `Av.Brush.<组件>.*Disabled` 时请保持"实色、不透明"，别再用低 alpha 表达禁用。
+
 有用的运行时开关：
 
 | 成员 | 用途 |

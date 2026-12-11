@@ -57,9 +57,11 @@
     <Setter Property="Cursor" Value="Hand"/>
   </Style>
 
-  <!-- 整体禁用 -->
+  <!-- 整体禁用：只换禁用前景色（触发器内部若放的是按钮等控件，由它们自己的禁用态接管），
+       不再对整块套 Opacity——那会把内容与底色一起压没 -->
   <Style Selector="local|AvDropdown:disabled">
-    <Setter Property="Opacity" Value="0.5"/>
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Dropdown.Foreground.Disabled}"/>
+    <Setter Property="Cursor" Value="Arrow"/>
   </Style>
 
   <!-- ============================================================
@@ -89,15 +91,13 @@
     <Setter Property="Margin" Value="8,0,0,0"/>
   </Style>
 
-  <!-- 禁用项：Item.*.Disabled 全部半透明（§7.2） -->
-  <Style Selector="local|AvMenuItem:disabled /template/ Border#PART_Root">
-    <Setter Property="Background" Value="{DynamicResource Av.Brush.Dropdown.Item.Background.Disabled}"/>
-  </Style>
+  <!-- 禁用项：只灰化文字与图标（无填充——灰色块会被误读成悬停），
+       两者都是实色画刷，不再叠 Opacity 二次衰减 -->
   <Style Selector="local|AvMenuItem:disabled /template/ ContentPresenter#PART_HeaderPresenter">
     <Setter Property="TextBlock.Foreground" Value="{DynamicResource Av.Brush.Dropdown.Item.Foreground.Disabled}"/>
   </Style>
   <Style Selector="local|AvMenuItem:disabled /template/ ContentPresenter#PART_IconPresenter">
-    <Setter Property="Opacity" Value="0.5"/>
+    <Setter Property="TextBlock.Foreground" Value="{DynamicResource Av.Brush.Dropdown.Item.Icon.Disabled}"/>
   </Style>
 
   <!-- 分隔线项（:separator）：呈现为 1px 分隔线，忽略其他内容（§2.4 / §12.2） -->

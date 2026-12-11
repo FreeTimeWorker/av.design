@@ -415,8 +415,10 @@ AvButton 通过 `Av.Animation.Behaviors.TransitionBehavior` 附加属性集成�
 
 | 资源 Key | 默认值 | 说明 |
 |----------|--------|------|
-| `Av.Double.Opacity.Button.Disabled` | `0.45` | 禁用态不透明度 |
 | `Av.Double.Opacity.Button.Loading` | `0.65` | 加载遮罩不透明度 |
+
+> 禁用态不设整体不透明度：由 `Av.Brush.Button.Background.Disabled` / `Border.Disabled` / `Content.Disabled`
+> 实色画刷表达（取值口径见 `DisabledTone`）。
 
 ### 阴影层级令牌
 

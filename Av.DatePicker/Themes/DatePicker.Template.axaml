@@ -137,8 +137,11 @@
   </Style>
 
   <!-- 伪类状态选择器 -->
+  <!-- 禁用：底 / 边 / 文字全部换成实色禁用画刷，不再整块降 Opacity（否则文字与底色一起变淡） -->
   <Style Selector="local|AvDatePicker:disabled">
-    <Setter Property="Opacity" Value="0.5" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.DatePicker.Background.Disabled}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DatePicker.Border.Disabled}" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.DatePicker.Foreground.Disabled}" />
   </Style>
   <Style Selector="local|AvDatePicker:error">
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DatePicker.Border.Error}" />

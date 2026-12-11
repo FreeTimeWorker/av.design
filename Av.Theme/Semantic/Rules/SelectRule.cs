@@ -27,8 +27,12 @@ internal sealed class SelectRule : ISemanticRule
 
                 // 主容器（触发器）：纸面纯色（亮=纯白 / 暗=纯深灰）
                 "Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
+                // 禁用态：实色画刷表达（模板层不叠整体 Opacity，取值口径见 DisabledTone）
+                "Background.Disabled" => DisabledTone.Fill(key, dark),
                 "Border" => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:300"),
+                "Border.Disabled" => DisabledTone.Border(key, dark),
                 "Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:800"),
+                "Foreground.Disabled" => DisabledTone.Foreground(key, dark),
                 "Watermark" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:400", 0.6),
                 "Accent" => new SemanticResource(key, dark ? "palette:Primary:200" : "palette:Primary:600"),
 
@@ -37,7 +41,7 @@ internal sealed class SelectRule : ISemanticRule
                 "Option.Hover" => new SemanticResource(key, dark ? "#FFFFFF" : "#000000", dark ? 0.12 : 0.08),
                 "Option.Selected" => new SemanticResource(key, "palette:Primary:400", dark ? 0.32 : 0.18),
                 "Option.Selected.Hover" => new SemanticResource(key, "palette:Primary:400", dark ? 0.44 : 0.28),
-                "Option.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:400", 0.45),
+                "Option.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // 下拉面板：纸面纯色（与触发器同色，靠边框/阴影表达浮起）
                 "Dropdown.Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),

@@ -23,6 +23,9 @@ internal sealed class NumberInputRule : ISemanticRule
                 // ---- 整体背景 (默认 Outline 变体)：纸面纯色（亮=纯白 / 暗=纯深灰） ----
                 "Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
 
+                // ---- 禁用背景：实色灰面，取值口径见 DisabledTone（模板不再叠整体 Opacity） ----
+                "Background.Disabled" => DisabledTone.Fill(key, dark),
+
                 // ---- Filled 变体背景：有底感的输入面，比纸面低一档 ----
                 "Background.Filled" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100"),
                 "Background.Filled.Hover" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100"),
@@ -33,11 +36,11 @@ internal sealed class NumberInputRule : ISemanticRule
                 "Border.Hover" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
                 "Border.Focus" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
                 "Border.Error" => new SemanticResource(key, "palette:Error:500"),
-                "Border.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300", 0.5),
+                "Border.Disabled" => DisabledTone.Border(key, dark),
 
                 // ---- 文本前景 ----
                 "Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
-                "Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.6),
+                "Foreground.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // ---- Placeholder（代理到内部 AvTextBox，与 TextBox.Placeholder 同源） ----
                 "Placeholder" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:400", 0.7),
@@ -49,13 +52,13 @@ internal sealed class NumberInputRule : ISemanticRule
                 "Stepper.Background.Default" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100"),
                 "Stepper.Background.Hover" => new SemanticResource(key, dark ? "#FFFFFF" : "#000000", dark ? 0.12 : 0.08),
                 "Stepper.Background.Pressed" => new SemanticResource(key, "palette:Primary:500", dark ? 0.30 : 0.18),
-                "Stepper.Background.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100", 0.5),
+                "Stepper.Background.Disabled" => DisabledTone.Fill(key, dark),
 
                 // ---- Stepper 箭头前景 ----
                 "Stepper.Foreground.Default" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:600"),
                 "Stepper.Foreground.Hover" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
                 "Stepper.Foreground.Pressed" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Primary:600"),
-                "Stepper.Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.5),
+                "Stepper.Foreground.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // ---- Stepper 上面板/下面板 悬停（保留区分上下两段的可能） ----
                 "Stepper.Up.Hover" => new SemanticResource(key, dark ? "#FFFFFF" : "#000000", dark ? 0.12 : 0.08),

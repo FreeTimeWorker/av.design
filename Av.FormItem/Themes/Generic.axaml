@@ -191,10 +191,8 @@
   <!-- FormItem 原有样式保持不变 -->
   <!-- =============================================== -->
 
-  <!-- 禁用状态样式 -->
-  <Style Selector="local|FormItem:disabled">
-    <Setter Property="Opacity" Value="{DynamicResource FormItemDisabledOpacity}" />
-  </Style>
+  <!-- 禁用状态：不再对整项套 Opacity——标签/必填标识/输入控件各自已有禁用画刷，
+       整项再乘一层透明度会把禁用文字压到肉眼无法分辨（浅色下对比度约 1.5:1）。 -->
 
   <!-- 禁用状态下的标签样式 -->
   <Style Selector="local|FormItem:disabled /template/ TextBlock">

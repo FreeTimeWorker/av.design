@@ -75,10 +75,7 @@ kind = "double"
 values = ["DotStroke=1.5"]
 
 # RadioButton 不透明度
-[[tokens]]
-name = "Opacity"
-kind = "double"
-values = ["RadioButton.Disabled=0.45","RadioButton.Label.Disabled=0.55"]
+# RadioButton 禁用态不设整体不透明度（由 *Disabled 画刷实色表达）
 
 # RadioButton 动画时长
 [[tokens]]

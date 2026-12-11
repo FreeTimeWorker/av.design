@@ -18,6 +18,10 @@ states = [
   "Circle.Check",
   # Circle — 焦点环（可点击项）
   "Circle.FocusRing",
+  # Circle — 禁用（整圈灰化：底 / 边 / 序号与勾）
+  "Circle.Disabled.Background",
+  "Circle.Disabled.Border",
+  "Circle.Disabled.Foreground",
   # 连线
   "Line.Bg",
   "Line.Fill",

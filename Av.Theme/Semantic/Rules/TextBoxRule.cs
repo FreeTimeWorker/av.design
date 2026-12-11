@@ -23,7 +23,8 @@ internal sealed class TextBoxRule : ISemanticRule
                 "Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
                 "Background.Hover" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
                 "Background.Focus" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
-                "Background.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100", 0.6),
+                // 禁用态一律"实色画刷 + 模板不再叠整体 Opacity"：取值口径见 DisabledTone。
+                "Background.Disabled" => DisabledTone.Fill(key, dark),
 
                 // ---- Background (Filled 变体)：有底感的输入面，比纸面低一档 ----
                 "Background.Filled" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100"),
@@ -35,11 +36,11 @@ internal sealed class TextBoxRule : ISemanticRule
                 "Border.Hover" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:400"),
                 "Border.Focus" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
                 "Border.Error" => new SemanticResource(key, "palette:Error:500"),
-                "Border.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300", 0.5),
+                "Border.Disabled" => DisabledTone.Border(key, dark),
 
                 // ---- Foreground (文本颜色) ----
                 "Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
-                "Foreground.Disabled" => new SemanticResource(key, dark ? "palette:Neutral:500" : "palette:Neutral:400", 0.6),
+                "Foreground.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // ---- Placeholder ----
                 "Placeholder" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:400", 0.7),

@@ -55,11 +55,11 @@ name = "TextBox"
 kind = "double"
 values = ["ClearButton.Size=16","Icon.Size=14","UnderlineFocus.Thickness=2"]
 
-# TextBox 不透明度
+# TextBox 不透明度（禁用态不设整体透明度：由 TextBox.*.Disabled 画刷实色表达）
 [[tokens]]
 name = "Opacity"
 kind = "double"
-values = ["TextBox.Disabled=0.45","TextBox.Placeholder=0.55","TextBox.ReadOnly=0.85"]
+values = ["TextBox.Placeholder=0.55","TextBox.ReadOnly=0.85"]
 
 # TextBox 动画时长
 [[tokens]]

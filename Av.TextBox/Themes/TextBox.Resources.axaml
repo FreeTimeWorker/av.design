@@ -35,8 +35,8 @@
       <Thickness x:Key="Av.Thickness.TextBox.Border">1</Thickness>
       <Thickness x:Key="Av.Thickness.TextBox.UnderlineBorder">0,0,0,1</Thickness>
 
-      <!-- 不透明度 -->
-      <x:Double x:Key="Av.Double.Opacity.TextBox.Disabled">0.45</x:Double>
+      <!-- 不透明度（禁用态不在此列：禁用外观由 TextBox.*.Disabled 画刷实色表达，
+           不允许再叠整体 Opacity，否则文字与底色一起被压没） -->
       <x:Double x:Key="Av.Double.Opacity.TextBox.Placeholder">0.55</x:Double>
       <x:Double x:Key="Av.Double.Opacity.TextBox.ReadOnly">0.85</x:Double>
 
