@@ -8,83 +8,78 @@
              xmlns:fi="clr-namespace:Av.FormItem.Controls;assembly=Av.FormItem"
              mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="1800"
              x:Class="AvGallery.Views.SliderDemo.SliderDemoView"
-             x:DataType="vm:SliderDemoViewModel">
+             x:DataType="vm:SliderDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
   <UserControl.Resources>
-    <SolidColorBrush x:Key="CardTitleBrush" Color="#0f172a"/>
-    <SolidColorBrush x:Key="CardSubtitleBrush" Color="#64748b"/>
-    <SolidColorBrush x:Key="CardAccentBrush" Color="#0ea5e9"/>
   </UserControl.Resources>
 
-  <ScrollViewer>
-    <StackPanel Margin="20" Spacing="20">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
       <StackPanel Spacing="4">
-        <TextBlock Text="AvSlider / AvRangeSlider 组件演示" FontSize="24" FontWeight="Bold"/>
-        <TextBlock TextWrapping="Wrap" Foreground="#64748b"
-                   Text="11 区演示 100% 属性覆盖：Value/Min/Max/Step/IsSnapToTick/TickFrequency/Ticks/TickPlacement/Orientation/Size(XS/SM/MD/LG)/Variant(Outline/Filled/Borderless)/IsReadOnly/Header/IsTooltipVisible/TooltipFormat/HasError/ErrorMessage/ValueChanged/DragStarted/DragCompleted 事件/键盘交互(←/→/Home/End/PgUp/PgDn)/RangeSlider 双 Thumb/MinRange/MaxRange/AllowOverlap/FormItem 集成"/>
+        <TextBlock Classes="demoTitle" Text="Slider 滑块"/>
+        <TextBlock Classes="demoSubtitle" Text="滑块：单值 / 范围、刻度、尺寸与只读 / 错误状态。"/>
       </StackPanel>
 
       <!-- 操作面板 -->
       <WrapPanel Orientation="Horizontal">
-        <Button Content="返回" Command="{Binding GoBackCommand}"
-                Background="#64748b" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
-        <Button Content="填充示例" Command="{Binding FillSampleCommand}"
-                Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
-        <Button Content="清空全部" Command="{Binding ClearAllCommand}"
-                Background="#ef4444" Foreground="White" Padding="14,6" CornerRadius="6"/>
+        
+        <btn:AvButton Content="填充示例" Command="{Binding FillSampleCommand}" Margin="0,0,8,0" Variant="Primary" />
+        <btn:AvButton Content="清空全部" Command="{Binding ClearAllCommand}" Variant="Danger" />
       </WrapPanel>
 
       <!-- ===== 区 1：基础用法 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock Text="Value / Min / Max / Step / Header / 双向绑定" Foreground="{StaticResource CardSubtitleBrush}"/>
+          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="Value / Min / Max / Step / Header / 双向绑定" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Spacing="8">
-            <TextBlock Text="基础绑定（Value 双向）" Foreground="#64748b" FontSize="12"/>
+            <TextBlock Text="基础绑定（Value 双向）" Classes="demoLabel" />
             <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
               <avs:AvSlider Grid.Column="0" Value="{Binding BasicValue, Mode=TwoWay}" Min="0" Max="100" Step="1"/>
-              <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="#64748b" Margin="12,0,0,0"
+              <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}" Margin="12,0,0,0"
                          Text="{Binding BasicValue, StringFormat='当前: {0:F0}'}"/>
             </Grid>
           </StackPanel>
 
           <StackPanel Spacing="8">
-            <TextBlock Text="带 Header（上方标题）" Foreground="#64748b" FontSize="12"/>
+            <TextBlock Text="带 Header（上方标题）" Classes="demoLabel" />
             <avs:AvSlider Value="{Binding HeaderValue, Mode=TwoWay}" Min="0" Max="100"
                           Header="音量" Step="5"/>
           </StackPanel>
 
           <StackPanel Spacing="8">
-            <TextBlock Text="Step=10（点击 Track 跳进 10 的倍数）" Foreground="#64748b" FontSize="12"/>
+            <TextBlock Text="Step=10（点击 Track 跳进 10 的倍数）" Classes="demoLabel" />
             <avs:AvSlider Value="{Binding StepValue, Mode=TwoWay}" Min="0" Max="100" Step="10"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- ===== 区 2：Size 4 档 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="2. Size（3 档尺寸：SM / MD / LG）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock Text="Thumb 14/18/22 像素" Foreground="{StaticResource CardSubtitleBrush}"/>
+          <TextBlock Text="2. Size（3 档尺寸：SM / MD / LG）" Classes="demoSectionTitle" />
+          <TextBlock Text="Thumb 14/18/22 像素" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Spacing="10">
             <StackPanel Spacing="4">
-              <TextBlock Text="SM (Thumb=14)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="SM (Thumb=14)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding SizeXs, Mode=TwoWay}" Size="SM" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="SM (h=28)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="SM (h=28)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding SizeSm, Mode=TwoWay}" Size="SM" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="MD (h=32, 默认)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="MD (h=32, 默认)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding SizeMd, Mode=TwoWay}" Size="MD" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="LG (h=40)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="LG (h=40)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding SizeLg, Mode=TwoWay}" Size="LG" Min="0" Max="100"/>
             </StackPanel>
           </StackPanel>
@@ -92,35 +87,35 @@
       </Border>
 
       <!-- ===== 区 3：Tick 渲染（4 种 placement） ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="3. TickPlacement（Tick 位置：None / TopLeft / BottomRight / Both / Overlap）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+          <TextBlock Text="3. TickPlacement（Tick 位置：None / TopLeft / BottomRight / Both / Overlap）" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                      Text="Tick 显示在 Track 上的位置。TickFrequency 控制密度，Ticks 可传入自定义刻度列表。"/>
 
           <StackPanel Spacing="10">
             <StackPanel Spacing="4">
-              <TextBlock Text="None (默认不显示)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="None (默认不显示)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TickNone, Mode=TwoWay}" TickPlacement="None" TickFrequency="10" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="TopLeft" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="TopLeft" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TickTopLeft, Mode=TwoWay}" TickPlacement="TopLeft" TickFrequency="10" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="BottomRight" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="BottomRight" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TickBottomRight, Mode=TwoWay}" TickPlacement="BottomRight" TickFrequency="10" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="Outside (两侧)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="Outside (两侧)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TickBoth, Mode=TwoWay}" TickPlacement="Outside" TickFrequency="10" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="Inside (Tick 在 Track 上)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="Inside (Tick 在 Track 上)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TickOverlap, Mode=TwoWay}" TickPlacement="Inside" TickFrequency="10" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="自定义 Ticks 列表 [0,10,20...100]" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="自定义 Ticks 列表 [0,10,20...100]" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TickNone, Mode=TwoWay}" TickPlacement="Outside" Ticks="{Binding CustomTicks}" Min="0" Max="100"/>
             </StackPanel>
           </StackPanel>
@@ -128,41 +123,41 @@
       </Border>
 
       <!-- ===== 区 4：SnapToTick + Step 步进 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="4. IsSnapToTick（对齐刻度）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+          <TextBlock Text="4. IsSnapToTick（对齐刻度）" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                      Text="关闭 Snap 时 Value 可取任意数（47.3 等）；开启后 Value 强制吸附到 Tick/TickFrequency。"/>
 
           <StackPanel Spacing="10">
             <StackPanel Spacing="4">
-              <TextBlock Text="自由拖拽（关闭 Snap）" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="自由拖拽（关闭 Snap）" Classes="demoLabel" />
               <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                 <avs:AvSlider Grid.Column="0" Value="{Binding FreeValue, Mode=TwoWay}" IsSnapToTick="False"
                               TickFrequency="10" Min="0" Max="100"/>
-                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="#64748b" Margin="12,0,0,0"
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}" Margin="12,0,0,0"
                            Text="{Binding FreeValue, StringFormat='{}{0:F1}'}"/>
               </Grid>
             </StackPanel>
 
             <StackPanel Spacing="4">
-              <TextBlock Text="Snap 吸附到 Tick" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="Snap 吸附到 Tick" Classes="demoLabel" />
               <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                 <avs:AvSlider Grid.Column="0" Value="{Binding SnapValue, Mode=TwoWay}" IsSnapToTick="True"
                               TickFrequency="10" Min="0" Max="100"/>
-                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="#0ea5e9" Margin="12,0,0,0"
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}" Margin="12,0,0,0"
                            Text="{Binding SnapValue, StringFormat='{}{0:F0}'}"/>
               </Grid>
             </StackPanel>
 
             <StackPanel Spacing="4">
-              <TextBlock Text="动态调整 TickFrequency=5" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="动态调整 TickFrequency=5" Classes="demoLabel" />
               <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center">
                 <avs:AvSlider Grid.Column="0" Value="{Binding SnapValue, Mode=TwoWay}" IsSnapToTick="True"
                               TickFrequency="{Binding SnapStep}" Min="0" Max="100"/>
-                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="#64748b" Margin="12,0,0,0"
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}" Margin="12,0,0,0"
                            Text="{Binding SnapStep, StringFormat='Step={0:F0}'}"/>
-                <TextBlock Grid.Column="2" VerticalAlignment="Center" Foreground="#0ea5e9" Margin="12,0,0,0"
+                <TextBlock Grid.Column="2" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}" Margin="12,0,0,0"
                            Text="{Binding SnapValue, StringFormat='→ {0:F0}'}"/>
               </Grid>
             </StackPanel>
@@ -171,34 +166,31 @@
       </Border>
 
       <!-- ===== 区 5：受控 / 非受控 + ValueChanged 事件 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="5. 受控 / 非受控 + ValueChanged 事件" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+          <TextBlock Text="5. 受控 / 非受控 + ValueChanged 事件" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                      Text="受控模式：ViewModel 持有 Value，双向绑定；ValueChanged 实时捕获 old/new/Source 触发源。"/>
 
           <StackPanel Spacing="10">
             <StackPanel Spacing="4">
-              <TextBlock Text="受控（双绑 + ValueChanged 事件）" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="受控（双绑 + ValueChanged 事件）" Classes="demoLabel" />
               <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
                 <avs:AvSlider Grid.Column="0" Value="{Binding ControlledValue, Mode=TwoWay}" Min="0" Max="100"
                               ValueChanged="OnControlledValueChanged"/>
-                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="#0ea5e9" Margin="12,0,0,0"
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}" Margin="12,0,0,0"
                            Text="{Binding ControlledValue, StringFormat='{}{0:F0}'}"/>
               </Grid>
-              <TextBlock Text="{Binding ControlledDisplay}" Foreground="#64748b" FontSize="12" Margin="0,4,0,0"/>
+              <TextBlock Text="{Binding ControlledDisplay}" Margin="0,4,0,0" Classes="demoLabel" />
             </StackPanel>
 
             <StackPanel Spacing="4">
-              <TextBlock Text="非受控（code-behind 通过 x:Name 直接操作）" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="非受控（code-behind 通过 x:Name 直接操作）" Classes="demoLabel" />
               <Grid ColumnDefinitions="*,Auto,Auto,Auto" VerticalAlignment="Center">
                 <avs:AvSlider x:Name="UncontrolledSlider" Grid.Column="0" Value="0" Min="0" Max="100" Step="5"/>
-                <Button Grid.Column="1" Content="+10" Click="OnSliderAdd" Margin="8,0,0,0"
-                        Background="#0ea5e9" Foreground="White" Padding="10,4" CornerRadius="4"/>
-                <Button Grid.Column="2" Content="-10" Click="OnSliderSub" Margin="4,0,0,0"
-                        Background="#64748b" Foreground="White" Padding="10,4" CornerRadius="4"/>
-                <Button Grid.Column="3" Content="重置" Click="OnSliderReset" Margin="4,0,0,0"
-                        Background="#ef4444" Foreground="White" Padding="10,4" CornerRadius="4"/>
+                <btn:AvButton Grid.Column="1" Content="+10" Click="OnSliderAdd" Margin="8,0,0,0" Variant="Outline" />
+                <btn:AvButton Grid.Column="2" Content="-10" Click="OnSliderSub" Margin="4,0,0,0" Variant="Outline" />
+                <btn:AvButton Grid.Column="3" Content="重置" Click="OnSliderReset" Margin="4,0,0,0" Variant="Outline" />
               </Grid>
             </StackPanel>
           </StackPanel>
@@ -206,65 +198,64 @@
       </Border>
 
       <!-- ===== 区 6：键盘交互说明 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="6. 键盘交互" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+          <TextBlock Text="6. 键盘交互" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                      Text="Slider 获得焦点后：←/→ 单步微调（步长 = Step），Home/End 跳到 Min/Max，PgUp/PgDn 大幅步进（10 × Step），↑/↓ 等同 ←/→。"/>
           <avs:AvSlider Value="50" Min="0" Max="100" Step="1" Header="点击此处后用键盘操作" TabIndex="0"/>
         </StackPanel>
       </Border>
 
       <!-- ===== 区 7：Drag 事件 + TooltipFormat ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="7. TooltipFormat + DragStarted / DragCompleted 事件" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+          <TextBlock Text="7. TooltipFormat + DragStarted / DragCompleted 事件" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                      Text="TooltipFormat 自定义 Tooltip 显示格式；DragStarted/DragCompleted 在拖拽开始/结束时触发。"/>
 
           <StackPanel Spacing="10">
             <StackPanel Spacing="4">
-              <TextBlock Text="TooltipFormat=&#x22;F0&#x22; (整数)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="TooltipFormat=&#x22;F0&#x22; (整数)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TooltipRaw, Mode=TwoWay}" TooltipFormat="F0" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="TooltipFormat=&#x22;P0&#x22; (百分比)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="TooltipFormat=&#x22;P0&#x22; (百分比)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TooltipPercent, Mode=TwoWay}" TooltipFormat="P0" Min="0" Max="1" Step="0.01"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="TooltipFormat=&#x22;¥{0:F2}&#x22; (货币)" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="TooltipFormat=&#x22;¥{0:F2}&#x22; (货币)" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding TooltipCurrency, Mode=TwoWay}" TooltipFormat="¥{0:F2}" Min="0" Max="1000" Step="0.1"/>
             </StackPanel>
 
             <StackPanel Spacing="4">
-              <TextBlock Text="Drag 事件日志（拖拽下方 Slider 观察）" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="Drag 事件日志（拖拽下方 Slider 观察）" Classes="demoLabel" />
               <avs:AvSlider x:Name="DragDemoSlider" Value="50" Min="0" Max="100"
                             DragStarted="OnDragStarted" DragCompleted="OnDragCompleted"/>
-              <TextBlock x:Name="DragLogText" Text="未开始拖拽" Foreground="#0ea5e9" FontSize="12" Margin="0,4,0,0"/>
+              <TextBlock x:Name="DragLogText" Text="未开始拖拽" Foreground="{DynamicResource Av.Brush.Primary.500}" FontSize="12" Margin="0,4,0,0"/>
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- ===== 区 8：错误态 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="8. 错误态 (HasError / ErrorMessage)" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock Text="手动控制 HasError / ErrorMessage 演示错误态（边框变红 + 提示文本）" Foreground="{StaticResource CardSubtitleBrush}"/>
+          <TextBlock Text="8. 错误态 (HasError / ErrorMessage)" Classes="demoSectionTitle" />
+          <TextBlock Text="手动控制 HasError / ErrorMessage 演示错误态（边框变红 + 提示文本）" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
             <avs:AvSlider Value="{Binding ErrorValue, Mode=TwoWay}" Min="0" Max="100"
                           HasError="{Binding HasError}" ErrorMessage="{Binding ErrorMessage}"
                           Header="错误态 Slider" Width="380"/>
-            <Button Content="切换错误态" Command="{Binding ToggleErrorCommand}"
-                    Background="#f59e0b" Foreground="White" Padding="12,6" CornerRadius="6"/>
+            <btn:AvButton Content="切换错误态" Command="{Binding ToggleErrorCommand}" Variant="Outline" />
           </StackPanel>
 
           <StackPanel Spacing="4">
-            <TextBlock Text="越界夹紧（Maximum=100，尝试拖到右侧）" FontSize="12" Foreground="#64748b"/>
+            <TextBlock Text="越界夹紧（Maximum=100，尝试拖到右侧）" Classes="demoLabel" />
             <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
               <avs:AvSlider Grid.Column="0" Value="{Binding OutOfRangeValue, Mode=TwoWay}" Min="0" Max="100"/>
-              <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="#0ea5e9" Margin="12,0,0,0"
+              <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}" Margin="12,0,0,0"
                          Text="{Binding OutOfRangeValue, StringFormat='已夹紧到 {0:F0}'}"/>
             </Grid>
           </StackPanel>
@@ -272,18 +263,18 @@
       </Border>
 
       <!-- ===== 区 9：禁用 / 只读 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="9. 禁用 / 只读" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock Text="IsEnabled=False 完全禁用；IsReadOnly=True 可查看但不可拖拽" Foreground="{StaticResource CardSubtitleBrush}"/>
+          <TextBlock Text="9. 禁用 / 只读" Classes="demoSectionTitle" />
+          <TextBlock Text="IsEnabled=False 完全禁用；IsReadOnly=True 可查看但不可拖拽" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Spacing="10">
             <StackPanel Spacing="4">
-              <TextBlock Text="禁用（IsEnabled=False）" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="禁用（IsEnabled=False）" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding DisabledValue, Mode=TwoWay}" IsEnabled="False" Min="0" Max="100"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="只读（IsReadOnly=True）" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="只读（IsReadOnly=True）" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding ReadonlyValue, Mode=TwoWay}" IsReadOnly="True" Min="0" Max="100"/>
             </StackPanel>
           </StackPanel>
@@ -291,19 +282,19 @@
       </Border>
 
       <!-- ===== 区 10：垂直 Slider + Vertical RangeSlider ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="10. Orientation=Vertical（垂直 Slider + 垂直 RangeSlider）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock Text="方向旋转 90°：Track 立起，Thumb 沿 Y 轴移动；Tick 位置按文档定义自动旋转（TopLeft=左，BottomRight=右）" Foreground="{StaticResource CardSubtitleBrush}"/>
+          <TextBlock Text="10. Orientation=Vertical（垂直 Slider + 垂直 RangeSlider）" Classes="demoSectionTitle" />
+          <TextBlock Text="方向旋转 90°：Track 立起，Thumb 沿 Y 轴移动；Tick 位置按文档定义自动旋转（TopLeft=左，BottomRight=右）" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Orientation="Horizontal" Spacing="24" Margin="0,16,0,0">
             <StackPanel Spacing="4">
-              <TextBlock Text="垂直 Slider" FontSize="12" Foreground="#64748b" HorizontalAlignment="Center"/>
+              <TextBlock Text="垂直 Slider" HorizontalAlignment="Center" Classes="demoLabel" />
               <avs:AvSlider Value="{Binding VerticalValue, Mode=TwoWay}" Orientation="Vertical"
                             Min="0" Max="100" Height="180" Width="32" TickPlacement="TopLeft" TickFrequency="10"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="垂直 RangeSlider" FontSize="12" Foreground="#64748b" HorizontalAlignment="Center"/>
+              <TextBlock Text="垂直 RangeSlider" HorizontalAlignment="Center" Classes="demoLabel" />
               <avs:AvRangeSlider LowerValue="{Binding VerticalRangeLower, Mode=TwoWay}" UpperValue="{Binding VerticalRangeUpper, Mode=TwoWay}"
                                  Orientation="Vertical" Min="0" Max="100" Height="180" Width="32" TickPlacement="TopLeft" TickFrequency="10"/>
             </StackPanel>
@@ -312,40 +303,40 @@
       </Border>
 
       <!-- ===== 区 11：RangeSlider 双 Thumb + MinRange/MaxRange ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="11. AvRangeSlider（双 Thumb + MinRange/MaxRange + 事件）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+          <TextBlock Text="11. AvRangeSlider（双 Thumb + MinRange/MaxRange + 事件）" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                      Text="双 Thumb 区：LowerValue/UpperValue 独立控制；MinRange 限制双 Thumb 最小间距，MaxRange 限制最大间距。RangeChanged 事件实时上报 old/new LowerValue + UpperValue + 触发的 Thumb 标识。"/>
 
           <StackPanel Spacing="10">
             <StackPanel Spacing="4">
-              <TextBlock Text="价格区间 [20, 80]" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="价格区间 [20, 80]" Classes="demoLabel" />
               <avs:AvRangeSlider LowerValue="{Binding PriceLowerValue, Mode=TwoWay}" UpperValue="{Binding PriceUpperValue, Mode=TwoWay}"
                                  Min="0" Max="100" Step="1"
                                  RangeChanged="OnRangeChanged"/>
               <Grid ColumnDefinitions="*,*" Margin="0,4,0,0">
-                <TextBlock Grid.Column="0" Foreground="#0ea5e9"
+                <TextBlock Grid.Column="0" Foreground="{DynamicResource Av.Brush.Primary.500}"
                            Text="{Binding PriceLowerValue, StringFormat='下限: {0:F0}'}"/>
-                <TextBlock Grid.Column="1" Foreground="#0ea5e9" TextAlignment="Right"
+                <TextBlock Grid.Column="1" Foreground="{DynamicResource Av.Brush.Primary.500}" TextAlignment="Right"
                            Text="{Binding PriceUpperValue, StringFormat='上限: {0:F0}'}"/>
               </Grid>
-              <TextBlock Text="{Binding RangeEventDisplay}" Foreground="#64748b" FontSize="12" Margin="0,4,0,0"/>
+              <TextBlock Text="{Binding RangeEventDisplay}" Margin="0,4,0,0" Classes="demoLabel" />
             </StackPanel>
 
             <StackPanel Spacing="4" Margin="0,8,0,0">
-              <TextBlock Text="MinRange/MaxRange 约束（不允许范围 &lt; MinRange 或 &gt; MaxRange）" FontSize="12" Foreground="#64748b"/>
+              <TextBlock Text="MinRange/MaxRange 约束（不允许范围 &lt; MinRange 或 &gt; MaxRange）" Classes="demoLabel" />
               <avs:AvRangeSlider LowerValue="{Binding RangeLowerValue, Mode=TwoWay}" UpperValue="{Binding RangeUpperValue, Mode=TwoWay}"
                                  Min="0" Max="100" Step="1"
                                  MinRange="{Binding MinRange}" MaxRange="{Binding MaxRange}"/>
               <Grid ColumnDefinitions="*,*,*,*" Margin="0,4,0,0">
-                <TextBlock Grid.Column="0" Foreground="#64748b"
+                <TextBlock Grid.Column="0" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                            Text="{Binding RangeLowerValue, StringFormat='Lower={0:F0}'}"/>
-                <TextBlock Grid.Column="1" Foreground="#64748b"
+                <TextBlock Grid.Column="1" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                            Text="{Binding RangeUpperValue, StringFormat='Upper={0:F0}'}"/>
-                <TextBlock Grid.Column="2" Foreground="#f59e0b"
+                <TextBlock Grid.Column="2" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                            Text="{Binding MinRange, StringFormat='MinRange={0:F0}'}"/>
-                <TextBlock Grid.Column="3" Foreground="#f59e0b" TextAlignment="Right"
+                <TextBlock Grid.Column="3" Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextAlignment="Right"
                            Text="{Binding MaxRange, StringFormat='MaxRange={0:F0}'}"/>
               </Grid>
             </StackPanel>
@@ -354,10 +345,10 @@
       </Border>
 
       <!-- ===== 区 12：FormItem 集成 + DataAnnotations 校验 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="12. FormItem 集成 + DataAnnotations 校验" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock TextWrapping="Wrap" Foreground="#64748b"
+          <TextBlock Text="12. FormItem 集成 + DataAnnotations 校验" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                      Text="AvFormItem 包裹 AvSlider，DataAnnotations 校验规则在失焦时自动触发。Required + Range 用于必填 + 范围约束。"/>
 
           <StackPanel DataContext="{Binding FormModel}" Spacing="10">
@@ -378,6 +369,7 @@
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="SliderDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

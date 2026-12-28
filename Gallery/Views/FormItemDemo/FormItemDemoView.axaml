@@ -7,23 +7,23 @@
              x:Class="AvGallery.Views.FormItemDemo.FormItemDemoView"
              mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
              x:DataType="vm:FormItemDemoViewModel"
-             x:Name="Root">
+             x:Name="Root"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="20" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
       <StackPanel Spacing="4">
-        <TextBlock Text="Av.FormItem Demo" FontSize="22" FontWeight="Bold"/>
-        <TextBlock Text="100% 属性覆盖：Label / LabelWidth / IsRequired / ErrorMessage / LayoutMode / ValidationTiming / EnableValidation / CustomValidator / 对齐方式"
-                   Foreground="#64748b" TextWrapping="Wrap"/>
+        <TextBlock Classes="demoTitle" Text="FormItem 表单项"/>
+        <TextBlock Classes="demoSubtitle" Text="表单项：标签宽度、必填标记、校验时机与错误提示。"/>
       </StackPanel>
 
       <!-- ===== 全局控制面板 ===== -->
-      <Border Background="#f8fafc" BorderBrush="#cbd5e1" BorderThickness="1"
-              CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="10">
-          <TextBlock Text="全局控制（作用于下方水平布局表单）" FontWeight="Bold" Foreground="#334155"/>
+          <TextBlock Text="全局控制（作用于下方水平布局表单）" FontWeight="Bold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
           <WrapPanel Orientation="Horizontal">
             <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
               <TextBlock Text="LayoutMode:" VerticalAlignment="Center"/>
@@ -58,11 +58,11 @@
       </Border>
 
       <!-- ===== 1. 水平布局 + 校验区 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="1. 水平布局 + DataAnnotations 校验" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
+          <TextBlock Text="1. 水平布局 + DataAnnotations 校验" Classes="demoSectionTitle" />
           <TextBlock Text="通过全局控制面板可实时切换 LayoutMode / LabelWidth / ValidationTiming / 对齐方式"
-                     Foreground="#64748b" TextWrapping="Wrap"/>
+                     Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"/>
 
           <av:Form x:Name="DemoForm"
                      DataContext="{Binding UserModel}"
@@ -120,25 +120,23 @@
           </av:Form>
 
           <StackPanel Orientation="Horizontal" Spacing="10">
-            <Button Content="校验表单" Command="{Binding ValidateFormCommand}"
-                    CommandParameter="{Binding ElementName=DemoForm}"
-                    Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6"/>
-            <Button Content="重置" Command="{Binding ResetFormCommand}"
-                    Background="#6b7280" Foreground="White" Padding="14,6" CornerRadius="6"/>
+            <btn:AvButton Content="校验表单" Command="{Binding ValidateFormCommand}"
+                    CommandParameter="{Binding ElementName=DemoForm}" Variant="Outline" />
+            <btn:AvButton Content="重置" Command="{Binding ResetFormCommand}" Variant="Outline" />
           </StackPanel>
 
-          <Border Background="#f1f5f9" CornerRadius="6" Padding="12" MinHeight="60">
+          <Border MinHeight="60" Classes="demoCard">
             <TextBlock Text="{Binding SubmitResult}" TextWrapping="Wrap"
-                       FontFamily="Consolas" Foreground="#334155"/>
+                       FontFamily="Consolas" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
           </Border>
         </StackPanel>
       </Border>
 
       <!-- ===== 2. 垂直布局区 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="2. 垂直布局（LayoutMode=Vertical）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-          <TextBlock Text="Label 在上、Content 在下。适合窄屏或长控件场景。" Foreground="#64748b"/>
+          <TextBlock Text="2. 垂直布局（LayoutMode=Vertical）" Classes="demoSectionTitle" />
+          <TextBlock Text="Label 在上、Content 在下。适合窄屏或长控件场景。" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <av:Form DataContext="{Binding UserModel}"
                      LayoutMode="Vertical" LabelWidth="Auto"
@@ -159,10 +157,10 @@
       </Border>
 
       <!-- ===== 3. EnableValidation 禁用校验区 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="3. EnableValidation 禁用校验对比" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+          <TextBlock Text="3. EnableValidation 禁用校验对比" Classes="demoSectionTitle" />
+          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
                      Text="同一字段（带 [Required]），左侧启用校验(默认)会实时报错，右侧禁用校验则不报错。"/>
 
           <av:Form DataContext="{Binding UserModel}" LabelWidth="130" LayoutMode="Horizontal"
@@ -180,10 +178,10 @@
       </Border>
 
       <!-- ===== 4. CustomValidator 自定义校验区 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="4. CustomValidator（自定义校验器）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+          <TextBlock Text="4. CustomValidator（自定义校验器）" Classes="demoSectionTitle" />
+          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
                      Text="规则：必须以 AV- 开头，长度 6-20。CustomValidator 委托由 ViewModel 提供。"/>
 
           <av:Form DataContext="{Binding UserModel}" LabelWidth="120" LayoutMode="Horizontal"
@@ -199,10 +197,10 @@
       </Border>
 
       <!-- ===== 5. 手动 ErrorMessage 区 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="5. ErrorMessage（手动指定错误文本）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+          <TextBlock Text="5. ErrorMessage（手动指定错误文本）" Classes="demoSectionTitle" />
+          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
                      Text="不依赖 DataAnnotations，直接通过 ErrorMessage 属性显示自定义错误。"/>
 
           <av:Form DataContext="{Binding UserModel}" LabelWidth="120" LayoutMode="Horizontal">
@@ -217,10 +215,10 @@
       </Border>
 
       <!-- ===== 6. 对齐方式演示区 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="6. Label / Content 对齐方式对比" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+          <TextBlock Text="6. Label / Content 对齐方式对比" Classes="demoSectionTitle" />
+          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
                      Text="每一行展示不同的 LabelHorizontalAlignment / ContentHorizontalAlignment 组合。"/>
 
           <av:Form DataContext="{Binding UserModel}" LabelWidth="140" LayoutMode="Horizontal">
@@ -255,6 +253,7 @@
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="FormItemDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

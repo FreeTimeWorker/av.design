@@ -108,7 +108,6 @@ av-design/
 ├── Av.*.Tests/             # 各组件单元测试
 ├── Av.Design.Skill/        # AI 编码助手使用指南（Qwen Code skill）
 ├── Av.Design.Templates/    # dotnet new 项目模板（av-app / av-gallery）
-├── Design/、Design.Desktop/ # 组件库作者工作台
 ├── Gallery/                # 完整示例工程（41 个演示页 + 主题编辑器）
 ├── Themes/                 # 默认主题 TOML 设计令牌
 ├── scripts/                # 一键校验脚本

@@ -145,6 +145,21 @@
     因此变体/尺寸状态由 AvTabs 在代码中调用 AvTabItem.SyncVariantSize 注入 :variant-* / :size-* 伪类（视觉等价于文档 §6.2 方案）。
   -->
 
+  <Style Selector="local|AvTabItem /template/ Border#PART_Root">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="{DynamicResource Av.Duration.XS}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="local|AvTabItem /template/ ContentPresenter#PART_HeaderHost">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Foreground" Duration="{DynamicResource Av.Duration.XS}"/>
+      </Transitions>
+    </Setter>
+  </Style>
+
   <!-- 悬停底色（Line/Segment） -->
   <Style Selector="local|AvTabItem:pointerover /template/ Border#PART_Root">
     <Setter Property="Background" Value="{DynamicResource Av.Brush.Tabs.Item.HoverBg}" />

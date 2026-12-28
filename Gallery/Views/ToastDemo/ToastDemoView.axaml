@@ -5,140 +5,144 @@
              xmlns:vm="using:AvGallery.Views.ToastDemo"
              mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="800"
              x:Class="AvGallery.Views.ToastDemo.ToastDemoView"
-             x:DataType="vm:ToastDemoViewModel">
+             x:DataType="vm:ToastDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Toast 轻量提示" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Toast 轻提示"/>
+<TextBlock Classes="demoSubtitle" Text="轻提示：四种类型、位置、时长与进度条。"/>
 
       <!-- 区 1：基础用法 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="4 种消息类型：Info / Success / Warning / Error" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="4 种消息类型：Info / Success / Warning / Error" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="Info 信息" Command="{Binding ShowInfoCommand}"/>
-            <Button Content="Success 成功" Command="{Binding ShowSuccessCommand}"/>
-            <Button Content="Warning 警告" Command="{Binding ShowWarningCommand}"/>
-            <Button Content="Error 错误" Command="{Binding ShowErrorCommand}"/>
+            <btn:AvButton Content="Info 信息" Command="{Binding ShowInfoCommand}" Variant="Outline" />
+            <btn:AvButton Content="Success 成功" Command="{Binding ShowSuccessCommand}" Variant="Outline" />
+            <btn:AvButton Content="Warning 警告" Command="{Binding ShowWarningCommand}" Variant="Outline" />
+            <btn:AvButton Content="Error 错误" Command="{Binding ShowErrorCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 2：自定义时长 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 自定义时长" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Duration 控制自动关闭时间，0 表示不自动关闭" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="2. 自定义时长" Classes="demoSectionTitle" />
+          <TextBlock Text="Duration 控制自动关闭时间，0 表示不自动关闭" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="1 秒" Command="{Binding ShowDuration1sCommand}"/>
-            <Button Content="3 秒" Command="{Binding ShowDuration3sCommand}"/>
-            <Button Content="5 秒" Command="{Binding ShowDuration5sCommand}"/>
-            <Button Content="不关闭" Command="{Binding ShowDurationNeverCommand}"/>
+            <btn:AvButton Content="1 秒" Command="{Binding ShowDuration1sCommand}" Variant="Outline" />
+            <btn:AvButton Content="3 秒" Command="{Binding ShowDuration3sCommand}" Variant="Outline" />
+            <btn:AvButton Content="5 秒" Command="{Binding ShowDuration5sCommand}" Variant="Outline" />
+            <btn:AvButton Content="不关闭" Command="{Binding ShowDurationNeverCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 3：弹出位置 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 弹出位置" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="6 种弹出位置" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="3. 弹出位置" Classes="demoSectionTitle" />
+          <TextBlock Text="6 种弹出位置" Classes="demoSectionDesc" />
           <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*" Margin="20">
-            <Button Grid.Row="0" Grid.Column="0" Content="TopLeft" Command="{Binding ShowTopLeftCommand}" Margin="4"/>
-            <Button Grid.Row="0" Grid.Column="1" Content="Top" Command="{Binding ShowTopCommand}" Margin="4"/>
-            <Button Grid.Row="0" Grid.Column="2" Content="TopRight" Command="{Binding ShowTopRightCommand}" Margin="4"/>
-            <Button Grid.Row="1" Grid.Column="0" Content="BottomLeft" Command="{Binding ShowBottomLeftCommand}" Margin="4"/>
-            <Button Grid.Row="1" Grid.Column="1" Content="Bottom" Command="{Binding ShowBottomCommand}" Margin="4"/>
-            <Button Grid.Row="1" Grid.Column="2" Content="BottomRight" Command="{Binding ShowBottomRightCommand}" Margin="4"/>
+            <btn:AvButton Grid.Row="0" Grid.Column="0" Content="TopLeft" Command="{Binding ShowTopLeftCommand}" Margin="4" Variant="Outline" />
+            <btn:AvButton Grid.Row="0" Grid.Column="1" Content="Top" Command="{Binding ShowTopCommand}" Margin="4" Variant="Outline" />
+            <btn:AvButton Grid.Row="0" Grid.Column="2" Content="TopRight" Command="{Binding ShowTopRightCommand}" Margin="4" Variant="Outline" />
+            <btn:AvButton Grid.Row="1" Grid.Column="0" Content="BottomLeft" Command="{Binding ShowBottomLeftCommand}" Margin="4" Variant="Outline" />
+            <btn:AvButton Grid.Row="1" Grid.Column="1" Content="Bottom" Command="{Binding ShowBottomCommand}" Margin="4" Variant="Outline" />
+            <btn:AvButton Grid.Row="1" Grid.Column="2" Content="BottomRight" Command="{Binding ShowBottomRightCommand}" Margin="4" Variant="Outline" />
           </Grid>
         </StackPanel>
       </Border>
 
       <!-- 区 4：尺寸 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 尺寸" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="3 种尺寸：SM / MD / LG" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="4. 尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="3 种尺寸：SM / MD / LG" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="SM 小" Command="{Binding ShowSizeSMCommand}"/>
-            <Button Content="MD 中" Command="{Binding ShowSizeMDCommand}"/>
-            <Button Content="LG 大" Command="{Binding ShowSizeLGCommand}"/>
+            <btn:AvButton Content="SM 小" Command="{Binding ShowSizeSMCommand}" Variant="Outline" />
+            <btn:AvButton Content="MD 中" Command="{Binding ShowSizeMDCommand}" Variant="Outline" />
+            <btn:AvButton Content="LG 大" Command="{Binding ShowSizeLGCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 5：进度条 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 进度条" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="ShowProgress 显示倒计时进度条" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="5. 进度条" Classes="demoSectionTitle" />
+          <TextBlock Text="ShowProgress 显示倒计时进度条" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="Info + 进度条" Command="{Binding ShowWithProgressCommand}"/>
-            <Button Content="Success + 进度条" Command="{Binding ShowSuccessWithProgressCommand}"/>
+            <btn:AvButton Content="Info + 进度条" Command="{Binding ShowWithProgressCommand}" Variant="Outline" />
+            <btn:AvButton Content="Success + 进度条" Command="{Binding ShowSuccessWithProgressCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 6：悬停暂停 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 悬停暂停" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="鼠标悬停在 Toast 上时暂停倒计时，移开后继续" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Button Content="弹出带进度条的 Toast，悬停试试" Command="{Binding ShowWithProgressCommand}"/>
+          <TextBlock Text="6. 悬停暂停" Classes="demoSectionTitle" />
+          <TextBlock Text="鼠标悬停在 Toast 上时暂停倒计时，移开后继续" Classes="demoSectionDesc" />
+          <btn:AvButton Content="弹出带进度条的 Toast，悬停试试" Command="{Binding ShowWithProgressCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
       <!-- 区 7：不可关闭 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 不可关闭" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Closable=false 隐藏关闭按钮" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Button Content="不可关闭的 Toast" Command="{Binding ShowNotClosableCommand}"/>
+          <TextBlock Text="7. 不可关闭" Classes="demoSectionTitle" />
+          <TextBlock Text="Closable=false 隐藏关闭按钮" Classes="demoSectionDesc" />
+          <btn:AvButton Content="不可关闭的 Toast" Command="{Binding ShowNotClosableCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
       <!-- 区 9：ToastRef 控制 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. ToastRef 控制" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Show 返回 ToastRef，可手动 Close 或等待 OnClose" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="9. ToastRef 控制" Classes="demoSectionTitle" />
+          <TextBlock Text="Show 返回 ToastRef，可手动 Close 或等待 OnClose" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="等待关闭" Command="{Binding ShowWithRefCommand}"/>
-            <Button Content="手动关闭示例" Command="{Binding ShowAndManualCloseCommand}"/>
+            <btn:AvButton Content="等待关闭" Command="{Binding ShowWithRefCommand}" Variant="Outline" />
+            <btn:AvButton Content="手动关闭示例" Command="{Binding ShowAndManualCloseCommand}" Variant="Outline" />
           </StackPanel>
-          <TextBlock Text="{Binding LastCloseReason}" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" IsVisible="{Binding LastCloseReason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+          <TextBlock Text="{Binding LastCloseReason}" IsVisible="{Binding LastCloseReason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
       <!-- 区 10：全局配置 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. 全局配置" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="修改 DefaultDuration / DefaultPosition，后续 Toast 使用新配置" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="10. 全局配置" Classes="demoSectionTitle" />
+          <TextBlock Text="修改 DefaultDuration / DefaultPosition，后续 Toast 使用新配置" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="默认 3 秒" Command="{Binding SetDefaultDuration3sCommand}"/>
-            <Button Content="默认 5 秒" Command="{Binding SetDefaultDuration5sCommand}"/>
-            <Button Content="默认 Top" Command="{Binding SetDefaultPositionTopCommand}"/>
-            <Button Content="默认 TopRight" Command="{Binding SetDefaultPositionTopRightCommand}"/>
+            <btn:AvButton Content="默认 3 秒" Command="{Binding SetDefaultDuration3sCommand}" Variant="Outline" />
+            <btn:AvButton Content="默认 5 秒" Command="{Binding SetDefaultDuration5sCommand}" Variant="Outline" />
+            <btn:AvButton Content="默认 Top" Command="{Binding SetDefaultPositionTopCommand}" Variant="Outline" />
+            <btn:AvButton Content="默认 TopRight" Command="{Binding SetDefaultPositionTopRightCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 11：批量与清空 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="11. 批量与清空" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="快速连续弹出 10 条 Toast（测试 MaxCount 溢出）+ Clear 按钮" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="11. 批量与清空" Classes="demoSectionTitle" />
+          <TextBlock Text="快速连续弹出 10 条 Toast（测试 MaxCount 溢出）+ Clear 按钮" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="批量弹出 10 条" Command="{Binding ShowBatchCommand}"/>
-            <Button Content="清空所有" Command="{Binding ClearAllCommand}"/>
+            <btn:AvButton Content="批量弹出 10 条" Command="{Binding ShowBatchCommand}" Variant="Outline" />
+            <btn:AvButton Content="清空所有" Command="{Binding ClearAllCommand}" Variant="Danger" />
           </StackPanel>
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="ToastDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

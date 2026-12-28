@@ -8,9 +8,9 @@ using System.ComponentModel.DataAnnotations;
 namespace AvGallery.Views.TextBoxDemo;
 
 /// <summary>
-/// AvTextBox �����ʾ ViewModel��5 ����ʾ + FormItem ����У�飩��
-/// ���� AvTextBox ȫ���������ԣ�Text/Placeholder/IsReadOnly/IsClearable/MaxLength/InputType/
-/// ShowCount/Prefix/Suffix/PrefixIcon/SuffixIcon/HasError/ErrorMessage/Size/Variant/DebounceDelay/AcceptsReturn��
+/// AvTextBox 组件演示 ViewModel（5 区演示 + FormItem 集成校验）。
+/// 覆盖 AvTextBox 全部对外属性：Text/Placeholder/IsReadOnly/IsClearable/MaxLength/InputType/
+/// ShowCount/Prefix/Suffix/PrefixIcon/SuffixIcon/HasError/ErrorMessage/Size/Variant/DebounceDelay/AcceptsReturn。
 /// </summary>
 public partial class TextBoxDemoViewModel : ViewModelBase
 {
@@ -22,7 +22,7 @@ public partial class TextBoxDemoViewModel : ViewModelBase
         FormModel = new UserFormModel();
     }
 
-    // ===== �� 1���������� =====
+    // ===== 区 1：基础功能 =====
     [ObservableProperty]
     private string _basicText = "";
 
@@ -30,13 +30,13 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     private string _placeholderText = "";
 
     [ObservableProperty]
-    private string _readOnlyText = "����ֻ���ı����޷��༭";
+    private string _readOnlyText = "这是只读文本，无法编辑";
 
     [ObservableProperty]
-    private string _clearableText = "���Ҳ� �� �����";
+    private string _clearableText = "点右侧 × 清空我";
 
     [ObservableProperty]
-    private string _multilineText = "����һ�������ı���\n֧�ֻ������롣\n�����ɱ༭��";
+    private string _multilineText = "这是一个多行文本框。\n支持换行输入。\n可自由编辑。";
 
     [ObservableProperty]
     private string _passwordText = "";
@@ -47,7 +47,7 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     [ObservableProperty]
     private string _emailText = "";
 
-    // ===== �� 2��Variant�������Ӿ����壩 =====
+    // ===== 区 2：Variant（三种视觉变体） =====
     [ObservableProperty]
     private string _outlineText = "";
 
@@ -57,7 +57,7 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     [ObservableProperty]
     private string _underlineText = "";
 
-    // ===== �� 3��Size��XS / SM / MD / LG�� =====
+    // ===== 区 3：Size（XS / SM / MD / LG） =====
     [ObservableProperty]
     private string _sizeXsText = "";
 
@@ -70,7 +70,7 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     [ObservableProperty]
     private string _sizeLgText = "";
 
-    // ===== �� 4��ǰ��׺ + ���� + ���� =====
+    // ===== 区 4：前后缀 + 计数 + 防抖 =====
     [ObservableProperty]
     private string _prefixText = "";
 
@@ -87,9 +87,9 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     private string _debounceText = "";
 
     [ObservableProperty]
-    private string _debounceOutput = "����� 500ms ��ʾ�ڴ�";
+    private string _debounceOutput = "输入后 500ms 显示于此";
 
-    // ===== �� 5��У����󣨺� FormItem ���ɣ� =====
+    // ===== 区 5：校验错误（含 FormItem 集成） =====
     [ObservableProperty]
     private string _manualErrorText = "";
 
@@ -100,12 +100,12 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     private string _manualErrorMessage = "";
 
     /// <summary>
-    /// FormItem ���ɳ���ʹ�õ�ģ�ͣ��� DataAnnotations����
+    /// FormItem 集成场景使用的模型（含 DataAnnotations）。
     /// </summary>
     [ObservableProperty]
     private UserFormModel _formModel;
 
-    // ===== ���� =====
+    // ===== 命令 =====
     [RelayCommand]
     private void ClearAll()
     {
@@ -121,15 +121,15 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     [RelayCommand]
     private void FillSample()
     {
-        BasicText = "ʾ���ı�";
+        BasicText = "示例文本";
         PlaceholderText = "";
-        ClearableText = "���������";
+        ClearableText = "可清空内容";
         PasswordText = "P@ssw0rd";
         NumberText = "12345";
         EmailText = "user@example.com";
-        OutlineText = "Outline ����";
-        FilledText = "Filled ����";
-        UnderlineText = "Underline ����";
+        OutlineText = "Outline 变体";
+        FilledText = "Filled 变体";
+        UnderlineText = "Underline 变体";
         SizeXsText = "XS";
         SizeSmText = "SM";
         SizeMdText = "MD";
@@ -137,56 +137,56 @@ public partial class TextBoxDemoViewModel : ViewModelBase
         PrefixText = "abc";
         SuffixText = "100";
         IconAffixText = "keyword";
-        CountText = "�ַ�������ʾ";
+        CountText = "字符计数演示";
     }
 
     [RelayCommand]
     private void ToggleManualError()
     {
         ManualHasError = !ManualHasError;
-        ManualErrorMessage = ManualHasError ? "����ͨ�� ErrorMessage �ֶ����õĴ�����ʾ" : "";
+        ManualErrorMessage = ManualHasError ? "这是通过 ErrorMessage 手动设置的错误提示" : "";
     }
 
     [RelayCommand]
     private void GoBack() => _navigationService.GoBack();
 
-    // ������ʾ��DebounceText �仯ʱ��AvTextBox �ڲ��������ӳٴ��� TextProperty ֪ͨ��
-    // ����ֱ�ӹ۲�����ֵ���ɣ�ģ��"����ֹͣ��Ŵ���"����
+    // 防抖演示：DebounceText 变化时（AvTextBox 内部防抖会延迟触发 TextProperty 通知，
+    // 这里直接观察最终值即可，模拟"输入停止后才处理"）。
     partial void OnDebounceTextChanged(string value)
     {
         DebounceOutput = string.IsNullOrEmpty(value)
-            ? "����� 500ms ��ʾ�ڴ�"
-            : $"[{DateTime.Now:HH:mm:ss.fff}] �Ѳ���{value}";
+            ? "输入后 500ms 显示于此"
+            : $"[{DateTime.Now:HH:mm:ss.fff}] 已捕获：{value}";
     }
 }
 
 /// <summary>
-/// FormItem ������ʾ�õı��ģ�ͣ��� DataAnnotations У����򣩡�
-/// �̳� ObservableValidator ��֧�� CommunityToolkit У�������Զ����ɡ�
+/// FormItem 集成演示用的表单模型（带 DataAnnotations 校验规则）。
+/// 继承 ObservableValidator 以支持 CommunityToolkit 校验特性自动生成。
 /// </summary>
 public partial class UserFormModel : ObservableValidator
 {
     [ObservableProperty]
-    [Required(ErrorMessage = "�û�������Ϊ��")]
-    [StringLength(20, MinimumLength = 3, ErrorMessage = "�û���������Ϊ 3-20 �ַ�")]
+    [Required(ErrorMessage = "用户名不能为空")]
+    [StringLength(20, MinimumLength = 3, ErrorMessage = "用户名长度须为 3-20 字符")]
     private string _userName = "";
 
     [ObservableProperty]
-    [Required(ErrorMessage = "���䲻��Ϊ��")]
-    [EmailAddress(ErrorMessage = "������Ϸ��������ַ")]
+    [Required(ErrorMessage = "邮箱不能为空")]
+    [EmailAddress(ErrorMessage = "请输入合法的邮箱地址")]
     private string _email = "";
 
     [ObservableProperty]
-    [Required(ErrorMessage = "���벻��Ϊ��")]
-    [StringLength(32, MinimumLength = 6, ErrorMessage = "���볤����Ϊ 6-32 �ַ�")]
+    [Required(ErrorMessage = "密码不能为空")]
+    [StringLength(32, MinimumLength = 6, ErrorMessage = "密码长度须为 6-32 字符")]
     private string _password = "";
 
     [ObservableProperty]
-    [RegularExpression(@"^1[3-9]\d{9}$", ErrorMessage = "������Ϸ����ֻ���")]
+    [RegularExpression(@"^1[3-9]\d{9}$", ErrorMessage = "请输入合法的手机号")]
     private string _phone = "";
 
     [ObservableProperty]
-    [Url(ErrorMessage = "������Ϸ��� URL")]
+    [Url(ErrorMessage = "请输入合法的 URL")]
     private string _website = "";
 
     [ObservableProperty]

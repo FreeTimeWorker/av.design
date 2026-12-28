@@ -9,21 +9,22 @@
     xmlns:av="clr-namespace:Av.Select;assembly=Av.Select"
     x:Class="AvGallery.Views.TreeDemo.TreeDemoView"
     x:DataType="vm:TreeDemoViewModel"
-    mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="800" HorizontalAlignment="Stretch">
+    mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="800" HorizontalAlignment="Stretch"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
     <UserControl.DataContext>
         <vm:TreeDemoViewModel />
     </UserControl.DataContext>
 
-    <ScrollViewer Margin="16">
-        <StackPanel Spacing="16">
-            <TextBlock Text="Tree Demo" FontSize="20" FontWeight="Bold"/>
-            <TextBlock Text="100% 属性覆盖: SelectionMode / ConstrainedSelectionType / MaxSelectionCount / SelectableSpecificLevel / IsMultiple / ExpandAll / RenderHeader / Editable / CanUserReorderColumns / TreeCellBinding / IndentWidth / 行高 / RowClickCommand"/>
-            <Button Content="返回" Command="{Binding GoBackCommand}" Width="120" HorizontalAlignment="Left"/>
+    <ScrollViewer Classes="demoScroll">
+        <StackPanel Classes="demoPage">
+            <TextBlock Classes="demoTitle" Text="Tree 树形控件"/>
+            <TextBlock Classes="demoSubtitle" Text="树形控件：单选 / 多选、层级限制、拖拽排序与虚拟化。"/>
+            
 
             <!-- 1. 配置面板 -->
-            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+            <Border Classes="demoCard">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="1. 配置面板" FontWeight="SemiBold"/>
+                    <TextBlock Text="1. 配置面板" Classes="demoSectionTitle" />
 
                     <Grid ColumnDefinitions="Auto,180,16,Auto,180" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
                         <!-- 选择模式 -->
@@ -77,9 +78,9 @@
             </Border>
 
             <!-- 2. Tree 组件 -->
-            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+            <Border Classes="demoCard">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="2. Tree 组件" FontWeight="SemiBold"/>
+                    <TextBlock Text="2. Tree 组件" Classes="demoSectionTitle" />
                     <tree:Tree
                         ItemsSource="{Binding TreeData}"
                         IdField="Id"
@@ -115,19 +116,20 @@
             </Border>
 
             <!-- 3. 选中状态 -->
-            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+            <Border Classes="demoCard">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="3. 选中状态 &amp; 交互日志" FontWeight="SemiBold"/>
+                    <TextBlock Text="3. 选中状态 &amp; 交互日志" Classes="demoSectionTitle" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock Text="选中状态:" FontWeight="SemiBold"/>
                         <TextBlock Text="{Binding SelectionInfo}"/>
                     </StackPanel>
                     <TextBlock Text="交互日志:" FontWeight="SemiBold"/>
-                    <Border Background="#F9F9F9" CornerRadius="4" Padding="8">
+                    <Border Classes="demoCard">
                         <TextBlock Text="{Binding InteractionLog}"/>
                     </Border>
                 </StackPanel>
             </Border>
+        <controls:DemoFooter Key="TreeDemo"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

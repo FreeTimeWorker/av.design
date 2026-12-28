@@ -40,6 +40,17 @@
         <Setter Property="ContentVerticalAlignment" Value="Stretch" />
     </Style>
 
+    <!-- 首次布局完成后的淡入，避免表单内容瞬间出现 -->
+    <Style Selector="local|Form /template/ Grid#PART_ItemsContainer">
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Opacity"
+                                  Duration="{DynamicResource Av.Duration.SM}"
+                                  Easing="{DynamicResource Av.Easing.Standard}"/>
+            </Transitions>
+        </Setter>
+    </Style>
+
     <!-- 紧凑模式样式 -->
     <Style Selector="local|Form.compact">
         <Setter Property="LabelWidth" Value="80" />

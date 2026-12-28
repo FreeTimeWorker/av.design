@@ -667,7 +667,7 @@ catch (Exception ex)
 
 ## 19. Demo 区规划
 
-### 19.1 当前 Demo 场景（Design/Views/NotificationDemo，已实现）
+### 19.1 当前 Demo 场景（Gallery/Views/NotificationDemo，已实现）
 
 Demo 视图：`NotificationDemoView` + `NotificationDemoViewModel`（CommunityToolkit.Mvvm），路由键 `NotificationDemo`（`RouteRegistry`），侧栏入口"Notification 通知"（`AppShellView`），服务在 `MainWindow.Opened` 中初始化。
 

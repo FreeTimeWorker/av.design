@@ -466,11 +466,11 @@ public class UserDetailViewModel : ObservableObject
 11. **`FormItemGridExtensions.Column`/`Row` 在 Form 内无效**：Form 自己顺排并**写**这两个附加属性；只有 `ColumnSpan`/`RowSpan` 会被读（`ColumnSpan` 超过当前列数会被截断，范围 1~24）。
 12. **`Columns` 与 `ResponsiveColumns` 互斥**：后者是"非空白字符串"时即响应式模式（判定用 `!string.IsNullOrWhiteSpace`，所以纯空白串仍是固定列数模式），`Columns` 只当兜底；断点配置缺项会**向更小断点回退**，只写 `XS=1` 会让大屏也只有 1 列。
 13. **断点/列数通知条件苛刻**：只有"断点 + 列数"双变化才通知 `CurrentBreakpoint`/`CurrentColumns` 与 `LayoutChanged`；只变断点不变列数时不会通知（绑 UI 可能不刷新）。初始值需自己读一次。
-14. **`Form` 首帧隐藏容器约 500ms**：`OnApplyTemplate` 会把栅格容器设为不可见、由 500ms 计时器再恢复（实现如此）。后果：**headless 测试里 Form 内部子级的可见性/上树断言会失败**（外观断言请针对 `FormItem` 单独做）；真实应用每个 Form 首次显示有约 500ms 空白窗口。
+14. **`Form` 首帧不再固定隐藏 500ms**：`OnApplyTemplate` 先置容器透明，首次拿到有效宽度时同步完成布局再淡入（`Av.Duration.SM` 过渡）；旧实现用 500ms 定时器掩盖“0 宽先排一次”的问题已移除。真正的异步加载可在外部配合 `AvSkeleton` 或 `AvLoading.IsLoading` 遮罩展示。
 15. **`Form.GetFormItems()` 只取直接子级**：把 `FormItem` 包在 `StackPanel` 再放进 Form，它不会被摆进栅格、也不被 `Form.Validate()` 聚合。
 16. **`Form.Validate()` 的 `ElapsedMilliseconds` 恒为 0**（源码未写回）；需要耗时用 `FormValidationService` 或自己计时。`FormValidationService` 的异步实现跑在线程池且**不写 `ErrorMessage`**（无错误视觉），整表提交请优先 `Form.ValidateAsync()`。
 17. **`LabelWidth` 是 `GridLength`**：VM 里用 `double` 属性绑不上去，用 `GridLength`（`new GridLength(100)`）。
-18. **`Vertical` 布局的标签容器在模板里硬编码了 `Background=Yellow`**（当前实现如此，实测未做）——垂直表单若出现黄色标签条带，就是它；要压掉需自带样式覆盖，或改用 `Horizontal`。
+18. **`Vertical` 布局的标签容器背景**：模板中的硬编码 `Background=Yellow` 已移除，标签沿用透明背景，避免垂直表单出现黄色标签条带。
 19. **`FormItem` 的错误消息默认会取 `Label` 做字段名**：消息模板是 `"{0} 为必填项"` 这类，不给 `Label` 也没 `[Display(Name)]` 时会直接显示英文属性名。（唯一例外是邮箱，见 #21。）
 20. **语言相关**：默认按系统 UI 文化自动匹配（支持 `en-US`/`zh-CN`），没匹配上回落英语；切换文化后 FormItem 只会重算**已经显示错误**的项。
 21. **邮箱错误消息里没有字段名**：`Validation.Email` 的资源串是 `"{0} 不是有效的电子邮件地址"`，而源码 `GetEmailMessage` 只把**输入值**作为 `{0}` 传进去（`Phone`/`Url`/`CreditCard` 传的是 `fieldName, inputValue`，显示的是字段名）。所以 `[EmailAddress]` 不写 `ErrorMessage` 时看到的是"`abc` 不是有效的电子邮件地址"。**要统一文案就显式给 `ErrorMessage`。**
@@ -479,7 +479,7 @@ public class UserDetailViewModel : ObservableObject
 
 - 权威成员表：`Av.Design/documentation/api/Av.Form.md`（17 类型/185 条目）、`Av.Design/documentation/api/Av.FormItem.md`（13 类型/196 条目）
 - 类型与命名空间：`.qwen/tmp/av-design-skill/references/00-type-inventory.md`
-- 真实用法（写法已按本 skill 规范改写为 `xmlns:av="https://av.design/ui"`）：`Gallery/Views/FormItemDemo/`、`Gallery/Views/NewFormDemo/`、`Design/Views/TextBoxDemo/TextBoxDemoView.axaml`（FormItem 段）
+- 真实用法（写法已按本 skill 规范改写为 `xmlns:av="https://av.design/ui"`）：`Gallery/Views/FormItemDemo/`、`Gallery/Views/NewFormDemo/`、`Gallery/Views/TextBoxDemo/TextBoxDemoView.axaml`（FormItem 段）
 - 随包示例模板：`Av.Design.Templates/content/av-app/Views/FormView.axaml`、`PackagingLoop/SampleApp/Views/FormPageView.axaml`
 - 默认值/行为兜底核实：`Av.Form/Controls/Form.cs`、`Av.Form/Services/FormValidationService.cs`、`Av.Form/Services/ResponsiveLayoutService.cs`、`Av.Form/Extensions/FormItemGridExtensions.cs`、`Av.Form/Models/*`、`Av.FormItem/Controls/FormItem.cs`、`Av.FormItem/Services/*`、`Av.FormItem/Themes/Generic.axaml`、`Av.FormItem/Themes/FormItemThemeResources.axaml`、`Av.Form/Themes/Generic.axaml`
 - 行为证据（单测）：`Av.FormItem.Tests/FormItemTests.cs`（校验链、`CustomValidator` 收 `DataContext`、`ActualIsRequired` 语义、`Compare` 失效）、`Av.FormItem.Tests/FormItemErrorStateTests.cs`、`Av.Form.Tests/FormTests.cs`、`Av.Form.Tests/FormResponsiveTests.cs`

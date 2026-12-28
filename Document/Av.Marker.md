@@ -1158,7 +1158,7 @@ int paletteIndex = Math.Abs(StableHash(text)) % 9;   // 色板 9 色，索引 [0
 
 ## 18. Demo 区规划
 
-Demo 位于 `Design/Views/MarkerDemo/`（`MarkerDemoView.axaml` + `MarkerDemoViewModel.cs`），注册 `Routes.MarkerDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Tag / Badge / Avatar」入口；`Design.csproj` 引用 `Av.Marker`，`App.axaml` 引入 `avares://Av.Marker/Themes/Generic.axaml`。
+Demo 位于 `Gallery/Views/MarkerDemo/`（`MarkerDemoView.axaml` + `MarkerDemoViewModel.cs`），注册 `Routes.MarkerDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Tag / Badge / Avatar」入口；`Gallery/AvGallery.csproj` 引用 `Av.Marker`，`App.axaml` 引入 `avares://Av.Marker/Themes/Generic.axaml`。
 
 **共 12 区**（三控件各 4 区，100% 覆盖全部公开属性）：
 

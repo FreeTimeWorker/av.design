@@ -123,7 +123,7 @@
 
 **默认行为**：
 - 只读模式：读取 `Binding` 对应属性值，显示为 `TextBlock`
-- 编辑模式：创建 `TextBox`，通����� `TwoWay` 绑定到 `Binding` 对应属性
+- 编辑模式：创建 `TextBox`，通过 `TwoWay` 绑定到 `Binding` 对应属性
 
 ### 3.3 SelectionColumn（选择列）
 
@@ -203,7 +203,7 @@
 
 ### SortCommandParameter
 
-排序命令��参数类型，包含以下属性：
+排序命令的参数类型，包含以下属性：
 
 | 属性 | 类型 | 说明 |
 |------|------|------|
@@ -340,7 +340,7 @@ Border (外层边框，绑定 Background / BorderBrush / BorderThickness / Corne
 
 | 选择器 | 说明 |
 |--------|------|
-| `.DataGridRowBorder:pointerover` | 行悬������的���景色 |
+| `.DataGridRowBorder:pointerover` | 行悬停时的背景色 |
 | `.DataGridRowBorder.Selected` | 选中行/编辑行的背景色 |
 | `.DataGridRowBorder.Editing` | 编辑行样式 |
 

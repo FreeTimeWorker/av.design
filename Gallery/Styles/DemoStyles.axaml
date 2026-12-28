@@ -1,0 +1,77 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- 演示页公共视觉基座：页面容器 / 标题 / 说明 / 卡片 / 标签 / 代码块。
+       所有颜色与字号都走 Av 主题语义令牌，保证明暗主题与主色切换时整站一致。 -->
+
+  <Style Selector="ScrollViewer.demoScroll">
+    <Setter Property="Padding" Value="28,20,28,32" />
+  </Style>
+
+  <Style Selector="StackPanel.demoPage">
+    <Setter Property="Spacing" Value="20" />
+    <Setter Property="MaxWidth" Value="1120" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+
+  <Style Selector="TextBlock.demoTitle">
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Primary}" />
+  </Style>
+
+  <Style Selector="TextBlock.demoSubtitle">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="LineHeight" Value="20" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Secondary}" />
+  </Style>
+
+  <Style Selector="TextBlock.demoSectionTitle">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Primary}" />
+  </Style>
+
+  <Style Selector="TextBlock.demoSectionDesc">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="LineHeight" Value="20" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Secondary}" />
+  </Style>
+
+  <Style Selector="TextBlock.demoLabel">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Secondary}" />
+  </Style>
+
+  <Style Selector="Border.demoCard">
+    <Setter Property="Background" Value="{DynamicResource CardBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ShellBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #0D000000" />
+  </Style>
+
+  <!-- 代码示例块 -->
+  <Style Selector="Border.demoCode">
+    <Setter Property="Background" Value="{DynamicResource SurfaceSubtle}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ShellBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,10" />
+  </Style>
+
+  <Style Selector="SelectableTextBlock.demoCodeText">
+    <Setter Property="FontFamily" Value="Cascadia Code, Consolas, DejaVu Sans Mono, monospace" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="LineHeight" Value="19" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Primary}" />
+  </Style>
+
+  <Style Selector="TextBlock.demoMuted">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Secondary}" />
+  </Style>
+</Styles>

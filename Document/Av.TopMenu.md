@@ -723,7 +723,7 @@ new NavMenuItem("settings", "系统设置")
 
 ## 18. Demo 区规划
 
-> `Design/Views/TopMenuDemo/TopMenuDemoView.axaml + .axaml.cs + TopMenuDemoViewModel.cs` + 路由注册（`Routes.TopMenuDemo` / `RouteRegistry` / `AppShellView` 侧边栏，**由主 agent 集成**）。
+> `Gallery/Views/TopMenuDemo/TopMenuDemoView.axaml + .axaml.cs + TopMenuDemoViewModel.cs` + 路由注册（`Routes.TopMenuDemo` / `RouteRegistry` / `AppShellView` 侧边栏，**由主 agent 集成**）。
 
 | 区 | 标题 | 覆盖内容 |
 |----|------|----------|

@@ -50,7 +50,7 @@
 - `Av.Button/Themes/Button.Template.axaml` — LoaderOverlay 改为 Arc spinner；加 BoxShadow 支持
 - `Av.Button/Themes/Button.States.axaml` — Hover/Pressed 添加 BoxShadow 过渡
 - `Av.Theme/Semantic/Rules/ButtonRule.cs` — Primary/Danger Content 改为白色
-- `Design/Views/ButtonDemo/ButtonDemoView.axaml` — 展示新效果
+- `Gallery/Views/ButtonDemo/ButtonDemoView.axaml` — 展示新效果
 
 ### 新建
 - 无（在既有文件内扩展）
@@ -136,7 +136,7 @@
 ### T6. Demo 与手工验证
 - **前置条件**: T1–T5 完成
 - **涉及文件**:
-  - 保持 `Design/Views/ButtonDemo/ButtonDemoView.axaml`（已包含 Loading/Variant/Size 场景）
+  - 保持 `Gallery/Views/ButtonDemo/ButtonDemoView.axaml`（已包含 Loading/Variant/Size 场景）
 - **实现目标**:
   1. `dotnet build` 编译通过
   2. 手工核对 Demo：

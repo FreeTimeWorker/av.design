@@ -16,7 +16,7 @@
 - **自定义模板**：支持 `ItemTemplate` 自定义下拉项渲染
 - **高性能**：下拉列表使用 `VirtualizingStackPanel` 虚拟化，支持 50000+ 数据量
 - **值绑定**：支持 `SelectedValue` / `SelectedValues` 绑定数据对象的指定属性值
-- **命令支���**：通过 `SelectionChangedCommand` 响应选择变更
+- **命令支持**：通过 `SelectionChangedCommand` 响应选择变更
 - **主题适配**：完整的主题资源令牌系统，支持深度定制外观
 
 ---
@@ -123,7 +123,7 @@
 |--------|------|--------|------|
 | `IsSelected` | `bool` | `false` | 该项是否被选中 |
 | `Text` | `string?` | `null` | 显示的文本内容 |
-| `ShowCheckBox` | `bool` | `false` | 是否显示复选框（多选模��下使用） |
+| `ShowCheckBox` | `bool` | `false` | 是否显示复选框（多选模式下使用） |
 | `HoverBackground` | `IBrush?` | `null` | 悬停状态背景色 |
 | `PressedBackground` | `IBrush?` | `null` | 按下状态背景色 |
 | `ContentAlignment` | `HorizontalAlignment` | `Left` | 内容水平对齐方式 |
@@ -259,7 +259,7 @@ Select 组件提供完整的键盘导航支持：
 | `PART_BottomAccentBorder` | `Border` | 否 | 底部强调色边框 |
 | `PART_Popup` | `Popup` | 是 | 下拉弹出面板 |
 | `PART_PopupBorder` | `Border` | 是 | 下拉面板边框容器 |
-| `PART_ScrollViewer` | `ScrollViewer` | 是 | 下拉列表滚���容器 |
+| `PART_ScrollViewer` | `ScrollViewer` | 是 | 下拉列表滚动容器 |
 | `PART_ItemsControl` | `ItemsControl` | 是 | 下拉项列表容器 |
 
 ### 8.2 SelectItem 模板部件
@@ -437,7 +437,7 @@ Select 组件使用的主题资源令牌列表：
 
 | 资源键 | 说明 |
 |--------|------|
-| `Av.Brush.Select.Clear` | 清除按钮��标颜色 |
+| `Av.Brush.Select.Clear` | 清除按钮图标颜色 |
 
 ### 标签（多选模式）
 

@@ -8,46 +8,38 @@
              mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="900"
              x:Class="AvGallery.Views.RadioButtonDemo.RadioButtonDemoView"
              x:Name="Root"
-             x:DataType="vm:RadioButtonDemoViewModel">
+             x:DataType="vm:RadioButtonDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
   <UserControl.Resources>
-    <SolidColorBrush x:Key="CardTitleBrush" Color="#0f172a"/>
-    <SolidColorBrush x:Key="CardSubtitleBrush" Color="#64748b"/>
   </UserControl.Resources>
 
-  <ScrollViewer>
-    <StackPanel Margin="20" Spacing="20">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
       <StackPanel Spacing="4">
-        <TextBlock Text="AvRadioButton / AvRadioGroup 组件演示" FontSize="24" FontWeight="Bold"/>
-        <TextBlock TextWrapping="Wrap" Foreground="#64748b"
-                   Text="100% 属性覆盖：单 RadioButton（Label / IsChecked / Size / LabelPlacement / LabelSpacing / Value / HasError / ErrorMessage / Checked / Unchecked / IsCheckedChanged 事件）+ AvRadioGroup（ItemsSource / SelectedValue / SelectedItem / IsAnySelected / GroupName / Orientation / Columns / ItemSpacing / RowSpacing / Size / Variant / LabelPath / ValuePath / DisabledPath / SelectionChanged / SelectionChanging 事件）+ FormItem 集成"/>
+        <TextBlock Classes="demoTitle" Text="RadioButton 单选框"/>
+        <TextBlock Classes="demoSubtitle" Text="单选框与单选组：尺寸、布局、校验与拦截事件。"/>
       </StackPanel>
-
-      <!-- 操作面板 -->
-      <WrapPanel Orientation="Horizontal">
-        <Button Content="返回" Command="{Binding GoBackCommand}"
-                Background="#64748b" Foreground="White" Padding="14,6" CornerRadius="6" Margin="0,0,8,0"/>
-      </WrapPanel>
-
-      <!-- ===== 区 1：基础单选 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+<!-- ===== 区 1：基础单选 ===== -->
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="1. 基础单选（AvRadioButton）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="1. 基础单选（AvRadioButton）" Classes="demoSectionTitle" />
           <TextBlock Text="Label / IsChecked 双向绑 / Size(SM/MD/LG) / LabelPlacement(Left/Right) / LabelSpacing / Checked/Unchecked/IsCheckedChanged 事件"
-                     Foreground="{StaticResource CardSubtitleBrush}"/>
+                     Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
             <TextBlock Text="默认选中：" VerticalAlignment="Center" Width="120"/>
             <avrb:AvRadioButton Label="接受推送通知" IsChecked="{Binding BasicChecked, Mode=TwoWay}"/>
-            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                        Text="{Binding BasicChecked, StringFormat='当前值: {0}'}"/>
           </StackPanel>
 
           <!-- 三尺寸对比 -->
           <StackPanel Spacing="8" Margin="0,8,0,0">
-            <TextBlock Text="三种尺寸" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="三种尺寸" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
               <avrb:AvRadioButton Size="SM" Label="SM (14px)" IsChecked="{Binding SizeSmChecked, Mode=TwoWay}"/>
               <avrb:AvRadioButton Size="MD" Label="MD (16px, 默认)" IsChecked="{Binding SizeMdChecked, Mode=TwoWay}"/>
@@ -57,7 +49,7 @@
 
           <!-- LabelPlacement Left/Right -->
           <StackPanel Spacing="8" Margin="0,8,0,0">
-            <TextBlock Text="标签位置" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="标签位置" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
               <avrb:AvRadioButton Label="标签在右（默认）" IsChecked="True"/>
               <avrb:AvRadioButton Label="标签在左" LabelPlacement="Left"
@@ -67,33 +59,33 @@
 
           <!-- LabelSpacing 自定义 -->
           <StackPanel Spacing="8" Margin="0,8,0,0">
-            <TextBlock Text="自定义圆环—标签间距（LabelSpacing=20）" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="自定义圆环—标签间距（LabelSpacing=20）" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <avrb:AvRadioButton Label="使用更宽的间距" LabelSpacing="20"
                                 IsChecked="True"/>
           </StackPanel>
 
           <!-- 事件展示卡 -->
-          <Border Background="#f1f5f9" BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="6" Padding="12">
+          <Border Classes="demoCard">
             <StackPanel Spacing="6">
-              <TextBlock Text="最近一次 IsCheckedChanged 事件" FontWeight="SemiBold" Foreground="#334155"/>
-              <TextBlock Foreground="#475569">
+              <TextBlock Text="最近一次 IsCheckedChanged 事件" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+              <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}">
                 <Run Text="旧值："/>
-                <Run Text="{Binding LastOldValue}" FontWeight="SemiBold" Foreground="#ef4444"/>
+                <Run Text="{Binding LastOldValue}" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Error.500}"/>
                 <Run Text=" → 新值："/>
-                <Run Text="{Binding LastNewValue}" FontWeight="SemiBold" Foreground="#10b981"/>
+                <Run Text="{Binding LastNewValue}" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Success.500}"/>
               </TextBlock>
-              <TextBlock Text="{Binding LastEvent}" Foreground="#64748b" FontSize="12"/>
+              <TextBlock Text="{Binding LastEvent}" Classes="demoLabel" />
             </StackPanel>
           </Border>
         </StackPanel>
       </Border>
 
       <!-- ===== 区 2：Group 基础 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="2. Group 基础（AvRadioGroup + 字符串数据源）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="2. Group 基础（AvRadioGroup + 字符串数据源）" Classes="demoSectionTitle" />
           <TextBlock Text="ItemsSource / SelectedValue 双向绑 / SelectedItem 反查 / IsAnySelected 派生 / SelectionChanging 拦截 / SelectionChanged 事件"
-                     Foreground="{StaticResource CardSubtitleBrush}"/>
+                     Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
             <avrb:AvRadioGroup x:Name="GenderGroup"
@@ -102,51 +94,50 @@
                                SelectedValue="{Binding SelectedGender, Mode=TwoWay}"
                                SelectionChanging="OnSelectionChanging"
                                SelectionChanged="OnSelectionChanged"/>
-            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                        Text="{Binding SelectedGender, StringFormat='SelectedValue: {0}'}"/>
           </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="SelectedItem 反查:" Width="120" Foreground="#334155"/>
-            <TextBlock Text="{Binding SelectedGenderItem}" Foreground="#475569" FontWeight="SemiBold"/>
+            <TextBlock Text="SelectedItem 反查:" Width="120" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+            <TextBlock Text="{Binding SelectedGenderItem}" Foreground="{DynamicResource Av.Brush.Text.Secondary}" FontWeight="SemiBold"/>
           </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="IsAnySelected:" Width="120" Foreground="#334155"/>
-            <TextBlock Text="{Binding IsAnyGenderSelected}" Foreground="#475569" FontWeight="SemiBold"/>
+            <TextBlock Text="IsAnySelected:" Width="120" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+            <TextBlock Text="{Binding IsAnyGenderSelected}" Foreground="{DynamicResource Av.Brush.Text.Secondary}" FontWeight="SemiBold"/>
           </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,4,0,0">
-            <Button Content="切换拦截模式" Command="{Binding ToggleInterceptCommand}"
-                    Background="#f59e0b" Foreground="White" Padding="12,6" CornerRadius="6"/>
-            <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+            <btn:AvButton Content="切换拦截模式" Command="{Binding ToggleInterceptCommand}" Variant="Outline" />
+            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                        Text="{Binding InterceptSelection, StringFormat='当前拦截: {0}'}"/>
           </StackPanel>
 
-          <Border Background="#f1f5f9" BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="6" Padding="12">
+          <Border Classes="demoCard">
             <StackPanel Spacing="4">
-              <TextBlock Text="最近一次 SelectionChanging / SelectionChanged 事件" FontWeight="SemiBold" Foreground="#334155"/>
-              <TextBlock Foreground="#475569">
+              <TextBlock Text="最近一次 SelectionChanging / SelectionChanged 事件" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+              <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}">
                 <Run Text="OldValue："/>
-                <Run Text="{Binding LastSelectionOld}" FontWeight="SemiBold" Foreground="#ef4444"/>
+                <Run Text="{Binding LastSelectionOld}" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Error.500}"/>
                 <Run Text=" → NewValue："/>
-                <Run Text="{Binding LastSelectionNew}" FontWeight="SemiBold" Foreground="#10b981"/>
+                <Run Text="{Binding LastSelectionNew}" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Success.500}"/>
               </TextBlock>
-              <TextBlock Text="{Binding LastSelectionChange}" Foreground="#64748b" FontSize="12"/>
+              <TextBlock Text="{Binding LastSelectionChange}" Classes="demoLabel" />
             </StackPanel>
           </Border>
         </StackPanel>
       </Border>
 
       <!-- ===== 区 3：Group 高级 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="3. Group 高级（对象数据源 + 路径映射 + Columns）" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="3. Group 高级（对象数据源 + 路径映射 + Columns）" Classes="demoSectionTitle" />
           <TextBlock Text="LabelPath / ValuePath / DisabledPath / Columns=3 UniformGrid / Orientation 横纵对比 / 批量选择/清空"
-                     Foreground="{StaticResource CardSubtitleBrush}"/>
+                     Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Spacing="6">
-            <TextBlock Text="① 对象数据源（城市）— LabelPath / ValuePath / DisabledPath / Columns=3" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="① 对象数据源（城市）— LabelPath / ValuePath / DisabledPath / Columns=3" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <avrb:AvRadioGroup
                 ItemsSource="{Binding Cities}"
                 SelectedValue="{Binding SelectedCity, Mode=TwoWay}"
@@ -156,16 +147,16 @@
                 Columns="3"
                 ItemSpacing="16"
                 RowSpacing="10"/>
-            <TextBlock Foreground="#64748b" FontSize="12"
-                       Text="注：「香港」一项 IsDisabled=True，在 AvRadioGroup 中会自动禁用。"/>
+            <TextBlock
+                       Text="注：「香港」一项 IsDisabled=True，在 AvRadioGroup 中会自动禁用。" Classes="demoLabel" />
           </StackPanel>
 
           <!-- Orientation 切换 -->
           <StackPanel Spacing="6" Margin="0,8,0,0">
-            <TextBlock Text="② Orientation 横纵对比（同一数据源）" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="② Orientation 横纵对比（同一数据源）" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Top">
               <StackPanel Spacing="4">
-                <TextBlock Text="Horizontal" FontSize="12" Foreground="#64748b"/>
+                <TextBlock Text="Horizontal" Classes="demoLabel" />
                 <avrb:AvRadioGroup
                     ItemsSource="{Binding Genders}"
                     SelectedValue="{Binding SelectedGender, Mode=TwoWay}"
@@ -173,7 +164,7 @@
                     ItemSpacing="12"/>
               </StackPanel>
               <StackPanel Spacing="4">
-                <TextBlock Text="Vertical" FontSize="12" Foreground="#64748b"/>
+                <TextBlock Text="Vertical" Classes="demoLabel" />
                 <avrb:AvRadioGroup
                     ItemsSource="{Binding Genders}"
                     SelectedValue="{Binding SelectedGender, Mode=TwoWay}"
@@ -185,31 +176,29 @@
 
           <!-- 批量操作 -->
           <WrapPanel Orientation="Horizontal" Margin="0,4,0,0">
-            <Button Content="全选第一项" Command="{Binding SelectAllCitiesCommand}"
-                    Background="#0ea5e9" Foreground="White" Padding="12,6" CornerRadius="6" Margin="0,0,8,0"/>
-            <Button Content="清空" Command="{Binding ClearCityCommand}"
-                    Background="#64748b" Foreground="White" Padding="12,6" CornerRadius="6"/>
+            <btn:AvButton Content="全选第一项" Command="{Binding SelectAllCitiesCommand}" Margin="0,0,8,0" Variant="Outline" />
+            <btn:AvButton Content="清空" Command="{Binding ClearCityCommand}" Variant="Danger" />
           </WrapPanel>
 
-          <Border Background="#f1f5f9" BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="6" Padding="12">
+          <Border Classes="demoCard">
             <StackPanel Spacing="4">
-              <TextBlock Text="选中状态摘要" FontWeight="SemiBold" Foreground="#334155"/>
-              <TextBlock Text="{Binding CitySummary}" Foreground="#475569"/>
-              <TextBlock Text="{Binding LastSelectionChange}" Foreground="#64748b" FontSize="12"/>
+              <TextBlock Text="选中状态摘要" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+              <TextBlock Text="{Binding CitySummary}" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+              <TextBlock Text="{Binding LastSelectionChange}" Classes="demoLabel" />
             </StackPanel>
           </Border>
         </StackPanel>
       </Border>
 
       <!-- ===== 区 4：Variant=Button 分段选择器 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="4. Variant=Button 分段选择器" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
+          <TextBlock Text="4. Variant=Button 分段选择器" Classes="demoSectionTitle" />
           <TextBlock Text="Variant=Button + Size 三档 + 选中态背景填充 + 默认值 0/1/2"
-                     Foreground="{StaticResource CardSubtitleBrush}"/>
+                     Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
 
           <StackPanel Spacing="10">
-            <TextBlock Text="① SM 尺寸" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="① SM 尺寸" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <avrb:AvRadioGroup
                 GroupName="view-sm"
                 Variant="Button"
@@ -217,22 +206,22 @@
                 ItemsSource="{Binding ViewModes}"
                 SelectedValue="{Binding SelectedViewModeSm, Mode=TwoWay}"
                 Orientation="Horizontal"/>
-            <TextBlock Text="{Binding SelectedViewModeSm, StringFormat='当前选中: {0}'}" Foreground="#64748b" FontSize="12"/>
+            <TextBlock Text="{Binding SelectedViewModeSm, StringFormat='当前选中: {0}'}" Classes="demoLabel" />
           </StackPanel>
 
           <StackPanel Spacing="10" Margin="0,8,0,0">
-            <TextBlock Text="② MD 尺寸（默认）" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="② MD 尺寸（默认）" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <avrb:AvRadioGroup
                 GroupName="view-md"
                 Variant="Button"
                 ItemsSource="{Binding ViewModes}"
                 SelectedValue="{Binding SelectedViewModeMd, Mode=TwoWay}"
                 Orientation="Horizontal"/>
-            <TextBlock Text="{Binding SelectedViewModeMd, StringFormat='当前选中: {0}'}" Foreground="#64748b" FontSize="12"/>
+            <TextBlock Text="{Binding SelectedViewModeMd, StringFormat='当前选中: {0}'}" Classes="demoLabel" />
           </StackPanel>
 
           <StackPanel Spacing="10" Margin="0,8,0,0">
-            <TextBlock Text="③ LG 尺寸" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="③ LG 尺寸" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <avrb:AvRadioGroup
                 GroupName="view-lg"
                 Variant="Button"
@@ -240,21 +229,21 @@
                 ItemsSource="{Binding ViewModes}"
                 SelectedValue="{Binding SelectedViewModeLg, Mode=TwoWay}"
                 Orientation="Horizontal"/>
-            <TextBlock Text="{Binding SelectedViewModeLg, StringFormat='当前选中: {0}'}" Foreground="#64748b" FontSize="12"/>
+            <TextBlock Text="{Binding SelectedViewModeLg, StringFormat='当前选中: {0}'}" Classes="demoLabel" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- ===== 区 5：禁用 + Error + FormItem 集成 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="14">
-          <TextBlock Text="5. 禁用 + Error 态 + FormItem 集成" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CardTitleBrush}"/>
-          <TextBlock TextWrapping="Wrap" Foreground="{StaticResource CardSubtitleBrush}"
+          <TextBlock Text="5. 禁用 + Error 态 + FormItem 集成" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                      Text="3 种禁用态对比 + HasError/ErrorMessage 手动切换 + FormItem 集成（GenderFormModel 单选必填 + PaymentFormModel 对象 RadioGroup 至少选一项）"/>
 
           <!-- 5.1 禁用态对比 -->
           <StackPanel Spacing="8">
-            <TextBlock Text="① 禁用态对比" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="① 禁用态对比" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
               <avrb:AvRadioButton Label="禁用（已选中）" IsChecked="True" IsEnabled="False"/>
               <avrb:AvRadioButton Label="禁用（未选中）" IsChecked="False" IsEnabled="False"/>
@@ -264,21 +253,20 @@
 
           <!-- 5.2 手动 HasError 切换 -->
           <StackPanel Spacing="8" Margin="0,8,0,0">
-            <TextBlock Text="② 手动 HasError 切换" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="② 手动 HasError 切换" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
               <avrb:AvRadioButton Label="已选项" IsChecked="True"
                                   HasError="{Binding HasError}"
                                   ErrorMessage="{Binding ErrorMessage}"/>
-              <Button Content="切换错误态" Command="{Binding ToggleErrorCommand}"
-                      Background="#f59e0b" Foreground="White" Padding="12,6" CornerRadius="6"/>
-              <TextBlock VerticalAlignment="Center" Foreground="#64748b"
+              <btn:AvButton Content="切换错误态" Command="{Binding ToggleErrorCommand}" Variant="Outline" />
+              <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
                          Text="{Binding HasError, StringFormat='HasError: {0}'}"/>
             </StackPanel>
           </StackPanel>
 
           <!-- 5.3 FormItem 集成 - 性别必选 -->
           <StackPanel Spacing="8" Margin="0,12,0,0">
-            <TextBlock Text="③ FormItem 集成 — 单选必填（GenderFormModel）" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="③ FormItem 集成 — 单选必填（GenderFormModel）" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <StackPanel DataContext="{Binding GenderModel}" Spacing="6">
               <fi:FormItem Label="性别" IsRequired="True" BindingPath="Gender" LabelWidth="100">
                 <avrb:AvRadioGroup
@@ -293,7 +281,7 @@
 
           <!-- 5.4 FormItem 集成 - 支付方式必选 -->
           <StackPanel Spacing="8" Margin="0,12,0,0">
-            <TextBlock Text="④ FormItem 集成 — 多对象 RadioGroup 至少选一项（PaymentFormModel）" FontWeight="SemiBold" Foreground="#334155"/>
+            <TextBlock Text="④ FormItem 集成 — 多对象 RadioGroup 至少选一项（PaymentFormModel）" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <StackPanel DataContext="{Binding PaymentModel}" Spacing="6">
               <fi:FormItem Label="支付方式" IsRequired="True" BindingPath="SelectedPayment" LabelWidth="100">
                 <avrb:AvRadioGroup
@@ -310,6 +298,7 @@
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="RadioButtonDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

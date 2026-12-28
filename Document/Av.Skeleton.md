@@ -314,7 +314,7 @@ D6.2 目标为"`AvSkeleton`（Rectangle + shimmer 动画）"。规划令牌（**
 
 ## 16. Demo 区规划
 
-> 参考 `Design/Views/SkeletonDemo/SkeletonDemoView.axaml`（页面标题 "Skeleton / Empty / Loading"，三个组件同页演示）。以下仅列 Skeleton 相关区；Empty / Loading 区属各自组件文档。
+> 参考 `Gallery/Views/SkeletonDemo/SkeletonDemoView.axaml`（页面标题 "Skeleton / Empty / Loading"，三个组件同页演示）。以下仅列 Skeleton 相关区；Empty / Loading 区属各自组件文档。
 
 | 区 | 标题 | 覆盖内容 |
 |----|------|----------|

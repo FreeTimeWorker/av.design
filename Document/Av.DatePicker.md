@@ -1997,7 +1997,7 @@ public ObservableCollection<QuickDateOption> QuickDateOptions { get; } = new()
 
 ## 19. Demo 11 区规划
 
-`Design/Views/DatePickerDemo/DatePickerDemoView.axaml` 必须覆盖 **`AvDatePicker` 全部公开属性**，按以下 **11 个 Demo 区** 规划（C1.4 阶段实现）。
+`Gallery/Views/DatePickerDemo/DatePickerDemoView.axaml` 必须覆盖 **`AvDatePicker` 全部公开属性**，按以下 **11 个 Demo 区** 规划（C1.4 阶段实现）。
 
 ### 19.1 区 1：基础用法
 
@@ -2223,7 +2223,7 @@ using Av.DatePicker.Controls;  // 替换 using Avalonia.Controls; 中的 DatePic
 
 ```xml
 <!-- 3. 主题（AvDatePicker 需 Av.Theme 主题） -->
-<!-- Design/App.axaml -->
+<!-- Gallery/App.axaml -->
 <Application.Styles>
   <StyleInclude Source="avrod:/Av.Theme/Themes/Generic.axaml" />
   <StyleInclude Source="avrod:/Av.DatePicker/Themes/Generic.axaml" />
@@ -2593,7 +2593,7 @@ public DateTimeOffset? BirthDateOffset
 
 > **C1.4 范围**：C1.4 阶段交付 **5 个核心 Demo 场景**，覆盖最常用的 80% 使用场景；§19 描述的完整 11 区（多视图切换/FirstDayOfWeek/FormItem 集成/键盘交互可视化/受控双向绑定/主题切换/国际化）将在 v1.1 Demo 阶段补齐。
 
-`Design/Views/DatePickerDemo/DatePickerDemoView.axaml` 包含以下 **5 个垂直区域**，按 5 大业务场景组织：
+`Gallery/Views/DatePickerDemo/DatePickerDemoView.axaml` 包含以下 **5 个垂直区域**，按 5 大业务场景组织：
 
 | 区 | 标题 | 核心属性 | 典型应用 |
 |----|------|----------|----------|

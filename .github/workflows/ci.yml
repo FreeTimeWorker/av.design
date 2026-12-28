@@ -17,7 +17,10 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Verify (build / test / doc gate / pack)
+      - name: Install CJK fonts (showcase screenshot baseline)
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
+      - name: Verify (build / test / doc gate / pack / showcase shots)
         run: bash scripts/verify.sh
 
       - name: Upload NuGet package

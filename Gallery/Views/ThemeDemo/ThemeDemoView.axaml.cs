@@ -1,3 +1,4 @@
+using Av.Button.Controls;
 using System;
 using System.IO;
 using Avalonia;
@@ -26,15 +27,15 @@ public partial class ThemeDemoView : UserControl
     private StackPanel? _resourceListHost;
     private TextBox? _primaryHexBox;
     private TextBox? _themeNameBox;
-    private Button? _loadDefaultBtn;
-    private Button? _generateLightBtn;
-    private Button? _generateDarkBtn;
-    private Button? _applyThemeBtn;
+    private AvButton? _loadDefaultBtn;
+    private AvButton? _generateLightBtn;
+    private AvButton? _generateDarkBtn;
+    private AvButton? _applyThemeBtn;
     private ColorPicker? _primaryColorPicker;
 
-    private Button? _refreshTomlListBtn;
+    private AvButton? _refreshTomlListBtn;
     private ListBox? _tomlFilesList;
-    private Button? _openTomlBtn;
+    private AvButton? _openTomlBtn;
     private StackPanel? _motionListHost;
 
     private ThemeDefinition? _lastBuilt;
@@ -58,14 +59,14 @@ public partial class ThemeDemoView : UserControl
         _resourceListHost = this.FindControl<StackPanel>("ResourceListHost");
         _primaryHexBox = this.FindControl<TextBox>("PrimaryHexBox");
         _themeNameBox = this.FindControl<TextBox>("ThemeNameBox");
-        _loadDefaultBtn = this.FindControl<Button>("LoadDefaultBtn");
-        _generateLightBtn = this.FindControl<Button>("GenerateLightBtn");
-        _generateDarkBtn = this.FindControl<Button>("GenerateDarkBtn");
-        _applyThemeBtn = this.FindControl<Button>("ApplyThemeBtn");
+        _loadDefaultBtn = this.FindControl<AvButton>("LoadDefaultBtn");
+        _generateLightBtn = this.FindControl<AvButton>("GenerateLightBtn");
+        _generateDarkBtn = this.FindControl<AvButton>("GenerateDarkBtn");
+        _applyThemeBtn = this.FindControl<AvButton>("ApplyThemeBtn");
         _primaryColorPicker = this.FindControl<ColorPicker>("PrimaryColorPicker");
-        _refreshTomlListBtn = this.FindControl<Button>("RefreshTomlListBtn");
+        _refreshTomlListBtn = this.FindControl<AvButton>("RefreshTomlListBtn");
         _tomlFilesList = this.FindControl<ListBox>("TomlFilesList");
-        _openTomlBtn = this.FindControl<Button>("OpenTomlBtn");
+        _openTomlBtn = this.FindControl<AvButton>("OpenTomlBtn");
         _motionListHost = this.FindControl<StackPanel>("MotionListHost");
     }
 

@@ -32,7 +32,7 @@
 - **症状**：按仓库示例手写一串 `<StyleInclude Source="avares://Av.X/Themes/Generic.axaml"/>` 后，组件没有主题配色、动画也不对。
 - **根因**：`Design/` 是组件库**作者的工作台**（其 `App.axaml` 里逐条列了 35 条 `avares://Av.X/Themes/Generic.axaml`），走的是内部初始化路径；样式合并、内置主题应用、动画引导三件事在单包形态下都由 `AvDesignHost.Configure()` 收口。
 - **处置**：消费方只写一行 `AvDesignHost.Configure();`（`using Av.Design;`），**不写** `<StyleInclude>`，项目里也**不放** `.toml`。
-- 来源：`Av.Design/README.md` 第四节；`documentation/index.md` 约定 1；`Design/App.axaml`（反面示例）。
+- 来源：`Av.Design/README.md` 第四节；`documentation/index.md` 约定 1；`Gallery/App.axaml`（反面示例）。
 
 ### A3 `Configure()` 的位置与幂等
 - **症状**：偶发"主题没应用 / 组件样式缺失"，或测试里每用例新建 `Application` 后组件样式消失。

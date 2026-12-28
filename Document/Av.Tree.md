@@ -146,7 +146,7 @@ Av.Tree 是一个基于 Avalonia UI 的树形表格组件，继承自 `Templated
 
 ## 4. TreeNode 模型
 
-`TreeNode` 是 Av.Tree 内部的树节点模型，每个节点封装一条原��数据并提供树形结构所需的元数据。
+`TreeNode` 是 Av.Tree 内部的树节点模型，每个节点封装一条原始数据并提供树形结构所需的元数据。
 
 ### 4.1 属性
 

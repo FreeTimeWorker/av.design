@@ -748,7 +748,7 @@ values = ["Result.StatusChange=CubicOut"]
 - [ ] Light/Dark 两套分支均实现（`theme.IsDark` 判断）
 - [ ] 全部画刷引用走 `DynamicResource`，无 `StaticResource`、无硬编码颜色
 - [ ] 动画时长/缓动走 `Av.Duration.*` / `Av.Easing.*` 令牌，无 `Duration="0:0:0.2"` 硬写；`ReducedMotion`（`MotionScale==0`）由框架统一禁用
-- [ ] `Design/App.axaml` 追加 `StyleInclude` + `Design.csproj` 追加 `Av.Alert` ProjectReference（F4.2 实施时）
+- [ ] `Gallery/App.axaml` 追加 `StyleInclude` + `Gallery/AvGallery.csproj` 追加 `Av.Alert` ProjectReference（F4.2 实施时）
 
 ---
 
@@ -869,7 +869,7 @@ values = ["Result.StatusChange=CubicOut"]
 
 ## 15. Demo 区规划
 
-Demo 位于 `Design/Views/AlertDemo/`（`AlertDemoView.axaml` + `AlertDemoViewModel.cs`，CommunityToolkit.Mvvm），注册路由键 `AlertDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏入口「Alert / Result」，`Design.csproj` 引用 `Av.Alert`，`App.axaml` 引入 `avares://Av.Alert/Themes/Generic.axaml`。
+Demo 位于 `Gallery/Views/AlertDemo/`（`AlertDemoView.axaml` + `AlertDemoViewModel.cs`，CommunityToolkit.Mvvm），注册路由键 `AlertDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏入口「Alert / Result」，`Gallery/AvGallery.csproj` 引用 `Av.Alert`，`App.axaml` 引入 `avares://Av.Alert/Themes/Generic.axaml`。
 
 **共 10 区，100% 覆盖全部 11 个公开属性**（Alert 6 + Result 5）：
 

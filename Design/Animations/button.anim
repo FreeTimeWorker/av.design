@@ -1,8 +1,0 @@
-# Button animation DSL (Strategy B)
-# Parallel press: scale + elevation (resource-driven scale)
-Button.Press = [Scale:Button.Press:Accelerate@Av.Double.Button.PressScale, Elevation:Button.Press:Accelerate]
-# Release: smooth accelerate-decelerate back to 1 (implicit from current captured)
-Button.Release = Scale:Button.Release:AccelerateDecelerate
-# Hover in/out opacity pulse (placeholder)
-Button.Hover = Opacity:Button.Hover:Linear
-Button.HoverLeave = Opacity:Button.Hover:Linear

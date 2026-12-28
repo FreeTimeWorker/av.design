@@ -604,7 +604,7 @@ values = [
 
 ## 15. Demo 区规划
 
-Demo 文件：`Design/Views/BreadcrumbDemo/BreadcrumbDemoView.axaml + .axaml.cs + BreadcrumbDemoViewModel.cs`（CommunityToolkit.Mvvm），并注册路由 + 侧边栏入口。共 **7 区**：
+Demo 文件：`Gallery/Views/BreadcrumbDemo/BreadcrumbDemoView.axaml + .axaml.cs + BreadcrumbDemoViewModel.cs`（CommunityToolkit.Mvvm），并注册路由 + 侧边栏入口。共 **7 区**：
 
 | 区 | 标题 | 覆盖内容 |
 |----|------|----------|

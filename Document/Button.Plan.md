@@ -1,47 +1,47 @@
-# Av.Button ×é¼şÊµÏÖ¹æ»® (Draft)
+# Av.Button ç»„ä»¶å®ç°è§„åˆ’ (Draft)
 
-°æ±¾: 0.1
-Ä¿±ê½×¶Î: P0 »ù´¡×é¼şÊ×ÊµÏÖ (²»º¬µ¥Ôª²âÊÔ)
-
----
-## 1. Ä¿±ê (Goals)
-Ìá¹©Ò»¸öÍ³Ò»¡¢ÓïÒåÇı¶¯¡¢¿ÉÖ÷Ìâ»¯¡¢¿ÉÀ©Õ¹µÄ Button ¿Ø¼ş (TemplateControl »ùÀà)£¬ÊµÏÖÒ»¸ö¿Ø¼ş¸²¸Ç³£¼û°´Å¥ĞÎÌ¬£ºÖ÷°´Å¥ / ´Î°´Å¥ / ÎÄ±¾ / Î£ÏÕ / Ãè±ß / ÓÄÁé (¿ÉºóĞø)£¬²¢Ö§³Ö³ß´ç±äÌå¡¢Í¼±ê(×ÖÌå/¼¸ºÎ/Í¼Æ¬)¡¢¼ÓÔØÌ¬¡¢½ûÓÃÌ¬¡¢¿É·ÖÁÑ(Split)Ö÷/´Î²Ù×÷¡¢¿ÉÕ¹¿ª(Expand)´¥·¢Õ¹¿ªÃæ°å³¡¾°£¨Èç¡°¸ß¼¶²éÑ¯¡±£©¡£
+ç‰ˆæœ¬: 0.1
+ç›®æ ‡é˜¶æ®µ: P0 åŸºç¡€ç»„ä»¶é¦–å®ç° (ä¸å«å•å…ƒæµ‹è¯•)
 
 ---
-## 2. ·¶Î§ (Scope)
-±¾¹æ»®¸²¸Ç£º
-- ĞÂ½¨ Av.Button ÏîÄ¿ (»òºóĞøºÏ²¢µ½Í³Ò»¿Ø¼ş°ü)£»
-- Ö÷Ìâ Token / ÓïÒå×ÊÔ´¼ü²¹³ä (keys.toml & Av.Theme Semantic Ó³Éä)£»
-- Button ¿Ø¼ş¹«¹² API ÓëÄ£°å½á¹¹£»
-- ÊÓ¾õ×´Ì¬Óë×ÊÔ´ÒıÓÃ¹æ·¶£»
-- Shadow / Elevation / Opacity Ïà¹Ø×ÊÔ´¼ü¶¨ÒåÓëÁÙÊ±Ó³Éä²ßÂÔ£»
-- ²»°üº¬£ºµ¥Ôª²âÊÔ¡¢¶¯»­¸ß¼¶Î¢½»»¥(Ripple)¡¢¿É·ÃÎÊĞÔÎÄµµ¡¢¹ú¼Ê»¯ÎÄ±¾¡£
+## 1. ç›®æ ‡ (Goals)
+æä¾›ä¸€ä¸ªç»Ÿä¸€ã€è¯­ä¹‰é©±åŠ¨ã€å¯ä¸»é¢˜åŒ–ã€å¯æ‰©å±•çš„ Button æ§ä»¶ (TemplateControl åŸºç±»)ï¼Œå®ç°ä¸€ä¸ªæ§ä»¶è¦†ç›–å¸¸è§æŒ‰é’®å½¢æ€ï¼šä¸»æŒ‰é’® / æ¬¡æŒ‰é’® / æ–‡æœ¬ / å±é™© / æè¾¹ / å¹½çµ (å¯åç»­)ï¼Œå¹¶æ”¯æŒå°ºå¯¸å˜ä½“ã€å›¾æ ‡(å­—ä½“/å‡ ä½•/å›¾ç‰‡)ã€åŠ è½½æ€ã€ç¦ç”¨æ€ã€å¯åˆ†è£‚(Split)ä¸»/æ¬¡æ“ä½œã€å¯å±•å¼€(Expand)è§¦å‘å±•å¼€é¢æ¿åœºæ™¯ï¼ˆå¦‚â€œé«˜çº§æŸ¥è¯¢â€ï¼‰ã€‚
 
 ---
-## 3. ÒÀÀµ & ¶ÔÆäËû¿âµÄ¸Ä¶¯¼Æ»®
-### 3.1 Av.Theme ĞèÒªµÄÔöÁ¿
-1. À©³ä `Themes/keys.toml`£ºĞÂÔö Button¡¢ButtonSize¡¢ButtonPadding¡¢ButtonIconGap¡¢Elevation¡¢Opacity¡¢Corner ·Ö×é¡£
-2. Ôö¼Ó Button ×¨ÓÃÓïÒåÓ³Éä¹æÔò (¿ÉÑ¡)£º`ButtonRule` (ÈôÍ¨ÓÃÓ³Éä²»×ã)¡£¹æÔòÓÅÏÈ¼¶·ÅÔÚ Select/DataGrid Ö®ºó¡¢GenericBackgroundForegroundRule Ö®Ç°¡£
-3. Èô¼ÌĞøÊ¹ÓÃÏÖÓĞÍ¨ÓÃ¹æÔò£¬Ò²¿ÉÖ±½ÓÍ¨¹ı tokens + palettes + Ó³Éä±í´ïÊ½Ğ´Èë `.theme.toml`£¨µ«×Ô¶¯Éú³É¸üÓÅ£©¡£
-4. À©Õ¹ `SemanticMapper`£º
-   - ĞÂÔö `ButtonRule`£º¸ù¾İ `Av.Brush.Button.*` ºó×º (Background / Hover / Pressed / Disabled / Danger / Text.* / Border.* / Foreground.*) Ó³Éäµ½¶ÔÓ¦ palette ²½Öè + ¿ÉÑ¡ alpha¡£
-5. keys.toml ÖĞ Elevation / Opacity / Corner / Spacing / Number µÈ literal tokens ÓÉÏÖÓĞ `KeysTomlParser` + `ThemeManager` literal ´¦ÀíÂß¼­Ö±½ÓÉúĞ§£¬ÎŞĞè¶îÍâ´úÂë¡£
-6. (¿ÉÑ¡) Shadow/Elevation: ÏÈÖ»Êä³öÊıÖµ£¬ºóĞø Phase ÖĞÊµÏÖ `ElevationShadowProvider` ½« Av.Number.Elevation.Button.* ¡ú ShadowEffect / DropShadow¡£
-
-### 3.2 ĞÂ½¨ÏîÄ¿ Av.Button
-- `Av.Button/Av.Button.csproj` Ä¿±ê `net8.0;net9.0`£¬ÒıÓÃ `Av.Theme`¡£
-- µ¼³ö¹«¹²¿Ø¼ş `AvButton`¡£
+## 2. èŒƒå›´ (Scope)
+æœ¬è§„åˆ’è¦†ç›–ï¼š
+- æ–°å»º Av.Button é¡¹ç›® (æˆ–åç»­åˆå¹¶åˆ°ç»Ÿä¸€æ§ä»¶åŒ…)ï¼›
+- ä¸»é¢˜ Token / è¯­ä¹‰èµ„æºé”®è¡¥å…… (keys.toml & Av.Theme Semantic æ˜ å°„)ï¼›
+- Button æ§ä»¶å…¬å…± API ä¸æ¨¡æ¿ç»“æ„ï¼›
+- è§†è§‰çŠ¶æ€ä¸èµ„æºå¼•ç”¨è§„èŒƒï¼›
+- Shadow / Elevation / Opacity ç›¸å…³èµ„æºé”®å®šä¹‰ä¸ä¸´æ—¶æ˜ å°„ç­–ç•¥ï¼›
+- ä¸åŒ…å«ï¼šå•å…ƒæµ‹è¯•ã€åŠ¨ç”»é«˜çº§å¾®äº¤äº’(Ripple)ã€å¯è®¿é—®æ€§æ–‡æ¡£ã€å›½é™…åŒ–æ–‡æœ¬ã€‚
 
 ---
-## 4. ×ÊÔ´¼üÃüÃû (Resource Keys)
-×ñÑ­£º`Av.(Category).(Scope?).(Name).(State...)`
+## 3. ä¾èµ– & å¯¹å…¶ä»–åº“çš„æ”¹åŠ¨è®¡åˆ’
+### 3.1 Av.Theme éœ€è¦çš„å¢é‡
+1. æ‰©å…… `Themes/keys.toml`ï¼šæ–°å¢ Buttonã€ButtonSizeã€ButtonPaddingã€ButtonIconGapã€Elevationã€Opacityã€Corner åˆ†ç»„ã€‚
+2. å¢åŠ  Button ä¸“ç”¨è¯­ä¹‰æ˜ å°„è§„åˆ™ (å¯é€‰)ï¼š`ButtonRule` (è‹¥é€šç”¨æ˜ å°„ä¸è¶³)ã€‚è§„åˆ™ä¼˜å…ˆçº§æ”¾åœ¨ Select/DataGrid ä¹‹åã€GenericBackgroundForegroundRule ä¹‹å‰ã€‚
+3. è‹¥ç»§ç»­ä½¿ç”¨ç°æœ‰é€šç”¨è§„åˆ™ï¼Œä¹Ÿå¯ç›´æ¥é€šè¿‡ tokens + palettes + æ˜ å°„è¡¨è¾¾å¼å†™å…¥ `.theme.toml`ï¼ˆä½†è‡ªåŠ¨ç”Ÿæˆæ›´ä¼˜ï¼‰ã€‚
+4. æ‰©å±• `SemanticMapper`ï¼š
+   - æ–°å¢ `ButtonRule`ï¼šæ ¹æ® `Av.Brush.Button.*` åç¼€ (Background / Hover / Pressed / Disabled / Danger / Text.* / Border.* / Foreground.*) æ˜ å°„åˆ°å¯¹åº” palette æ­¥éª¤ + å¯é€‰ alphaã€‚
+5. keys.toml ä¸­ Elevation / Opacity / Corner / Spacing / Number ç­‰ literal tokens ç”±ç°æœ‰ `KeysTomlParser` + `ThemeManager` literal å¤„ç†é€»è¾‘ç›´æ¥ç”Ÿæ•ˆï¼Œæ— éœ€é¢å¤–ä»£ç ã€‚
+6. (å¯é€‰) Shadow/Elevation: å…ˆåªè¾“å‡ºæ•°å€¼ï¼Œåç»­ Phase ä¸­å®ç° `ElevationShadowProvider` å°† Av.Number.Elevation.Button.* â†’ ShadowEffect / DropShadowã€‚
 
-ÑÕÉ«/»­Ë¢ (Brush)£º
+### 3.2 æ–°å»ºé¡¹ç›® Av.Button
+- `Av.Button/Av.Button.csproj` ç›®æ ‡ `net8.0;net9.0`ï¼Œå¼•ç”¨ `Av.Theme`ã€‚
+- å¯¼å‡ºå…¬å…±æ§ä»¶ `AvButton`ã€‚
+
+---
+## 4. èµ„æºé”®å‘½å (Resource Keys)
+éµå¾ªï¼š`Av.(Category).(Scope?).(Name).(State...)`
+
+é¢œè‰²/ç”»åˆ· (Brush)ï¼š
 - Av.Brush.Button.Background
 - Av.Brush.Button.Background.Hover
 - Av.Brush.Button.Background.Pressed
 - Av.Brush.Button.Background.Disabled
-- Av.Brush.Button.Background.Text (ÎÄ±¾°´Å¥µ×É«=Í¸Ã÷/Ç³É«)
+- Av.Brush.Button.Background.Text (æ–‡æœ¬æŒ‰é’®åº•è‰²=é€æ˜/æµ…è‰²)
 - Av.Brush.Button.Background.Text.Hover
 - Av.Brush.Button.Background.Danger
 - Av.Brush.Button.Background.Danger.Hover
@@ -49,20 +49,20 @@
 - Av.Brush.Button.Border.Danger
 - Av.Brush.Button.Foreground / .Foreground.Hover / .Foreground.Disabled / .Foreground.Danger
 
-³ß´ç/¼ä¾à/Ô²½Ç/Í¸Ã÷¶È/¸ß¶È£º
-- Av.Number.ButtonSize.XS|SM|MD|LG (¸ß¶È/×îĞ¡¸ß¶È)
+å°ºå¯¸/é—´è·/åœ†è§’/é€æ˜åº¦/é«˜åº¦ï¼š
+- Av.Number.ButtonSize.XS|SM|MD|LG (é«˜åº¦/æœ€å°é«˜åº¦)
 - Av.Spacing.ButtonPadding.XS|SM|MD|LG
 - Av.Spacing.ButtonIconGap.XS|SM|MD|LG
 - Av.Corner.Button
 - Av.Number.Elevation.Button.Base / Hover / Pressed / Focus
 - Av.Number.Opacity.Button.Disabled / Loading
 
-¿ÉÑ¡£º
-- Av.Number.Button.MinWidth (ÈôĞèÒªÍ³Ò»×îĞ¡¿í)
-- Av.Spacing.Button.ContentGap (ÎÄ±¾Óë¸±ÔªËØ¼ä¾à£¬ÈôÓë IconGap ·ÖÀë)
+å¯é€‰ï¼š
+- Av.Number.Button.MinWidth (è‹¥éœ€è¦ç»Ÿä¸€æœ€å°å®½)
+- Av.Spacing.Button.ContentGap (æ–‡æœ¬ä¸å‰¯å…ƒç´ é—´è·ï¼Œè‹¥ä¸ IconGap åˆ†ç¦»)
 
 ---
-## 5. keys.toml ÔöÁ¿ (Ê¾ÀıÆ¬¶Î)
+## 5. keys.toml å¢é‡ (ç¤ºä¾‹ç‰‡æ®µ)
 ```toml
 [[tokens]]
 name = "Button"
@@ -107,32 +107,32 @@ values = ["Button=6"]
 ```
 
 ---
-## 6. ÓïÒåÓ³Éä¹æÔò (ButtonRule Âß¼­½¨Òé)
-| Key ºó×º | Light Ä£Ê½ | Dark Ä£Ê½ | ËµÃ÷ |
+## 6. è¯­ä¹‰æ˜ å°„è§„åˆ™ (ButtonRule é€»è¾‘å»ºè®®)
+| Key åç¼€ | Light æ¨¡å¼ | Dark æ¨¡å¼ | è¯´æ˜ |
 |----------|------------|-----------|------|
-| Background | Primary:500 | Primary:500 | Ö÷°´Å¥µ×É« |
-| Background.Hover | Primary:600 | Primary:400/600(ÊÓ¶Ô±È) | Hover Ç¿»¯»òÂÔÌáÁÁ/±ä°µ |
-| Background.Pressed | Primary:700 | Primary:500 | ¸üÉîÒ»¼¶ |
-| Background.Disabled | Neutral:300 (alpha=Opacity.Button.Disabled) | Neutral:600 (alpha=Opacity.Button.Disabled) | µÍ¶Ô±È |
-| Background.Text | Neutral:0 (Í¸Ã÷) | Í¸Ã÷ | ÎÄ±¾°´Å¥ÎŞµ×É« |
-| Background.Text.Hover | Primary:100 (alpha=0.6) | Primary:700 (alpha=0.35) | Ç³É«ÃÉ²ã |
-| Background.Danger | Error:500 | Error:500 | Î£ÏÕ°´Å¥µ×É« |
-| Background.Danger.Hover | Error:600 | Error:400/600 | Î£ÏÕ hover |
-| Border | Primary:500 | Primary:400 | Primary/Outline ¹²Ïí |
+| Background | Primary:500 | Primary:500 | ä¸»æŒ‰é’®åº•è‰² |
+| Background.Hover | Primary:600 | Primary:400/600(è§†å¯¹æ¯”) | Hover å¼ºåŒ–æˆ–ç•¥æäº®/å˜æš— |
+| Background.Pressed | Primary:700 | Primary:500 | æ›´æ·±ä¸€çº§ |
+| Background.Disabled | Neutral:300 (alpha=Opacity.Button.Disabled) | Neutral:600 (alpha=Opacity.Button.Disabled) | ä½å¯¹æ¯” |
+| Background.Text | Neutral:0 (é€æ˜) | é€æ˜ | æ–‡æœ¬æŒ‰é’®æ— åº•è‰² |
+| Background.Text.Hover | Primary:100 (alpha=0.6) | Primary:700 (alpha=0.35) | æµ…è‰²è’™å±‚ |
+| Background.Danger | Error:500 | Error:500 | å±é™©æŒ‰é’®åº•è‰² |
+| Background.Danger.Hover | Error:600 | Error:400/600 | å±é™© hover |
+| Border | Primary:500 | Primary:400 | Primary/Outline å…±äº« |
 | Border.Hover | Primary:600 | Primary:300 | |
 | Border.Pressed | Primary:700 | Primary:500 | |
 | Border.Disabled | Neutral:300 (alpha=0.5) | Neutral:600 (alpha=0.5) | |
-| Foreground | Text.Inverse »ò Neutral:900 | Neutral:50 | ¸ù¾İ±³¾°×Ô¶¯¶Ô±È |
-| Foreground.Hover | Í¬ Foreground | Í¬ Foreground | Ò»°ã²»±ä |
+| Foreground | Text.Inverse æˆ– Neutral:900 | Neutral:50 | æ ¹æ®èƒŒæ™¯è‡ªåŠ¨å¯¹æ¯” |
+| Foreground.Hover | åŒ Foreground | åŒ Foreground | ä¸€èˆ¬ä¸å˜ |
 | Foreground.Disabled | Neutral:400 (alpha=Opacity.Button.Disabled) | Neutral:500 (alpha=Opacity.Button.Disabled) | |
-| Foreground.Danger | Text.Inverse | Text.Inverse | Î£ÏÕÇ°¾° |
+| Foreground.Danger | Text.Inverse | Text.Inverse | å±é™©å‰æ™¯ |
 
-Text Variant£ºÊ¹ÓÃ `Background.Text*` + Foreground = Primary:600 (Light) / Primary:200 (Dark)¡£
-Outline Variant£º±³¾° Transparent£»±ß¿òÒıÓÃ Border.*£»Foreground = Primary:600 / Primary:300¡£
-Ghost Variant£º±³¾° Transparent£»Hover Ê¹ÓÃ Primary:100 alpha£»ÎŞ±ß¿ò (Border=Transparent)¡£
+Text Variantï¼šä½¿ç”¨ `Background.Text*` + Foreground = Primary:600 (Light) / Primary:200 (Dark)ã€‚
+Outline Variantï¼šèƒŒæ™¯ Transparentï¼›è¾¹æ¡†å¼•ç”¨ Border.*ï¼›Foreground = Primary:600 / Primary:300ã€‚
+Ghost Variantï¼šèƒŒæ™¯ Transparentï¼›Hover ä½¿ç”¨ Primary:100 alphaï¼›æ— è¾¹æ¡† (Border=Transparent)ã€‚
 
 ---
-## 7. ¿Ø¼ş¹«¹² API (ÒÀÀµÊôĞÔ)
+## 7. æ§ä»¶å…¬å…± API (ä¾èµ–å±æ€§)
 ```csharp
 public enum ButtonVariant { Primary, Secondary, Text, Danger, Outline, Ghost }
 public enum ButtonSize { XS, SM, MD, LG }
@@ -143,11 +143,11 @@ class AvButton : TemplateControl
     public ButtonVariant Variant { get; set; }
     public ButtonSize Size { get; set; }
     public bool IsLoading { get; set; }
-    public bool IsSplit { get; set; } // ÏÔÊ¾ÓÒ²à·ÖÁÑ´¥·¢Æ÷
+    public bool IsSplit { get; set; } // æ˜¾ç¤ºå³ä¾§åˆ†è£‚è§¦å‘å™¨
     public bool IsExpandable { get; set; }
     public bool IsExpanded { get; set; }
 
-    // Í¼±êÊäÈëÍ¨µÀ
+    // å›¾æ ‡è¾“å…¥é€šé“
     public string? Glyph { get; set; }
     public FontFamily? GlyphFontFamily { get; set; }
     public double? GlyphFontSize { get; set; }
@@ -166,35 +166,35 @@ class AvButton : TemplateControl
     // Flyout / Expand content
     public object? ExpandContent { get; set; }
 
-    public event EventHandler<RoutedEventArgs>? Click; // Ö÷Çøµã»÷
+    public event EventHandler<RoutedEventArgs>? Click; // ä¸»åŒºç‚¹å‡»
 }
 ```
 
-ĞĞÎªÔ¼Êø£º
-- Disabled »ò IsLoading Ê±×èÖ¹ Click & Command¡£
-- Split Ä£Ê½£ºÖ÷Çø´¥·¢Ö÷ÃüÁî£»ÓÒ²à¼ıÍ·´¥·¢ SecondaryCommand »ò´ò¿ª²Ëµ¥¡£
-- Expand Ä£Ê½£ºµã»÷ÓÒ²àÇøÓòÇĞ»» IsExpanded ²¢Õ¹Ê¾ ExpandContent (Popup/AdornerHost)¡£
+è¡Œä¸ºçº¦æŸï¼š
+- Disabled æˆ– IsLoading æ—¶é˜»æ­¢ Click & Commandã€‚
+- Split æ¨¡å¼ï¼šä¸»åŒºè§¦å‘ä¸»å‘½ä»¤ï¼›å³ä¾§ç®­å¤´è§¦å‘ SecondaryCommand æˆ–æ‰“å¼€èœå•ã€‚
+- Expand æ¨¡å¼ï¼šç‚¹å‡»å³ä¾§åŒºåŸŸåˆ‡æ¢ IsExpanded å¹¶å±•ç¤º ExpandContent (Popup/AdornerHost)ã€‚
 
 ---
-## 8. ControlTemplate ½á¹¹ (½¨Òé)
+## 8. ControlTemplate ç»“æ„ (å»ºè®®)
 ```
 Border PART_Root
-  Grid (Z ·Ö²ã)
-    Border PART_ElevationHost (¿É·ÅÒõÓ°/±³¾°×°ÊÎ)
-    Grid PART_Layout (ÁĞ: ÄÚÈİ + [·ÖÁÑ°´Å¥])
+  Grid (Z åˆ†å±‚)
+    Border PART_ElevationHost (å¯æ”¾é˜´å½±/èƒŒæ™¯è£…é¥°)
+    Grid PART_Layout (åˆ—: å†…å®¹ + [åˆ†è£‚æŒ‰é’®])
       Grid PART_ClickSurface
         StackPanel Orientation=Horizontal
           ContentPresenter PART_Icon
           ContentPresenter PART_Content
-          ContentPresenter PART_Badge (Ô¤Áô)
+          ContentPresenter PART_Badge (é¢„ç•™)
       ToggleButton / Button PART_SplitTrigger (IsSplit)
-    Grid PART_LoaderOverlay (IsLoading: Visible ²¶»ñÊäÈë)
+    Grid PART_LoaderOverlay (IsLoading: Visible æ•è·è¾“å…¥)
     Popup PART_ExpandPopup (IsExpandable)
 ```
 
 ---
-## 9. ÊÓ¾õ×´Ì¬ (Visual States)
-×é: CommonStates
+## 9. è§†è§‰çŠ¶æ€ (Visual States)
+ç»„: CommonStates
 - Normal
 - Hover
 - Pressed
@@ -204,12 +204,12 @@ Border PART_Root
 - Expanded (IsExpanded)
 - Danger (Variant == Danger)
 
-ÑùÊ½±ä»¯£º
-- ±³¾°/±ß¿ò/Ç°¾° ¡ú ¶¯Ì¬×ÊÔ´ÒıÓÃ£»ÔÚ Hover/Pressed ÇĞ»» Storyboard (Opacity / Brush ¸üÌæ)£»
-- Elevation ¡ú ¸ù¾İ×´Ì¬ÇĞ»» Av.Number.Elevation.Button.* ÊıÖµ (¸½¼ÓÊôĞÔË¢ĞÂ Shadow)¡£
+æ ·å¼å˜åŒ–ï¼š
+- èƒŒæ™¯/è¾¹æ¡†/å‰æ™¯ â†’ åŠ¨æ€èµ„æºå¼•ç”¨ï¼›åœ¨ Hover/Pressed åˆ‡æ¢ Storyboard (Opacity / Brush æ›´æ›¿)ï¼›
+- Elevation â†’ æ ¹æ®çŠ¶æ€åˆ‡æ¢ Av.Number.Elevation.Button.* æ•°å€¼ (é™„åŠ å±æ€§åˆ·æ–° Shadow)ã€‚
 
 ---
-## 10. ¶¯Ì¬×ÊÔ´°ó¶¨Ê¾Àı (XAML Style Æ¬¶Î¸ÅÄî)
+## 10. åŠ¨æ€èµ„æºç»‘å®šç¤ºä¾‹ (XAML Style ç‰‡æ®µæ¦‚å¿µ)
 ```
 <Setter Property="Height" Value="{DynamicResource Av.Number.ButtonSize.MD}"/>
 <Setter Property="Padding" Value="{DynamicResource Av.Spacing.ButtonPadding.MD}"/>
@@ -218,96 +218,96 @@ Border PART_Root
 <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border}"/>
 <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Foreground}"/>
 ```
-³ß´ç±ä»¯Í¨¹ı´¥·¢Æ÷£º¸ù¾İ `Size` ÇĞ»»µ½¶ÔÓ¦ DynamicResource ¼ü£¨»òÊ¹ÓÃ `TemplateBinding Size` -> MultiBinding ×ª ResourceKey ×Ö·û´®£©¡£
+å°ºå¯¸å˜åŒ–é€šè¿‡è§¦å‘å™¨ï¼šæ ¹æ® `Size` åˆ‡æ¢åˆ°å¯¹åº” DynamicResource é”®ï¼ˆæˆ–ä½¿ç”¨ `TemplateBinding Size` -> MultiBinding è½¬ ResourceKey å­—ç¬¦ä¸²ï¼‰ã€‚
 
 ---
-## 11. Elevation / Shadow ´¦Àí²ßÂÔ
-¶ÌÆÚ£º
-- ½öÊä³öÊıÖµ×ÊÔ´ `Av.Number.Elevation.Button.*`¡£
-- Ìá¹© `ElevationShadowBehavior` (¸½¼ÓĞĞÎª) ÔÚ `AttachedProperty ElevationLevel` ±ä»¯Ê±£¬½«ÊıÖµÓ³Éäµ½Í³Ò»µÄÒõÓ°Ğ§¹û (Ô¤ÉèÊı×é)¡£
-- Button Ä£°åÖĞÔÚ Hover/Pressed ×´Ì¬¹ÊÊÂ°åÀïÉèÖÃ `ElevationShadowBehavior.ElevationLevel`¡£
+## 11. Elevation / Shadow å¤„ç†ç­–ç•¥
+çŸ­æœŸï¼š
+- ä»…è¾“å‡ºæ•°å€¼èµ„æº `Av.Number.Elevation.Button.*`ã€‚
+- æä¾› `ElevationShadowBehavior` (é™„åŠ è¡Œä¸º) åœ¨ `AttachedProperty ElevationLevel` å˜åŒ–æ—¶ï¼Œå°†æ•°å€¼æ˜ å°„åˆ°ç»Ÿä¸€çš„é˜´å½±æ•ˆæœ (é¢„è®¾æ•°ç»„)ã€‚
+- Button æ¨¡æ¿ä¸­åœ¨ Hover/Pressed çŠ¶æ€æ•…äº‹æ¿é‡Œè®¾ç½® `ElevationShadowBehavior.ElevationLevel`ã€‚
 
-³¤Ô¶£º
-- Av.Theme Phase 9 ÊµÏÖ `ShadowRule` Óë `Av.Shadow.*` Ö±½Ó·¢ÉäÒõÓ°¶ÔÏó£¬Button ÒıÓÃ `DynamicResource`¡£
-
----
-## 12. Loading ×´Ì¬
-- PART_LoaderOverlay£º`Opacity = {DynamicResource Av.Number.Opacity.Button.Loading}` Ö®ÉÏÔÙ¼Ó Spinner¡£
-- Spinner ¿ÉÒÔÒıÓÃÍ¨ÓÃ×ÊÔ´¼ü (ºóĞø¶¨Òå Av.Brush.Progress.Indicator)¡£
-- IsLoading Ê±£º`IsHitTestVisible=false`£¨»òÄÚ²¿ÃüÁî×è¶Ï£©¡£
+é•¿è¿œï¼š
+- Av.Theme Phase 9 å®ç° `ShadowRule` ä¸ `Av.Shadow.*` ç›´æ¥å‘å°„é˜´å½±å¯¹è±¡ï¼ŒButton å¼•ç”¨ `DynamicResource`ã€‚
 
 ---
-## 13. Split / Expand ĞĞÎª
-Split£º
-- PART_SplitTrigger (¿í¶È¹Ì¶¨£¬ÑùÊ½ÒıÓÃ°´Å¥Í¬ÌåÏµ×ÊÔ´)£»
-- ¿ÉÏÔÊ¾ÏòÏÂ¼ıÍ· Glyph£»
-- µã»÷ºóµ¯³ö ContextMenu / Flyout (Íâ²¿¿É°ó¶¨ ItemsControl)¡£
-
-Expand£º
-- µã»÷ÓÒ²àÇøÓò toggle `IsExpanded`£»
-- Ê¹ÓÃ Popup Õ¹Ê¾ `ExpandContent` (DataTemplate Ö§³Ö)£»
-- VisualState Expanded ÇĞ»»±³¾°/±ß¿ò (¿ÉÊ¹ÓÃ Pressed »ò Hover ±äÌå)¡£
+## 12. Loading çŠ¶æ€
+- PART_LoaderOverlayï¼š`Opacity = {DynamicResource Av.Number.Opacity.Button.Loading}` ä¹‹ä¸Šå†åŠ  Spinnerã€‚
+- Spinner å¯ä»¥å¼•ç”¨é€šç”¨èµ„æºé”® (åç»­å®šä¹‰ Av.Brush.Progress.Indicator)ã€‚
+- IsLoading æ—¶ï¼š`IsHitTestVisible=false`ï¼ˆæˆ–å†…éƒ¨å‘½ä»¤é˜»æ–­ï¼‰ã€‚
 
 ---
-## 14. Variant Óë×ÊÔ´Ç°×º²ßÂÔ
-ÄÚ²¿½¨Á¢Ó³Éä±í£º
+## 13. Split / Expand è¡Œä¸º
+Splitï¼š
+- PART_SplitTrigger (å®½åº¦å›ºå®šï¼Œæ ·å¼å¼•ç”¨æŒ‰é’®åŒä½“ç³»èµ„æº)ï¼›
+- å¯æ˜¾ç¤ºå‘ä¸‹ç®­å¤´ Glyphï¼›
+- ç‚¹å‡»åå¼¹å‡º ContextMenu / Flyout (å¤–éƒ¨å¯ç»‘å®š ItemsControl)ã€‚
+
+Expandï¼š
+- ç‚¹å‡»å³ä¾§åŒºåŸŸ toggle `IsExpanded`ï¼›
+- ä½¿ç”¨ Popup å±•ç¤º `ExpandContent` (DataTemplate æ”¯æŒ)ï¼›
+- VisualState Expanded åˆ‡æ¢èƒŒæ™¯/è¾¹æ¡† (å¯ä½¿ç”¨ Pressed æˆ– Hover å˜ä½“)ã€‚
+
+---
+## 14. Variant ä¸èµ„æºå‰ç¼€ç­–ç•¥
+å†…éƒ¨å»ºç«‹æ˜ å°„è¡¨ï¼š
 ```
 VariantConfig = {
   Primary: { Background=Av.Brush.Button.Background, ... },
-  Secondary: { Background=Neutral:200¡úÓïÒå¼ü¿ÉÍ¨¹ı¸²Ğ´ theme ÎÄ¼şÊµÏÖ },
+  Secondary: { Background=Neutral:200â†’è¯­ä¹‰é”®å¯é€šè¿‡è¦†å†™ theme æ–‡ä»¶å®ç° },
   Text: { Background=Av.Brush.Button.Background.Text, Hover=... },
   Danger: { Background=Av.Brush.Button.Background.Danger, Foreground=... },
   Outline: { Background=Transparent, Border=Av.Brush.Button.Border, ... },
   Ghost: { Background=Transparent, Hover=Av.Brush.Button.Background.Text.Hover, Border=Transparent }
 }
 ```
-ÕæÊµÒıÓÃÈÔÊÇÍ³Ò»×ÊÔ´¼ü£»Variant ½ö¾ö¶¨ÔËĞĞÊ±Ó¦ÓÃÄÄ×é¼ü(»ò¸½¼ÓÎ±Àà)£»ÕâÑùÍâ²¿Ö÷Ìâ¿ÉÍ³Ò»¸²¸Ç²»ĞèÔÙ¶¨Òå¶àÌ×¼üÃû¡£
+çœŸå®å¼•ç”¨ä»æ˜¯ç»Ÿä¸€èµ„æºé”®ï¼›Variant ä»…å†³å®šè¿è¡Œæ—¶åº”ç”¨å“ªç»„é”®(æˆ–é™„åŠ ä¼ªç±»)ï¼›è¿™æ ·å¤–éƒ¨ä¸»é¢˜å¯ç»Ÿä¸€è¦†ç›–ä¸éœ€å†å®šä¹‰å¤šå¥—é”®åã€‚
 
 ---
-## 15. ĞÔÄÜÓëÖ÷ÌâÇĞ»»
-- ËùÓĞÑÕÉ«/¼ä¾à/³ß´ç/ÒõÓ°µÈ¼¶/Í¸Ã÷¶ÈÒıÓÃ DynamicResource ¡ú Ö÷ÌâÇĞ»»×Ô¶¯Ë¢ĞÂ£»
-- ¿Ø¼şÄÚ²¿²»»º´æ Brush£»
-- ¼õÉÙ×´Ì¬ÇĞ»»Ê±´´½¨¶ÔÏó (½öÇĞ»»×ÊÔ´ÒıÓÃ»ò¼òµ¥ DoubleAnimation)¡£
+## 15. æ€§èƒ½ä¸ä¸»é¢˜åˆ‡æ¢
+- æ‰€æœ‰é¢œè‰²/é—´è·/å°ºå¯¸/é˜´å½±ç­‰çº§/é€æ˜åº¦å¼•ç”¨ DynamicResource â†’ ä¸»é¢˜åˆ‡æ¢è‡ªåŠ¨åˆ·æ–°ï¼›
+- æ§ä»¶å†…éƒ¨ä¸ç¼“å­˜ Brushï¼›
+- å‡å°‘çŠ¶æ€åˆ‡æ¢æ—¶åˆ›å»ºå¯¹è±¡ (ä»…åˆ‡æ¢èµ„æºå¼•ç”¨æˆ–ç®€å• DoubleAnimation)ã€‚
 
 ---
-## 16. ÊµÊ©²½Öè (Ë³Ğò)
-1. ĞŞ¸Ä `Themes/keys.toml` ÔöÁ¿ tokens¡£
-2. Av.Theme: ĞÂÔö `Semantic/Rules/ButtonRule.cs` (»òÖ±½ÓÊ¹ÓÃÏÖÓĞ¹æÔò + ÊÖ¹¤Ó³Éä£¬ÍÆ¼öĞÂ¹æÔò)£»¸üĞÂ `SemanticMapper` ×¢²áË³Ğò¡£
-3. ÔËĞĞ ThemeBuilder (ÊÖ¹¤) Éú³É²âÊÔÖ÷Ìâ (ÎŞĞèÌá½»Éú³ÉÎÄ¼ş¿ÉÖ»±£Áô keys ÔöÁ¿)¡£
-4. ĞÂ½¨ÏîÄ¿ `Av.Button` & ÒÀÀµÒıÓÃ `Av.Theme`¡£
-5. ¶¨Òå `AvButton` Àà¼°ÒÀÀµÊôĞÔ£»ÄÚ²¿ÊÂ¼ş Click Âß¼­ + ÃüÁîÖ´ĞĞÆÁ±Î¡£
-6. Ìí¼Ó Generic.xaml / Themes ³ÌĞò¼¯×ÊÔ´×Öµä£»±àĞ´Ä¬ÈÏ `Style` + `ControlTemplate` + VisualStateGroups¡£
-7. Ìí¼Ó ElevationShadowBehavior (¼òµ¥Ó³Éä£ºLevel¡úÔ¤ÉèÒõÓ°)¡£
-8. ÊµÏÖ Loading ¸²¸Ç¡¢Split¡¢Expand »ù±¾¹¦ÄÜ¡£
-9. ÊÖ¶¯ÑéÖ¤£ºÖ÷ÌâÇĞ»»¡¢Variant¡¢Size¡¢Loading¡¢Disabled¡¢Split/Expand ĞĞÎª¡£
-10. ÎÄµµ£ºÔÚ±¾Çåµ¥»ò README ÖĞ¼ÓÈëÊ¹ÓÃÊ¾Àı¡£
+## 16. å®æ–½æ­¥éª¤ (é¡ºåº)
+1. ä¿®æ”¹ `Themes/keys.toml` å¢é‡ tokensã€‚
+2. Av.Theme: æ–°å¢ `Semantic/Rules/ButtonRule.cs` (æˆ–ç›´æ¥ä½¿ç”¨ç°æœ‰è§„åˆ™ + æ‰‹å·¥æ˜ å°„ï¼Œæ¨èæ–°è§„åˆ™)ï¼›æ›´æ–° `SemanticMapper` æ³¨å†Œé¡ºåºã€‚
+3. è¿è¡Œ ThemeBuilder (æ‰‹å·¥) ç”Ÿæˆæµ‹è¯•ä¸»é¢˜ (æ— éœ€æäº¤ç”Ÿæˆæ–‡ä»¶å¯åªä¿ç•™ keys å¢é‡)ã€‚
+4. æ–°å»ºé¡¹ç›® `Av.Button` & ä¾èµ–å¼•ç”¨ `Av.Theme`ã€‚
+5. å®šä¹‰ `AvButton` ç±»åŠä¾èµ–å±æ€§ï¼›å†…éƒ¨äº‹ä»¶ Click é€»è¾‘ + å‘½ä»¤æ‰§è¡Œå±è”½ã€‚
+6. æ·»åŠ  Generic.xaml / Themes ç¨‹åºé›†èµ„æºå­—å…¸ï¼›ç¼–å†™é»˜è®¤ `Style` + `ControlTemplate` + VisualStateGroupsã€‚
+7. æ·»åŠ  ElevationShadowBehavior (ç®€å•æ˜ å°„ï¼šLevelâ†’é¢„è®¾é˜´å½±)ã€‚
+8. å®ç° Loading è¦†ç›–ã€Splitã€Expand åŸºæœ¬åŠŸèƒ½ã€‚
+9. æ‰‹åŠ¨éªŒè¯ï¼šä¸»é¢˜åˆ‡æ¢ã€Variantã€Sizeã€Loadingã€Disabledã€Split/Expand è¡Œä¸ºã€‚
+10. æ–‡æ¡£ï¼šåœ¨æœ¬æ¸…å•æˆ– README ä¸­åŠ å…¥ä½¿ç”¨ç¤ºä¾‹ã€‚
 
 ---
-## 17. Î´À´ÔöÇ¿ (Out-of-Scope)
-- Ripple / Press Scale ¶¯»­
-- ARIA / ¿É·ÃÎÊĞÔ (Öúive Tech) Ö§³Ö²¹³ä
-- ¼üÅÌµ¼º½ÔöÇ¿ (·ÖÁÑ°´Å¥×ÓÇø¾Û½¹²ßÂÔ)
-- Í¼±ê»º´æ / IconSource ÌáÈ¡
-- Í³Ò» Shadow ×ÊÔ´ (Av.Shadow.Button.*) ¼°×Ô¶¯·¢Éä
-- Command CanExecute ×Ô¶¯Ó³Éä Disabled (Ä¿Ç°ÊÖ¶¯ + ¼àÌı CanExecuteChanged ¿ÉºóĞø²¹)
-- Badge / ¼ÆÊı½Ç±ê
-- Toggle (¿ÉÇĞ»»Ñ¡ÖĞ) Ä£Ê½
+## 17. æœªæ¥å¢å¼º (Out-of-Scope)
+- Ripple / Press Scale åŠ¨ç”»
+- ARIA / å¯è®¿é—®æ€§ (åŠ©ive Tech) æ”¯æŒè¡¥å……
+- é”®ç›˜å¯¼èˆªå¢å¼º (åˆ†è£‚æŒ‰é’®å­åŒºèšç„¦ç­–ç•¥)
+- å›¾æ ‡ç¼“å­˜ / IconSource æå–
+- ç»Ÿä¸€ Shadow èµ„æº (Av.Shadow.Button.*) åŠè‡ªåŠ¨å‘å°„
+- Command CanExecute è‡ªåŠ¨æ˜ å°„ Disabled (ç›®å‰æ‰‹åŠ¨ + ç›‘å¬ CanExecuteChanged å¯åç»­è¡¥)
+- Badge / è®¡æ•°è§’æ ‡
+- Toggle (å¯åˆ‡æ¢é€‰ä¸­) æ¨¡å¼
 
 ---
-## 18. Ê¹ÓÃÊ¾Àı (²İ°¸)
+## 18. ä½¿ç”¨ç¤ºä¾‹ (è‰æ¡ˆ)
 ```xaml
-<btn:AvButton Content="Ìá½»" Variant="Primary" Size="MD" Command="{Binding SubmitCommand}" />
+<btn:AvButton Content="æäº¤" Variant="Primary" Size="MD" Command="{Binding SubmitCommand}" />
 <btn:AvButton Glyph="&#xE710;" Variant="Text" Size="SM" />
-<btn:AvButton GeometryIcon="{StaticResource Icon.Search}" Content="²éÑ¯" IsSplit="True" />
-<btn:AvButton Variant="Danger" IsLoading="True" Content="É¾³ı" />
+<btn:AvButton GeometryIcon="{StaticResource Icon.Search}" Content="æŸ¥è¯¢" IsSplit="True" />
+<btn:AvButton Variant="Danger" IsLoading="True" Content="åˆ é™¤" />
 ```
 
 ---
-## 19. ÑéÊÕÒªµã
-- Hover/Pressed ¹ı¶É 500ms ÄÚÍê³ÉÇÒÎŞÉÁË¸
-- Loading/Disabled ×èÖ¹ÃüÁîÖ´ĞĞ
-- Light/Dark ÇĞ»» Brush/Foreground ¼´Ê±Ë¢ĞÂ
-- Variant ÇĞ»»²»ĞèÒªÌæ»» Style
-- ³ß´ç¸Ä±ä¸ß¶È/ÄÚ±ß¾à/Í¼±ê¼ä¾àÕıÈ·
+## 19. éªŒæ”¶è¦ç‚¹
+- Hover/Pressed è¿‡æ¸¡ 500ms å†…å®Œæˆä¸”æ— é—ªçƒ
+- Loading/Disabled é˜»æ­¢å‘½ä»¤æ‰§è¡Œ
+- Light/Dark åˆ‡æ¢ Brush/Foreground å³æ—¶åˆ·æ–°
+- Variant åˆ‡æ¢ä¸éœ€è¦æ›¿æ¢ Style
+- å°ºå¯¸æ”¹å˜é«˜åº¦/å†…è¾¹è·/å›¾æ ‡é—´è·æ­£ç¡®
 
-(Íê)
+(å®Œ)

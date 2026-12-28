@@ -13,7 +13,7 @@ public partial class AnimationDemoViewModel : ViewModelBase
     private bool _isAnimationRunning = false;
 
     [ObservableProperty]
-    private string _animationStatus = "��ӭʹ�ö�����ʾҳ��";
+    private string _animationStatus = "欢迎使用动画演示页面";
 
     public AnimationDemoViewModel()
     {
@@ -35,27 +35,27 @@ public partial class AnimationDemoViewModel : ViewModelBase
     public void StartBasicAnimation()
     {
         IsAnimationRunning = true;
-        AnimationStatus = "��������������...";
+        AnimationStatus = "基础动画运行中...";
     }
 
     [RelayCommand]
     public void StartTransformAnimation()
     {
         IsAnimationRunning = true;
-        AnimationStatus = "�任����������...";
+        AnimationStatus = "变换动画运行中...";
     }
 
     [RelayCommand]
     public void StartColorAnimation()
     {
         IsAnimationRunning = true;
-        AnimationStatus = "��ɫ����������...";
+        AnimationStatus = "颜色动画运行中...";
     }
 
     [RelayCommand]
     public void StopAllAnimations()
     {
         IsAnimationRunning = false;
-        AnimationStatus = "���ж�����ֹͣ";
+        AnimationStatus = "所有动画已停止";
     }
 }

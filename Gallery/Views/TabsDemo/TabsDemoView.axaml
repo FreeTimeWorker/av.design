@@ -6,29 +6,32 @@
              xmlns:tabs="using:Av.Tabs.Controls"
              mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="1600"
              x:Class="AvGallery.Views.TabsDemo.TabsDemoView"
-             x:DataType="vm:TabsDemoViewModel">
+             x:DataType="vm:TabsDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Tabs 标签页" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Tabs 标签页"/>
+<TextBlock Classes="demoSubtitle" Text="标签页：不同样式、位置与受控切换。"/>
 
       <!-- 区 1：基础用法 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="ItemsSource（string 列表）+ 受控 SelectedIndex；Line / Top / MD 默认组合" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="ItemsSource（string 列表）+ 受控 SelectedIndex；Line / Top / MD 默认组合" Classes="demoSectionDesc" />
           <tabs:AvTabs ItemsSource="{Binding BasicItems}" SelectedIndex="{Binding BasicSelectedIndex, Mode=TwoWay}"/>
-          <TextBlock Text="{Binding BasicSelectedIndex, StringFormat='当前选中索引：{0}'}" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="{Binding BasicSelectedIndex, StringFormat='当前选中索引：{0}'}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
       <!-- 区 2：变体切换 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 变体切换" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Line（指示条滑动）/ Card（卡片选中态）/ Segment（白色胶囊滑动）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="2. 变体切换" Classes="demoSectionTitle" />
+          <TextBlock Text="Line（指示条滑动）/ Card（卡片选中态）/ Segment（白色胶囊滑动）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="16">
             <RadioButton GroupName="Variant" Content="Line" IsChecked="{Binding IsVariantLine, Mode=TwoWay}"/>
             <RadioButton GroupName="Variant" Content="Card" IsChecked="{Binding IsVariantCard, Mode=TwoWay}"/>
@@ -39,10 +42,10 @@
       </Border>
 
       <!-- 区 3：位置四向 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 位置四向" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Top / Right / Bottom / Left，指示条随位置切换方位" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="3. 位置四向" Classes="demoSectionTitle" />
+          <TextBlock Text="Top / Right / Bottom / Left，指示条随位置切换方位" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="16">
             <RadioButton GroupName="Position" Content="Top" IsChecked="{Binding IsPositionTop, Mode=TwoWay}"/>
             <RadioButton GroupName="Position" Content="Right" IsChecked="{Binding IsPositionRight, Mode=TwoWay}"/>
@@ -54,10 +57,10 @@
       </Border>
 
       <!-- 区 4：尺寸三档 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 尺寸三档" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="SM / MD / LG 联动项高、字号、最小宽度、指示条厚度、胶囊高度" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="4. 尺寸三档" Classes="demoSectionTitle" />
+          <TextBlock Text="SM / MD / LG 联动项高、字号、最小宽度、指示条厚度、胶囊高度" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="16">
             <RadioButton GroupName="Size" Content="SM" IsChecked="{Binding IsSizeSm, Mode=TwoWay}"/>
             <RadioButton GroupName="Size" Content="MD" IsChecked="{Binding IsSizeMd, Mode=TwoWay}"/>
@@ -68,49 +71,49 @@
       </Border>
 
       <!-- 区 5：可关闭标签 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 可关闭标签" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Closable=true，点击 × 关闭，自动选中相邻标签（右侧优先）；TabClosed 可取消" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="5. 可关闭标签" Classes="demoSectionTitle" />
+          <TextBlock Text="Closable=true，点击 × 关闭，自动选中相邻标签（右侧优先）；TabClosed 可取消" Classes="demoSectionDesc" />
           <tabs:AvTabs x:Name="tabsClosable" ItemsSource="{Binding ClosableItems}" Closable="True" SelectedIndex="1"/>
-          <TextBlock Text="{Binding CloseLog}" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding CloseLog}" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
       <!-- 区 6：添加按钮 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 添加按钮" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="AddButton=true，点击 + 触发 AddRequested，由业务侧动态追加标签" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="6. 添加按钮" Classes="demoSectionTitle" />
+          <TextBlock Text="AddButton=true，点击 + 触发 AddRequested，由业务侧动态追加标签" Classes="demoSectionDesc" />
           <tabs:AvTabs x:Name="tabsAddable" ItemsSource="{Binding AddableItems}" AddButton="True" SelectedIndex="0"/>
-          <TextBlock Text="{Binding AddLog}" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding AddLog}" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
       <!-- 区 7：延迟加载 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 延迟加载" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="LazyLoad=true：内容首次选中才实例化，之后切走切回不重建（观察切换日志）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="7. 延迟加载" Classes="demoSectionTitle" />
+          <TextBlock Text="LazyLoad=true：内容首次选中才实例化，之后切走切回不重建（观察切换日志）" Classes="demoSectionDesc" />
           <tabs:AvTabs x:Name="tabsLazy" ItemsSource="{Binding LazyItems}" LazyLoad="True" SelectedIndex="{Binding LazySelectedIndex, Mode=TwoWay}"/>
-          <TextBlock Text="{Binding LazyLog}" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding LazyLog}" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
       <!-- 区 8：键盘交互 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. 键盘交互" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="← → 切换（Top/Bottom）、↑ ↓（Left/Right）、Home/End 到首尾、Delete 关闭当前、Ctrl+Tab 循环、Enter/Space 确认选中（焦点停留在标签项上操作）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="8. 键盘交互" Classes="demoSectionTitle" />
+          <TextBlock Text="← → 切换（Top/Bottom）、↑ ↓（Left/Right）、Home/End 到首尾、Delete 关闭当前、Ctrl+Tab 循环、Enter/Space 确认选中（焦点停留在标签项上操作）" Classes="demoSectionDesc" />
           <tabs:AvTabs ItemsSource="{Binding KeyboardItems}" Closable="True" SelectedIndex="0"/>
         </StackPanel>
       </Border>
 
       <!-- 区 9：禁用项 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. 禁用项" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="IsDisabled 混合：禁用标签置灰、不可选中 / 关闭 / 键盘跳过；单项 IsClosable 覆盖全局开关" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="9. 禁用项" Classes="demoSectionTitle" />
+          <TextBlock Text="IsDisabled 混合：禁用标签置灰、不可选中 / 关闭 / 键盘跳过；单项 IsClosable 覆盖全局开关" Classes="demoSectionDesc" />
           <tabs:AvTabs SelectedIndex="1">
             <tabs:AvTabItem Header="首页">
               <StackPanel Spacing="8">
@@ -137,34 +140,34 @@
       </Border>
 
       <!-- 区 10：受控绑定 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. 受控绑定" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="ViewModel 的 SelectedIndex / SelectedItem 双向绑定，控件与数据源双向同步" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="10. 受控绑定" Classes="demoSectionTitle" />
+          <TextBlock Text="ViewModel 的 SelectedIndex / SelectedItem 双向绑定，控件与数据源双向同步" Classes="demoSectionDesc" />
           <tabs:AvTabs ItemsSource="{Binding ControlledItems}"
                        SelectedIndex="{Binding ControlledIndex, Mode=TwoWay}"
                        SelectedItem="{Binding ControlledItem, Mode=TwoWay}"/>
           <StackPanel Orientation="Horizontal" Spacing="24">
-            <TextBlock Text="{Binding ControlledIndex, StringFormat='SelectedIndex = {0}'}" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-            <TextBlock Text="{Binding ControlledItem, StringFormat='SelectedItem = {0}'}" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+            <TextBlock Text="{Binding ControlledIndex, StringFormat='SelectedIndex = {0}'}" Classes="demoSectionDesc" />
+            <TextBlock Text="{Binding ControlledItem, StringFormat='SelectedItem = {0}'}" Classes="demoSectionDesc" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 11：滚动溢出 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="11. 滚动溢出" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="IsScrollable=true + 20 个标签，横向滚动，选中项自动滚动到可视区，指示条与滚动同步" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="11. 滚动溢出" Classes="demoSectionTitle" />
+          <TextBlock Text="IsScrollable=true + 20 个标签，横向滚动，选中项自动滚动到可视区，指示条与滚动同步" Classes="demoSectionDesc" />
           <tabs:AvTabs ItemsSource="{Binding ScrollableItems}" IsScrollable="True" SelectedIndex="15"/>
         </StackPanel>
       </Border>
 
       <!-- 区 12：XAML 声明 + 图标 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="12. XAML 声明 + 图标" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="无 ItemsSource，直接声明 AvTabItem（Header + Icon + 自定义 Content）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="12. XAML 声明 + 图标" Classes="demoSectionTitle" />
+          <TextBlock Text="无 ItemsSource，直接声明 AvTabItem（Header + Icon + 自定义 Content）" Classes="demoSectionDesc" />
           <tabs:AvTabs SelectedIndex="0" Closable="True">
             <tabs:AvTabItem Header="首页">
               <tabs:AvTabItem.Icon>
@@ -172,7 +175,7 @@
               </tabs:AvTabItem.Icon>
               <StackPanel Spacing="8">
                 <TextBlock Text="🏠 首页内容区域"/>
-                <Button Content="示例按钮"/>
+                <btn:AvButton Content="示例按钮" Variant="Outline" />
               </StackPanel>
             </tabs:AvTabItem>
             <tabs:AvTabItem Header="组件">
@@ -196,6 +199,7 @@
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="TabsDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

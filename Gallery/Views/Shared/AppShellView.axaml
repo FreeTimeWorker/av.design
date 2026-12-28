@@ -6,6 +6,8 @@
              xmlns:views="clr-namespace:AvGallery.Views"
              xmlns:avnm="using:Av.NavMenu.Controls"
              xmlns:avsw="using:Av.Switch.Controls"
+             xmlns:avtb="using:Av.TextBox.Controls"
+             xmlns:icons="using:Av.Theme.Icons"
              mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="880"
              x:Class="AvGallery.Views.Shared.AppShellView"
              x:DataType="vm:AppShellViewModel">
@@ -22,7 +24,7 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto,*">
+    <Grid x:Name="Root" RowDefinitions="Auto,*">
 
         <!-- ============ 顶栏：品牌 + 全局主题控制 ============ -->
         <Border Grid.Row="0"
@@ -39,8 +41,8 @@
                         <TextBlock Text="Av" FontSize="12" FontWeight="Bold"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <TextBlock Text="Av.Design 组件库" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
-                    <TextBlock Text="组件库示例（NuGet 单包消费）"
+                    <TextBlock Text="Av.Design" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <TextBlock Text="组件示例展示"
                                FontSize="12" Opacity="0.6" VerticalAlignment="Center" Margin="6,0,0,0"/>
                 </StackPanel>
 
@@ -68,8 +70,14 @@
                                             Command="{Binding SelectCommand}"
                                             CommandParameter="{Binding}"
                                             ToolTip.Tip="{Binding Name}">
-                                        <Border Width="20" Height="20" CornerRadius="4"
-                                                Background="{Binding Brush}"/>
+                                        <Grid Width="24" Height="24">
+                                            <Border Width="18" Height="18" CornerRadius="4"
+                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                    Background="{Binding Brush}"/>
+                                            <Border CornerRadius="6" BorderThickness="2"
+                                                    BorderBrush="{DynamicResource Av.Brush.Text.Primary}"
+                                                    IsVisible="{Binding IsSelected}"/>
+                                        </Grid>
                                     </Button>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -86,22 +94,41 @@
              故这里不再外套 ScrollViewer（外套会给菜单设下比 240 更窄的视口 → 内容被水平裁切 + 双滚动条）。 -->
         <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
 
-            <!-- 侧边栏：AvNavMenu 分类导航 -->
+            <!-- 侧边栏：搜索 + AvNavMenu 分类导航 -->
             <Border Grid.Column="0"
                     Width="{Binding SidebarWidth}"
                     Padding="8,10"
                     Background="{DynamicResource ShellSidebar}"
                     BorderBrush="{DynamicResource ShellBorder}"
                     BorderThickness="0,0,1,0">
-                <avnm:AvNavMenu ItemsSource="{Binding MenuItems}"
-                                SelectedKey="{Binding SelectedKey, Mode=TwoWay}"
-                                OpenKeys="{Binding OpenKeys}"
-                                IsCollapsed="{Binding IsNavCollapsed, Mode=TwoWay}"/>
+                <DockPanel>
+                    <avtb:AvTextBox DockPanel.Dock="Top"
+                                    x:Name="SearchBox"
+                                    Margin="4,0,4,8"
+                                    Text="{Binding SearchText, Mode=TwoWay}"
+                                    Placeholder="搜索组件…"
+                                    IsClearable="True"/>
+                    <avnm:AvNavMenu ItemsSource="{Binding MenuItems}"
+                                    SelectedKey="{Binding SelectedKey, Mode=TwoWay}"
+                                    OpenKeys="{Binding OpenKeys}"
+                                    IsCollapsed="{Binding IsNavCollapsed, Mode=TwoWay}">
+                        <avnm:AvNavMenu.IconTemplate>
+                            <DataTemplate x:CompileBindings="False">
+                                <Path Data="{Binding Converter={x:Static icons:IconKeyConverter.Instance}}"
+                                      Width="16" Height="16" Stretch="Uniform"
+                                      Fill="Transparent"
+                                      Stroke="{DynamicResource Av.Brush.NavMenu.Item.Icon}"
+                                      StrokeThickness="1.6"
+                                      StrokeLineCap="Round" StrokeJoin="Round"/>
+                            </DataTemplate>
+                        </avnm:AvNavMenu.IconTemplate>
+                    </avnm:AvNavMenu>
+                </DockPanel>
             </Border>
 
             <!-- 内容区：ViewLocator 按当前 ViewModel 渲染对应 Demo 页面 -->
-            <Border Grid.Column="1" Padding="16,14">
-                <ContentControl Content="{Binding CurrentContent}">
+            <Border Grid.Column="1" Padding="0" Background="{DynamicResource ShellContent}">
+                <ContentControl x:Name="PageHost" Content="{Binding CurrentContent}">
                     <ContentControl.ContentTemplate>
                         <views:ViewLocator />
                     </ContentControl.ContentTemplate>

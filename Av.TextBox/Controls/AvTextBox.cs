@@ -27,7 +27,7 @@ public partial class AvTextBox : Avalonia.Controls.TextBox
     public static readonly StyledProperty<string?> PlaceholderProperty =
         AvaloniaProperty.Register<AvTextBox, string?>(nameof(Placeholder));
 
-    /// <summary>是否显示一键清空按钮（获焦且非��时可见）。</summary>
+    /// <summary>是否显示一键清空按钮（获焦且非空时可见）。</summary>
     public static readonly StyledProperty<bool> IsClearableProperty =
         AvaloniaProperty.Register<AvTextBox, bool>(nameof(IsClearable));
 
@@ -71,7 +71,7 @@ public partial class AvTextBox : Avalonia.Controls.TextBox
     public static readonly StyledProperty<TextBoxVariant> VariantProperty =
         AvaloniaProperty.Register<AvTextBox, TextBoxVariant>(nameof(Variant), TextBoxVariant.Outline);
 
-    /// <summary>输入防抖延迟（毫秒）；0 表示��防抖。</summary>
+    /// <summary>输入防抖延迟（毫秒）；0 表示无防抖。</summary>
     public static readonly StyledProperty<int> DebounceDelayProperty =
         AvaloniaProperty.Register<AvTextBox, int>(nameof(DebounceDelay), 0);
 

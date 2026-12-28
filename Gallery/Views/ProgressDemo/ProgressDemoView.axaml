@@ -6,105 +6,109 @@
              xmlns:progress="using:Av.Progress.Controls"
              mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="1200"
              x:Class="AvGallery.Views.ProgressDemo.ProgressDemoView"
-             x:DataType="vm:ProgressDemoViewModel">
+             x:DataType="vm:ProgressDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Progress 进度条" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Progress 进度条"/>
+<TextBlock Classes="demoSubtitle" Text="进度条：线形与环形，支持状态色与动态更新。"/>
 
       <!-- 区 1：基础用法 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="线形进度条，展示操作进度" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="线形进度条，展示操作进度" Classes="demoSectionDesc" />
           <progress:AvProgress Value="{Binding LineValue}" Max="100"/>
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="-10" Command="{Binding DecreaseLineCommand}"/>
+            <btn:AvButton Content="-10" Command="{Binding DecreaseLineCommand}" Variant="Outline" />
             <TextBlock Text="{Binding LineValue, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" Width="40"/>
-            <Button Content="+10" Command="{Binding IncreaseLineCommand}"/>
+            <btn:AvButton Content="+10" Command="{Binding IncreaseLineCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 2：圆形进度条 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 圆形进度条" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Type=Circle 显示圆形进度" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="2. 圆形进度条" Classes="demoSectionTitle" />
+          <TextBlock Text="Type=Circle 显示圆形进度" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <progress:AvProgress Value="{Binding CircleValue}" Max="100" Type="Circle"/>
             <progress:AvProgress Value="100" Max="100" Type="Circle" Status="Success"/>
             <progress:AvProgress Value="30" Max="100" Type="Circle" Status="Error"/>
           </StackPanel>
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="-10" Command="{Binding DecreaseCircleCommand}"/>
+            <btn:AvButton Content="-10" Command="{Binding DecreaseCircleCommand}" Variant="Outline" />
             <TextBlock Text="{Binding CircleValue, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" Width="40"/>
-            <Button Content="+10" Command="{Binding IncreaseCircleCommand}"/>
+            <btn:AvButton Content="+10" Command="{Binding IncreaseCircleCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 3：状态 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 状态" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Active / Success / Warning / Error" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="3. 状态" Classes="demoSectionTitle" />
+          <TextBlock Text="Active / Success / Warning / Error" Classes="demoSectionDesc" />
           <progress:AvProgress Value="{Binding StatusValue}" Max="100" Status="{Binding CurrentStatus}"/>
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="Active" Command="{Binding SetStatusActiveCommand}"/>
-            <Button Content="Success" Command="{Binding SetStatusSuccessCommand}"/>
-            <Button Content="Warning" Command="{Binding SetStatusWarningCommand}"/>
-            <Button Content="Error" Command="{Binding SetStatusErrorCommand}"/>
+            <btn:AvButton Content="Active" Command="{Binding SetStatusActiveCommand}" Variant="Outline" />
+            <btn:AvButton Content="Success" Command="{Binding SetStatusSuccessCommand}" Variant="Outline" />
+            <btn:AvButton Content="Warning" Command="{Binding SetStatusWarningCommand}" Variant="Outline" />
+            <btn:AvButton Content="Error" Command="{Binding SetStatusErrorCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 4：动态进度 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 动态进度" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="模拟异步任务进度" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="4. 动态进度" Classes="demoSectionTitle" />
+          <TextBlock Text="模拟异步任务进度" Classes="demoSectionDesc" />
           <progress:AvProgress Value="{Binding DynamicValue}" Max="100"/>
-          <Button Content="{Binding ToggleButtonText}" Command="{Binding ToggleDynamicCommand}"/>
+          <btn:AvButton Content="{Binding ToggleButtonText}" Command="{Binding ToggleDynamicCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
       <!-- 区 5：尺寸 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 尺寸" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="SM / MD / LG" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="5. 尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="SM / MD / LG" Classes="demoSectionDesc" />
           <StackPanel Spacing="8">
-            <TextBlock Text="Small" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBlock Text="Small" Classes="demoLabel" />
             <progress:AvProgress Value="30" Max="100" Size="SM"/>
-            <TextBlock Text="Medium (default)" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBlock Text="Medium (default)" Classes="demoLabel" />
             <progress:AvProgress Value="50" Max="100" Size="MD"/>
-            <TextBlock Text="Large" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBlock Text="Large" Classes="demoLabel" />
             <progress:AvProgress Value="70" Max="100" Size="LG"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 6：隐藏文本 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 隐藏文本" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="ShowText=false 隐藏百分比" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="6. 隐藏文本" Classes="demoSectionTitle" />
+          <TextBlock Text="ShowText=false 隐藏百分比" Classes="demoSectionDesc" />
           <progress:AvProgress Value="60" Max="100" ShowText="False"/>
         </StackPanel>
       </Border>
 
       <!-- 区 7：自定义格式 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 自定义格式" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Format 属性自定义显示文本（{1}/{2} = 值/最大值）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="7. 自定义格式" Classes="demoSectionTitle" />
+          <TextBlock Text="Format 属性自定义显示文本（{1}/{2} = 值/最大值）" Classes="demoSectionDesc" />
           <progress:AvProgress Value="3" Max="10" Format="{}{1}/{2}"/>
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="ProgressDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

@@ -6,7 +6,7 @@ using Avalonia.Markup.Xaml;
 namespace AvGallery.Views.FormItemDemo
 {
     /// <summary>
-    /// FormItem ��ʾҳ����ͼ
+    /// FormItem 演示页面视图
     /// </summary>
     public partial class FormItemDemoView : UserControl
     {

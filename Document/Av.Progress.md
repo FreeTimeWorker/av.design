@@ -494,7 +494,7 @@ ColumnDefinitions[1].Width = new GridLength(Max(0, 100 - Percent), Star)
 
 ## 16. Demo 区规划
 
-Demo 位于 `Design/Views/ProgressDemo/`（`ProgressDemoView.axaml` + `ProgressDemoViewModel.cs`），已注册导航：`Routes.ProgressDemo`（`RouteConfig/Routes.cs`）→ `RouteRegistry` 工厂 `new ProgressDemoViewModel(App.NavigationService)` → `AppShellView.axaml` 侧边栏「Progress 进度条」入口；`Design.csproj` 已引用 `Av.Progress`，`App.axaml` 已引入 `avares://Av.Progress/Themes/Generic.axaml`。
+Demo 位于 `Gallery/Views/ProgressDemo/`（`ProgressDemoView.axaml` + `ProgressDemoViewModel.cs`），已注册导航：`Routes.ProgressDemo`（`RouteConfig/Routes.cs`）→ `RouteRegistry` 工厂 `new ProgressDemoViewModel(App.NavigationService)` → `AppShellView.axaml` 侧边栏「Progress 进度条」入口；`Gallery/AvGallery.csproj` 已引用 `Av.Progress`，`App.axaml` 已引入 `avares://Av.Progress/Themes/Generic.axaml`。
 
 **共 7 区**，与代码实际场景一一对应：
 

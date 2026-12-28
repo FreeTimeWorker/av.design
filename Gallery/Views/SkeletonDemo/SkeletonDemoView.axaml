@@ -8,19 +8,21 @@
              xmlns:loading="using:Av.Loading.Controls"
              mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="800"
              x:Class="AvGallery.Views.SkeletonDemo.SkeletonDemoView"
-             x:DataType="vm:SkeletonDemoViewModel">
+             x:DataType="vm:SkeletonDemoViewModel"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Skeleton / Empty / Loading" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Skeleton 骨架屏"/>
+<TextBlock Classes="demoSubtitle" Text="骨架屏：加载占位图形与动画。"/>
 
       <!-- 区 1：Skeleton 基础 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. Skeleton 骨架屏" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="加载占位图形" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="1. Skeleton 骨架屏" Classes="demoSectionTitle" />
+          <TextBlock Text="加载占位图形" Classes="demoSectionDesc" />
           <StackPanel Spacing="8">
             <skeleton:AvSkeleton Width="200" Height="20"/>
             <skeleton:AvSkeleton Width="160" Height="16"/>
@@ -30,17 +32,17 @@
       </Border>
 
       <!-- 区 2：Skeleton 圆形 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 圆形骨架" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="2. 圆形骨架" Classes="demoSectionTitle" />
           <skeleton:AvSkeleton IsCircle="True" Width="48" Height="48"/>
         </StackPanel>
       </Border>
 
       <!-- 区 3：Skeleton 动画 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 动画控制" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="3. 动画控制" Classes="demoSectionTitle" />
           <StackPanel Spacing="8">
             <skeleton:AvSkeleton Width="200" Height="20" IsAnimated="{Binding IsAnimated}"/>
             <skeleton:AvSkeleton Width="160" Height="16" IsAnimated="{Binding IsAnimated}"/>
@@ -50,9 +52,9 @@
       </Border>
 
       <!-- 区 4：Empty 空状态 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. Empty 空状态" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="4. Empty 空状态" Classes="demoSectionTitle" />
           <empty:AvEmpty Description="暂无数据">
             <empty:AvEmpty.Icon>
               <TextBlock Text="📭" FontSize="48" HorizontalAlignment="Center"/>
@@ -62,9 +64,9 @@
       </Border>
 
       <!-- 区 5：Loading 加载指示器 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. Loading 加载指示器" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="5. Loading 加载指示器" Classes="demoSectionTitle" />
           <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
             <loading:AvLoading Size="24" StrokeWidth="2"/>
             <loading:AvLoading Size="32" StrokeWidth="3"/>
@@ -73,6 +75,7 @@
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="SkeletonDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

@@ -108,7 +108,6 @@ av-design/
 ├── Av.*.Tests/             # Unit tests per component
 ├── Av.Design.Skill/        # AI coding assistant guide (Qwen Code skill)
 ├── Av.Design.Templates/    # dotnet new project templates (av-app / av-gallery)
-├── Design/, Design.Desktop/ # Component library author workbench
 ├── Gallery/                # Full sample app (41 demo pages + theme editor)
 ├── Themes/                 # Default theme TOML design tokens
 ├── scripts/                # One-command verification script

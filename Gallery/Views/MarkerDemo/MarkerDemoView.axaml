@@ -7,7 +7,9 @@
              xmlns:tools="clr-namespace:AvGallery.Tools"
              mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="2600"
              x:Class="AvGallery.Views.MarkerDemo.MarkerDemoView"
-             x:DataType="vm:MarkerDemoViewModel">
+             x:DataType="vm:MarkerDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
   <UserControl.Resources>
     <!-- Avatar 图标（StreamGeometry，§18 区 11） -->
@@ -18,35 +20,36 @@
     <StreamGeometry x:Key="IconHeart">M12,21 C12,21 3,14.5 3,8.5 C3,5.5 5.5,3 8.5,3 C10,3 11.4,3.7 12,4.8 C12.6,3.7 14,3 15.5,3 C18.5,3 21,5.5 21,8.5 C21,14.5 12,21 12,21</StreamGeometry>
   </UserControl.Resources>
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Marker（Tag / Badge / Avatar）" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Marker 标签 / 徽标 / 头像"/>
+<TextBlock Classes="demoSubtitle" Text="标签、徽标与头像：多种形态与配色。"/>
 
       <!-- ==================== 区 1：Tag 基础 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. Tag 基础" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Content（文本/图标内容）+ Variant 三变体并排对比（Solid 主色默认 / Outline / Soft）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="1. Tag 基础" Classes="demoSectionTitle" />
+          <TextBlock Text="Content（文本/图标内容）+ Variant 三变体并排对比（Solid 主色默认 / Outline / Soft）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="16">
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Solid" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="Solid" Classes="demoLabel" />
               <marker:AvTag Content="进行中"/>
               <marker:AvTag Content="已完成" Variant="Solid"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Outline" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="Outline" Classes="demoLabel" />
               <marker:AvTag Content="草稿" Variant="Outline"/>
               <marker:AvTag Content="仅查看" Variant="Outline"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Soft" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="Soft" Classes="demoLabel" />
               <marker:AvTag Content="筛选" Variant="Soft"/>
               <marker:AvTag Content="测试环境" Variant="Soft"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="任意内容" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="任意内容" Classes="demoLabel" />
               <marker:AvTag>
                 <marker:AvTag.Content>
                   <StackPanel Orientation="Horizontal" Spacing="4">
@@ -61,14 +64,14 @@
       </Border>
 
       <!-- ==================== 区 2：Tag 主题色 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. Tag 主题色" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Color 用主题色键（Av.Brush.*.500 系列）+ 任意十六进制色，三变体 × 多色矩阵" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="2. Tag 主题色" Classes="demoSectionTitle" />
+          <TextBlock Text="Color 用主题色键（Av.Brush.*.500 系列）+ 任意十六进制色，三变体 × 多色矩阵" Classes="demoSectionDesc" />
           <StackPanel Spacing="12">
             <!-- Solid 变体 × 主题色 -->
             <StackPanel Orientation="Horizontal" Spacing="16">
-              <TextBlock Text="Solid" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="56" VerticalAlignment="Center"/>
+              <TextBlock Text="Solid" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
               <marker:AvTag Content="Primary" Color="{DynamicResource Av.Brush.Primary.500}"/>
               <marker:AvTag Content="Success" Color="{DynamicResource Av.Brush.Success.500}"/>
               <marker:AvTag Content="Warning" Color="{DynamicResource Av.Brush.Warning.500}"/>
@@ -78,7 +81,7 @@
             </StackPanel>
             <!-- Outline 变体 × 主题色 -->
             <StackPanel Orientation="Horizontal" Spacing="16">
-              <TextBlock Text="Outline" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="56" VerticalAlignment="Center"/>
+              <TextBlock Text="Outline" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
               <marker:AvTag Content="Primary" Variant="Outline" Color="{DynamicResource Av.Brush.Primary.500}"/>
               <marker:AvTag Content="Success" Variant="Outline" Color="{DynamicResource Av.Brush.Success.500}"/>
               <marker:AvTag Content="Warning" Variant="Outline" Color="{DynamicResource Av.Brush.Warning.500}"/>
@@ -87,7 +90,7 @@
             </StackPanel>
             <!-- Soft 变体 × 主题色 -->
             <StackPanel Orientation="Horizontal" Spacing="16">
-              <TextBlock Text="Soft" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="56" VerticalAlignment="Center"/>
+              <TextBlock Text="Soft" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
               <marker:AvTag Content="Primary" Variant="Soft" Color="{DynamicResource Av.Brush.Primary.500}"/>
               <marker:AvTag Content="Success" Variant="Soft" Color="{DynamicResource Av.Brush.Success.500}"/>
               <marker:AvTag Content="Warning" Variant="Soft" Color="{DynamicResource Av.Brush.Warning.500}"/>
@@ -96,7 +99,7 @@
             </StackPanel>
             <!-- 亮色 Solid（亮度判定：白字 ↔ 深字自动切换，§12.2） -->
             <StackPanel Orientation="Horizontal" Spacing="16">
-              <TextBlock Text="亮度判定" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="56" VerticalAlignment="Center"/>
+              <TextBlock Text="亮度判定" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
               <marker:AvTag Content="浅黄底" Color="#FAAD14"/>
               <marker:AvTag Content="浅蓝底" Color="#91CAFF"/>
               <marker:AvTag Content="深紫底" Color="#722ED1"/>
@@ -106,25 +109,25 @@
       </Border>
 
       <!-- ==================== 区 3：Tag 尺寸 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. Tag 尺寸" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Size XS/SM/MD/LG 四档并排（观察高度/字号/内边距差异）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="3. Tag 尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="Size XS/SM/MD/LG 四档并排（观察高度/字号/内边距差异）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="XS" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="XS" Classes="demoLabel" />
               <marker:AvTag Content="XS 尺寸" Size="XS"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="SM" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="SM" Classes="demoLabel" />
               <marker:AvTag Content="SM 尺寸" Size="SM"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="MD" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="MD" Classes="demoLabel" />
               <marker:AvTag Content="MD 尺寸" Size="MD"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="LG" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="LG" Classes="demoLabel" />
               <marker:AvTag Content="LG 尺寸" Size="LG"/>
             </StackPanel>
           </StackPanel>
@@ -132,54 +135,54 @@
       </Border>
 
       <!-- ==================== 区 4：Tag 可关闭 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. Tag 可关闭" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="IsClosable + Closed 事件日志（关闭后自动从容器移除；键盘 Tab + Enter 可操作）。业务方在事件中设 e.Handled=true 可接管移除" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="4. Tag 可关闭" Classes="demoSectionTitle" />
+          <TextBlock Text="IsClosable + Closed 事件日志（关闭后自动从容器移除；键盘 Tab + Enter 可操作）。业务方在事件中设 e.Handled=true 可接管移除" Classes="demoSectionDesc" />
           <WrapPanel>
             <marker:AvTag Content="可关闭（默认移除）" IsClosable="True" Closed="OnTagClosed" Margin="0,0,8,8"/>
             <marker:AvTag Content="Handled 接管" IsClosable="True" Closed="OnTagClosedHandled" Margin="0,0,8,8"/>
             <marker:AvTag Content="可关闭 + 主题色" IsClosable="True" Color="{DynamicResource Av.Brush.Error.500}" Closed="OnTagClosed" Margin="0,0,8,8"/>
             <marker:AvTag Content="可关闭 + Soft" IsClosable="True" Variant="Soft" Closed="OnTagClosed" Margin="0,0,8,8"/>
           </WrapPanel>
-          <TextBlock Text="{Binding TagCloseLog}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding TagCloseLog}" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 5：Badge 计数 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. Badge 计数（独立包裹）" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="包裹用法：徽标中心锚定右上角、半身外溢；Value 双向增减（-10/+10）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="5. Badge 计数（独立包裹）" Classes="demoSectionTitle" />
+          <TextBlock Text="包裹用法：徽标中心锚定右上角、半身外溢；Value 双向增减（-10/+10）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="32">
             <marker:AvBadge Value="{Binding CartCount}" Max="99" VerticalAlignment="Center">
-              <Button Content="购物车" Command="{Binding SubtractTenCommand}"/>
+              <btn:AvButton Content="购物车" Command="{Binding SubtractTenCommand}" Variant="Outline" />
             </marker:AvBadge>
             <marker:AvBadge Value="{Binding CartCount}" Max="99" Color="{DynamicResource Av.Brush.Error.500}" VerticalAlignment="Center">
-              <Button Content="红色徽标" Command="{Binding AddTenCommand}"/>
+              <btn:AvButton Content="红色徽标" Command="{Binding AddTenCommand}" Variant="Outline" />
             </marker:AvBadge>
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-              <Button Content="-10" Command="{Binding SubtractTenCommand}"/>
+              <btn:AvButton Content="-10" Command="{Binding SubtractTenCommand}" Variant="Outline" />
               <TextBlock Text="{Binding CartCount, StringFormat='CartCount = {0}'}" VerticalAlignment="Center"/>
-              <Button Content="+10" Command="{Binding AddTenCommand}"/>
+              <btn:AvButton Content="+10" Command="{Binding AddTenCommand}" Variant="Outline" />
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 6：Badge 截断 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. Badge 截断" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Value 95→105 滑动观察 99+；Max 自定义（如 10 → 10+）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="6. Badge 截断" Classes="demoSectionTitle" />
+          <TextBlock Text="Value 95→105 滑动观察 99+；Max 自定义（如 10 → 10+）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="32">
             <marker:AvBadge Value="{Binding TruncateValue}" Max="{Binding CustomMax}" VerticalAlignment="Center">
-              <Button Content="订单消息"/>
+              <btn:AvButton Content="订单消息" Variant="Outline" />
             </marker:AvBadge>
             <StackPanel Spacing="8">
-              <TextBlock Text="{Binding TruncateValue, StringFormat='Value = {0:0}'}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="{Binding TruncateValue, StringFormat='Value = {0:0}'}" Classes="demoLabel" />
               <Slider Minimum="95" Maximum="105" Value="{Binding TruncateValue}" Width="240"/>
-              <TextBlock Text="{Binding CustomMax, StringFormat='Max = {0:0}'}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="{Binding CustomMax, StringFormat='Max = {0:0}'}" Classes="demoLabel" />
               <Slider Minimum="1" Maximum="99" Value="{Binding CustomMax}" Width="240"/>
             </StackPanel>
           </StackPanel>
@@ -187,91 +190,90 @@
       </Border>
 
       <!-- ==================== 区 7：Badge Dot ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. Badge Dot" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Dot=true 纯圆点（忽略 Value/Max）+ Color 定制（如 Error 红点）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="7. Badge Dot" Classes="demoSectionTitle" />
+          <TextBlock Text="Dot=true 纯圆点（忽略 Value/Max）+ Color 定制（如 Error 红点）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="40">
             <marker:AvBadge Value="5" Dot="True" VerticalAlignment="Center">
-              <Button Content="默认圆点"/>
+              <btn:AvButton Content="默认圆点" Variant="Outline" />
             </marker:AvBadge>
             <marker:AvBadge Value="5" Dot="True" Color="{DynamicResource Av.Brush.Error.500}" VerticalAlignment="Center">
-              <Button Content="红色圆点"/>
+              <btn:AvButton Content="红色圆点" Variant="Outline" />
             </marker:AvBadge>
             <marker:AvBadge Value="5" Dot="True" Color="{DynamicResource Av.Brush.Success.500}" VerticalAlignment="Center">
-              <Button Content="绿色圆点"/>
+              <btn:AvButton Content="绿色圆点" Variant="Outline" />
             </marker:AvBadge>
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 8：Badge OnHost ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. Badge OnHost（附加属性）" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="不包裹宿主，经 AdornerLayer 挂按钮/图标/文本三种宿主右上角；HostMax / HostDot / HostColor / HostOffset 微调" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="8. Badge OnHost（附加属性）" Classes="demoSectionTitle" />
+          <TextBlock Text="不包裹宿主，经 AdornerLayer 挂按钮/图标/文本三种宿主右上角；HostMax / HostDot / HostColor / HostOffset 微调" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="48">
             <!-- 宿主 1：Button + HostMax/HostColor -->
             <StackPanel Spacing="8">
-              <Button Content="消息"
+              <btn:AvButton Content="消息"
                       marker:AvBadge.OnHost="{Binding Unread}"
                       marker:AvBadge.HostMax="{Binding HostMax}"
-                      marker:AvBadge.HostColor="{Binding HostColorBrush}"/>
+                      marker:AvBadge.HostColor="{Binding HostColorBrush}" Variant="Outline" />
               <StackPanel Spacing="4">
-                <TextBlock Text="{Binding HostMax, StringFormat='HostMax = {0:0}'}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+                <TextBlock Text="{Binding HostMax, StringFormat='HostMax = {0:0}'}" Classes="demoLabel" />
                 <Slider Minimum="1" Maximum="99" Value="{Binding HostMax}" Width="180"/>
               </StackPanel>
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Content="默认色" FontSize="12" Padding="8,2" Command="{Binding SetHostColorCommand}" CommandParameter=""/>
-                <Button Content="红" FontSize="12" Padding="8,2" Command="{Binding SetHostColorCommand}" CommandParameter="#F5222D"/>
-                <Button Content="绿" FontSize="12" Padding="8,2" Command="{Binding SetHostColorCommand}" CommandParameter="#52C41A"/>
+                <btn:AvButton Content="默认色" Command="{Binding SetHostColorCommand}" CommandParameter="" Variant="Outline" />
+                <btn:AvButton Content="红" Command="{Binding SetHostColorCommand}" CommandParameter="#F5222D" Variant="Outline" />
+                <btn:AvButton Content="绿" Command="{Binding SetHostColorCommand}" CommandParameter="#52C41A" Variant="Outline" />
               </StackPanel>
             </StackPanel>
             <!-- 宿主 2：图标 + HostDot -->
             <StackPanel Spacing="8">
-              <Button Padding="8"
+              <btn:AvButton
                       marker:AvBadge.OnHost="{Binding Unread}"
-                      marker:AvBadge.HostDot="{Binding IsHostDot}">
-                <Path Data="{StaticResource IconBell}" Fill="{DynamicResource TextForegroundSecondary}" Width="16" Height="16" Stretch="Uniform"/>
-              </Button>
+                      marker:AvBadge.HostDot="{Binding IsHostDot}" Variant="Outline">
+                <Path Data="{StaticResource IconBell}" Fill="{DynamicResource Av.Brush.Text.Secondary}" Width="16" Height="16" Stretch="Uniform"/>
+              </btn:AvButton>
               <ToggleButton Content="HostDot 开关" IsChecked="{Binding IsHostDot}" FontSize="12" Padding="8,2"/>
             </StackPanel>
             <!-- 宿主 3：文本 + HostOffset 微调 -->
             <StackPanel Spacing="8">
               <TextBlock Text="通知中心"
-                         FontSize="16" FontWeight="SemiBold"
                          marker:AvBadge.OnHost="{Binding Unread}"
-                         marker:AvBadge.HostOffset="{Binding HostOffset}"/>
+                         marker:AvBadge.HostOffset="{Binding HostOffset}" Classes="demoSectionTitle" />
               <StackPanel Spacing="4">
-                <TextBlock Text="{Binding OffsetX, StringFormat='Offset.X = {0:0}'}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+                <TextBlock Text="{Binding OffsetX, StringFormat='Offset.X = {0:0}'}" Classes="demoLabel" />
                 <Slider Minimum="-20" Maximum="20" Value="{Binding OffsetX}" Width="180"/>
-                <TextBlock Text="{Binding OffsetY, StringFormat='Offset.Y = {0:0}'}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+                <TextBlock Text="{Binding OffsetY, StringFormat='Offset.Y = {0:0}'}" Classes="demoLabel" />
                 <Slider Minimum="-20" Maximum="20" Value="{Binding OffsetY}" Width="180"/>
               </StackPanel>
             </StackPanel>
           </StackPanel>
-          <TextBlock Text="提示：徽标实例 IsHitTestVisible=false（不拦截宿主点击，§14.2）；徽标信息挂在宿主 AutomationProperties.HelpText（读屏，§15.2）" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+          <TextBlock Text="提示：徽标实例 IsHitTestVisible=false（不拦截宿主点击，§14.2）；徽标信息挂在宿主 AutomationProperties.HelpText（读屏，§15.2）" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 9：Avatar 图片 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. Avatar 图片" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Source 多张图片（圆形/方形裁剪效果，UniformToFill 填满）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="9. Avatar 图片" Classes="demoSectionTitle" />
+          <TextBlock Text="Source 多张图片（圆形/方形裁剪效果，UniformToFill 填满）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="圆形" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="圆形" Classes="demoLabel" />
               <marker:AvAvatar Source="{tools:AssetBitmap avares://AvGallery/Assets/jumao.png}"/>
               <marker:AvAvatar Source="{tools:AssetBitmap avares://AvGallery/Assets/lanmao.png}"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="方形" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="方形" Classes="demoLabel" />
               <marker:AvAvatar Source="{tools:AssetBitmap avares://AvGallery/Assets/hashiqi.png}" Shape="Square"/>
               <marker:AvAvatar Source="{tools:AssetBitmap avares://AvGallery/Assets/nainiumao.png}" Shape="Square"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="方形 + LG" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="方形 + LG" Classes="demoLabel" />
               <marker:AvAvatar Source="{tools:AssetBitmap avares://AvGallery/Assets/jumao.png}" Shape="Square" Size="LG"/>
             </StackPanel>
           </StackPanel>
@@ -279,10 +281,10 @@
       </Border>
 
       <!-- ==================== 区 10：Avatar 文字 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. Avatar 文字" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Text 哈希色板 9 色（同名同色、确定性）；取首字符（张三 → 张）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="10. Avatar 文字" Classes="demoSectionTitle" />
+          <TextBlock Text="Text 哈希色板 9 色（同名同色、确定性）；取首字符（张三 → 张）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <StackPanel Spacing="8" VerticalAlignment="Center">
               <marker:AvAvatar Text="张三"/>
@@ -300,7 +302,7 @@
               <marker:AvAvatar Text="Admin"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="同名同色" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="同名同色" Classes="demoLabel" />
               <marker:AvAvatar Text="张三"/>
               <marker:AvAvatar Text="Tom"/>
             </StackPanel>
@@ -309,10 +311,10 @@
       </Border>
 
       <!-- ==================== 区 11：Avatar 图标 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="11. Avatar 图标" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Icon Geometry（复用 StreamGeometry 图标，填充 Av.Brush.Avatar.Icon）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="11. Avatar 图标" Classes="demoSectionTitle" />
+          <TextBlock Text="Icon Geometry（复用 StreamGeometry 图标，填充 Av.Brush.Avatar.Icon）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <StackPanel Spacing="8" VerticalAlignment="Center">
               <marker:AvAvatar Icon="{StaticResource IconUser}"/>
@@ -334,13 +336,13 @@
       </Border>
 
       <!-- ==================== 区 12：Avatar 尺寸形状 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="12. Avatar 尺寸形状" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Size XS/SM/MD/LG × Shape Circle/Square 矩阵 + Color 覆盖（亮度判定深字/白字）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="12. Avatar 尺寸形状" Classes="demoSectionTitle" />
+          <TextBlock Text="Size XS/SM/MD/LG × Shape Circle/Square 矩阵 + Color 覆盖（亮度判定深字/白字）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="32">
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Circle" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="Circle" Classes="demoLabel" />
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <marker:AvAvatar Text="张" Size="XS"/>
                 <marker:AvAvatar Text="张" Size="SM"/>
@@ -349,7 +351,7 @@
               </StackPanel>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Square" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="Square" Classes="demoLabel" />
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <marker:AvAvatar Text="李" Shape="Square" Size="XS"/>
                 <marker:AvAvatar Text="李" Shape="Square" Size="SM"/>
@@ -358,22 +360,23 @@
               </StackPanel>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Color 覆盖" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+              <TextBlock Text="Color 覆盖" Classes="demoLabel" />
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <marker:AvAvatar Text="王" Color="#0958D9"/>
                 <marker:AvAvatar Text="王" Color="#FAAD14"/>
                 <marker:AvAvatar Text="王" Color="{Binding AvatarColorBrush}"/>
               </StackPanel>
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Content="主色" FontSize="12" Padding="8,2" Command="{Binding SetAvatarColorCommand}" CommandParameter="#0958D9"/>
-                <Button Content="浅黄" FontSize="12" Padding="8,2" Command="{Binding SetAvatarColorCommand}" CommandParameter="#FAAD14"/>
-                <Button Content="清除" FontSize="12" Padding="8,2" Command="{Binding SetAvatarColorCommand}" CommandParameter=""/>
+                <btn:AvButton Content="主色" Command="{Binding SetAvatarColorCommand}" CommandParameter="#0958D9" Variant="Outline" />
+                <btn:AvButton Content="浅黄" Command="{Binding SetAvatarColorCommand}" CommandParameter="#FAAD14" Variant="Outline" />
+                <btn:AvButton Content="清除" Command="{Binding SetAvatarColorCommand}" CommandParameter="" Variant="Outline" />
               </StackPanel>
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="MarkerDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

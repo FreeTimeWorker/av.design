@@ -7,19 +7,21 @@
              xmlns:btn="using:Av.Button.Controls"
              mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="1600"
              x:Class="AvGallery.Views.SpaceDemo.SpaceDemoView"
-             x:DataType="vm:SpaceDemoViewModel">
+             x:DataType="vm:SpaceDemoViewModel"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Space 间距" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Space 间距"/>
+<TextBlock Classes="demoSubtitle" Text="间距布局：水平与垂直排列，统一间距。"/>
 
       <!-- 区 1：基础水平间距 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础水平间距" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Size=MD（默认），3 个 AvButton 并排，观察统一间距（16px）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="1. 基础水平间距" Classes="demoSectionTitle" />
+          <TextBlock Text="Size=MD（默认），3 个 AvButton 并排，观察统一间距（16px）" Classes="demoSectionDesc" />
           <space:AvSpace Size="MD">
             <btn:AvButton Content="保存" Variant="Primary"/>
             <btn:AvButton Content="取消"/>
@@ -29,37 +31,37 @@
       </Border>
 
       <!-- 区 2：Size 四档对比 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. Size 四档对比" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="XS(4) / SM(8) / MD(16) / LG(24) 四行并排，观察间距差异；末行含 Split=&quot;|&quot; 对照" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="2. Size 四档对比" Classes="demoSectionTitle" />
+          <TextBlock Text="XS(4) / SM(8) / MD(16) / LG(24) 四行并排，观察间距差异；末行含 Split=&quot;|&quot; 对照" Classes="demoSectionDesc" />
           <StackPanel Spacing="12">
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="XS" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <TextBlock Text="XS" Width="36" Classes="demoLabel" />
               <space:AvSpace Size="XS">
                 <btn:AvButton Content="按钮A"/><btn:AvButton Content="按钮B"/><btn:AvButton Content="按钮C"/>
               </space:AvSpace>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="SM" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <TextBlock Text="SM" Width="36" Classes="demoLabel" />
               <space:AvSpace Size="SM">
                 <btn:AvButton Content="按钮A"/><btn:AvButton Content="按钮B"/><btn:AvButton Content="按钮C"/>
               </space:AvSpace>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="MD" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <TextBlock Text="MD" Width="36" Classes="demoLabel" />
               <space:AvSpace Size="MD">
                 <btn:AvButton Content="按钮A"/><btn:AvButton Content="按钮B"/><btn:AvButton Content="按钮C"/>
               </space:AvSpace>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="LG" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <TextBlock Text="LG" Width="36" Classes="demoLabel" />
               <space:AvSpace Size="LG">
                 <btn:AvButton Content="按钮A"/><btn:AvButton Content="按钮B"/><btn:AvButton Content="按钮C"/>
               </space:AvSpace>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="对照" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" Width="36"/>
+              <TextBlock Text="对照" Width="36" Classes="demoLabel" />
               <space:AvSpace Size="MD" Split="|">
                 <btn:AvButton Content="保存"/><btn:AvButton Content="取消"/><btn:AvButton Content="重置"/>
               </space:AvSpace>
@@ -69,10 +71,10 @@
       </Border>
 
       <!-- 区 3：垂直方向 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 垂直方向" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Direction=Vertical，纵向排列表单操作按钮" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="3. 垂直方向" Classes="demoSectionTitle" />
+          <TextBlock Text="Direction=Vertical，纵向排列表单操作按钮" Classes="demoSectionDesc" />
           <space:AvSpace Direction="Vertical" Size="SM" HorizontalAlignment="Left">
             <btn:AvButton Content="保存草稿" Variant="Text"/>
             <btn:AvButton Content="提交审核" Variant="Primary"/>
@@ -82,10 +84,10 @@
       </Border>
 
       <!-- 区 4：换行 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 换行" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Wrap=true + MaxWidth=340 窄容器，多按钮自动换行；行间距 = 行内间距 = 档位值" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="4. 换行" Classes="demoSectionTitle" />
+          <TextBlock Text="Wrap=true + MaxWidth=340 窄容器，多按钮自动换行；行间距 = 行内间距 = 档位值" Classes="demoSectionDesc" />
           <space:AvSpace Wrap="True" Size="MD" MaxWidth="340" HorizontalAlignment="Left">
             <btn:AvButton Content="新建"/><btn:AvButton Content="打开"/>
             <btn:AvButton Content="保存"/><btn:AvButton Content="另存为"/>
@@ -96,10 +98,10 @@
       </Border>
 
       <!-- 区 5：文本分隔符 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 文本分隔符" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Split=&quot;|&quot;（横向），按钮组 [保存] | [取消] | [重置]；末项分隔符自动隐藏" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="5. 文本分隔符" Classes="demoSectionTitle" />
+          <TextBlock Text="Split=&quot;|&quot;（横向），按钮组 [保存] | [取消] | [重置]；末项分隔符自动隐藏" Classes="demoSectionDesc" />
           <space:AvSpace Size="SM" Split="|">
             <btn:AvButton Content="保存" Variant="Primary"/>
             <btn:AvButton Content="取消"/>
@@ -109,10 +111,10 @@
       </Border>
 
       <!-- 区 6：自定义分隔符（图标 Path） -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 自定义分隔符" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Split 传图标 Path（竖线几何），验证 object? 分隔符与 Av.Brush.Space.Split.TextFg 令牌；2 元素 1 间隙，避开单父限制" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="6. 自定义分隔符" Classes="demoSectionTitle" />
+          <TextBlock Text="Split 传图标 Path（竖线几何），验证 object? 分隔符与 Av.Brush.Space.Split.TextFg 令牌；2 元素 1 间隙，避开单父限制" Classes="demoSectionDesc" />
           <space:AvSpace Size="MD">
             <btn:AvButton Content="上一步" Variant="Text"/>
             <space:AvSpace.Split>
@@ -124,10 +126,10 @@
       </Border>
 
       <!-- 区 7：垂直 + 分隔符 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 垂直 + 分隔符" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Direction=Vertical + Split=&quot;|&quot;，纵向步骤分隔（Split 在元素下方，相邻间距 = 档位值）" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="7. 垂直 + 分隔符" Classes="demoSectionTitle" />
+          <TextBlock Text="Direction=Vertical + Split=&quot;|&quot;，纵向步骤分隔（Split 在元素下方，相邻间距 = 档位值）" Classes="demoSectionDesc" />
           <space:AvSpace Direction="Vertical" Size="SM" Split="|" HorizontalAlignment="Left">
             <TextBlock Text="第一步：填写基础资料" FontSize="14"/>
             <TextBlock Text="第二步：确认提交内容" FontSize="14"/>
@@ -137,10 +139,10 @@
       </Border>
 
       <!-- 区 8：ItemsSource 绑定 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. ItemsSource 绑定" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="ItemsSource + ItemTemplate 渲染命令列表 + Split=&quot;|&quot;，验证双数据入口" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="8. ItemsSource 绑定" Classes="demoSectionTitle" />
+          <TextBlock Text="ItemsSource + ItemTemplate 渲染命令列表 + Split=&quot;|&quot;，验证双数据入口" Classes="demoSectionDesc" />
           <space:AvSpace ItemsSource="{Binding Actions}" Split="|" Size="MD">
             <space:AvSpace.ItemTemplate>
               <DataTemplate x:DataType="vm:SpaceAction">
@@ -148,10 +150,11 @@
               </DataTemplate>
             </space:AvSpace.ItemTemplate>
           </space:AvSpace>
-          <TextBlock Text="{Binding ClickLog}" FontSize="13" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding ClickLog}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="SpaceDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

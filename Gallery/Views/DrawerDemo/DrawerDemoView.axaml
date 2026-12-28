@@ -5,119 +5,123 @@
              xmlns:vm="using:AvGallery.Views.DrawerDemo"
              mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="1000"
              x:Class="AvGallery.Views.DrawerDemo.DrawerDemoView"
-             x:DataType="vm:DrawerDemoViewModel">
+             x:DataType="vm:DrawerDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Drawer 抽屉" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Drawer 抽屉"/>
+<TextBlock Classes="demoSubtitle" Text="抽屉面板：四个方向、尺寸、遮罩与推挤模式。"/>
 
       <!-- 区 1：基础用法 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="从屏幕边缘滑入的面板" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Button Content="显示右侧抽屉" Command="{Binding ShowRightDrawerCommand}"/>
+          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="从屏幕边缘滑入的面板" Classes="demoSectionDesc" />
+          <btn:AvButton Content="显示右侧抽屉" Command="{Binding ShowRightDrawerCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
       <!-- 区 2：方向 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 方向" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Left / Right / Top / Bottom" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="2. 方向" Classes="demoSectionTitle" />
+          <TextBlock Text="Left / Right / Top / Bottom" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="左侧" Command="{Binding ShowLeftDrawerCommand}"/>
-            <Button Content="右侧" Command="{Binding ShowRightDrawerCommand}"/>
-            <Button Content="顶部" Command="{Binding ShowTopDrawerCommand}"/>
-            <Button Content="底部" Command="{Binding ShowBottomDrawerCommand}"/>
+            <btn:AvButton Content="左侧" Command="{Binding ShowLeftDrawerCommand}" Variant="Outline" />
+            <btn:AvButton Content="右侧" Command="{Binding ShowRightDrawerCommand}" Variant="Outline" />
+            <btn:AvButton Content="顶部" Command="{Binding ShowTopDrawerCommand}" Variant="Outline" />
+            <btn:AvButton Content="底部" Command="{Binding ShowBottomDrawerCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 3：尺寸 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 尺寸" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="自定义宽度/高度" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="3. 尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="自定义宽度/高度" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="小 (200)" Command="{Binding ShowSmallDrawerCommand}"/>
-            <Button Content="中 (378)" Command="{Binding ShowMediumDrawerCommand}"/>
-            <Button Content="大 (500)" Command="{Binding ShowLargeDrawerCommand}"/>
+            <btn:AvButton Content="小 (200)" Command="{Binding ShowSmallDrawerCommand}" Variant="Outline" />
+            <btn:AvButton Content="中 (378)" Command="{Binding ShowMediumDrawerCommand}" Variant="Outline" />
+            <btn:AvButton Content="大 (500)" Command="{Binding ShowLargeDrawerCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 5：遮罩关闭 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 遮罩关闭" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="CloseOnMask 控制点击遮罩是否关闭" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="5. 遮罩关闭" Classes="demoSectionTitle" />
+          <TextBlock Text="CloseOnMask 控制点击遮罩是否关闭" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="可关闭" Command="{Binding ShowMaskClosableCommand}"/>
-            <Button Content="不可关闭" Command="{Binding ShowMaskNotClosableCommand}"/>
+            <btn:AvButton Content="可关闭" Command="{Binding ShowMaskClosableCommand}" Variant="Outline" />
+            <btn:AvButton Content="不可关闭" Command="{Binding ShowMaskNotClosableCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 6：ESC 关闭 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. ESC 关闭" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="CloseOnEscape 控制按 ESC 是否关闭" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="6. ESC 关闭" Classes="demoSectionTitle" />
+          <TextBlock Text="CloseOnEscape 控制按 ESC 是否关闭" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="ESC 可关闭" Command="{Binding ShowEscapeClosableCommand}"/>
-            <Button Content="ESC 不可关闭" Command="{Binding ShowEscapeNotClosableCommand}"/>
+            <btn:AvButton Content="ESC 可关闭" Command="{Binding ShowEscapeClosableCommand}" Variant="Outline" />
+            <btn:AvButton Content="ESC 不可关闭" Command="{Binding ShowEscapeNotClosableCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
       <!-- 区 7：无遮罩 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 无遮罩" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="HasMask=false 隐藏遮罩层" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Button Content="无遮罩抽屉" Command="{Binding ShowNoMaskCommand}"/>
+          <TextBlock Text="7. 无遮罩" Classes="demoSectionTitle" />
+          <TextBlock Text="HasMask=false 隐藏遮罩层" Classes="demoSectionDesc" />
+          <btn:AvButton Content="无遮罩抽屉" Command="{Binding ShowNoMaskCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
       <!-- 区 8：推挤模式 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. 推挤模式" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="IsPush=true 推挤主内容而非覆盖" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Button Content="推挤模式抽屉" Command="{Binding ShowPushDrawerCommand}"/>
+          <TextBlock Text="8. 推挤模式" Classes="demoSectionTitle" />
+          <TextBlock Text="IsPush=true 推挤主内容而非覆盖" Classes="demoSectionDesc" />
+          <btn:AvButton Content="推挤模式抽屉" Command="{Binding ShowPushDrawerCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
       <!-- 区 9：无标题 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. 无标题" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Title=null 时隐藏标题行" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Button Content="无标题抽屉" Command="{Binding ShowNoTitleCommand}"/>
+          <TextBlock Text="9. 无标题" Classes="demoSectionTitle" />
+          <TextBlock Text="Title=null 时隐藏标题行" Classes="demoSectionDesc" />
+          <btn:AvButton Content="无标题抽屉" Command="{Binding ShowNoTitleCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
       <!-- 区 10：无关闭按钮 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. 无关闭按钮" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="ShowCloseButton=false 隐藏关闭按钮" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Button Content="无关闭按钮抽屉" Command="{Binding ShowNoCloseButtonCommand}"/>
+          <TextBlock Text="10. 无关闭按钮" Classes="demoSectionTitle" />
+          <TextBlock Text="ShowCloseButton=false 隐藏关闭按钮" Classes="demoSectionDesc" />
+          <btn:AvButton Content="无关闭按钮抽屉" Command="{Binding ShowNoCloseButtonCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
       <!-- 区 11：自定义内容 -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="11. 自定义内容" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Content 可为任意控件" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Button Content="自定义内容抽屉" Command="{Binding ShowCustomContentCommand}"/>
+          <TextBlock Text="11. 自定义内容" Classes="demoSectionTitle" />
+          <TextBlock Text="Content 可为任意控件" Classes="demoSectionDesc" />
+          <btn:AvButton Content="自定义内容抽屉" Command="{Binding ShowCustomContentCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="DrawerDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

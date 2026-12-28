@@ -15,6 +15,13 @@ dotnet run
 > **环境要求**：`.NET 10`（`Av.Design` 只提供 `net10.0`）。
 > 仓库内构建从仓库项目直接编译 `Av.Design`；由模板生成的项目还原需能访问 `Av.Design` 所在源（团队内网 BaGet；它同时镜像 Avalonia 等上游依赖）。
 
+## 展示页约定
+
+- 页面基座样式在 `Styles/DemoStyles.axaml`：根容器 `ScrollViewer.demoScroll` + `StackPanel.demoPage`（内容区最大 1120 居中），说明 / 标题 / 卡片统一用 `demoSubtitle`、`demoSectionTitle`、`demoCard` 等样式类，颜色走 `Av.Brush.*` 语义令牌，明暗主题自动跟随；
+- 每个演示页末尾的 `DemoFooter` 显示「使用示例」代码（可复制）、反射 + XML 文档生成的 API 属性表，以及跳转主题编辑器并预选该组件的「调整外观」按钮；
+- 侧栏支持组件搜索（`Ctrl+K` 聚焦、`Esc` 清空），分类图标使用 `Av.Theme.Icons` 几何图标；
+- 演示页截图基线（41 页 × 明暗）由 `tools/GalleryShots`（Avalonia Headless）采集：`bash scripts/capture-gallery.sh` 刷新基线，`bash scripts/capture-gallery.sh --check` 与基线比对并检查深色模式下的浅色残留。
+
 ## 这个工程演示了什么
 
 ### 1. 接入只写一行

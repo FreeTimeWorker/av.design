@@ -23,11 +23,24 @@ public partial class ThemeEditorView : UserControl
     private static readonly string[] PaletteSteps =
         { "50", "100", "200", "300", "400", "500", "600", "700", "800", "900" };
 
-    private static readonly IBrush OverrideTint = new SolidColorBrush(Color.Parse("#12B45309"));
-    private static readonly IBrush OverrideAccent = new SolidColorBrush(Color.Parse("#B45309"));
     private static readonly IBrush SwatchFallback = new SolidColorBrush(Color.Parse("#55999999"));
-    private static readonly IBrush SecondaryText = new SolidColorBrush(Color.Parse("#8A000000"));
-    private static readonly IBrush AmberText = new SolidColorBrush(Color.Parse("#B45309"));
+    private static IBrush OverrideTint => ThemeBrush("Av.Brush.Warning.500", Color.Parse("#B45309"), 0.12);
+    private static IBrush OverrideAccent => ThemeBrush("Av.Brush.Warning.500", Color.Parse("#B45309"));
+    private static IBrush SecondaryText => ThemeBrush("Av.Brush.Text.Secondary", Color.FromArgb(0x8A, 0, 0, 0));
+    private static IBrush AmberText => ThemeBrush("Av.Brush.Warning.500", Color.Parse("#B45309"));
+
+    private static IBrush ThemeBrush(string key, Color fallback, double? alpha = null)
+    {
+        IBrush brush = Application.Current is { } app && app.TryFindResource(key, out var res) && res is IBrush resolved
+            ? resolved
+            : new SolidColorBrush(fallback);
+        if (alpha is double a && brush is ISolidColorBrush solid)
+            return new SolidColorBrush(solid.Color, a);
+        return brush;
+    }
+
+    /// <summary>从演示页「调整外观」跳转过来时预选的组件名（一次性消费）。</summary>
+    public static string? PendingComponent { get; set; }
 
     private ThemeEditorSession? _session;
     private string? _keysPath;
@@ -74,10 +87,14 @@ public partial class ThemeEditorView : UserControl
         EnsureTuner();
         RefreshTunerData();
 
-        // 默认选中 Button（首个带样例组件）
+        // 默认选中 Button（首个带样例组件）；由演示页「调整外观」跳转时可预选指定组件
         BuildCompSelect();
         var comps = (CompSelect.ItemsSource ?? Array.Empty<string>()).OfType<string>().ToList();
-        var defaultComp = comps.FirstOrDefault(c => c == "Button") ?? comps.FirstOrDefault();
+        var requested = PendingComponent;
+        PendingComponent = null;
+        var defaultComp = (!string.IsNullOrEmpty(requested) && comps.Contains(requested))
+            ? requested
+            : comps.FirstOrDefault(c => c == "Button") ?? comps.FirstOrDefault();
         CompSelect.SelectedItem = defaultComp; // 若触发事件则已选中；否则兜底一次
         if (_currentComponent.Length == 0 && defaultComp != null)
             SelectComponent(defaultComp);

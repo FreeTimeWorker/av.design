@@ -11,7 +11,8 @@
     xmlns:tools="clr-namespace:AvGallery.Tools"
     x:Class="AvGallery.Views.DataGridDemo.DataGridDemoView"
     x:DataType="vm:DataGridDemoViewModel"
-    mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="800" HorizontalAlignment="Stretch">
+    mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="800" HorizontalAlignment="Stretch"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
     <UserControl.DataContext>
         <vm:DataGridDemoViewModel />
     </UserControl.DataContext>
@@ -19,16 +20,16 @@
         <tools:EnumFlagToDescriptionConverter x:Key="EnumFlagConverter"/>
     </UserControl.Resources>
 
-    <ScrollViewer Margin="16">
-        <StackPanel Spacing="16">
-            <TextBlock Text="DataGrid Demo" FontSize="20" FontWeight="Bold"/>
-            <TextBlock Text="100% 属性覆盖: IsMultiple / SelectedItems / CanUserReorderColumns / Editable / 行高 / 字体颜色 / RowClickCommand / SelectionColumn / 排序 / 选中行背景 / 表头样式"/>
-            <Button Content="返回" Command="{Binding GoBackCommand}" Width="120" HorizontalAlignment="Left"/>
+    <ScrollViewer Classes="demoScroll">
+        <StackPanel Classes="demoPage">
+            <TextBlock Classes="demoTitle" Text="DataGrid 数据表格"/>
+            <TextBlock Classes="demoSubtitle" Text="数据表格：多选列、排序、列拖拽、编辑与行样式配置。"/>
+            
 
             <!-- 1. 基础表格 + 多选列 -->
-            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+            <Border Classes="demoCard">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="1. 基础表格 + 多选列" FontWeight="SemiBold"/>
+                    <TextBlock Text="1. 基础表格 + 多选列" Classes="demoSectionTitle" />
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <CheckBox Content="IsMultiple (多选)" IsChecked="{Binding IsMultiple}"/>
                         <CheckBox Content="CanUserReorderColumns (列拖拽)" IsChecked="{Binding CanUserReorderColumns}"/>
@@ -132,9 +133,9 @@
             </Border>
 
             <!-- 2. 样式调整区: 行高 / 字体 -->
-            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+            <Border Classes="demoCard">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="2. 样式调整区: 行高 / 字体颜色" FontWeight="SemiBold"/>
+                    <TextBlock Text="2. 样式调整区: 行高 / 字体颜色" Classes="demoSectionTitle" />
                     <Grid ColumnDefinitions="Auto,200,16,Auto,200" RowDefinitions="Auto,Auto,Auto,Auto">
                         <!-- 行高 -->
                         <TextBlock Text="表头行高:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
@@ -146,33 +147,34 @@
                         <TextBlock Text="表头字号:" Grid.Row="0" Grid.Column="3" VerticalAlignment="Center"/>
                         <Slider Minimum="10" Maximum="24" Value="{Binding HeaderFontSize}" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center"/>
                         <TextBlock Text="表头文字色:" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center"/>
-                        <TextBox Text="{Binding HeaderForegroundText}" Grid.Row="1" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
+                        <TextBox Text="{Binding HeaderForegroundText}" PlaceholderText="默认（跟随主题）" Grid.Row="1" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
 
                         <!-- 表体字体 -->
                         <TextBlock Text="表体字号:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"/>
                         <Slider Minimum="10" Maximum="24" Value="{Binding BodyFontSize}" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"/>
                         <TextBlock Text="表体文字色:" Grid.Row="2" Grid.Column="3" VerticalAlignment="Center"/>
-                        <TextBox Text="{Binding BodyForegroundText}" Grid.Row="2" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
+                        <TextBox Text="{Binding BodyForegroundText}" PlaceholderText="默认（跟随主题）" Grid.Row="2" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
 
                         <!-- 选中行背景 -->
                         <TextBlock Text="选中行背景:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
-                        <TextBox Text="{Binding SelectedRowBackgroundText}" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Width="200"/>
+                        <TextBox Text="{Binding SelectedRowBackgroundText}" PlaceholderText="默认（跟随主题）" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Width="200"/>
                         <TextBlock Text="表头背景:" Grid.Row="3" Grid.Column="3" VerticalAlignment="Center"/>
-                        <TextBox Text="{Binding HeaderBackgroundText}" Grid.Row="3" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
+                        <TextBox Text="{Binding HeaderBackgroundText}" PlaceholderText="默认（跟随主题）" Grid.Row="3" Grid.Column="4" VerticalAlignment="Center" Width="200"/>
                     </Grid>
                 </StackPanel>
             </Border>
 
             <!-- 3. 交互区: RowClickCommand -->
-            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+            <Border Classes="demoCard">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="3. 交互区: RowClickCommand" FontWeight="SemiBold"/>
+                    <TextBlock Text="3. 交互区: RowClickCommand" Classes="demoSectionTitle" />
                     <TextBlock Text="点击上方表格中的行，此处显示交互日志：" Margin="0,0,0,4"/>
-                    <Border Background="#F9F9F9" CornerRadius="4" Padding="8">
+                    <Border Classes="demoCard">
                         <TextBlock Text="{Binding InteractionLog}" FontWeight="SemiBold"/>
                     </Border>
                 </StackPanel>
             </Border>
+        <controls:DemoFooter Key="DataGridDemo"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -149,7 +149,7 @@ if (userTheme != null) AvDesignHost.UseUserTheme(userTheme);   // 宿主记住�
 消费方项目必须是 `net10.0`。`Av.Design` 只提供这一个 TFM。
 
 **Q：要不要自己建 `Themes/` 目录、自己 `<StyleInclude>` 各组件？**
-不用。主题与样式注册都已收进 `AvDesignHost.Configure()`。手工注册是旧版工作台的用法，**不要照抄仓库里的 `Design/` 示例应用**——那是组件库作者的工作台，走的是内部初始化路径。
+不用。主题与样式注册都已收进 `AvDesignHost.Configure()`。仓库里的完整示例见 `Gallery/`（`av-gallery` 模板同源）。
 
 **Q：启动报 `XamlLoadException: No precompiled XAML found for avares://Av.X/Themes/Generic.axaml`。**
 多数情况不是 XAML 写错，而是本地缓存了同版本号的旧包，新组件的 dll 没进输出目录。执行：

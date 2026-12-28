@@ -851,7 +851,7 @@ bool EffectiveClosable(AvTabItem item)
 
 ## 18. Demo 区规划
 
-Demo 位于 `Design/Views/TabsDemo/`（`TabsDemoView.axaml` + `TabsDemoViewModel.cs`，Task E3.3 落地路由注册 + 侧边栏入口「Tabs 标签页」）。**共 12 区**，覆盖全部公开属性：
+Demo 位于 `Gallery/Views/TabsDemo/`（`TabsDemoView.axaml` + `TabsDemoViewModel.cs`，Task E3.3 落地路由注册 + 侧边栏入口「Tabs 标签页」）。**共 12 区**，覆盖全部公开属性：
 
 | 区 | 标题 | 覆盖内容 |
 |----|------|----------|

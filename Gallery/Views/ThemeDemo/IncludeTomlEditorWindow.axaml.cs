@@ -24,7 +24,7 @@ public partial class IncludeTomlEditorWindow : Window
     public IncludeTomlEditorWindow()
     {
         InitializeComponent();
-        // Avalonia 12: �����߹����� App ȫ�ֹҽӣ�AttachDeveloperTools����Window ���ٵ��� AttachDevTools
+        // Avalonia 12: 开发者工具由 App 全局挂接（AttachDeveloperTools），Window 不再单独 AttachDevTools
         WireEvents();
     }
 
@@ -69,18 +69,18 @@ public partial class IncludeTomlEditorWindow : Window
         {
             if (!File.Exists(filePath))
             {
-                SetStatus($"�ļ�������: {filePath}", true);
+                SetStatus($"文件不存在: {filePath}", true);
                 return;
             }
             _filePath = filePath;
             var text = File.ReadAllText(filePath);
             if (_editorBox != null) _editorBox.Text = text;
             if (_filePathBlock != null) _filePathBlock.Text = filePath;
-            SetStatus("�Ѽ���", false);
+            SetStatus("已加载", false);
         }
         catch (Exception ex)
         {
-            SetStatus($"����ʧ��: {ex.Message}", true);
+            SetStatus($"加载失败: {ex.Message}", true);
         }
     }
 
@@ -88,17 +88,17 @@ public partial class IncludeTomlEditorWindow : Window
     {
         if (_filePath == null || _editorBox == null)
         {
-            SetStatus("���ļ�", true);
+            SetStatus("无文件", true);
             return;
         }
         try
         {
             File.WriteAllText(_filePath, _editorBox.Text ?? string.Empty);
-            SetStatus("����ɹ�", false);
+            SetStatus("保存成功", false);
         }
         catch (Exception ex)
         {
-            SetStatus($"����ʧ��: {ex.Message}", true);
+            SetStatus($"保存失败: {ex.Message}", true);
         }
     }
 
@@ -106,7 +106,7 @@ public partial class IncludeTomlEditorWindow : Window
     {
         if (_editorBox == null)
         {
-            SetStatus("������", true);
+            SetStatus("无内容", true);
             return;
         }
         try
@@ -114,16 +114,16 @@ public partial class IncludeTomlEditorWindow : Window
             var doc = Tomlyn.Parsing.SyntaxParser.Parse(_editorBox.Text ?? string.Empty);
             if (doc.HasErrors)
             {
-                SetStatus("�﷨����: " + string.Join("; ", doc.Diagnostics), true);
+                SetStatus("语法错误: " + string.Join("; ", doc.Diagnostics), true);
             }
             else
             {
-                SetStatus("�﷨ͨ��", false);
+                SetStatus("语法通过", false);
             }
         }
         catch (Exception ex)
         {
-            SetStatus($"У���쳣: {ex.Message}", true);
+            SetStatus($"校验异常: {ex.Message}", true);
         }
     }
 

@@ -796,7 +796,7 @@ values = ["Steps.StatusChange=CubicOut"]
 
 ## 15. Demo 区规划
 
-Demo 位于 `Design/Views/StepsDemo/`（`StepsDemoView.axaml` + `StepsDemoViewModel.cs`），注册 `Routes.StepsDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Steps 步骤条」入口，`Design.csproj` 引用 `Av.Steps`，`App.axaml` 引入 `avares://Av.Steps/Themes/Generic.axaml`。
+Demo 位于 `Gallery/Views/StepsDemo/`（`StepsDemoView.axaml` + `StepsDemoViewModel.cs`），注册 `Routes.StepsDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Steps 步骤条」入口，`Gallery/AvGallery.csproj` 引用 `Av.Steps`，`App.axaml` 引入 `avares://Av.Steps/Themes/Generic.axaml`。
 
 **共 10 区**：
 

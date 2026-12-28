@@ -25,6 +25,9 @@ jobs:
           echo 'export PATH=$HOME/.dotnet:$PATH' >> "$HOME/.bashrc"
           export PATH="$HOME/.dotnet:$PATH"
           dotnet --version
+      - name: 安装中文字体（展示页截图基线）
+        script: |
+          sudo apt-get update && sudo apt-get install -y fonts-noto-cjk || true
       - name: 一键校验（scripts/verify.sh）
         script: |
           export PATH="$HOME/.dotnet:$PATH"

@@ -298,7 +298,7 @@ if (key.StartsWith("Av.Easing.") || key.StartsWith("Av.Transition."))
 
 `KeysTomlParser` 的 `KindCategoryMap` 定义了 kind 到资源类别的映射：
 
-| kind | 资源类别前��� | 说明 | 示例值 |
+| kind | 资源类别前缀 | 说明 | 示例值 |
 |------|------------|------|--------|
 | (无) + variants | `Av.Color/Brush` | 调色板 Token | `name="Primary", variants=["50"..900"]` |
 | (无) + states | `Av.Brush` | 语义 Token | `name="Button", states=["Background","Hover"]` |

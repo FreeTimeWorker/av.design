@@ -1000,7 +1000,7 @@ public interface IMenuItem
 
 ## 18. Demo 区规划
 
-> `Design/Views/DropdownDemo/DropdownDemoView.axaml + .axaml.cs + ViewModel.cs`，≥8 区，侧边栏入口「Dropdown 下拉菜单」。
+> `Gallery/Views/DropdownDemo/DropdownDemoView.axaml + .axaml.cs + ViewModel.cs`，≥8 区，侧边栏入口「Dropdown 下拉菜单」。
 
 | 区 | 标题 | 覆盖内容 |
 |----|------|----------|

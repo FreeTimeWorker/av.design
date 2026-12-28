@@ -695,7 +695,7 @@ values = [
 
 ## 15. Demo 区规划
 
-Demo 位于 `Design/Views/CardDemo/`（`CardDemoView.axaml` + `CardDemoViewModel.cs`），注册 `Routes.CardDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Card 卡片」入口，`Design.csproj` 引用 `Av.Card`，`App.axaml` 引入 `avares://Av.Card/Themes/Generic.axaml`。
+Demo 位于 `Gallery/Views/CardDemo/`（`CardDemoView.axaml` + `CardDemoViewModel.cs`），注册 `Routes.CardDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Card 卡片」入口，`Gallery/AvGallery.csproj` 引用 `Av.Card`，`App.axaml` 引入 `avares://Av.Card/Themes/Generic.axaml`。
 
 **共 10 区**（100% 覆盖全部公开属性）：
 

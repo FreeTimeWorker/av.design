@@ -499,7 +499,7 @@ values = [
 
 ## 14. Demo 区规划
 
-Demo 位于 `Design/Views/DividerDemo/`（`DividerDemoView.axaml` + `DividerDemoViewModel.cs`），注册 `Routes.DividerDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Divider 分割线」入口，`Design.csproj` 引用 `Av.Divider`，`App.axaml` 引入 `avares://Av.Divider/Themes/Generic.axaml`。
+Demo 位于 `Gallery/Views/DividerDemo/`（`DividerDemoView.axaml` + `DividerDemoViewModel.cs`），注册 `Routes.DividerDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Divider 分割线」入口，`Gallery/AvGallery.csproj` 引用 `Av.Divider`，`App.axaml` 引入 `avares://Av.Divider/Themes/Generic.axaml`。
 
 **共 8 区**：
 

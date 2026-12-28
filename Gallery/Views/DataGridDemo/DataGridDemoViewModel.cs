@@ -133,19 +133,19 @@ public partial class DataGridDemoViewModel : ObservableObject
     #region 表头字体颜色
 
     [ObservableProperty]
-    private SolidColorBrush _headerForeground = new(Color.Parse("#333333"));
+    private SolidColorBrush? _headerForeground;
 
     [ObservableProperty]
-    private SolidColorBrush _headerBackground = new(Color.Parse("#F5F5F5"));
+    private SolidColorBrush? _headerBackground;
 
     [ObservableProperty]
     private double _headerFontSize = 14;
 
     [ObservableProperty]
-    private string _headerForegroundText = "#333333";
+    private string _headerForegroundText = string.Empty;
 
     [ObservableProperty]
-    private string _headerBackgroundText = "#F5F5F5";
+    private string _headerBackgroundText = string.Empty;
 
     partial void OnHeaderForegroundTextChanged(string value)
     {
@@ -164,19 +164,19 @@ public partial class DataGridDemoViewModel : ObservableObject
     #region 表体字体颜色
 
     [ObservableProperty]
-    private SolidColorBrush _bodyForeground = new(Color.Parse("#333333"));
+    private SolidColorBrush? _bodyForeground;
 
     [ObservableProperty]
-    private SolidColorBrush _bodyBackground = new(Colors.White);
+    private SolidColorBrush? _bodyBackground;
 
     [ObservableProperty]
     private double _bodyFontSize = 14;
 
     [ObservableProperty]
-    private string _bodyForegroundText = "#333333";
+    private string _bodyForegroundText = string.Empty;
 
     [ObservableProperty]
-    private string _bodyBackgroundText = "#FFFFFF";
+    private string _bodyBackgroundText = string.Empty;
 
     partial void OnBodyForegroundTextChanged(string value)
     {
@@ -195,10 +195,10 @@ public partial class DataGridDemoViewModel : ObservableObject
     #region 选中行背景
 
     [ObservableProperty]
-    private SolidColorBrush _selectedRowBackground = new(Color.Parse("#E6F7FF"));
+    private SolidColorBrush? _selectedRowBackground;
 
     [ObservableProperty]
-    private string _selectedRowBackgroundText = "#E6F7FF";
+    private string _selectedRowBackgroundText = string.Empty;
 
     partial void OnSelectedRowBackgroundTextChanged(string value)
     {

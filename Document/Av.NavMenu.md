@@ -1037,7 +1037,7 @@ public static class MenuFlattener
 
 ## 16. 路由集成契约
 
-> 参照现有 Demo 的 `NavigationService` 模式（`Design/Services/NavigationService.cs` + `Design/RouteConfig/`）：菜单项 `Tag` 携带路由字符串，选中后导航。
+> 参照现有 Demo 的 `NavigationService` 模式（`Design/Services/NavigationService.cs` + `Gallery/RouteConfig/`）：菜单项 `Tag` 携带路由字符串，选中后导航。
 
 ### 16.1 推荐模式（事件 + Tag 路由）
 
@@ -1135,7 +1135,7 @@ new NavMenuItem("settings", "系统设置")
 
 ## 18. Demo 区规划
 
-> `Design/Views/NavMenuDemo/NavMenuDemoView.axaml + .axaml.cs + NavMenuDemoViewModel.cs` + 路由注册（`Routes.NavMenuDemo` / `RouteRegistry` / `AppShellView` 侧边栏，插入「Notification 通知」之后）。
+> `Gallery/Views/NavMenuDemo/NavMenuDemoView.axaml + .axaml.cs + NavMenuDemoViewModel.cs` + 路由注册（`Routes.NavMenuDemo` / `RouteRegistry` / `AppShellView` 侧边栏，插入「Notification 通知」之后）。
 
 | 区 | 标题 | 覆盖内容 |
 |----|------|----------|

@@ -3,22 +3,23 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:cp="using:Avalonia.Controls"
+             xmlns:btn="using:Av.Button.Controls"
              mc:Ignorable="d"
              x:Class="AvGallery.Views.ThemeDemo.ThemeDemoView">
   <Grid RowDefinitions="Auto,*" ColumnDefinitions="*" Margin="12">
     <!-- Header -->
     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,12">
-      <TextBlock Text="Theme Debug" FontSize="20" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Theme 主题实验台"/>
       <Separator Width="1" Height="20" Margin="4,0" />
       <TextBlock Text="Name:" VerticalAlignment="Center"/>
       <TextBox Width="150" x:Name="ThemeNameBox" Text="Custom Theme"/>
       <TextBlock Text="Primary:" VerticalAlignment="Center"/>
       <cp:ColorPicker x:Name="PrimaryColorPicker" Width="100" />
       <TextBox Width="110" x:Name="PrimaryHexBox" Text="#3F65F5" ToolTip.Tip="Hex (#RRGGBB) 会随颜色选择更新"/>
-      <Button x:Name="LoadDefaultBtn" Content="Load Default"/>
-      <Button x:Name="GenerateLightBtn" Content="Generate Light"/>
-      <Button x:Name="GenerateDarkBtn" Content="Generate Dark"/>
-      <Button x:Name="ApplyThemeBtn" Content="Apply Theme"/>
+      <btn:AvButton Variant="Outline" x:Name="LoadDefaultBtn" Content="Load Default"/>
+      <btn:AvButton Variant="Outline" x:Name="GenerateLightBtn" Content="Generate Light"/>
+      <btn:AvButton Variant="Outline" x:Name="GenerateDarkBtn" Content="Generate Dark"/>
+      <btn:AvButton Variant="Outline" x:Name="ApplyThemeBtn" Content="Apply Theme"/>
     </StackPanel>
 
     <TabControl Grid.Row="1">
@@ -41,11 +42,11 @@
               </ScrollViewer>
               <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                 <TextBlock Text="包含的 .toml 文件" FontWeight="SemiBold"/>
-                <Button x:Name="RefreshTomlListBtn" Content="刷新" FontSize="11"/>
+                <btn:AvButton Variant="Outline" x:Name="RefreshTomlListBtn" Content="刷新" FontSize="11"/>
               </StackPanel>
               <Grid Grid.Row="4" ColumnDefinitions="*" ColumnSpacing="6">
                 <ListBox x:Name="TomlFilesList" Height="170" SelectionMode="Single" />
-                <Button x:Name="OpenTomlBtn" Content="打开所选" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,4,4,4"/>                
+                <btn:AvButton Variant="Outline" x:Name="OpenTomlBtn" Content="打开所选" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,4,4,4"/>                
               </Grid>
             </Grid>
           </Border>

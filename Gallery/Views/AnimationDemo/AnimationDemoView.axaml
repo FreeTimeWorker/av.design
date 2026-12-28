@@ -5,53 +5,33 @@
              xmlns:vm="clr-namespace:AvGallery.Views.AnimationDemo"
              mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="800"
              x:Class="AvGallery.Views.AnimationDemo.AnimationDemoView"
-             x:DataType="vm:AnimationDemoViewModel">
+             x:DataType="vm:AnimationDemoViewModel"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="20" Spacing="30">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
       
       <!-- 页面标题 -->
       <StackPanel Spacing="10">
-        <TextBlock Text="Avalonia 动画效果演示" 
-                   FontSize="28" 
-                   FontWeight="Bold" 
-                   HorizontalAlignment="Center"
-                   Foreground="{DynamicResource SystemAccentColor}"/>
+        <TextBlock Classes="demoTitle" Text="Animation 动画" HorizontalAlignment="Center"/>
         
-        <TextBlock Text="展示各种基于AXAML标签的动画实现方式" 
-                   FontSize="14" 
-                   HorizontalAlignment="Center"
-                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
-        
-        <Button Content="返回主页" 
-                Command="{Binding GoBackCommand}" 
-                HorizontalAlignment="Center"
-                Margin="0,10,0,0"
-                Background="{DynamicResource SystemAccentColor}"
-                Foreground="White"
-                Padding="15,8"
-                CornerRadius="4"/>
+        <TextBlock Classes="demoSubtitle" Text="基于令牌系统的声明式过渡动画：按压、悬停、波纹与脉冲等效果。" HorizontalAlignment="Center"/>
       </StackPanel>
 
       <!-- 动画状态显示 -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-              CornerRadius="8"
-              Padding="15">
+      <Border Classes="demoCard">
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
           <TextBlock Text="状态: " FontWeight="Bold"/>
           <TextBlock Text="{Binding AnimationStatus}" 
-                     Foreground="{DynamicResource SystemAccentColor}"/>
+                     Foreground="{DynamicResource Av.Brush.Primary.500}"/>
         </StackPanel>
       </Border>
 
       <!-- 1. 基础淡入淡出动画 -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-              CornerRadius="10"
-              Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="15">
           <TextBlock Text="1. 淡入淡出动画 (Opacity Animation)" 
-                     FontSize="18" 
-                     FontWeight="Bold"/>
+                     Classes="demoSectionTitle" />
           <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
             
             <!-- 淡入淡出目标元素 -->
@@ -89,13 +69,10 @@
       </Border>
 
       <!-- 2. 缩放动画 - 使用Width/Height -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-              CornerRadius="10"
-              Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="15">
           <TextBlock Text="2. 缩放动画 (Width/Height Animation)" 
-                     FontSize="18" 
-                     FontWeight="Bold"/>
+                     Classes="demoSectionTitle" />
           <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
             
             <!-- 缩放目标元素 -->
@@ -135,15 +112,12 @@
       </Border>
 
       <!-- 3. 位移动画 -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-              CornerRadius="10"
-              Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="15">
           <TextBlock Text="3. 位移动画 (Canvas.Left Animation)" 
-                     FontSize="18" 
-                     FontWeight="Bold"/>
+                     Classes="demoSectionTitle" />
           <Border CornerRadius="8" ClipToBounds="True">
-            <Canvas Height="120" Background="LightGray" Name="MoveCanvas">
+            <Canvas Height="120" Background="{DynamicResource SurfaceSubtle}" Name="MoveCanvas">
               <!-- 轨道线 -->
               <Line StartPoint="25,60" EndPoint="275,60" 
                     Stroke="DarkGray" 
@@ -186,13 +160,10 @@
       </Border>
 
       <!-- 4. 颜色变换动画 -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-              CornerRadius="10"
-              Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="15">
           <TextBlock Text="4. 颜色变换动画 (Background Color)" 
-                     FontSize="18" 
-                     FontWeight="Bold"/>
+                     Classes="demoSectionTitle" />
           <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
             
             <!-- 颜色变换目标元素 -->
@@ -237,14 +208,11 @@
       </Border>
 
       <!-- 5. 边距动画 -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-              CornerRadius="10"
-              Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="15">
           <TextBlock Text="5. 边距动画 (Margin Animation)" 
-                     FontSize="18" 
-                     FontWeight="Bold"/>
-          <Border Height="80" Background="LightGray" CornerRadius="8">
+                     Classes="demoSectionTitle" />
+          <Border Height="80" Classes="demoCard">
             <Border Name="MarginTarget"
                     Width="60" 
                     Height="60" 
@@ -280,13 +248,10 @@
       </Border>
 
       <!-- 6. 多重属性动画 -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-              CornerRadius="10"
-              Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="15">
           <TextBlock Text="6. 多重属性动画 (多个属性同时变化)" 
-                     FontSize="18" 
-                     FontWeight="Bold"/>
+                     Classes="demoSectionTitle" />
           <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
             
             <!-- 多重动画目标元素 -->
@@ -338,13 +303,10 @@
       </Border>
 
       <!-- 7. 文字动画效果 -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-              CornerRadius="10"
-              Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="15">
           <TextBlock Text="7. 文字动画效果 (Typography Animation)" 
-                     FontSize="18" 
-                     FontWeight="Bold"/>
+                     Classes="demoSectionTitle" />
           
           <!-- 文字动画 -->
           <TextBlock Name="TextTarget"
@@ -379,14 +341,11 @@
       </Border>
 
       <!-- 8. 弹跳效果 (使用Margin实现) -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-              CornerRadius="10"
-              Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="15">
           <TextBlock Text="8. 弹跳效果 (Margin Top Animation)" 
-                     FontSize="18" 
-                     FontWeight="Bold"/>
-          <Border Height="120" Background="LightGray" CornerRadius="8">
+                     Classes="demoSectionTitle" />
+          <Border Height="120" Classes="demoCard">
             <Border Name="BounceTarget"
                     Width="60" 
                     Height="60" 
@@ -425,18 +384,13 @@
       </Border>
 
       <!-- 说明文字 -->
-      <Border Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-              CornerRadius="8"
-              Padding="20"
-              Margin="0,0,0,20">
+      <Border
+              Margin="0,0,0,20" Classes="demoCard">
         <StackPanel Spacing="10">
-          <TextBlock Text="💡 动画实现说明" 
-                     FontSize="16" 
-                     FontWeight="Bold"
-                     Foreground="{DynamicResource SystemAccentColor}"/>
+          <TextBlock Text="💡 动画实现说明" Classes="demoSectionTitle" />
           <TextBlock TextWrapping="Wrap" 
                      LineHeight="22"
-                     Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                     Foreground="{DynamicResource Av.Brush.Text.Secondary}">
             <Run Text="所有动画都是通过AXAML标签实现的，主要技术："/>
             <LineBreak/>
             <Run Text="• &lt;Style.Animations&gt; - 定义CSS样式动画容器"/>
@@ -467,6 +421,7 @@
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="AnimationDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

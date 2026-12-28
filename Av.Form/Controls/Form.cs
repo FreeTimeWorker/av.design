@@ -306,23 +306,20 @@ public class Form : TemplatedControl
 
         if (_itemsContainer != null)
         {
-             _itemsContainer.IsVisible = false;
-                var delayTimer = new DispatcherTimer
-                {
-                    Interval = TimeSpan.FromMilliseconds(500)
-                };
-                delayTimer.Tick += (s2, e2) =>
-                {
-                    delayTimer.Stop();
-                    _itemsContainer.IsVisible = true;
-                };
-                delayTimer.Start();
-
-            // 首帧立即根据当前宽度计算断点与列数并完成布局，避免默认布局闪现
-            InitializeResponsiveLayoutImmediately();
+            // 首帧先透明，待首次拿到真实宽度并完成布局后再淡入。
+            // 不再用固定时长隐藏容器充当布局等待：模板应用时 Bounds 往往仍为 0，
+            // 旧实现靠 500ms 定时器遮住“按 0 宽先排一次”的过程，观感上就是长时间空白。
+            _itemsContainer.Opacity = 0;
+            _initializedLayout = false;
 
             // 注册后续的响应式监听
             SetupResponsiveListener();
+
+            // 模板应用时若已有有效宽度，立即完成首帧布局并显示
+            if (Bounds.Width > 0)
+            {
+                InitializeResponsiveLayoutImmediately(Bounds.Width);
+            }
         }
     }
 
@@ -335,7 +332,8 @@ public class Form : TemplatedControl
     /// </summary>
     private void SetupResponsiveListener()
     {
-        // 使用 Avalonia 属性变化事件监听 Bounds 改变
+        // 使用 Avalonia 属性变化事件监听 Bounds 改变（重复应用模板时避免重复订阅）
+        this.PropertyChanged -= OnBoundsChanged;
         this.PropertyChanged += OnBoundsChanged;
     }
 
@@ -344,12 +342,18 @@ public class Form : TemplatedControl
     /// </summary>
     private void OnBoundsChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
-        if (!_initializedLayout)
+        if (e.Property != BoundsProperty || e.NewValue is not Rect bounds)
             return;
-        if (e.Property == BoundsProperty && e.NewValue is Rect bounds)
+
+        // 首次拿到有效宽度：立即完成布局并淡入，不经过 150ms 防抖
+        if (!_initializedLayout)
         {
-            UpdateCurrentColumns(bounds.Width);
+            if (bounds.Width > 0)
+                InitializeResponsiveLayoutImmediately(bounds.Width);
+            return;
         }
+
+        UpdateCurrentColumns(bounds.Width);
     }
 
     /// <summary>
@@ -435,11 +439,11 @@ public class Form : TemplatedControl
     /// <summary>
     /// 首帧立即完成布局，避免初始默认布局闪现
     /// </summary>
-    private void InitializeResponsiveLayoutImmediately()
+    private void InitializeResponsiveLayoutImmediately(double width)
     {
-        _currentBreakpoint = _responsiveService.DetermineBreakpoint(Bounds.Width);
+        _currentBreakpoint = _responsiveService.DetermineBreakpoint(width);
 
-        var newColumns = ResolveTargetColumns(Bounds.Width);
+        var newColumns = ResolveTargetColumns(width);
         var columnsChanged = newColumns != _currentColumns;
         _currentColumns = newColumns;
 
@@ -453,6 +457,17 @@ public class Form : TemplatedControl
         {
             RaisePropertyChanged(CurrentColumnsProperty, 0, _currentColumns);
         }
+
+        RevealItemsContainer();
+    }
+
+    /// <summary>
+    /// 首次布局完成后显示内容（Opacity 过渡由主题样式提供）
+    /// </summary>
+    private void RevealItemsContainer()
+    {
+        if (_itemsContainer != null)
+            _itemsContainer.Opacity = 1;
     }
 
     /// <summary>
@@ -483,13 +498,12 @@ public class Form : TemplatedControl
         if (_itemsContainer == null || Items == null)
             return;
 
-        // 清空现有行列定义
-        _itemsContainer.RowDefinitions.Clear();
-        _itemsContainer.ColumnDefinitions.Clear();
-        _itemsContainer.Children.Clear();
-
-        // 按当前列数创建列
-        for (int i = 0; i < _currentColumns; i++)
+        // 同步列定义（数量相同则复用，避免清空容器导致整体闪烁）
+        while (_itemsContainer.ColumnDefinitions.Count > _currentColumns)
+        {
+            _itemsContainer.ColumnDefinitions.RemoveAt(_itemsContainer.ColumnDefinitions.Count - 1);
+        }
+        while (_itemsContainer.ColumnDefinitions.Count < _currentColumns)
         {
             _itemsContainer.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         }
@@ -503,16 +517,25 @@ public class Form : TemplatedControl
     /// </summary>
     private void ArrangeFormItems()
     {
-        if (_itemsContainer == null) 
+        if (_itemsContainer == null)
             return;
 
         var formItems = Items.ToList();
-        if (!formItems.Any()) 
+
+        // 仅移除已不在 Items 中的旧子项；保留现有子项，仅更新栅格位置，避免 Remove/Add 造成整表闪烁
+        for (int i = _itemsContainer.Children.Count - 1; i >= 0; i--)
+        {
+            if (_itemsContainer.Children[i] is not Control child || !formItems.Contains(child))
+                _itemsContainer.Children.RemoveAt(i);
+        }
+
+        if (!formItems.Any())
             return;
 
         var currentRow = 0;
         var currentColumn = 0;
         var maxRowsNeeded = 0;
+        var placements = new List<(Control Item, int Row, int Column, int ColumnSpan, int RowSpan)>(formItems.Count);
 
         foreach (var item in formItems)
         {
@@ -526,31 +549,41 @@ public class Form : TemplatedControl
                 currentColumn = 0;
             }
 
-            // 设置 Grid 位置与跨行列
-            Grid.SetRow(item, currentRow);
-            Grid.SetColumn(item, currentColumn);
-            Grid.SetColumnSpan(item, columnSpan);
-            Grid.SetRowSpan(item, rowSpan);
-
-            // 同步扩展属性，便于外部读取
-            FormItemGridExtensions.SetRow(item, currentRow);
-            FormItemGridExtensions.SetColumn(item, currentColumn);
-
-            // 应用 Form 级属性继承
-            ApplyFormPropertiesToItem(item);
-
-            // 添加到容器
-            _itemsContainer.Children.Add(item);
+            placements.Add((item, currentRow, currentColumn, columnSpan, rowSpan));
 
             // 递进位置
             currentColumn += columnSpan;
             maxRowsNeeded = Math.Max(maxRowsNeeded, currentRow + rowSpan);
         }
 
-        // 确保行定义充足
+        // 同步行定义（按需增删，不重建整个行集合以外的内容）
+        while (_itemsContainer.RowDefinitions.Count > maxRowsNeeded)
+        {
+            _itemsContainer.RowDefinitions.RemoveAt(_itemsContainer.RowDefinitions.Count - 1);
+        }
         while (_itemsContainer.RowDefinitions.Count < maxRowsNeeded)
         {
             _itemsContainer.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        }
+
+        foreach (var (item, row, column, columnSpan, rowSpan) in placements)
+        {
+            // 设置 Grid 位置与跨行列
+            Grid.SetRow(item, row);
+            Grid.SetColumn(item, column);
+            Grid.SetColumnSpan(item, columnSpan);
+            Grid.SetRowSpan(item, rowSpan);
+
+            // 同步扩展属性，便于外部读取
+            FormItemGridExtensions.SetRow(item, row);
+            FormItemGridExtensions.SetColumn(item, column);
+
+            // 应用 Form 级属性继承
+            ApplyFormPropertiesToItem(item);
+
+            // 添加到容器（已在容器中则原地更新位置）
+            if (!_itemsContainer.Children.Contains(item))
+                _itemsContainer.Children.Add(item);
         }
     }
 

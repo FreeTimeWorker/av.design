@@ -50,11 +50,11 @@
         <!-- 行1：主题信息 + 明暗 + 动作 -->
         <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*,Auto">
           <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-            <TextBlock Text="主题名" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBlock Text="主题名" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <TextBox x:Name="ThemeNameBox" Width="130" VerticalContentAlignment="Center"
                      TextChanged="ThemeNameBox_TextChanged"/>
             <TextBlock Text="明暗" VerticalAlignment="Center" FontSize="12"
-                       Foreground="{DynamicResource TextForegroundSecondary}" Margin="10,0,0,0"/>
+                       Foreground="{DynamicResource Av.Brush.Text.Secondary}" Margin="10,0,0,0"/>
             <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
               <RadioButton x:Name="LightRadio" Content="亮色" IsChecked="True" Click="LightRadio_Click"/>
               <RadioButton x:Name="DarkRadio" Content="暗色" Click="DarkRadio_Click"/>
@@ -62,7 +62,7 @@
           </StackPanel>
 
           <TextBlock Grid.Column="1" x:Name="OverrideSummaryText" VerticalAlignment="Center"
-                     FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}" Margin="16,0,0,0"/>
+                     FontSize="11" Foreground="{DynamicResource Av.Brush.Text.Secondary}" Margin="16,0,0,0"/>
 
           <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
             <Button x:Name="BtnUndo" Classes="top" Content="撤销" Click="BtnUndo_Click" IsEnabled="False"/>
@@ -83,7 +83,7 @@
                   Click="BtnCopySnippet_Click"
                   ToolTip.Tip="复制「把这份主题用到你的项目」所需的 csproj 一行 + App.axaml.cs 一段到剪贴板"/>
           <TextBlock Grid.Column="4" x:Name="StatusText" VerticalAlignment="Center" FontSize="11"
-                     Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"
+                     Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
                      MaxWidth="200" Margin="4,0,0,0"/>
         </Grid>
       </Grid>
@@ -100,15 +100,15 @@
             <StackPanel Spacing="1">
               <TextBlock Text="① 一键生成主题" FontSize="14" FontWeight="SemiBold"/>
               <TextBlock Text="选一个主色即重推整套配色（明暗分别适用各自的亮度曲线），改动即时生效"
-                         FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+                         FontSize="11" Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"/>
             </StackPanel>
 
-            <TextBlock Text="预设主题" FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBlock Text="预设主题" FontSize="11" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <WrapPanel x:Name="PresetHost" HorizontalAlignment="Left"/>
 
             <Border Height="1" Background="{DynamicResource ShellBorder}" Margin="0,4"/>
 
-            <TextBlock Text="自定义主色" FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBlock Text="自定义主色" FontSize="11" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <Grid ColumnDefinitions="*,88" ColumnSpacing="6">
               <ColorPicker Grid.Column="0" x:Name="CustomColorPicker" Height="34"
                            ColorChanged="CustomColorPicker_ColorChanged"/>
@@ -171,7 +171,7 @@
 
             <TextBlock Text="用法" FontSize="12" FontWeight="SemiBold"/>
             <TextBlock Text="1. 左侧选主色定主题；&#10;2. 顶部点组件，右侧即见它的实时样例与全部随主题可配置项；&#10;3. 颜色项点色块快速取色（或输 #hex / Primary:500），数值/厚度直接改；&#10;4. 保存 *.user.toml 增量覆盖文件即可复用；&#10;5. 用到自己的项目：把该文件放进项目的 Themes/ 目录，App.axaml.cs 里 Configure() 后接一行 AvDesignHost.UseUserTheme(...)——点右上「复制接入代码」拿完整片段。"
-                       FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap" LineHeight="17"/>
+                       FontSize="11" Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap" LineHeight="17"/>
           </StackPanel>
         </Border>
       </ScrollViewer>
@@ -190,7 +190,7 @@
                         IsFilterEnabled="True" IsMultiSelect="False"
                         SelectionChanged="CompSelect_SelectionChanged"/>
             <TextBlock Grid.Column="3" x:Name="CompCountText" VerticalAlignment="Center" FontSize="11"
-                       Foreground="{DynamicResource TextForegroundSecondary}" Margin="10,0,2,0"/>
+                       Foreground="{DynamicResource Av.Brush.Text.Secondary}" Margin="10,0,2,0"/>
           </Grid>
         </Border>
 
@@ -205,7 +205,7 @@
                 <TextBlock x:Name="SampleTitle" Text="Button — 实时预览" FontSize="13" FontWeight="SemiBold"
                            VerticalAlignment="Center"/>
                 <TextBlock Grid.Column="1" Text="改下方值即时生效 · 全库同步" FontSize="11"
-                           Foreground="{DynamicResource TextForegroundSecondary}" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Av.Brush.Text.Secondary}" VerticalAlignment="Center"
                            Margin="10,0,0,0"/>
               </Grid>
 
@@ -227,7 +227,7 @@
 
                   <!-- 样例块：Select -->
                   <StackPanel x:Name="SmpSelect" Spacing="8">
-                    <TextBlock Text="下拉选择（点击展开看面板配色）" FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}"/>
+                    <TextBlock Text="下拉选择（点击展开看面板配色）" FontSize="11" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
                     <sel:Select Width="280" Placeholder="下拉选择物料…" HorizontalAlignment="Left"/>
                   </StackPanel>
 
@@ -293,9 +293,9 @@
                   <!-- 无样例占位 -->
                   <StackPanel x:Name="SmpHint" IsVisible="False" Spacing="8">
                     <TextBlock x:Name="SmpHintText" Text="该组件为数据承载型，此处不放置静态样例。"
-                               FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+                               FontSize="12" Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"/>
                     <TextBlock Text="配置面板照常可用：改任意值后，切到左侧对应的 Demo 页即可看到效果（整库已即时套用）。"
-                               FontSize="11" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+                               FontSize="11" Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"/>
                   </StackPanel>
                 </StackPanel>
               </Border>
@@ -308,7 +308,7 @@
               <StackPanel Spacing="2">
                 <TextBlock x:Name="ConfigTitle" Text="② 组件随主题的可配置项" FontSize="14" FontWeight="SemiBold"/>
                 <TextBlock x:Name="ConfigSubtitle" FontSize="11"
-                           Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"/>
               </StackPanel>
               <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                 <Button x:Name="BtnBatchToggle" Content="批量改值" Click="BtnBatchToggle_Click"
@@ -324,7 +324,7 @@
                     BorderBrush="#14000000" BorderThickness="1">
               <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
                 <TextBlock Grid.Column="0" x:Name="BatchSelText" Text="已选 0 项" FontSize="11"
-                           Foreground="{DynamicResource TextForegroundSecondary}" VerticalAlignment="Center"/>
+                           Foreground="{DynamicResource Av.Brush.Text.Secondary}" VerticalAlignment="Center"/>
                 <TextBox Grid.Column="1" x:Name="BatchValue" VerticalContentAlignment="Center" FontSize="11.5"
                          FontFamily="Consolas" PlaceholderText="应用到选中项的值：#hex / Primary:500（颜色项）；数值/文本按类型解析"
                          KeyDown="BatchValue_KeyDown"/>

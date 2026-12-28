@@ -1,23 +1,27 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AvGallery.Views.NotificationDemo"
              x:Class="AvGallery.Views.NotificationDemo.NotificationDemoView"
-             x:DataType="vm:NotificationDemoViewModel">
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
-      <TextBlock Text="Notification 通知" FontSize="24" FontWeight="Bold"/>
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+             x:DataType="vm:NotificationDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
+      <TextBlock Classes="demoTitle" Text="Notification 通知"/>
+<TextBlock Classes="demoSubtitle" Text="通知提醒：右上角弹出，支持四种类型与自动关闭。"/>
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="基础用法" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="从屏幕右上角弹出通知" Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="从屏幕右上角弹出通知" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button Content="Info" Command="{Binding ShowInfoCommand}"/>
-            <Button Content="Success" Command="{Binding ShowSuccessCommand}"/>
-            <Button Content="Warning" Command="{Binding ShowWarningCommand}"/>
-            <Button Content="Error" Command="{Binding ShowErrorCommand}"/>
+            <btn:AvButton Content="Info" Command="{Binding ShowInfoCommand}" Variant="Outline" />
+            <btn:AvButton Content="Success" Command="{Binding ShowSuccessCommand}" Variant="Outline" />
+            <btn:AvButton Content="Warning" Command="{Binding ShowWarningCommand}" Variant="Outline" />
+            <btn:AvButton Content="Error" Command="{Binding ShowErrorCommand}" Variant="Outline" />
           </StackPanel>
-          <Button Content="清空所有" Command="{Binding ClearAllCommand}" Margin="0,8,0,0"/>
+          <btn:AvButton Content="清空所有" Command="{Binding ClearAllCommand}" Margin="0,8,0,0" Variant="Danger" />
         </StackPanel>
       </Border>
+    <controls:DemoFooter Key="NotificationDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

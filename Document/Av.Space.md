@@ -481,7 +481,7 @@ values = [
 
 ## 14. Demo 区规划
 
-Demo 位于 `Design/Views/SpaceDemo/`（`SpaceDemoView.axaml` + `SpaceDemoViewModel.cs`），注册 `Routes.SpaceDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Space 间距」入口，`Design.csproj` 引用 `Av.Space`，`App.axaml` 引入 `avares://Av.Space/Themes/Generic.axaml`。
+Demo 位于 `Gallery/Views/SpaceDemo/`（`SpaceDemoView.axaml` + `SpaceDemoViewModel.cs`），注册 `Routes.SpaceDemo` + `RouteRegistry` 工厂 + `AppShellView.axaml` 侧边栏「Space 间距」入口，`Gallery/AvGallery.csproj` 引用 `Av.Space`，`App.axaml` 引入 `avares://Av.Space/Themes/Generic.axaml`。
 
 **共 8 区**：
 

@@ -102,6 +102,45 @@ public class FormLiveLayoutTests
     }
 
     [AvaloniaFact]
+    public void Responsive_Layout_Applies_On_First_Bounds_And_Reveals_Immediately()
+    {
+        EnsureThemes();
+        var items = new[] { NewItem("A"), NewItem("B"), NewItem("C"), NewItem("D") };
+        var form = new Av.Form.Controls.Form { Columns = 1, ResponsiveColumns = "XL=4" };
+        foreach (var item in items) form.Items.Add(item);
+
+        Show(form, width: 1500);
+
+        // 首次拿到有效宽度时同步按 XL=4 布局，不依赖固定时长隐藏/防抖
+        Assert.Equal(4, form.CurrentColumns);
+        var container = ItemsContainer(form);
+        Assert.Equal(4, container.ColumnDefinitions.Count);
+        Assert.Equal(4, container.Children.Count);
+        Assert.True(container.IsVisible);
+        Assert.Equal(1, container.Opacity);
+        Assert.Equal(3, Grid.GetColumn(items[3]));
+    }
+
+    [AvaloniaFact]
+    public void Changing_Columns_Reuses_Container_Children()
+    {
+        EnsureThemes();
+        var items = new[] { NewItem("A"), NewItem("B"), NewItem("C"), NewItem("D") };
+        var form = new Av.Form.Controls.Form { Columns = 2 };
+        foreach (var item in items) form.Items.Add(item);
+
+        Show(form, width: 1200);
+        var container = ItemsContainer(form);
+        var childrenBefore = container.Children.ToArray();
+
+        form.Columns = 4;
+        Dispatcher.UIThread.RunJobs();
+
+        // 重排只更新位置，不 Remove/Add 子控件，避免整表闪烁
+        Assert.Equal(childrenBefore, container.Children.ToArray());
+    }
+
+    [AvaloniaFact]
     public void Explicit_ResponsiveColumns_Wins_Then_Falls_Back_To_Fixed_Columns_When_Cleared()
     {
         EnsureThemes();

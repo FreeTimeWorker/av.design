@@ -531,7 +531,7 @@ private void OnPanelSelectionSubmitted(object? sender, SelectTableSelectionSubmi
 
 ## 17. Demo 规划（G1.4）
 
-> **G1.4 已实现（2026-09-05）**：`Design/Views/SelectTableDemo/`（SelectTableDemoView + ViewModel 双文件 + 行数据模型），7 区与下表一一对应；路由 `SelectTableDemo`（侧边栏「数据与表单」分类，Select 之后）；Design.csproj ProjectReference + App.axaml StyleInclude 接入。
+> **G1.4 已实现（2026-09-05）**：`Gallery/Views/SelectTableDemo/`（SelectTableDemoView + ViewModel 双文件 + 行数据模型），7 区与下表一一对应；路由 `SelectTableDemo`（侧边栏「数据与表单」分类，Select 之后）；Design.csproj ProjectReference + App.axaml StyleInclude 接入。
 
 1. 基础单选（对象数据源 + 显示/值成员 + 触发框回显 + **`DisplayFormatter` 自定义显示文本**：名称（编码·分类）；单击行即选中）
 2. 多选（勾选列 + Tag 展示 + 计数 + **顶部插槽「确定」→ `CommitSelection()`**，按钮贴弹层右上角）

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键校验：构建 → 全量测试 → 文档注释门禁 → 打包并检查 nupkg 内容。
+# 一键校验：构建 → 全量测试 → 文档注释门禁 → 打包并检查 nupkg 内容 → 展示页截图基线比对。
 # 用法：bash scripts/verify.sh
 set -euo pipefail
 
@@ -11,7 +11,7 @@ PACK_DIR="${PACK_DIR:-Artifacts/pack}"
 MIN_COMPONENT_DLLS=39
 
 step() {
-  printf '\n==> [%s/5] %s\n' "$1" "$2"
+  printf '\n==> [%s/6] %s\n' "$1" "$2"
 }
 
 fail() {
@@ -53,5 +53,8 @@ printf 'skill/ 文件: %s 个（期望 >= 1）\n' "$SKILL_COUNT"
 [ "$DLL_COUNT" -ge "$MIN_COMPONENT_DLLS" ] || fail "nupkg 中组件 dll 数量不足（$DLL_COUNT < $MIN_COMPONENT_DLLS）"
 [ "$DOC_COUNT" -ge 1 ] || fail "nupkg 缺少 documentation/ 内容"
 [ "$SKILL_COUNT" -ge 1 ] || fail "nupkg 缺少 skill/ 内容"
+
+step 6 "展示页截图基线比对（Headless，41 页 × 明暗）"
+bash scripts/capture-gallery.sh --check
 
 printf '\n校验全部通过。\n'

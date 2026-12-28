@@ -1,72 +1,72 @@
-# AvButton ¿ª·¢Ö´ĞĞ²½Öè (AI-Oriented Execution Plan)
-°æ±¾: 0.1
-À´Ô´ÎÄµµ: Button.Plan.md (P0 »ù´¡ÊµÏÖ)
-Ä¿±ê: ÔÚ×î¶Ì¿ÉĞĞµü´úÄÚ½»¸¶Ò»¸ö¿ÉÓÃµÄ AvButton »ù´¡¿Ø¼ş (ÎŞµ¥²â / ÎŞ¸ß¼¶¶¯»­)£¬Âú×ã Variant / Size / Loading / Disabled / Split / Expand »ù´¡ĞĞÎªÓëÖ÷Ìâ¶¯Ì¬×ÊÔ´ÒıÓÃ¡£
+# AvButton å¼€å‘æ‰§è¡Œæ­¥éª¤ (AI-Oriented Execution Plan)
+ç‰ˆæœ¬: 0.1
+æ¥æºæ–‡æ¡£: Button.Plan.md (P0 åŸºç¡€å®ç°)
+ç›®æ ‡: åœ¨æœ€çŸ­å¯è¡Œè¿­ä»£å†…äº¤ä»˜ä¸€ä¸ªå¯ç”¨çš„ AvButton åŸºç¡€æ§ä»¶ (æ— å•æµ‹ / æ— é«˜çº§åŠ¨ç”»)ï¼Œæ»¡è¶³ Variant / Size / Loading / Disabled / Split / Expand åŸºç¡€è¡Œä¸ºä¸ä¸»é¢˜åŠ¨æ€èµ„æºå¼•ç”¨ã€‚
 
 ---
-## 0. ×ÜÀÀ (High-Level Phases)
-1. Theme Tokens ÓëÓïÒåÀ©Õ¹
-2. ĞÂ½¨ Av.Button ÏîÄ¿¹Ç¼Ü
-3. ÒÀÀµÊôĞÔ & ¿Ø¼şÀàÊµÏÖ
-4. Ä¬ÈÏÑùÊ½ + ControlTemplate + VisualState
-5. ĞĞÎª²ã: Loading / Split / Expand / ÃüÁîÖ´ĞĞÆÁ±Î
-6. ElevationShadowBehavior (ÁÙÊ±ÒõÓ°Ó³Éä)
-7. Variant & Size ×ÊÔ´°ó¶¨²ßÂÔÊµÏÖ
-8. ÊÖ¹¤¹¦ÄÜÑéÖ¤ / µ÷ÊÔ Demo Ò³Ãæ
-9. ÎÄµµ²¹³ä (Ê¾Àı + Ê¹ÓÃËµÃ÷)
+## 0. æ€»è§ˆ (High-Level Phases)
+1. Theme Tokens ä¸è¯­ä¹‰æ‰©å±•
+2. æ–°å»º Av.Button é¡¹ç›®éª¨æ¶
+3. ä¾èµ–å±æ€§ & æ§ä»¶ç±»å®ç°
+4. é»˜è®¤æ ·å¼ + ControlTemplate + VisualState
+5. è¡Œä¸ºå±‚: Loading / Split / Expand / å‘½ä»¤æ‰§è¡Œå±è”½
+6. ElevationShadowBehavior (ä¸´æ—¶é˜´å½±æ˜ å°„)
+7. Variant & Size èµ„æºç»‘å®šç­–ç•¥å®ç°
+8. æ‰‹å·¥åŠŸèƒ½éªŒè¯ / è°ƒè¯• Demo é¡µé¢
+9. æ–‡æ¡£è¡¥å…… (ç¤ºä¾‹ + ä½¿ç”¨è¯´æ˜)
 
 ---
-## 1. Ô¼ÊøÓë·ÇÄ¿±ê
-·Ç±¾½×¶Î: Ripple/¸´ÔÓ¶¯»­, µ¥Ôª²âÊÔ, ÎŞÕÏ°­Ï¸½Ú, ¹ú¼Ê»¯ÎÄ°¸, Shadow ÓïÒå×ÊÔ´»¯, Badge/Toggle/ARIA, Command CanExecute ×Ô¶¯ Disabled¡£
+## 1. çº¦æŸä¸éç›®æ ‡
+éæœ¬é˜¶æ®µ: Ripple/å¤æ‚åŠ¨ç”», å•å…ƒæµ‹è¯•, æ— éšœç¢ç»†èŠ‚, å›½é™…åŒ–æ–‡æ¡ˆ, Shadow è¯­ä¹‰èµ„æºåŒ–, Badge/Toggle/ARIA, Command CanExecute è‡ªåŠ¨ Disabledã€‚
 
 ---
-## 2. Ä¿Â¼ÓëÎÄ¼ş¹æ»®
+## 2. ç›®å½•ä¸æ–‡ä»¶è§„åˆ’
 - Av.Theme/
-  - Themes/keys.toml (×·¼Ó tokens ¶Î)
-  - Semantic/Rules/ButtonRule.cs (¿ÉÑ¡ĞÂ½¨)
-  - Semantic/SemanticMapper.cs (×¢²á¹æÔò)
+  - Themes/keys.toml (è¿½åŠ  tokens æ®µ)
+  - Semantic/Rules/ButtonRule.cs (å¯é€‰æ–°å»º)
+  - Semantic/SemanticMapper.cs (æ³¨å†Œè§„åˆ™)
 - Av.Button/
   - Av.Button.csproj
   - Controls/AvButton.cs
   - Themes/Generic.xaml
   - Behaviors/ElevationShadowBehavior.cs
-  - (¿ÉÑ¡) Demo: ÔÚ Design.Desktop »ò Design/ ÀïÌí¼ÓÊ¾Àı XAML Ò³Ãæ
+  - (å¯é€‰) Demo: åœ¨ Design.Desktop æˆ– Design/ é‡Œæ·»åŠ ç¤ºä¾‹ XAML é¡µé¢
 - Document/
-  - Button.Plan.md (Ô­¹æ»®)
-  - Button.DevSteps.md (±¾ÎÄ¼ş)
+  - Button.Plan.md (åŸè§„åˆ’)
+  - Button.DevSteps.md (æœ¬æ–‡ä»¶)
 
 ---
-## 3. Token ÔöÁ¿ (keys.toml ×·¼ÓÆ¬¶Î)
-×·¼Ó¿é°´Ô­ÎÄµµÊ¾Àı (±£³ÖÅÅĞò£¬ÓëÒÑÓĞ×éÖ®¼ä¿ÕĞĞ):
-- Button (scoped, states ÁĞ±í)
+## 3. Token å¢é‡ (keys.toml è¿½åŠ ç‰‡æ®µ)
+è¿½åŠ å—æŒ‰åŸæ–‡æ¡£ç¤ºä¾‹ (ä¿æŒæ’åºï¼Œä¸å·²æœ‰ç»„ä¹‹é—´ç©ºè¡Œ):
+- Button (scoped, states åˆ—è¡¨)
 - ButtonSize / ButtonPadding / ButtonIconGap
 - Elevation (Button.*) / Opacity (Button.*) / Corner (Button)
 
-ÑéÊÕ: ÖØĞÂÔËĞĞ Theme ¹¹½¨Âß¼­ºóÄÜ½âÎö²¢ÔÚÔËĞĞÆÚÍ¨¹ı DynamicResource ·ÃÎÊ `Av.Brush.Button.*`, `Av.Number.ButtonSize.MD` µÈ¡£
+éªŒæ”¶: é‡æ–°è¿è¡Œ Theme æ„å»ºé€»è¾‘åèƒ½è§£æå¹¶åœ¨è¿è¡ŒæœŸé€šè¿‡ DynamicResource è®¿é—® `Av.Brush.Button.*`, `Av.Number.ButtonSize.MD` ç­‰ã€‚
 
 ---
-## 4. ÓïÒåÓ³Éä ButtonRule (ÈôÊµÊ©)
+## 4. è¯­ä¹‰æ˜ å°„ ButtonRule (è‹¥å®æ–½)
 Class: ButtonRule : ISemanticRule
-ÊäÈë: ×ÊÔ´¼üºó×º (Background / Background.Hover / ...)
-Êä³ö: Palette ²½Öè + ¿ÉÑ¡ Alpha¡£
-×¢²áË³Ğò: ÔÚ Select/DataGrid Ö®ºó¡¢GenericBackgroundForegroundRule Ö®Ç°¡£
+è¾“å…¥: èµ„æºé”®åç¼€ (Background / Background.Hover / ...)
+è¾“å‡º: Palette æ­¥éª¤ + å¯é€‰ Alphaã€‚
+æ³¨å†Œé¡ºåº: åœ¨ Select/DataGrid ä¹‹åã€GenericBackgroundForegroundRule ä¹‹å‰ã€‚
 
-ºËĞÄÓ³Éä±í²Î¿¼¼Æ»®µÚ 6 ½Ú¡£ÈôÔİ²»×ö¹æÔò: Ö±½ÓÔÚÖ÷Ìâ .theme.toml ÊÖĞ´Ó³Éä (µ«²»ÍÆ¼ö)¡£
+æ ¸å¿ƒæ˜ å°„è¡¨å‚è€ƒè®¡åˆ’ç¬¬ 6 èŠ‚ã€‚è‹¥æš‚ä¸åšè§„åˆ™: ç›´æ¥åœ¨ä¸»é¢˜ .theme.toml æ‰‹å†™æ˜ å°„ (ä½†ä¸æ¨è)ã€‚
 
 ---
-## 5. Av.Button ÏîÄ¿´´½¨
+## 5. Av.Button é¡¹ç›®åˆ›å»º
 TargetFrameworks = net8.0;net9.0
-Package refs: (ÓëÆäËü¿Ø¼şÏîÄ¿±£³ÖÒ»ÖÂ) ÒıÓÃ Av.Theme¡£
-Nullable enable; LangVersion latest¡£
+Package refs: (ä¸å…¶å®ƒæ§ä»¶é¡¹ç›®ä¿æŒä¸€è‡´) å¼•ç”¨ Av.Themeã€‚
+Nullable enable; LangVersion latestã€‚
 
 ---
-## 6. AvButton ÒÀÀµÊôĞÔÁĞ±í
-Ã¶¾Ù:
+## 6. AvButton ä¾èµ–å±æ€§åˆ—è¡¨
+æšä¸¾:
 - ButtonVariant { Primary, Secondary, Text, Danger, Outline, Ghost }
 - ButtonSize { XS, SM, MD, LG }
 - IconPlacement { Left, Right, Only }
 
-ÒÀÀµÊôĞÔ (CLR °ü×°):
+ä¾èµ–å±æ€§ (CLR åŒ…è£…):
 - Variant (default=Primary)
 - Size (default=MD)
 - IsLoading (bool)
@@ -82,33 +82,33 @@ Nullable enable; LangVersion latest¡£
 - Command (ICommand?) / CommandParameter (object?)
 - SecondaryCommand / SecondaryCommandParameter
 - ExpandContent (object?)
-ÊÂ¼ş: Click (RoutedEvent)
+äº‹ä»¶: Click (RoutedEvent)
 
-ÄÚ²¿¸¨Öú: bool CanExecuteMain => !IsLoading && IsEnabled¡£
+å†…éƒ¨è¾…åŠ©: bool CanExecuteMain => !IsLoading && IsEnabledã€‚
 
 ---
-## 7. ¿Ø¼ş¹Ç¼ÜÊµÏÖ²½Öè
-Step 7.1: ĞÂ½¨Àà AvButton : TemplatedControl (Avalonia)
-Step 7.2: ×¢²áÒÀÀµÊôĞÔ & RoutedEvent
-Step 7.3: OnApplyTemplate »ñÈ¡²¿¼ş£º
+## 7. æ§ä»¶éª¨æ¶å®ç°æ­¥éª¤
+Step 7.1: æ–°å»ºç±» AvButton : TemplatedControl (Avalonia)
+Step 7.2: æ³¨å†Œä¾èµ–å±æ€§ & RoutedEvent
+Step 7.3: OnApplyTemplate è·å–éƒ¨ä»¶ï¼š
 - PART_Root (Border)
 - PART_ClickSurface (IControl)
 - PART_SplitTrigger (Button/ToggleButton)
 - PART_LoaderOverlay (Panel)
 - PART_ExpandPopup (Popup)
-Step 7.4: °ó¶¨ÊÂ¼ş (PointerPressed / Released »ò Click) ¡ú ´¥·¢ Click + Command¡£
-Step 7.5: Split/Expand ÇøÓò·Ö±ğ°ó¶¨ SecondaryCommand/IsExpanded ÇĞ»»Âß¼­¡£
+Step 7.4: ç»‘å®šäº‹ä»¶ (PointerPressed / Released æˆ– Click) â†’ è§¦å‘ Click + Commandã€‚
+Step 7.5: Split/Expand åŒºåŸŸåˆ†åˆ«ç»‘å®š SecondaryCommand/IsExpanded åˆ‡æ¢é€»è¾‘ã€‚
 
 ---
-## 8. ControlTemplate ½á¹¹ (Generic.xaml)
+## 8. ControlTemplate ç»“æ„ (Generic.xaml)
 Template Root: Border x:Name=PART_Root
 Content Layout: Grid -> (ElevationHost, LayoutGrid, LoaderOverlay, Popup)
-LayoutGrid Columns: MainContent (Star) + SplitTrigger (Auto, ½ö IsSplit/IsExpandable)
-MainContent: Grid PART_ClickSurface °üº¬ StackPanel(H) ¡ú Icon / Content / (Ô¤Áô Badge)
-LoaderOverlay: Grid (ZIndex ¸ß) Visibility = IsLoading? Visible:Collapsed ²¶»ñÊäÈë£»º¬ Spinner (¼ò»¯: TextBlock "..." Õ¼Î»)¡£
+LayoutGrid Columns: MainContent (Star) + SplitTrigger (Auto, ä»… IsSplit/IsExpandable)
+MainContent: Grid PART_ClickSurface åŒ…å« StackPanel(H) â†’ Icon / Content / (é¢„ç•™ Badge)
+LoaderOverlay: Grid (ZIndex é«˜) Visibility = IsLoading? Visible:Collapsed æ•è·è¾“å…¥ï¼›å« Spinner (ç®€åŒ–: TextBlock "..." å ä½)ã€‚
 Popup PART_ExpandPopup: PlacementTarget=Root IsOpen={TemplateBinding IsExpanded} Content={TemplateBinding ExpandContent}
 
-²¿¼şÃüÃûÑÏ¸ñÒ»ÖÂÒÔ±ã´úÂëÒıÓÃ¡£
+éƒ¨ä»¶å‘½åä¸¥æ ¼ä¸€è‡´ä»¥ä¾¿ä»£ç å¼•ç”¨ã€‚
 
 ---
 ## 9. VisualStateGroups
@@ -122,17 +122,17 @@ CommonStates:
 - Expanded
 - Danger
 
-ÊµÏÖ·½Ê½: <VisualStateManager.VisualStateGroups> ÄÚ²¿ Storyboard ¸Ä±ä:
-- Background / BorderBrush / Foreground (¿ÉÍ¨¹ı Setter TargetName+TemplateBinding »ò»ùÓÚ Border Brush ×ÊÔ´ÇĞ»»)
+å®ç°æ–¹å¼: <VisualStateManager.VisualStateGroups> å†…éƒ¨ Storyboard æ”¹å˜:
+- Background / BorderBrush / Foreground (å¯é€šè¿‡ Setter TargetName+TemplateBinding æˆ–åŸºäº Border Brush èµ„æºåˆ‡æ¢)
 - Opacity (Loading overlay)
 - Attached: ElevationShadowBehavior.ElevationLevel
 
-ÓÅÏÈË³ĞòÊ¾Àı: Disabled > Loading > Pressed > Hover > Normal£»Danger / Expanded ×÷ÎªĞŞÊÎÌ¬ (Í¨¹ı PseudoClass / bool ToMultiBinding)¡£
+ä¼˜å…ˆé¡ºåºç¤ºä¾‹: Disabled > Loading > Pressed > Hover > Normalï¼›Danger / Expanded ä½œä¸ºä¿®é¥°æ€ (é€šè¿‡ PseudoClass / bool ToMultiBinding)ã€‚
 
 ---
-## 10. Variant ²ßÂÔ
-·½Ê½: ÔÚ¿Ø¼şÀàÄÚ¸ù¾İ Variant ÉèÖÃ PseudoClasses (e.g. ":variant-primary", ":variant-text", ...)¡£
-ÔÚÑùÊ½ÀïÕë¶ÔÎ±Àà×éºÏÇĞ»»×ÊÔ´¼ü£º
+## 10. Variant ç­–ç•¥
+æ–¹å¼: åœ¨æ§ä»¶ç±»å†…æ ¹æ® Variant è®¾ç½® PseudoClasses (e.g. ":variant-primary", ":variant-text", ...)ã€‚
+åœ¨æ ·å¼é‡Œé’ˆå¯¹ä¼ªç±»ç»„åˆåˆ‡æ¢èµ„æºé”®ï¼š
 Example:
 ```
 <Style Selector="AvButton:variant-text">
@@ -140,70 +140,70 @@ Example:
   <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Foreground}"/>
 </Style>
 ```
-Danger Ò²¿ÉÓÉ Variant = Danger£»»òÊ¹ÓÃ VisualState Danger ½öÔÚ Primary ·ç¸ñÏÂÇĞ»»¡£¼ò»¯Æğ¼û£ºÊ¹ÓÃÎ±Àà¡£
+Danger ä¹Ÿå¯ç”± Variant = Dangerï¼›æˆ–ä½¿ç”¨ VisualState Danger ä»…åœ¨ Primary é£æ ¼ä¸‹åˆ‡æ¢ã€‚ç®€åŒ–èµ·è§ï¼šä½¿ç”¨ä¼ªç±»ã€‚
 
 ---
-## 11. Size ²ßÂÔ
-Ìí¼ÓÎ±Àà :size-xs / :size-sm / :size-md / :size-lg¡£
-ÑùÊ½À©Õ¹ (·ÖÀë Style ¿é) °ó¶¨ Height / Padding / Icon ¼ä¾à£º
+## 11. Size ç­–ç•¥
+æ·»åŠ ä¼ªç±» :size-xs / :size-sm / :size-md / :size-lgã€‚
+æ ·å¼æ‰©å±• (åˆ†ç¦» Style å—) ç»‘å®š Height / Padding / Icon é—´è·ï¼š
 ```
 <Setter Property="Height" Value="{DynamicResource Av.Number.ButtonSize.MD}"/>
 ```
-IconGap: ÔÚ StackPanel.Spacing »òÄÚ²¿ Grid.ColumnSpacing¡£
+IconGap: åœ¨ StackPanel.Spacing æˆ–å†…éƒ¨ Grid.ColumnSpacingã€‚
 
 ---
-## 12. Icon Ñ¡ÔñÂß¼­
-ÓÅÏÈ¼¶: GeometryIcon > ImageIcon > Glyph¡£
-Ä£°åÖĞ·Å 3 ¸ö¿Ø¼ş£º
+## 12. Icon é€‰æ‹©é€»è¾‘
+ä¼˜å…ˆçº§: GeometryIcon > ImageIcon > Glyphã€‚
+æ¨¡æ¿ä¸­æ”¾ 3 ä¸ªæ§ä»¶ï¼š
 - Path x:Name=PART_GeometryIcon Visibility=DataTrigger GeometryIcon!=null
 - Image x:Name=PART_ImageIcon Visibility=...
 - TextBlock x:Name=PART_Glyph Text={TemplateBinding Glyph}
-¼ÓÔØÊ±¸ù¾İÊôĞÔ±ä»¯ÉèÖÃ Visibility (Style Triggers / DataTemplates)¡£Èô IconPlacement=Only ÔòÒş²Ø ContentPresenter¡£
+åŠ è½½æ—¶æ ¹æ®å±æ€§å˜åŒ–è®¾ç½® Visibility (Style Triggers / DataTemplates)ã€‚è‹¥ IconPlacement=Only åˆ™éšè— ContentPresenterã€‚
 
 ---
-## 13. ÃüÁîÖ´ĞĞ¿ØÖÆ
-OnClick Ö÷Çø:
+## 13. å‘½ä»¤æ‰§è¡Œæ§åˆ¶
+OnClick ä¸»åŒº:
 if (!CanExecuteMain) return;
-RaiseEvent(Click) ¡ú Execute Command (ICommand?.Execute)¡£
-¼àÌı Command.CanExecuteChanged (ºóĞøÔöÇ¿) Ôİ¿ÉºöÂÔ£»Disabled ×´Ì¬ÓÉ IsEnabled Íâ²¿¿ØÖÆ + IsLoading ÄÚ²¿×è¶Ï¡£
+RaiseEvent(Click) â†’ Execute Command (ICommand?.Execute)ã€‚
+ç›‘å¬ Command.CanExecuteChanged (åç»­å¢å¼º) æš‚å¯å¿½ç•¥ï¼›Disabled çŠ¶æ€ç”± IsEnabled å¤–éƒ¨æ§åˆ¶ + IsLoading å†…éƒ¨é˜»æ–­ã€‚
 Split Trigger:
-- Click ¡ú Execute SecondaryCommand¡£
-- Èô SecondaryCommand Îª¿ÕÇÒ IsExpandable ¡ú ÇĞ»» IsExpanded¡£
+- Click â†’ Execute SecondaryCommandã€‚
+- è‹¥ SecondaryCommand ä¸ºç©ºä¸” IsExpandable â†’ åˆ‡æ¢ IsExpandedã€‚
 
 ---
-## 14. Expand ĞĞÎª
-IsExpandable=true ÏÔÊ¾ÓÒ²à´¥·¢Æ÷ (¿ÉÓë Split ¹²ÓÃ°´Å¥£¬ÓÅÏÈ SecondaryCommand)¡£
-Popup: StaysOpen=False (»òÊÖ¶¯¹ÜÀí)£¬¹Ø±ÕÊ±Í¬²½ IsExpanded=false¡£
-IsExpanded ¸Ä±ä´¥·¢ VisualState Expanded¡£
+## 14. Expand è¡Œä¸º
+IsExpandable=true æ˜¾ç¤ºå³ä¾§è§¦å‘å™¨ (å¯ä¸ Split å…±ç”¨æŒ‰é’®ï¼Œä¼˜å…ˆ SecondaryCommand)ã€‚
+Popup: StaysOpen=False (æˆ–æ‰‹åŠ¨ç®¡ç†)ï¼Œå…³é—­æ—¶åŒæ­¥ IsExpanded=falseã€‚
+IsExpanded æ”¹å˜è§¦å‘ VisualState Expandedã€‚
 
 ---
-## 15. Loading ×´Ì¬
+## 15. Loading çŠ¶æ€
 IsLoading=true:
-- ÉèÖÃÎ±Àà :loading
+- è®¾ç½®ä¼ªç±» :loading
 - LoaderOverlay Visibility=Visible; Opacity = Av.Number.Opacity.Button.Loading
-- ×èÖ¹Ö÷/´ÎÃüÁîÖ´ĞĞ
-- ¿ÉÑ¡ÏÔÊ¾ÄÚÖÃ ProgressRing (Õ¼Î»ÓÃ¼òµ¥Ğı×ª Path)¡£
+- é˜»æ­¢ä¸»/æ¬¡å‘½ä»¤æ‰§è¡Œ
+- å¯é€‰æ˜¾ç¤ºå†…ç½® ProgressRing (å ä½ç”¨ç®€å•æ—‹è½¬ Path)ã€‚
 
 ---
 ## 16. ElevationShadowBehavior
-Behavior: ¸½¼ÓÊôĞÔ ElevationLevel (int)¡£
-ÄÚ²¿¾²Ì¬×Öµä level¡úDropShadowEffect/BoxShadow¡£Èç: {0=None,1=Blur=4,2=Blur=6,3=Blur=8}¡£
-OnChanged: ¸üĞÂ¸½¼Óµ½Ä¿±ê±ß¿ò (PART_ElevationHost)¡£
-¹ÊÊÂ°å: ÔÚ Hover/Pressed/Foucus VisualState ÖĞÊ¹ÓÃ ObjectAnimationUsingKeyFrames ¸Ä ElevationShadowBehavior.ElevationLevel¡£
+Behavior: é™„åŠ å±æ€§ ElevationLevel (int)ã€‚
+å†…éƒ¨é™æ€å­—å…¸ levelâ†’DropShadowEffect/BoxShadowã€‚å¦‚: {0=None,1=Blur=4,2=Blur=6,3=Blur=8}ã€‚
+OnChanged: æ›´æ–°é™„åŠ åˆ°ç›®æ ‡è¾¹æ¡† (PART_ElevationHost)ã€‚
+æ•…äº‹æ¿: åœ¨ Hover/Pressed/Foucus VisualState ä¸­ä½¿ç”¨ ObjectAnimationUsingKeyFrames æ”¹ ElevationShadowBehavior.ElevationLevelã€‚
 
 ---
-## 17. ×ÊÔ´ÒıÓÃ¹æ·¶
-ËùÓĞÉ«²Ê/³ß´çÊ¹ÓÃ DynamicResource:
+## 17. èµ„æºå¼•ç”¨è§„èŒƒ
+æ‰€æœ‰è‰²å½©/å°ºå¯¸ä½¿ç”¨ DynamicResource:
 - Background / BorderBrush / Foreground = Av.Brush.Button.*
 - Height = Av.Number.ButtonSize.X
 - Padding = Av.Spacing.ButtonPadding.X
-- Icon ¼ä¾à = Av.Spacing.ButtonIconGap.X
+- Icon é—´è· = Av.Spacing.ButtonIconGap.X
 - CornerRadius = Av.Corner.Button
 - LoadingOpacity = Av.Number.Opacity.Button.Loading
-- DisabledOpacity = Av.Number.Opacity.Button.Disabled (ÓÃÓÚ Text/Foreground µ­»¯)
+- DisabledOpacity = Av.Number.Opacity.Button.Disabled (ç”¨äº Text/Foreground æ·¡åŒ–)
 
 ---
-## 18. Î±Àà (PseudoClass) ÁĞ±í
+## 18. ä¼ªç±» (PseudoClass) åˆ—è¡¨
 :variant-primary
 :variant-secondary
 :variant-text
@@ -213,65 +213,65 @@ OnChanged: ¸üĞÂ¸½¼Óµ½Ä¿±ê±ß¿ò (PART_ElevationHost)¡£
 :size-xs / :size-sm / :size-md / :size-lg
 :loading
 :expanded
-:split (¿ÉÑ¡)
+:split (å¯é€‰)
 
-¿Ø¼ş´úÂëÔÚ Variant / Size / IsLoading / IsExpanded / IsSplit ±ä»¯Ê±¸üĞÂ PseudoClasses¡£
-
----
-## 19. ÑéÊÕÊÖ¹¤ÓÃÀıÇåµ¥
-1. Primary °´Å¥ Hover/Pressed ÑÕÉ«&Elevation ±ä»¯ÕıÈ·
-2. Variant ÇĞ»»ºóÎŞĞèÌæ»» Style ÇÒ×ÊÔ´Ë¢ĞÂ
-3. Disabled / IsLoading Ê±µã»÷²»´¥·¢ Click/Command
-4. Size ËÄµµ¸ß¶ÈÓë Padding/Spacing Æ¥Åä tokens
-5. IconPlacement=Only Ê±ÄÚÈİÒş²Ø£¬Ë®Æ½¶ÔÆë¾ÓÖĞ
-6. Split Ä£Ê½£ºÖ÷Çø & ´ÎÇø·Ö±ğ´¥·¢²»Í¬ÃüÁî
-7. Expand Ä£Ê½£ºµã»÷Õ¹¿ª£¬Popup ÏÔÊ¾ ExpandContent£¬¹Ø±Õ»Ö¸´×´Ì¬
-8. Danger Variant Ç°¾°/±³¾°·ûºÏ¹æÔò
-9. Dark/Light Ö÷ÌâÇĞ»»Ê±°´Å¥¼´Ê±Ë¢ĞÂ Brush
-10. Loading ¸²¸Ç°ëÍ¸Ã÷ & Spinner ÏÔÊ¾£¬ÎŞ½»»¥
+æ§ä»¶ä»£ç åœ¨ Variant / Size / IsLoading / IsExpanded / IsSplit å˜åŒ–æ—¶æ›´æ–° PseudoClassesã€‚
 
 ---
-## 20. ÊµÊ©Ë³Ğò (Task Breakdown Table)
+## 19. éªŒæ”¶æ‰‹å·¥ç”¨ä¾‹æ¸…å•
+1. Primary æŒ‰é’® Hover/Pressed é¢œè‰²&Elevation å˜åŒ–æ­£ç¡®
+2. Variant åˆ‡æ¢åæ— éœ€æ›¿æ¢ Style ä¸”èµ„æºåˆ·æ–°
+3. Disabled / IsLoading æ—¶ç‚¹å‡»ä¸è§¦å‘ Click/Command
+4. Size å››æ¡£é«˜åº¦ä¸ Padding/Spacing åŒ¹é… tokens
+5. IconPlacement=Only æ—¶å†…å®¹éšè—ï¼Œæ°´å¹³å¯¹é½å±…ä¸­
+6. Split æ¨¡å¼ï¼šä¸»åŒº & æ¬¡åŒºåˆ†åˆ«è§¦å‘ä¸åŒå‘½ä»¤
+7. Expand æ¨¡å¼ï¼šç‚¹å‡»å±•å¼€ï¼ŒPopup æ˜¾ç¤º ExpandContentï¼Œå…³é—­æ¢å¤çŠ¶æ€
+8. Danger Variant å‰æ™¯/èƒŒæ™¯ç¬¦åˆè§„åˆ™
+9. Dark/Light ä¸»é¢˜åˆ‡æ¢æ—¶æŒ‰é’®å³æ—¶åˆ·æ–° Brush
+10. Loading è¦†ç›–åŠé€æ˜ & Spinner æ˜¾ç¤ºï¼Œæ— äº¤äº’
+
+---
+## 20. å®æ–½é¡ºåº (Task Breakdown Table)
 | Seq | Task | Depends | Output | Acceptance |
 |-----|------|---------|--------|------------|
-| 1 | ĞŞ¸Ä keys.toml Ìí¼Ó tokens | - | tokens ÔöÁ¿ | ¹¹½¨ÄÜ½âÎö | 
-| 2 | ĞÂ½¨ ButtonRule.cs & ×¢²á | 1 | ÓïÒåÓ³Éä | ÔËĞĞÆÚ×ÊÔ´¿ÉÈ¡ | 
-| 3 | ½¨ Av.Button ÏîÄ¿ | - | csproj | ¹¹½¨³É¹¦ | 
-| 4 | AvButton »ùÀà + ÊôĞÔ | 3 | AvButton.cs | ±àÒë | 
-| 5 | Generic.xaml ³õ°æ (Ä£°å½á¹¹) | 4 | »ù´¡Ä£°å | ¿ÉÊµÀı»¯ | 
-| 6 | VisualStates ÆÕÍ¨/½»»¥ | 5 | ×´Ì¬ÇĞ»» | Hover/Pressed ¹¤×÷ | 
-| 7 | Variant Î±ÀàÓëÑùÊ½À©Õ¹ | 6 | ÑùÊ½¹æÔò | ÇĞ»» Variant ÉúĞ§ | 
-| 8 | Size Î±ÀàÓë×ÊÔ´°ó¶¨ | 6 | ³ß´çÑùÊ½ | ËÄ³ß´çÕıÈ· | 
-| 9 | Icon Âß¼­ & ¿É¼ûĞÔ | 5 | ÈıÍ¨µÀÖ§³Ö | ¸÷Í¨µÀÏÔÊ¾ÕıÈ· | 
-|10 | Loading ¸²¸Ç & ×è¶Ï | 5 | ¸²¸Ç²ã | µã»÷±»×è¶Ï | 
-|11 | Split & SecondaryCommand | 4 | ÓÒ²à´¥·¢Æ÷ | ¸÷ÃüÁîÇø·Ö | 
-|12 | Expand Popup ĞĞÎª | 11 | Popup | Õ¹¿ªÊÕÆğÕı³£ | 
-|13 | ElevationShadowBehavior | 6 | Behavior | Hover ÒõÓ°±ä»¯ | 
-|14 | Danger / Outline / Text / Ghost ÍêÕû»¯ | 7 | ÑùÊ½ÍêÉÆ | ÊÓ¾õ·ûºÏ¹æ»® | 
-|15 | Demo XAML & ÊÖ²â | 10-14 | Demo Ò³Ãæ | ÑéÊÕÍ¨¹ı | 
-|16 | ÎÄµµ¸üĞÂ (README Æ¬¶Î) | 15 | ÎÄµµ | Ê¾ÀıÍêÕû | 
+| 1 | ä¿®æ”¹ keys.toml æ·»åŠ  tokens | - | tokens å¢é‡ | æ„å»ºèƒ½è§£æ | 
+| 2 | æ–°å»º ButtonRule.cs & æ³¨å†Œ | 1 | è¯­ä¹‰æ˜ å°„ | è¿è¡ŒæœŸèµ„æºå¯å– | 
+| 3 | å»º Av.Button é¡¹ç›® | - | csproj | æ„å»ºæˆåŠŸ | 
+| 4 | AvButton åŸºç±» + å±æ€§ | 3 | AvButton.cs | ç¼–è¯‘ | 
+| 5 | Generic.xaml åˆç‰ˆ (æ¨¡æ¿ç»“æ„) | 4 | åŸºç¡€æ¨¡æ¿ | å¯å®ä¾‹åŒ– | 
+| 6 | VisualStates æ™®é€š/äº¤äº’ | 5 | çŠ¶æ€åˆ‡æ¢ | Hover/Pressed å·¥ä½œ | 
+| 7 | Variant ä¼ªç±»ä¸æ ·å¼æ‰©å±• | 6 | æ ·å¼è§„åˆ™ | åˆ‡æ¢ Variant ç”Ÿæ•ˆ | 
+| 8 | Size ä¼ªç±»ä¸èµ„æºç»‘å®š | 6 | å°ºå¯¸æ ·å¼ | å››å°ºå¯¸æ­£ç¡® | 
+| 9 | Icon é€»è¾‘ & å¯è§æ€§ | 5 | ä¸‰é€šé“æ”¯æŒ | å„é€šé“æ˜¾ç¤ºæ­£ç¡® | 
+|10 | Loading è¦†ç›– & é˜»æ–­ | 5 | è¦†ç›–å±‚ | ç‚¹å‡»è¢«é˜»æ–­ | 
+|11 | Split & SecondaryCommand | 4 | å³ä¾§è§¦å‘å™¨ | å„å‘½ä»¤åŒºåˆ† | 
+|12 | Expand Popup è¡Œä¸º | 11 | Popup | å±•å¼€æ”¶èµ·æ­£å¸¸ | 
+|13 | ElevationShadowBehavior | 6 | Behavior | Hover é˜´å½±å˜åŒ– | 
+|14 | Danger / Outline / Text / Ghost å®Œæ•´åŒ– | 7 | æ ·å¼å®Œå–„ | è§†è§‰ç¬¦åˆè§„åˆ’ | 
+|15 | Demo XAML & æ‰‹æµ‹ | 10-14 | Demo é¡µé¢ | éªŒæ”¶é€šè¿‡ | 
+|16 | æ–‡æ¡£æ›´æ–° (README ç‰‡æ®µ) | 15 | æ–‡æ¡£ | ç¤ºä¾‹å®Œæ•´ | 
 
 ---
-## 21. ×îĞ¡¿É½»¸¶¶¨Òå (MVP Definition)
-°üº¬ Seq 1-13 + ÖÁÉÙ Primary / Text / Danger Èı¸ö Variant + MD/SM Á½ÖÖ³ß´ç + Loading + Split + Expand »ù±¾¿ÉÓÃ¡£ÆäËü Variant ¾¡¿ì²¹Æë¡£
+## 21. æœ€å°å¯äº¤ä»˜å®šä¹‰ (MVP Definition)
+åŒ…å« Seq 1-13 + è‡³å°‘ Primary / Text / Danger ä¸‰ä¸ª Variant + MD/SM ä¸¤ç§å°ºå¯¸ + Loading + Split + Expand åŸºæœ¬å¯ç”¨ã€‚å…¶å®ƒ Variant å°½å¿«è¡¥é½ã€‚
 
 ---
-## 22. Î´À´À©Õ¹¹Ò¹³
-- Îª Ripple Ô¤Áô PART_ClickSurface ÈİÆ÷
-- ElevationShadowBehavior ¿ÉÎ´À´ÓÉ Av.Shadow.* ¶¯Ì¬×ÊÔ´Ìæ»»
-- Badge/Toggle: Ô¤Áô ContentPresenter PART_Badge (Collapsed)
+## 22. æœªæ¥æ‰©å±•æŒ‚é’©
+- ä¸º Ripple é¢„ç•™ PART_ClickSurface å®¹å™¨
+- ElevationShadowBehavior å¯æœªæ¥ç”± Av.Shadow.* åŠ¨æ€èµ„æºæ›¿æ¢
+- Badge/Toggle: é¢„ç•™ ContentPresenter PART_Badge (Collapsed)
 
 ---
-## 23. ¿ìËÙºË¶ÔÁĞ±í (AI ×Ô¶¯¼ì²éÌáÊ¾)
-- ÎÄ¼şÊÇ·ñ´æÔÚ: Controls/AvButton.cs, Themes/Generic.xaml
-- ÊÇ·ñµ÷ÓÃ PseudoClasses.Set Î¬»¤Î±ÀàÍ¬²½
-- Template ÊÇ·ñ°üº¬ËùÓĞ PART_* ¶¨Òå
-- ÊÇ·ñÒıÓÃ DynamicResource ¶ø·Ç StaticResource
-- ÊÇ·ñ×è¶Ï IsLoading Ê±ÃüÁî
-- ÊÇ·ñÉèÖÃ CommandParameter ´«µİ
-- Expand Popup IsOpen °ó¶¨ IsExpanded
-- Split ´¥·¢Æ÷ Style ¿É¸´ÓÃÖ÷°´Å¥ÑùÊ½ (¼õĞ¡·ç¸ñ²îÒì)
+## 23. å¿«é€Ÿæ ¸å¯¹åˆ—è¡¨ (AI è‡ªåŠ¨æ£€æŸ¥æç¤º)
+- æ–‡ä»¶æ˜¯å¦å­˜åœ¨: Controls/AvButton.cs, Themes/Generic.xaml
+- æ˜¯å¦è°ƒç”¨ PseudoClasses.Set ç»´æŠ¤ä¼ªç±»åŒæ­¥
+- Template æ˜¯å¦åŒ…å«æ‰€æœ‰ PART_* å®šä¹‰
+- æ˜¯å¦å¼•ç”¨ DynamicResource è€Œé StaticResource
+- æ˜¯å¦é˜»æ–­ IsLoading æ—¶å‘½ä»¤
+- æ˜¯å¦è®¾ç½® CommandParameter ä¼ é€’
+- Expand Popup IsOpen ç»‘å®š IsExpanded
+- Split è§¦å‘å™¨ Style å¯å¤ç”¨ä¸»æŒ‰é’®æ ·å¼ (å‡å°é£æ ¼å·®å¼‚)
 
 ---
-## 24. ½áÊøÓï
-°´²½ÖèË³ĞòÖ´ĞĞ¿ÉÈ·±£×îĞ¡·çÏÕ¼¯³É½»¸¶¡£ºóĞøÔöÇ¿°´ Button.Plan.md µÚ 17 ½ÚÍÆ½ø¡£
+## 24. ç»“æŸè¯­
+æŒ‰æ­¥éª¤é¡ºåºæ‰§è¡Œå¯ç¡®ä¿æœ€å°é£é™©é›†æˆäº¤ä»˜ã€‚åç»­å¢å¼ºæŒ‰ Button.Plan.md ç¬¬ 17 èŠ‚æ¨è¿›ã€‚

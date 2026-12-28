@@ -602,8 +602,8 @@ private async Task ReloadAsync(PaginationChangedEventArgs e)
 | 6 | **与 DataGrid 集成（模拟服务端查询）** | `PageChangedCommand` → 延迟 400ms 后返回"服务端"数据，查询中 `IsDisabled` |
 | 7 | 事件与命令双通道日志 | 事件参数（Old/New/Reason）打印 |
 
-Demo 文件：`Design/Views/PaginationDemo/PaginationDemoView.axaml(+.cs)` + `PaginationDemoViewModel.cs`；
-路由 `Routes.PaginationDemo`（挂 `cat-data`「数据与表单」分类，紧随 DataGrid 之后）；`Design/App.axaml` 增加
+Demo 文件：`Gallery/Views/PaginationDemo/PaginationDemoView.axaml(+.cs)` + `PaginationDemoViewModel.cs`；
+路由 `Routes.PaginationDemo`（挂 `cat-data`「数据与表单」分类，紧随 DataGrid 之后）；`Gallery/App.axaml` 增加
 `<StyleInclude Source="avares://Av.Pagination/Themes/Generic.axaml"/>`；单包消费侧 `Av.Design/AppHost.cs`
 的 `ComponentStyles` 已登记 `avares://Av.Pagination/Themes/Generic.axaml`（新增带样式组件必须登记）。
 

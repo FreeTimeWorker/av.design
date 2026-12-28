@@ -1,8 +1,8 @@
-<!-- FormItem ����ʹ��ʾ����˵���ĵ�
+<!-- FormItem 主题使用示例和说明文档
 
-## ʹ�÷���
+## 使用方法
 
-### 1. �� App.axaml �������������
+### 1. 在 App.axaml 中引入基础主题
 ```xml
 <Application.Resources>
   <ResourceDictionary>
@@ -13,7 +13,7 @@
 </Application.Resources>
 ```
 
-### 2. �л�����ɫ����
+### 2. 切换到深色主题
 ```xml
 <Application.Resources>
   <ResourceDictionary>
@@ -25,7 +25,7 @@
 </Application.Resources>
 ```
 
-### 3. �л����߶Աȶ�����
+### 3. 切换到高对比度主题
 ```xml
 <Application.Resources>
   <ResourceDictionary>
@@ -37,55 +37,55 @@
 </Application.Resources>
 ```
 
-## ���õ�������Դ���б�
+## 可用的主题资源键列表
 
-### �������
-- FormItemMargin                           (FormItem�����߾�)
-- FormItemMarginCompact                    (����ģʽ�߾�)
-- FormItemMarginVertical                   (��ֱ���ֱ߾�)
-- FormItemLabelMarginHorizontal            (ˮƽ���ֱ�ǩ�߾�)
-- FormItemLabelMarginVertical              (��ֱ���ֱ�ǩ�߾�)
-- FormItemErrorMessageMarginHorizontal     (ˮƽ���ִ�����Ϣ�߾�)
-- FormItemErrorMessageMarginVertical       (��ֱ���ִ�����Ϣ�߾�)
+### 布局相关
+- FormItemMargin                           (FormItem容器边距)
+- FormItemMarginCompact                    (紧凑模式边距)
+- FormItemMarginVertical                   (垂直布局边距)
+- FormItemLabelMarginHorizontal            (水平布局标签边距)
+- FormItemLabelMarginVertical              (垂直布局标签边距)
+- FormItemErrorMessageMarginHorizontal     (水平布局错误消息边距)
+- FormItemErrorMessageMarginVertical       (垂直布局错误消息边距)
 
-### ��ɫ���
-- FormItemLabelForeground                  (��ǩ�ı���ɫ)
-- FormItemLabelForegroundDisabled          (����״̬��ǩ��ɫ)
-- FormItemRequiredIndicatorForeground      (�����ʶ��ɫ)
-- FormItemRequiredIndicatorForegroundDisabled (����״̬�����ʶ��ɫ)
-- FormItemErrorMessageForeground           (������Ϣ��ɫ)
-- FormItemErrorMessageForegroundDisabled   (����״̬������Ϣ��ɫ)
+### 颜色相关
+- FormItemLabelForeground                  (标签文本颜色)
+- FormItemLabelForegroundDisabled          (禁用状态标签颜色)
+- FormItemRequiredIndicatorForeground      (必填标识颜色)
+- FormItemRequiredIndicatorForegroundDisabled (禁用状态必填标识颜色)
+- FormItemErrorMessageForeground           (错误消息颜色)
+- FormItemErrorMessageForegroundDisabled   (禁用状态错误消息颜色)
 
-### �������
-- FormItemLabelFontSize                    (��ǩ�����С)
-- FormItemLabelFontSizeCompact             (����ģʽ��ǩ�����С)
-- FormItemLabelFontWeight                  (��ǩ����Ȩ��)
-- FormItemErrorMessageFontSize             (������Ϣ�����С)
-- FormItemErrorMessageFontSizeCompact      (����ģʽ������Ϣ�����С)
+### 字体相关
+- FormItemLabelFontSize                    (标签字体大小)
+- FormItemLabelFontSizeCompact             (紧凑模式标签字体大小)
+- FormItemLabelFontWeight                  (标签字体权重)
+- FormItemErrorMessageFontSize             (错误消息字体大小)
+- FormItemErrorMessageFontSizeCompact      (紧凑模式错误消息字体大小)
 
-### ״̬���
-- FormItemFocusIndicatorBrush              (�۽�ָʾ����ˢ)
-- FormItemFocusIndicatorThickness          (�۽�ָʾ�����)
-- FormItemValidationSuccessBrush           (��֤�ɹ���ɫ)
-- FormItemValidationWarningBrush           (��֤������ɫ)
-- FormItemValidationErrorBrush             (��֤������ɫ)
+### 状态相关
+- FormItemFocusIndicatorBrush              (聚焦指示器画刷)
+- FormItemFocusIndicatorThickness          (聚焦指示器厚度)
+- FormItemValidationSuccessBrush           (验证成功颜色)
+- FormItemValidationWarningBrush           (验证警告颜色)
+- FormItemValidationErrorBrush             (验证错误颜色)
 
-### �������
-- FormItemStateTransitionDuration          (״̬�л�����ʱ��)
-- FormItemFocusTransitionDuration          (�۽��л�����ʱ��)
+### 动画相关
+- FormItemStateTransitionDuration          (状态切换动画时长)
+- FormItemFocusTransitionDuration          (聚焦切换动画时长)
 
-### �ɷ�����
-- FormItemHighContrastLabelForeground      (�߶Աȶȱ�ǩ��ɫ)
-- FormItemHighContrastErrorForeground      (�߶Աȶȴ�����Ϣ��ɫ)
-- FormItemHighContrastRequiredForeground   (�߶Աȶȱ����ʶ��ɫ)
-- FormItemMinimumTouchTarget               (��С����Ŀ���С)
+### 可访问性
+- FormItemHighContrastLabelForeground      (高对比度标签颜色)
+- FormItemHighContrastErrorForeground      (高对比度错误消息颜色)
+- FormItemHighContrastRequiredForeground   (高对比度必填标识颜色)
+- FormItemMinimumTouchTarget               (最小触摸目标大小)
 
-### ��Ӧʽ
-- FormItemResponsiveLabelWidthSmall        (С��Ļ��ǩ����)
-- FormItemResponsiveLabelWidthMedium       (����Ļ��ǩ����)
-- FormItemResponsiveLabelWidthLarge        (����Ļ��ǩ����)
-- FormItemResponsiveMarginSmall            (С��Ļ�߾�)
-- FormItemResponsiveMarginMedium           (����Ļ�߾�)
-- FormItemResponsiveMarginLarge            (����Ļ�߾�)
+### 响应式
+- FormItemResponsiveLabelWidthSmall        (小屏幕标签宽度)
+- FormItemResponsiveLabelWidthMedium       (中屏幕标签宽度)
+- FormItemResponsiveLabelWidthLarge        (大屏幕标签宽度)
+- FormItemResponsiveMarginSmall            (小屏幕边距)
+- FormItemResponsiveMarginMedium           (中屏幕边距)
+- FormItemResponsiveMarginLarge            (大屏幕边距)
 
 -->

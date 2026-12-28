@@ -24,7 +24,14 @@
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.Border.Hover}"/>
 	</Style>
 
-	<!-- 行悬停状态样式 -->
+	<!-- 行悬停状态样式（背景色平滑过渡） -->
+	<Style Selector="Border.TreeRowBorder">
+		<Setter Property="Transitions">
+			<Transitions>
+				<BrushTransition Property="Background" Duration="{DynamicResource Av.Duration.XS}"/>
+			</Transitions>
+		</Setter>
+	</Style>
 	<Style Selector="Border.TreeRowBorder:pointerover">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Hover}"/>
 	</Style>

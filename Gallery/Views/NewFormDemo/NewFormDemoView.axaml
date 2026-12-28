@@ -7,24 +7,27 @@
              mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="900"
              x:Class="AvGallery.Views.NewFormDemo.NewFormDemoView"
              x:DataType="vm:NewFormDemoViewModel"
-             x:Name="RootUserControl">
+             x:Name="RootUserControl"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:loading="using:Av.Loading.Controls"
+             xmlns:skeleton="using:Av.Skeleton.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="20" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
       <StackPanel Spacing="4">
-        <TextBlock Text="Av.Form Demo" FontSize="22" FontWeight="Bold"/>
-        <TextBlock Text="100% 属性覆盖：Columns / ResponsiveColumns / LayoutMode / LabelWidth / ValidationTiming / 对齐 / Items / 响应式断点"
-                   Foreground="#64748b" TextWrapping="Wrap"/>
+        <TextBlock Classes="demoTitle" Text="Form 表单"/>
+        <TextBlock Classes="demoSubtitle" Text="表单布局：栅格、响应式与标签宽度配置。"/>
       </StackPanel>
 
       <!-- ===== 1. 栅格表单区（Columns） ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <TextBlock Text="1. 栅格表单（Columns）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-            <TextBlock Text="演示 Columns 属性 (1-24)，与响应式栅格互斥" Foreground="#64748b" VerticalAlignment="Center"/>
+            <TextBlock Text="1. 栅格表单（Columns）" Classes="demoSectionTitle" />
+            <TextBlock Text="演示 Columns 属性 (1-24)，与响应式栅格互斥" Foreground="{DynamicResource Av.Brush.Text.Secondary}" VerticalAlignment="Center"/>
           </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
@@ -66,27 +69,27 @@
       </Border>
 
       <!-- ===== 2. 响应式栅格区（ResponsiveColumns） ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="2. 响应式栅格（ResponsiveColumns）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+          <TextBlock Text="2. 响应式栅格（ResponsiveColumns）" Classes="demoSectionTitle" />
+          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
                      Text="根据容器宽度自动切换列数。修改浏览器/窗口宽度可实时观察 CurrentBreakpoint 与 CurrentColumns。"/>
 
           <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
             <TextBlock Text="预设:" VerticalAlignment="Center"/>
-            <Button Content="1/1/2/2/2" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=1,MD=2,LG=2,XL=2"/>
-            <Button Content="1/2/3/4/6" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=2,MD=3,LG=4,XL=6"/>
-            <Button Content="1/2/4/6/8" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=2,MD=4,LG=6,XL=8"/>
-            <Button Content="2/4/6/8/12" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=2,SM=4,MD=6,LG=8,XL=12"/>
+            <btn:AvButton Content="1/1/2/2/2" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=1,MD=2,LG=2,XL=2" Variant="Outline" />
+            <btn:AvButton Content="1/2/3/4/6" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=2,MD=3,LG=4,XL=6" Variant="Outline" />
+            <btn:AvButton Content="1/2/4/6/8" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=1,SM=2,MD=4,LG=6,XL=8" Variant="Outline" />
+            <btn:AvButton Content="2/4/6/8/12" Command="{Binding ApplyResponsivePresetCommand}" CommandParameter="XS=2,SM=4,MD=6,LG=8,XL=12" Variant="Outline" />
           </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
             <TextBlock Text="ResponsiveColumns:" VerticalAlignment="Center"/>
             <av:AvTextBox Text="{Binding ResponsiveColumnsText}" Width="260"/>
-            <TextBlock Text="| 当前断点:" VerticalAlignment="Center" Foreground="#64748b"/>
-            <TextBlock Text="{Binding CurrentBreakpointDisplay}" FontWeight="Bold" Foreground="#0ea5e9" VerticalAlignment="Center"/>
-            <TextBlock Text="| 当前列数:" VerticalAlignment="Center" Foreground="#64748b"/>
-            <TextBlock Text="{Binding CurrentColumnsDisplay}" FontWeight="Bold" Foreground="#0ea5e9" VerticalAlignment="Center"/>
+            <TextBlock Text="| 当前断点:" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+            <TextBlock Text="{Binding CurrentBreakpointDisplay}" FontWeight="Bold" Foreground="{DynamicResource Av.Brush.Primary.500}" VerticalAlignment="Center"/>
+            <TextBlock Text="| 当前列数:" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+            <TextBlock Text="{Binding CurrentColumnsDisplay}" FontWeight="Bold" Foreground="{DynamicResource Av.Brush.Primary.500}" VerticalAlignment="Center"/>
           </StackPanel>
 
           <av:Form x:Name="ResponsiveForm"
@@ -124,10 +127,10 @@
       </Border>
 
       <!-- ===== 3. 布局与对齐切换区 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="3. LayoutMode / LabelWidth / 对齐方式" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+          <TextBlock Text="3. LayoutMode / LabelWidth / 对齐方式" Classes="demoSectionTitle" />
+          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
                      Text="调整下方控件观察表单实时变化。Form 级设置对未显式覆盖的 FormItem 生效。"/>
 
           <WrapPanel Orientation="Horizontal">
@@ -199,35 +202,116 @@
       </Border>
 
       <!-- ===== 4. 校验区 ===== -->
-      <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="10" Padding="20">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="4. 表单校验（ValidateAsync）" FontSize="16" FontWeight="Bold" Foreground="#0f172a"/>
-          <TextBlock Foreground="#64748b" TextWrapping="Wrap"
+          <TextBlock Text="4. 表单校验（ValidateAsync）" Classes="demoSectionTitle" />
+          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
                      Text="调用 Form.ValidateAsync() 触发整表校验，返回聚合结果 (IsValid / Errors / ValidatedItemsCount)。"/>
 
           <StackPanel Orientation="Horizontal" Spacing="10">
-            <Button Content="校验响应式表单" Click="ValidateResponsiveForm_Click"
-                    Background="#0ea5e9" Foreground="White" Padding="14,6" CornerRadius="6"/>
-            <Button Content="校验栅格表单" Click="ValidateGridForm_Click"
-                    Background="#8b5cf6" Foreground="White" Padding="14,6" CornerRadius="6"/>
-            <Button Content="校验布局表单" Click="ValidateLayoutForm_Click"
-                    Background="#f59e0b" Foreground="White" Padding="14,6" CornerRadius="6"/>
-            <Button Content="提交注册" Command="{Binding SubmitUserRegistrationCommand}"
-                    IsEnabled="{Binding !IsSubmitting}"
-                    Background="#10b981" Foreground="White" Padding="14,6" CornerRadius="6"/>
-            <Button Content="重置全部" Command="{Binding ResetFormsCommand}"
-                    Background="#6b7280" Foreground="White" Padding="14,6" CornerRadius="6"/>
+            <btn:AvButton Content="校验响应式表单" Click="ValidateResponsiveForm_Click" Variant="Outline" />
+            <btn:AvButton Content="校验栅格表单" Click="ValidateGridForm_Click" Variant="Outline" />
+            <btn:AvButton Content="校验布局表单" Click="ValidateLayoutForm_Click" Variant="Outline" />
+            <btn:AvButton Content="提交注册" Command="{Binding SubmitUserRegistrationCommand}"
+                    IsEnabled="{Binding !IsSubmitting}" Variant="Outline" />
+            <btn:AvButton Content="重置全部" Command="{Binding ResetFormsCommand}" Variant="Outline" />
           </StackPanel>
 
-          <Border Background="#f1f5f9" CornerRadius="6" Padding="12" MinHeight="80">
+          <Border MinHeight="80" Classes="demoCard">
             <ScrollViewer MaxHeight="220">
               <TextBlock Text="{Binding SubmitResult}" TextWrapping="Wrap"
-                         FontFamily="Consolas" Foreground="#334155"/>
+                         FontFamily="Consolas" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             </ScrollViewer>
           </Border>
         </StackPanel>
       </Border>
 
+      <!-- ===== 5. 加载态演示区 ===== -->
+      <Border Classes="demoCard">
+        <StackPanel Spacing="12">
+          <TextBlock Text="5. 加载态（Skeleton / Loading Overlay）" Classes="demoSectionTitle" />
+          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
+                     Text="首次加载用 Skeleton 占位、刷新用 AvLoading.IsLoading 叠加遮罩；加载完成后平滑切换到真实表单，并预留高度避免页面跳动。"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <btn:AvButton Content="模拟加载（1.5s）" Command="{Binding SimulateLoadingCommand}"
+                          IsEnabled="{Binding !IsLoadingDemo}" Variant="Outline" />
+            <TextBlock Text="加载期间左侧显示骨架占位，右侧在内容卡片上叠加 Loading 遮罩"
+                       Classes="demoLabel" VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+            <!-- 首次加载：骨架占位 ↔ 真实表单 -->
+            <StackPanel Grid.Column="0" Spacing="8">
+              <TextBlock Text="首次加载：Skeleton 骨架占位" Classes="demoLabel" FontWeight="SemiBold"/>
+              <Border MinHeight="220" Padding="8">
+                <Grid>
+                  <StackPanel Spacing="12" IsVisible="{Binding IsLoadingDemo}" VerticalAlignment="Center">
+                    <Grid ColumnDefinitions="64,*" ColumnSpacing="12">
+                      <skeleton:AvSkeleton Height="14" VerticalAlignment="Center"/>
+                      <skeleton:AvSkeleton Grid.Column="1" Height="34"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="64,*" ColumnSpacing="12">
+                      <skeleton:AvSkeleton Height="14" VerticalAlignment="Center"/>
+                      <skeleton:AvSkeleton Grid.Column="1" Height="34"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="64,*" ColumnSpacing="12">
+                      <skeleton:AvSkeleton Height="14" VerticalAlignment="Center"/>
+                      <skeleton:AvSkeleton Grid.Column="1" Height="34"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="64,*" ColumnSpacing="12">
+                      <skeleton:AvSkeleton Height="14" VerticalAlignment="Center"/>
+                      <skeleton:AvSkeleton Grid.Column="1" Height="56"/>
+                    </Grid>
+                  </StackPanel>
+
+                  <Border IsVisible="{Binding !IsLoadingDemo}">
+                    <av:Form DataContext="{Binding LoadingModel}"
+                             Columns="1"
+                             LabelWidth="64"
+                             LayoutMode="Horizontal"
+                             LabelHorizontalAlignment="Right">
+                      <av:FormItem Label="姓名" BindingPath="Name">
+                        <av:AvTextBox Placeholder="请输入姓名"/>
+                      </av:FormItem>
+                      <av:FormItem Label="邮箱" BindingPath="Email">
+                        <av:AvTextBox Placeholder="请输入邮箱"/>
+                      </av:FormItem>
+                      <av:FormItem Label="部门" BindingPath="Department">
+                        <av:AvTextBox Placeholder="请输入部门"/>
+                      </av:FormItem>
+                    </av:Form>
+                  </Border>
+                </Grid>
+              </Border>
+            </StackPanel>
+
+            <!-- 刷新加载：Loading 附加属性遮罩 -->
+            <StackPanel Grid.Column="1" Spacing="8">
+              <TextBlock Text="刷新：AvLoading.IsLoading 叠加遮罩" Classes="demoLabel" FontWeight="SemiBold"/>
+              <Border MinHeight="220"
+                      Padding="8"
+                      loading:AvLoading.IsLoading="{Binding IsLoadingDemo}"
+                      loading:AvLoading.Tip="正在加载表单数据…">
+                <Border CornerRadius="8" Padding="16" BorderThickness="1"
+                        BorderBrush="{DynamicResource ShellBorder}"
+                        Background="{DynamicResource SurfaceSubtle}">
+                  <StackPanel Spacing="10">
+                    <TextBlock Text="用户信息" Classes="demoSectionTitle" />
+                    <TextBlock Text="姓名：张三" />
+                    <TextBlock Text="邮箱：zhangsan@example.com" />
+                    <TextBlock Text="部门：产品部" />
+                    <TextBlock Text="加载遮罩挂载在卡片上，底层内容保持可见且不参与点击。"
+                               Classes="demoLabel" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+    <controls:DemoFooter Key="NewFormDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

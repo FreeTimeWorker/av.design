@@ -6,33 +6,32 @@
              xmlns:breadcrumb="using:Av.Breadcrumb.Controls"
              mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="1200"
              x:Class="AvGallery.Views.BreadcrumbDemo.BreadcrumbDemoView"
-             x:DataType="vm:BreadcrumbDemoViewModel">
+             x:DataType="vm:BreadcrumbDemoViewModel"
+             xmlns:btn="using:Av.Button.Controls"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Breadcrumb 面包屑" FontSize="24" FontWeight="Bold"/>
-      <TextBlock Text="多源数据（string / BreadcrumbItem / 对象+路径映射）· 自定义分隔符 · 中间折叠 · 点击导航 · 主题动态切换"
-                 Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+      <TextBlock Classes="demoTitle" Text="Breadcrumb 面包屑"/>
+      <TextBlock Classes="demoSubtitle" Text="面包屑导航：支持字符串、数据对象与路径映射，可自定义分隔符与中间折叠。"/>
 
       <!-- ============ 区 1：基础用法 ============ -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础用法" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="默认 / 分隔符 + string[] 数据源；最后一项渲染为当前页纯文本（LastItemIsLink=false）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="默认 / 分隔符 + string[] 数据源；最后一项渲染为当前页纯文本（LastItemIsLink=false）" Classes="demoSectionDesc" />
           <breadcrumb:AvBreadcrumb ItemsSource="{Binding BasicItems}"/>
           <TextBlock Text="提示：悬停可点击项出现下划线 + 淡化反馈，当前页为 Active 色 + 加粗。" FontSize="12"/>
         </StackPanel>
       </Border>
 
       <!-- ============ 区 2：自定义分隔符 ============ -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 自定义分隔符" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Separator 自定义文本 / SeparatorTemplate 自定义模板"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="2. 自定义分隔符" Classes="demoSectionTitle" />
+          <TextBlock Text="Separator 自定义文本 / SeparatorTemplate 自定义模板" Classes="demoSectionDesc" />
           <StackPanel Spacing="12">
             <!-- Separator=">" -->
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
@@ -64,21 +63,19 @@
       </Border>
 
       <!-- ============ 区 3：带图标 ============ -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 带图标" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="BreadcrumbItem.Icon（内联 Geometry，图标色走 Av.Brush.Breadcrumb.Item.Icon）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="3. 带图标" Classes="demoSectionTitle" />
+          <TextBlock Text="BreadcrumbItem.Icon（内联 Geometry，图标色走 Av.Brush.Breadcrumb.Item.Icon）" Classes="demoSectionDesc" />
           <breadcrumb:AvBreadcrumb ItemsSource="{Binding IconItems}"/>
         </StackPanel>
       </Border>
 
       <!-- ============ 区 4：对象数据源 + 路径映射 ============ -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 对象数据源 + 路径映射" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="BreadcrumbNode(Id, Name, Command, IsDisabled) + TextPath / CommandPath / CommandParameterPath / IsDisabledPath"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="4. 对象数据源 + 路径映射" Classes="demoSectionTitle" />
+          <TextBlock Text="BreadcrumbNode(Id, Name, Command, IsDisabled) + TextPath / CommandPath / CommandParameterPath / IsDisabledPath" Classes="demoSectionDesc" />
           <breadcrumb:AvBreadcrumb ItemsSource="{Binding PathItems}"
                                    TextPath="Name"
                                    CommandPath="Command"
@@ -90,11 +87,10 @@
       </Border>
 
       <!-- ============ 区 5：折叠 ============ -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 折叠（MaxVisible）" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="MaxVisible = 3 / 4 / 0 对比；点击省略号展开全部"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="5. 折叠（MaxVisible）" Classes="demoSectionTitle" />
+          <TextBlock Text="MaxVisible = 3 / 4 / 0 对比；点击省略号展开全部" Classes="demoSectionDesc" />
 
           <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
             <StackPanel Spacing="8" VerticalAlignment="Center">
@@ -111,10 +107,9 @@
             </StackPanel>
           </StackPanel>
 
-          <Border BorderBrush="{DynamicResource TextForegroundSecondary}" BorderThickness="1" CornerRadius="4" Padding="12">
+          <Border BorderBrush="{DynamicResource Av.Brush.Text.Secondary}" BorderThickness="1" CornerRadius="4" Padding="12">
             <StackPanel Spacing="12">
-              <TextBlock Text="交互：调节 MaxVisible（0-6），点击省略号展开全部，查看 :has-more / :collapsed / :expanded 联动"
-                         Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12"/>
+              <TextBlock Text="交互：调节 MaxVisible（0-6），点击省略号展开全部，查看 :has-more / :collapsed / :expanded 联动" Classes="demoLabel" />
               <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                 <TextBlock Text="MaxVisible:" VerticalAlignment="Center"/>
                 <Slider Minimum="0" Maximum="6" Width="220" VerticalAlignment="Center"
@@ -127,7 +122,7 @@
                                        EllipsisClicked="OnCollapsibleEllipsisClicked"/>
               <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                 <TextBlock Text="{Binding CollapseStateText}" FontSize="12" VerticalAlignment="Center"/>
-                <Button Content="重置折叠" Command="{Binding ResetCollapseCommand}"/>
+                <btn:AvButton Content="重置折叠" Command="{Binding ResetCollapseCommand}" Variant="Outline" />
               </StackPanel>
             </StackPanel>
           </Border>
@@ -135,11 +130,10 @@
       </Border>
 
       <!-- ============ 区 6：点击导航 ============ -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 点击导航" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="ItemClicked 事件日志 + 项级 Command 绑定 + LastItemIsLink / IsClickable 开关"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="6. 点击导航" Classes="demoSectionTitle" />
+          <TextBlock Text="ItemClicked 事件日志 + 项级 Command 绑定 + LastItemIsLink / IsClickable 开关" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
             <CheckBox Content="LastItemIsLink（最后一项可点）" IsChecked="{Binding LastItemIsLink}"/>
             <CheckBox Content="IsClickable（全局可点）" IsChecked="{Binding IsClickableEnabled}"/>
@@ -149,25 +143,25 @@
                                    IsClickable="{Binding IsClickableEnabled}"
                                    ItemClicked="OnItemClickedLog"/>
           <TextBlock Text="点击「首页」会真实导航到 Button 演示页（Gallery 首页）；其余项写入事件日志。" FontSize="12"/>
-          <Border BorderBrush="{DynamicResource TextForegroundSecondary}" BorderThickness="1" CornerRadius="4" Padding="8">
+          <Border BorderBrush="{DynamicResource Av.Brush.Text.Secondary}" BorderThickness="1" CornerRadius="4" Padding="8">
             <ListBox ItemsSource="{Binding Logs}" MaxHeight="160" FontSize="12"/>
           </Border>
         </StackPanel>
       </Border>
 
       <!-- ============ 区 7：主题切换 ============ -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 主题切换" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Light/Dark 热切换：当前页 Active 高亮、悬停下划线、禁用项淡化"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="7. 主题切换" Classes="demoSectionTitle" />
+          <TextBlock Text="Light/Dark 热切换：当前页 Active 高亮、悬停下划线、禁用项淡化" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <Button Content="切换 Light/Dark" Command="{Binding ToggleThemeCommand}"/>
+            <btn:AvButton Content="切换 Light/Dark" Command="{Binding ToggleThemeCommand}" Variant="Outline" />
           </StackPanel>
           <breadcrumb:AvBreadcrumb ItemsSource="{Binding ThemeItems}"/>
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="BreadcrumbDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

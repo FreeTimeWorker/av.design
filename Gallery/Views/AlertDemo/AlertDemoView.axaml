@@ -7,20 +7,21 @@
              xmlns:btn="using:Av.Button.Controls"
              mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="2600"
              x:Class="AvGallery.Views.AlertDemo.AlertDemoView"
-             x:DataType="vm:AlertDemoViewModel">
+             x:DataType="vm:AlertDemoViewModel"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="24">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Text="Alert / Result" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Classes="demoTitle" Text="Alert / Result 反馈块"/>
+<TextBlock Classes="demoSubtitle" Text="Alert 内联提示与 Result 结果页，按 Info / Success / Warning / Error 四种状态呈现不同配色与图标。"/>
 
       <!-- ==================== 区 1：Alert · 基础类型 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. Alert · 基础类型" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="4 种 Type 并排展示（Info/Success/Warning/Error）：浅底深字配色、左强调条、默认类型图标；下方下拉实时切换 Type 观察颜色过渡动画"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="1. Alert · 基础类型" Classes="demoSectionTitle" />
+          <TextBlock Text="4 种 Type 并排展示（Info/Success/Warning/Error）：浅底深字配色、左强调条、默认类型图标；下方下拉实时切换 Type 观察颜色过渡动画" Classes="demoSectionDesc" />
           <WrapPanel>
             <alert:AvAlert Type="Info" Title="信息提示" Description="这是一条 Info 类型的内联提示" Width="340" Margin="0,0,12,12"/>
             <alert:AvAlert Type="Success" Title="操作成功" Description="数据已保存成功" Width="340" Margin="0,0,0,12"/>
@@ -31,7 +32,7 @@
           <StackPanel Orientation="Horizontal" Spacing="12">
             <TextBlock Text="类型切换：" VerticalAlignment="Center"/>
             <ComboBox ItemsSource="{Binding AlertTypes}" SelectedItem="{Binding Type, Mode=TwoWay}" MinWidth="140" HorizontalAlignment="Left"/>
-            <TextBlock Text="{Binding TypeText}" VerticalAlignment="Center" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBlock Text="{Binding TypeText}" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
           </StackPanel>
           <alert:AvAlert Type="{Binding Type}" Title="{Binding TypeText}"
                          Description="Type 切换时背景 / 边框 / 图标 / 左强调条颜色平滑过渡（Av.Duration.Alert.TypeChange = 150ms）。"/>
@@ -39,11 +40,10 @@
       </Border>
 
       <!-- ==================== 区 2：Alert · 标题与描述 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. Alert · 标题与描述" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Title / Description 均为 object?：单独、组合、富内容、Title=null 对照组（null 时相应行不渲染、间距收缩）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="2. Alert · 标题与描述" Classes="demoSectionTitle" />
+          <TextBlock Text="Title / Description 均为 object?：单独、组合、富内容、Title=null 对照组（null 时相应行不渲染、间距收缩）" Classes="demoSectionDesc" />
           <alert:AvAlert Type="Info" Title="只有标题"/>
           <alert:AvAlert Type="Success" Title="标题 + 描述" Description="标题与描述同时存在时，正文显示在标题下方并自动换行。"/>
           <alert:AvAlert Type="Warning" Description="只有描述（Title=null）：仅显示正文行"/>
@@ -61,15 +61,14 @@
       </Border>
 
       <!-- ==================== 区 3：Alert · 可关闭与图标 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. Alert · 可关闭与图标" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Closable / ShowIcon 开关；关闭后「重新显示」恢复；Closed 事件记录触发次数与时间（Close() 幂等，§4）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="3. Alert · 可关闭与图标" Classes="demoSectionTitle" />
+          <TextBlock Text="Closable / ShowIcon 开关；关闭后「重新显示」恢复；Closed 事件记录触发次数与时间（Close() 幂等，§4）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="16">
             <ToggleButton Content="Closable" IsChecked="{Binding Closable}"/>
             <ToggleButton Content="ShowIcon" IsChecked="{Binding ShowIcon}"/>
-            <Button Content="重新显示" Command="{Binding ReShowClosableAlertCommand}"/>
+            <btn:AvButton Content="重新显示" Command="{Binding ReShowClosableAlertCommand}" Variant="Outline" />
           </StackPanel>
           <alert:AvAlert x:Name="ClosableAlert"
                          Type="Warning"
@@ -80,16 +79,15 @@
                          IsVisible="{Binding ClosableAlertVisible, Mode=TwoWay}"
                          Closed="OnClosableAlertClosed"/>
           <alert:AvAlert Type="Info" Title="Closable=false 对照组" Description="默认不可关闭：不渲染关闭按钮（与 Ant Design / Element Plus 一致）。" Closable="False"/>
-          <TextBlock Text="{Binding ClosedLog}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding ClosedLog}" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 4：Alert · 操作区 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. Alert · 操作区" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Action 放「查看详情」按钮（点击写日志）与链接样式文本（TextBlock + 指针手势）两种形态"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="4. Alert · 操作区" Classes="demoSectionTitle" />
+          <TextBlock Text="Action 放「查看详情」按钮（点击写日志）与链接样式文本（TextBlock + 指针手势）两种形态" Classes="demoSectionDesc" />
           <alert:AvAlert Type="Info" Title="系统将于 22:00 升级维护"
                          Description="预计耗时 30 分钟，请提前保存未提交的内容。">
             <alert:AvAlert.Action>
@@ -98,20 +96,18 @@
           </alert:AvAlert>
           <alert:AvAlert Type="Success" Title="版本已更新" Description="v1.4.0 新增了多项能力。">
             <alert:AvAlert.Action>
-              <TextBlock Text="查看更新日志 ›" Cursor="Hand" Foreground="{DynamicResource TextForegroundSecondary}"
-                         FontSize="13" PointerPressed="OnLinkPointerPressed"/>
+              <TextBlock Text="查看更新日志 ›" Cursor="Hand" PointerPressed="OnLinkPointerPressed" Classes="demoSectionDesc" />
             </alert:AvAlert.Action>
           </alert:AvAlert>
-          <TextBlock Text="{Binding ActionLog}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding ActionLog}" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 5：Alert · 场景 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. Alert · 场景" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="表单校验错误汇总（Error + 多行描述 + 可关闭）、页面顶部全局提示（Info/Warning 各一）、保存成功提示（Success + Action「撤销」）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="5. Alert · 场景" Classes="demoSectionTitle" />
+          <TextBlock Text="表单校验错误汇总（Error + 多行描述 + 可关闭）、页面顶部全局提示（Info/Warning 各一）、保存成功提示（Success + Action「撤销」）" Classes="demoSectionDesc" />
           <alert:AvAlert Type="Error" Title="提交失败，请检查以下问题" Closable="True">
             <alert:AvAlert.Description>
               <StackPanel Spacing="2">
@@ -131,11 +127,10 @@
       </Border>
 
       <!-- ==================== 区 6：Result · 状态六连 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. Result · 状态六连" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="6 种 Status 网格（Success/Info/Warning/Error/404/500），观察默认大图标与配色"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="6. Result · 状态六连" Classes="demoSectionTitle" />
+          <TextBlock Text="6 种 Status 网格（Success/Info/Warning/Error/404/500），观察默认大图标与配色" Classes="demoSectionDesc" />
           <WrapPanel>
             <alert:AvResult Status="Success" Title="成功" Description="操作已完成" Width="250" Margin="0,0,12,12"/>
             <alert:AvResult Status="Info" Title="信息" Description="这是一条信息提示" Width="250" Margin="0,0,12,12"/>
@@ -148,15 +143,14 @@
       </Border>
 
       <!-- ==================== 区 7：Result · 标题与描述 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. Result · 标题与描述" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Title/Description 自定义（含富内容：描述内嵌链接文本）；Status 切换联动标题（状态语义由标题文字承载）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="7. Result · 标题与描述" Classes="demoSectionTitle" />
+          <TextBlock Text="Title/Description 自定义（含富内容：描述内嵌链接文本）；Status 切换联动标题（状态语义由标题文字承载）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
             <TextBlock Text="状态切换：" VerticalAlignment="Center"/>
             <ComboBox ItemsSource="{Binding ResultStatuses}" SelectedItem="{Binding ResultStatus, Mode=TwoWay}" MinWidth="140" HorizontalAlignment="Left"/>
-            <TextBlock Text="{Binding ResultTitle}" VerticalAlignment="Center" Foreground="{DynamicResource TextForegroundSecondary}"/>
+            <TextBlock Text="{Binding ResultTitle}" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
           </StackPanel>
           <alert:AvResult Status="{Binding ResultStatus}" Title="{Binding ResultTitle}">
             <alert:AvResult.Description>
@@ -164,7 +158,7 @@
                 <TextBlock Text="您的操作已记录，可在订单中心查看详情。"/>
                 <StackPanel Orientation="Horizontal" Spacing="4">
                   <TextBlock Text="如需帮助请访问"/>
-                  <TextBlock Text="帮助中心 ›" Cursor="Hand" Foreground="{DynamicResource TextForegroundSecondary}"/>
+                  <TextBlock Text="帮助中心 ›" Cursor="Hand" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
                 </StackPanel>
               </StackPanel>
             </alert:AvResult.Description>
@@ -174,11 +168,10 @@
       </Border>
 
       <!-- ==================== 区 8：Result · 自定义图标 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. Result · 自定义图标" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Icon（Geometry）覆盖默认图标（自定义星形），与默认图标并排对比；Icon=null 恢复默认（颜色仍跟随 Status）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="8. Result · 自定义图标" Classes="demoSectionTitle" />
+          <TextBlock Text="Icon（Geometry）覆盖默认图标（自定义星形），与默认图标并排对比；Icon=null 恢复默认（颜色仍跟随 Status）" Classes="demoSectionDesc" />
           <ToggleButton Content="使用自定义图标（星形）" IsChecked="{Binding UseCustomIcon}" HorizontalAlignment="Left"/>
           <StackPanel Orientation="Horizontal" Spacing="24">
             <alert:AvResult Status="Warning" Title="自定义图标" Description="Icon 非空时覆盖 Status 默认几何，:has-custom-icon 伪类标记"
@@ -189,11 +182,10 @@
       </Border>
 
       <!-- ==================== 区 9：Result · Extra 操作区 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. Result · Extra 操作区" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="Extra 放按钮组（返回首页 / 重试）+ RelayCommand 日志；Extra=null 对照组"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
+          <TextBlock Text="9. Result · Extra 操作区" Classes="demoSectionTitle" />
+          <TextBlock Text="Extra 放按钮组（返回首页 / 重试）+ RelayCommand 日志；Extra=null 对照组" Classes="demoSectionDesc" />
           <alert:AvResult Status="Info" Title="数据已提交" Description="我们会在 1 个工作日内完成审核。">
             <alert:AvResult.Extra>
               <StackPanel Orientation="Horizontal" Spacing="12">
@@ -203,17 +195,16 @@
             </alert:AvResult.Extra>
           </alert:AvResult>
           <alert:AvResult Status="Success" Title="Extra=null 对照组" Description="无操作区，内容居中收缩。" Width="320"/>
-          <TextBlock Text="{Binding ExtraLog}" FontSize="12" Foreground="{DynamicResource TextForegroundSecondary}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding ExtraLog}" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 10：Result · 场景 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. Result · 场景" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="三页模拟：支付成功页、404 页、500 页（状态语义由标题 + 图标形状共同承载，§12.1）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13"/>
-          <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+          <TextBlock Text="10. Result · 场景" Classes="demoSectionTitle" />
+          <TextBlock Text="三页模拟：支付成功页、404 页、500 页（状态语义由标题 + 图标形状共同承载，§12.1）" Classes="demoSectionDesc" />
+          <Border Classes="demoCard">
             <alert:AvResult Status="Success" Title="支付成功" Description="订单 #20260812001 已确认，预计 2 个工作日内发货。">
               <alert:AvResult.Extra>
                 <StackPanel Orientation="Horizontal" Spacing="12">
@@ -223,7 +214,7 @@
               </alert:AvResult.Extra>
             </alert:AvResult>
           </Border>
-          <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+          <Border Classes="demoCard">
             <alert:AvResult Status="NotFound404" Title="页面不存在" Description="您访问的页面可能已删除、更名或暂时不可用。">
               <alert:AvResult.Extra>
                 <StackPanel Orientation="Horizontal" Spacing="12">
@@ -232,7 +223,7 @@
               </alert:AvResult.Extra>
             </alert:AvResult>
           </Border>
-          <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+          <Border Classes="demoCard">
             <alert:AvResult Status="ServerError500" Title="服务器开小差了" Description="服务暂时不可用，请稍后重试；如问题持续，请联系管理员。">
               <alert:AvResult.Extra>
                 <StackPanel Orientation="Horizontal" Spacing="12">
@@ -244,6 +235,7 @@
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="AlertDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

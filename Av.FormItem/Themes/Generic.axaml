@@ -75,7 +75,6 @@
         <Grid RowDefinitions="Auto,Auto,Auto">
           <!-- Label区域 -->
 			<StackPanel Orientation="Horizontal"
-				 Background="Yellow"
 				 VerticalAlignment="{TemplateBinding LabelVerticalAlignment}"
 				 HorizontalAlignment="{TemplateBinding LabelHorizontalAlignment}"
 				 Margin="{DynamicResource FormItemLabelMarginVertical}">

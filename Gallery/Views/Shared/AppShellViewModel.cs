@@ -21,6 +21,7 @@ public partial class AppShellViewModel : ObservableObject
     private readonly NavigationService _navigationService;
     private readonly ThemeService _themeService;
     private readonly List<string> _leafRoutes = new();
+    private readonly List<IHierarchicalMenuItem> _allMenuItems = new();
     private bool _themeBusy;
 
     [ObservableProperty]
@@ -49,8 +50,13 @@ public partial class AppShellViewModel : ObservableObject
 
     partial void OnIsNavCollapsedChanged(bool value) => OnPropertyChanged(nameof(SidebarWidth));
 
-    /// <summary>侧边栏菜单树（只读，叶子 Tag/Key 为路由）。</summary>
-    public IReadOnlyList<IHierarchicalMenuItem> MenuItems { get; }
+    /// <summary>侧边栏菜单树（随搜索过滤变化，叶子 Tag/Key 为路由）。</summary>
+    [ObservableProperty]
+    private IReadOnlyList<IHierarchicalMenuItem> _menuItems = Array.Empty<IHierarchicalMenuItem>();
+
+    /// <summary>组件搜索关键字（为空时展示完整菜单）。</summary>
+    [ObservableProperty]
+    private string? _searchText;
 
     /// <summary>初始展开的分类键集合（默认全展开，一次看全组件清单）。</summary>
     public IReadOnlySet<string> OpenKeys { get; }
@@ -64,6 +70,7 @@ public partial class AppShellViewModel : ObservableObject
         _themeService = themeService;
 
         var (menu, leafRoutes) = BuildMenu();
+        _allMenuItems.AddRange(menu);
         MenuItems = menu;
         _leafRoutes.AddRange(leafRoutes);
         OpenKeys = new HashSet<string>(_categoryKeys);
@@ -100,7 +107,37 @@ public partial class AppShellViewModel : ObservableObject
     private void ApplyColor(ThemeColorOption? option)
     {
         if (option is null) return;
+        foreach (var item in ThemeColors)
+            item.IsSelected = ReferenceEquals(item, option);
         _themeService.SetPrimaryColor(option.Color);
+    }
+
+    partial void OnSearchTextChanged(string? value)
+    {
+        var query = value?.Trim();
+        MenuItems = string.IsNullOrEmpty(query)
+            ? _allMenuItems.ToList()
+            : FilterMenu(_allMenuItems, query);
+    }
+
+    private static List<IHierarchicalMenuItem> FilterMenu(IReadOnlyList<IHierarchicalMenuItem> source, string query)
+    {
+        var result = new List<IHierarchicalMenuItem>();
+        foreach (var item in source)
+        {
+            if (item.Children is { Count: > 0 })
+            {
+                var children = FilterMenu(item.Children, query);
+                if (children.Count > 0)
+                    result.Add(new NavMenuItem(item.Key, item.Title, children) { Icon = item.Icon });
+            }
+            else if ((item.Title?.Contains(query, StringComparison.OrdinalIgnoreCase) ?? false)
+                     || item.Key.Contains(query, StringComparison.OrdinalIgnoreCase))
+            {
+                result.Add(item);
+            }
+        }
+        return result;
     }
 
     private IReadOnlyList<ThemeColorOption> BuildThemeColors()
@@ -109,7 +146,7 @@ public partial class AppShellViewModel : ObservableObject
         var command = ApplyColorCommand;
         return new[]
         {
-            new ThemeColorOption { Name = "靛蓝", Color = Color.Parse("#3B82F6"), Brush = new SolidColorBrush(Color.Parse("#3B82F6")), SelectCommand = command },
+            new ThemeColorOption { Name = "靛蓝", Color = Color.Parse("#3B82F6"), Brush = new SolidColorBrush(Color.Parse("#3B82F6")), SelectCommand = command, IsSelected = true },
             new ThemeColorOption { Name = "翠绿", Color = Color.Parse("#10B981"), Brush = new SolidColorBrush(Color.Parse("#10B981")), SelectCommand = command },
             new ThemeColorOption { Name = "紫罗兰", Color = Color.Parse("#8B5CF6"), Brush = new SolidColorBrush(Color.Parse("#8B5CF6")), SelectCommand = command },
             new ThemeColorOption { Name = "琥珀", Color = Color.Parse("#F59E0B"), Brush = new SolidColorBrush(Color.Parse("#F59E0B")), SelectCommand = command },
@@ -187,7 +224,7 @@ public partial class AppShellViewModel : ObservableObject
         (Routes.DataGridDemo, "DataGrid 表格"),
         (Routes.PaginationDemo, "Pagination 分页"),
         (Routes.TreeDemo, "Tree 树形"),
-        (Routes.TreeTestPage, "Tree 选择模式（测试页）"),
+        (Routes.TreeTestPage, "Tree 选择模式"),
         (Routes.FormItemDemo, "FormItem 表单项"),
         (Routes.NewFormDemo, "Form 表单"),
     };
@@ -243,13 +280,13 @@ public partial class AppShellViewModel : ObservableObject
     {
         var categories = new[]
         {
-            ("cat-basic", "基础组件", "◆", BasicItems),
-            ("cat-data", "数据与表单", "◉", DataItems),
-            ("cat-time", "时间选择", "▣", TimeItems),
-            ("cat-feedback", "反馈组件", "▲", FeedbackItems),
-            ("cat-nav", "导航组件", "⚙", NavItems),
-            ("cat-display", "展示组件", "■", DisplayItems),
-            ("cat-extra", "主题与动画", "★", ExtraItems),
+            ("cat-basic", "基础组件", "CategoryBasic", BasicItems),
+            ("cat-data", "数据与表单", "CategoryData", DataItems),
+            ("cat-time", "时间选择", "CategoryTime", TimeItems),
+            ("cat-feedback", "反馈组件", "CategoryFeedback", FeedbackItems),
+            ("cat-nav", "导航组件", "CategoryNav", NavItems),
+            ("cat-display", "展示组件", "CategoryDisplay", DisplayItems),
+            ("cat-extra", "主题与动画", "CategoryTheme", ExtraItems),
         };
 
         var menu = new List<IHierarchicalMenuItem>(categories.Length);
@@ -273,8 +310,12 @@ public partial class AppShellViewModel : ObservableObject
 /// <summary>
 /// 主题色板数据项。Brush 供色块显示，SelectCommand 点击后经壳 VM 应用主色。
 /// </summary>
-public sealed class ThemeColorOption
+public partial class ThemeColorOption : ObservableObject
 {
+    /// <summary>是否为当前选中的主题色。</summary>
+    [ObservableProperty]
+    private bool _isSelected;
+
     /// <summary>色板名称（Tooltip 提示用）。</summary>
     public required string Name { get; init; }
 

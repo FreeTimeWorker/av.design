@@ -9,28 +9,27 @@
              xmlns:sys="using:System"
              mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="2600"
              x:Class="AvGallery.Views.SelectTreeDemo.SelectTreeDemoView"
-             x:DataType="vm:SelectTreeDemoViewModel">
+             x:DataType="vm:SelectTreeDemoViewModel"
+             xmlns:controls="clr-namespace:AvGallery.Controls">
 
   <UserControl.DataContext>
     <vm:SelectTreeDemoViewModel />
   </UserControl.DataContext>
 
-  <ScrollViewer>
-    <StackPanel Margin="24" Spacing="20">
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
       <StackPanel Spacing="4">
-        <TextBlock Text="SelectTree 下拉树" FontSize="24" FontWeight="Bold"/>
-        <TextBlock Text="Select（外壳）+ AvTree（虚拟化）+ 中文检索（TinyPinyin 全拼/简拼）复合选择器：扁平 Id/ParentId 数据保树渲染——命中行 ∪ 祖先闭包 = 可见树（契约 Av.SelectTree.md §17）；面板只展示+上报，选择状态机/回显/Tag 归外壳。表头默认自适应（ShowHeader=null）：单内容列隐藏表头（纯树形内容 = 传统下拉树观感）；多列自动显示表头（列头语义 / 多选全选入口合理保留），可显式 true/false 覆盖"
-                   Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+        <TextBlock Classes="demoTitle" Text="SelectTree 下拉树"/>
+        <TextBlock Classes="demoSubtitle" Text="下拉树选择器：树形展示、拼音检索与多列形态。"/>
       </StackPanel>
 
       <!-- ==================== 区 1：多列形态 + 拼音直筛 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="1. 多列形态（默认自动表头）+ 拼音直筛" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="双列（名称 + 编码）→ ShowHeader 默认 null 自动显示表头（列头语义合理）。默认检索列 = 树内容列 TreeCellBinding（Name，§18#1）。派生：原文 / 全拼串 / 简拼串——输入「NCP」（农产品首字母）「JIANCE」（全拼）「监管」（原文子串）均命中；命中即保树（祖先链完整可见）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="1. 多列形态（默认自动表头）+ 拼音直筛" Classes="demoSectionTitle" />
+          <TextBlock Text="双列（名称 + 编码）→ ShowHeader 默认 null 自动显示表头（列头语义合理）。默认检索列 = 树内容列 TreeCellBinding（Name，§18#1）。派生：原文 / 全拼串 / 简拼串——输入「NCP」（农产品首字母）「JIANCE」（全拼）「监管」（原文子串）均命中；命中即保树（祖先链完整可见）" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="16">
             <sel:Select x:Name="SingleShell"
                         Width="400"
@@ -52,17 +51,15 @@
               </sel:Select.DropDownContent>
             </sel:Select>
           </StackPanel>
-          <TextBlock Text="{Binding SingleSummary}"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding SingleSummary}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 2：单列形态 + 附带列 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="2. 单列形态（默认无表头=传统下拉树）+ 附带列" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="面板只显示名称单列 → 自动隐藏表头，纯树形内容接近传统下拉树。Code 经 AttachedSearchMembers 注入检索集（不显示）——输入「JC-001」「NYCL」可命中对应机构；命中保树同区 1"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="2. 单列形态（默认无表头=传统下拉树）+ 附带列" Classes="demoSectionTitle" />
+          <TextBlock Text="面板只显示名称单列 → 自动隐藏表头，纯树形内容接近传统下拉树。Code 经 AttachedSearchMembers 注入检索集（不显示）——输入「JC-001」「NYCL」可命中对应机构；命中保树同区 1" Classes="demoSectionDesc" />
           <sel:Select x:Name="AttachedShell"
                       Width="400"
                       HorizontalAlignment="Left"
@@ -84,17 +81,15 @@
               </selt:AvSelectTree>
             </sel:Select.DropDownContent>
           </sel:Select>
-          <TextBlock Text="{Binding AttachedSummary}"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding AttachedSummary}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 3：级联多选 + Tag ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="3. 级联多选 + Tag（外壳多选）" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="SelectionMode=Cascading：勾选/点击父节点 → 级联全选子孙；取消父 → 级联清空。行点击（非勾选列）同勾选（§18#3）。诚实边界：Av.Tree 无半选三态——子节点部分勾选时父节点不勾选也不上报外壳 Tag（§18#7 半选上报待 Tree 三态支持，§15#6）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="3. 级联多选 + Tag（外壳多选）" Classes="demoSectionTitle" />
+          <TextBlock Text="SelectionMode=Cascading：勾选/点击父节点 → 级联全选子孙；取消父 → 级联清空。行点击（非勾选列）同勾选（§18#3）。诚实边界：Av.Tree 无半选三态——子节点部分勾选时父节点不勾选也不上报外壳 Tag（§18#7 半选上报待 Tree 三态支持，§15#6）" Classes="demoSectionDesc" />
           <sel:Select x:Name="CascadeShell"
                       Width="400"
                       HorizontalAlignment="Left"
@@ -115,17 +110,15 @@
               </selt:AvSelectTree>
             </sel:Select.DropDownContent>
           </sel:Select>
-          <TextBlock Text="{Binding CascadeSummary}"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding CascadeSummary}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 4：个性化 provider ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="4. 个性化检索服务（SearchProvider 覆盖默认规则）" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="注入 IAvSelectTreeSearchProvider：本例「机构编码精确（IgnoreCase）或 名称包含」——输入「jc-001」「检测」命中，输入「JCZ」（仅拼音初始子串，无编码/原文命中）不命中（默认拼音规则已被整体替换）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="4. 个性化检索服务（SearchProvider 覆盖默认规则）" Classes="demoSectionTitle" />
+          <TextBlock Text="注入 IAvSelectTreeSearchProvider：本例「机构编码精确（IgnoreCase）或 名称包含」——输入「jc-001」「检测」命中，输入「JCZ」（仅拼音初始子串，无编码/原文命中）不命中（默认拼音规则已被整体替换）" Classes="demoSectionDesc" />
           <sel:Select x:Name="CustomShell"
                       Width="400"
                       HorizontalAlignment="Left"
@@ -145,17 +138,15 @@
               </selt:AvSelectTree>
             </sel:Select.DropDownContent>
           </sel:Select>
-          <TextBlock Text="{Binding CustomSummary}"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding CustomSummary}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 5：命中保树形态展示 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="5. 命中保树形态（折叠-展开感知命中路径）" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Text="ExpandAll=false（初始全折叠）+ AutoExpandOnFilter=true：输入关键字后命中路径被强制展开成可见树骨架（命中即内容，§18#2 无行级高亮）；清空关键字 → 还原全量并按初始展开态折叠（§18#4 全折叠还原）"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="5. 命中保树形态（折叠-展开感知命中路径）" Classes="demoSectionTitle" />
+          <TextBlock Text="ExpandAll=false（初始全折叠）+ AutoExpandOnFilter=true：输入关键字后命中路径被强制展开成可见树骨架（命中即内容，§18#2 无行级高亮）；清空关键字 → 还原全量并按初始展开态折叠（§18#4 全折叠还原）" Classes="demoSectionDesc" />
           <sel:Select x:Name="ShapeShell"
                       Width="400"
                       HorizontalAlignment="Left"
@@ -175,20 +166,20 @@
               </selt:AvSelectTree>
             </sel:Select.DropDownContent>
           </sel:Select>
-          <TextBlock Text="{Binding ShapeSummary}"
-                     Foreground="{DynamicResource TextForegroundSecondary}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding ShapeSummary}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
       <!-- ==================== 区 6：令牌与边界说明 ==================== -->
-      <Border Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="16">
+      <Border Classes="demoCard">
         <StackPanel Spacing="12">
-          <TextBlock Text="6. 令牌与诚实边界" FontSize="16" FontWeight="SemiBold"/>
-          <TextBlock Foreground="{DynamicResource TextForegroundSecondary}" FontSize="12" TextWrapping="Wrap"
-                     Text="令牌（Themes/tokens/selecttree.toml，零 Rule，命名约定推导）：尺寸 Av.Double.SelectTree.Panel.{MinWidth,MaxWidth,MinHeight,MaxHeight}=240/560/96/300（§4.4 防展示失控）；空态文字 Av.Brush.SelectTree.TextFg（次要文字）。表头自适应：ShowHeader 默认 null=自动——可见列数 ≥2 显示表头（含多选勾选列→保留表头全选入口），单内容列隐藏（传统下拉树），显式 true/false 覆盖。命中/检索视觉 = 树常规内容（§18#2 无专有高亮令牌）；表头/行/展开图标全部走 Av.Tree 既有令牌。诚实清单：级联半选父不上报（区 3）；懒加载树检索非目标；多音字不消歧；单选打开不定位高亮当前值行；面板键盘导航/滚动定位待评估（Av.Tree 无内建）。"/>
+          <TextBlock Text="6. 令牌与诚实边界" Classes="demoSectionTitle" />
+          <TextBlock TextWrapping="Wrap"
+                     Text="令牌（Themes/tokens/selecttree.toml，零 Rule，命名约定推导）：尺寸 Av.Double.SelectTree.Panel.{MinWidth,MaxWidth,MinHeight,MaxHeight}=240/560/96/300（§4.4 防展示失控）；空态文字 Av.Brush.SelectTree.TextFg（次要文字）。表头自适应：ShowHeader 默认 null=自动——可见列数 ≥2 显示表头（含多选勾选列→保留表头全选入口），单内容列隐藏（传统下拉树），显式 true/false 覆盖。命中/检索视觉 = 树常规内容（§18#2 无专有高亮令牌）；表头/行/展开图标全部走 Av.Tree 既有令牌。诚实清单：级联半选父不上报（区 3）；懒加载树检索非目标；多音字不消歧；单选打开不定位高亮当前值行；面板键盘导航/滚动定位待评估（Av.Tree 无内建）。" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
+    <controls:DemoFooter Key="SelectTreeDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

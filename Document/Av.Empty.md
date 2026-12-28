@@ -46,7 +46,7 @@
 
 组件为**纯展示型非交互控件**：模板默认 `Focusable=False`，不参与焦点链、无键盘交互、无路由事件。所有颜色均通过 `DynamicResource` 引用主题令牌，支持主题动态切换；主题色走 `GenericComponentBrushRule` 通用组件规则按命名约定自动推导，**无独立 EmptyRule**（设计行为，见 §10）。
 
-> **当前实现状态**：`AvEmpty` 控件 + 模板 + 主题令牌均已实现；**尚无独立 EmptyDemo**。当前唯一用例为 `SkeletonDemo` 区 4（`Design/Views/SkeletonDemo/SkeletonDemoView.axaml`）；`Design/Views/EmptyPage/` 是 DataCenter 的留空占位页，**并非** AvEmpty 演示（详见 §16）。
+> **当前实现状态**：`AvEmpty` 控件 + 模板 + 主题令牌均已实现；**尚无独立 EmptyDemo**。当前唯一用例为 `SkeletonDemo` 区 4（`Gallery/Views/SkeletonDemo/SkeletonDemoView.axaml`）；`Gallery/Views/EmptyPage/` 是 DataCenter 的留空占位页，**并非** AvEmpty 演示（详见 §16）。
 
 ### 核心能力
 
@@ -368,7 +368,7 @@ states = [
 
 ## 16. Demo 区规划
 
-> **现状说明**：独立 `EmptyDemo` **尚未实现**。当前 AvEmpty 唯一用例是 `SkeletonDemo` 区 4（`Design/Views/SkeletonDemo/SkeletonDemoView.axaml`，展示"📭 图标 + 暂无数据"基础用法）；`Design/Views/EmptyPage/` 仅为 DataCenter 的留空占位页（蓝色"留空页面"文本），**不是** AvEmpty 演示。以下为规划中的独立 EmptyDemo 视图（5 区），待 Task D6.2 Demo 阶段实现。
+> **现状说明**：独立 `EmptyDemo` **尚未实现**。当前 AvEmpty 唯一用例是 `SkeletonDemo` 区 4（`Gallery/Views/SkeletonDemo/SkeletonDemoView.axaml`，展示"📭 图标 + 暂无数据"基础用法）；`Gallery/Views/EmptyPage/` 仅为 DataCenter 的留空占位页（蓝色"留空页面"文本），**不是** AvEmpty 演示。以下为规划中的独立 EmptyDemo 视图（5 区），待 Task D6.2 Demo 阶段实现。
 
 | 区 | 标题 | 覆盖内容 |
 |----|------|----------|
@@ -435,7 +435,7 @@ xmlns:avempty="using:Av.Empty.Controls"
 
 ### Q4：AvEmpty 与 EmptyPage 是什么关系？
 
-没有关系。`Design/Views/EmptyPage/` 是 DataCenter 的**留空占位页**（蓝字"留空页面"），与 `AvEmpty` 组件无关。AvEmpty 的演示用例当前在 `SkeletonDemo` 区 4，独立 `EmptyDemo` 在规划中（§16）。
+没有关系。`Gallery/Views/EmptyPage/` 是 DataCenter 的**留空占位页**（蓝字"留空页面"），与 `AvEmpty` 组件无关。AvEmpty 的演示用例当前在 `SkeletonDemo` 区 4，独立 `EmptyDemo` 在规划中（§16）。
 
 ### Q5：空状态也要显示操作按钮？
 

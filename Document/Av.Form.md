@@ -65,7 +65,7 @@ Form 通过 `Grid` 布局引擎动态调整列数和布局模式，根据窗口�
 | `LabelHorizontalAlignment` | `HorizontalAlignment` | `Left` | 标签水平对齐方式 |
 | `LabelVerticalAlignment` | `VerticalAlignment` | `Center` | 标签垂直对齐方式 |
 | `ContentHorizontalAlignment` | `HorizontalAlignment` | `Stretch` | 内容水平对齐方式 |
-| `ContentVerticalAlignment` | `VerticalAlignment` | `Stretch` | 内容垂直对齐���式 |
+| `ContentVerticalAlignment` | `VerticalAlignment` | `Stretch` | 内容垂直对齐方式 |
 | `BindingPath` | `string?` | — | 绑定路径，设置后自动绑定到内部控件的 Value 属性 |
 
 ### FormItem 方法
@@ -155,7 +155,7 @@ Form 组件的以下属性会自动级联到所有子 FormItem：
 
 | 继承属性 | 继承规则 |
 |----------|----------|
-| `LabelWidth` | FormItem 的 `LabelWidth` 为 `Auto` 时，自动继承 Form ���值 |
+| `LabelWidth` | FormItem 的 `LabelWidth` 为 `Auto` 时，自动继承 Form 的默认值 |
 | `LayoutMode` | FormItem 未显式设置时，继承 Form 的布局模式 |
 | `ValidationTiming` | FormItem 未显式设置时，继承 Form 的验证时机 |
 | `LabelHorizontalAlignment` | 继承 Form 的标签水平对齐 |
@@ -186,7 +186,7 @@ FormItem 可显式覆盖任何继承属性，优先级为：**FormItem 显式值
 | `Range(min, max)` | 数值范围验证 |
 | `RegularExpression(pattern)` | 正则表达式验证 |
 | `EmailAddress` | 邮箱格式验证 |
-| `Phone` | 电话��码格式验证 |
+| `Phone` | 电话号码格式验证 |
 | `Url` | URL 格式验证 |
 | `MinLength(int)` | 最小长度验证 |
 | `MaxLength(int)` | 最大长度验证 |
@@ -285,7 +285,7 @@ FormItem 可显式覆盖任何继承属性，优先级为：**FormItem 显式值
 
 ### 运行时语言切换
 
-切换当前文化（`Culture`）后，所有 FormItem 自动重新验证并更新显示的错误消息，���需手动刷新。
+切换当前文化（`Culture`）后，所有 FormItem 自动重新验证并更新显示的错误消息，无需手动刷新。
 
 ---
 
