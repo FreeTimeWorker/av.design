@@ -21,17 +21,29 @@
     <None Update="Themes\**\*.user.toml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup Condition="Exists('..\Av.Design\Av.Design.csproj')">
+    <!-- 仓库内构建：直接引用 Av.Design 项目，跟随当前源码；
+         Av.Design 对组件项目设了 PrivateAssets="all"（单包发布用），这里显式补齐组件项目引用 -->
+    <ProjectReference Include="..\Av.Design\Av.Design.csproj" />
+    <ProjectReference Include="..\Av.*\Av.*.csproj"
+                      Exclude="..\Av.Design\Av.Design.csproj;..\Av.Design.Templates\Av.Design.Templates.csproj;..\Av.*.Tests\Av.*.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="!Exists('..\Av.Design\Av.Design.csproj')">
+    <!-- 由 av-gallery 模板生成的项目：引用 NuGet 单包（39 个组件 + 内置主题，一行 AvDesignHost.Configure() 全库可用） -->
+    <PackageReference Include="Av.Design" />
+  </ItemGroup>
+
   <ItemGroup>
-    <!-- 组件库单包：39 个组件 + 内置主题，一行 AvDesignHost.Configure() 全库可用 -->
-    <PackageReference Include="Av.Design" Version="0.4.1" />
     <!-- 桌面宿主 -->
-    <PackageReference Include="Avalonia.Desktop" Version="12.0.5" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.5" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.5" />
+    <!-- 桌面宿主 -->
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
     <!-- 主题编辑器 / 主题实验台的取色控件（Av.Design 不依赖 ColorPicker，故消费方自备） -->
-    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.0.5" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" />
     <!-- F12 开发者工具（AttachDeveloperTools） -->
-    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
 </Project>

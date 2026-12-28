@@ -19,6 +19,7 @@ using Av.NavMenu.Enums;
 using Av.NavMenu.Models;
 using Av.Theme.Runtime;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Av.NavMenu.Tests;
@@ -37,8 +38,6 @@ namespace Av.NavMenu.Tests;
 [Collection("Avalonia")]
 public class AvNavMenuLayoutTests
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     private static ThemeDefinition? _themeDef;
 
     private static void EnsureTheme()

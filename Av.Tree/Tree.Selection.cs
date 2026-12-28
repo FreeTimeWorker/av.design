@@ -402,6 +402,7 @@ namespace Av.Tree
         {
             // 刷新选择列的复选框状态
             RefreshSelectionColumnCheckboxes(false);
+            RefreshRowAutomationStates();
         }
 
         /// <summary>

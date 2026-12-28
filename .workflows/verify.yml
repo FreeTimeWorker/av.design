@@ -1,0 +1,31 @@
+name: verify
+displayName: Av.Design 一键校验
+triggers:
+  push:
+    branches:
+      include:
+        - master
+        - main
+  pull_request:
+    branches:
+      include:
+        - master
+        - main
+jobs:
+  verify:
+    name: build-test-doc-pack
+    runs-on: ubuntu-latest
+    steps:
+      - checkout: self
+      - name: 安装 .NET 10
+        script: |
+          curl -sSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+          bash /tmp/dotnet-install.sh --channel 10.0 --install-dir "$HOME/.dotnet"
+          echo "export DOTNET_ROOT=$HOME/.dotnet" >> "$HOME/.bashrc"
+          echo 'export PATH=$HOME/.dotnet:$PATH' >> "$HOME/.bashrc"
+          export PATH="$HOME/.dotnet:$PATH"
+          dotnet --version
+      - name: 一键校验（scripts/verify.sh）
+        script: |
+          export PATH="$HOME/.dotnet:$PATH"
+          bash scripts/verify.sh

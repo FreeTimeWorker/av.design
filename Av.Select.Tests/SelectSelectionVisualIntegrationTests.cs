@@ -8,6 +8,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Av.Select.Tests;
@@ -21,8 +22,6 @@ namespace Av.Select.Tests;
 [Collection("Avalonia")]
 public class SelectSelectionVisualIntegrationTests
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     private static void EnsureThemeLoaded()
     {
         var styles = (Avalonia.Styling.Styles)AvaloniaXamlLoader.Load(new Uri("avares://Av.Select/Themes/Generic.axaml"));

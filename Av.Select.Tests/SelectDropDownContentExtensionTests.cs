@@ -9,6 +9,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Select.Tests;
 
@@ -22,8 +23,6 @@ namespace Av.Select.Tests;
 [Collection("Avalonia")]
 public class SelectDropDownContentExtensionTests
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     /// <summary>主题注入（对齐 SelectSelectionVisualIntegrationTests）：真实主题经 ThemeBuilder + ThemeManager 应用，
     /// 否则 Select 模板/States 全静默失效。视觉挂载依赖真实弹层时序，需轮询等待元素上树。</summary>
     private static void EnsureThemeLoaded()

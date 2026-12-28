@@ -17,6 +17,9 @@ namespace Av.DataGrid
         public static new readonly StyledProperty<CornerRadius> CornerRadiusProperty =
             AvaloniaProperty.Register<DataGrid, CornerRadius>(nameof(CornerRadius), new CornerRadius(4));
 
+        /// <summary>
+        /// 控件圆角，默认 <c>4</c>。
+        /// </summary>
         public new CornerRadius CornerRadius
         {
             get => GetValue(CornerRadiusProperty);
@@ -29,6 +32,9 @@ namespace Av.DataGrid
         public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
             Avalonia.AvaloniaProperty.Register<DataGrid, IEnumerable?>(nameof(ItemsSource));
 
+        /// <summary>
+        /// 数据源集合。
+        /// </summary>
         public IEnumerable? ItemsSource
         {
             get => GetValue(ItemsSourceProperty);
@@ -40,6 +46,9 @@ namespace Av.DataGrid
         public static readonly StyledProperty<ObservableCollection<BaseColumn>?> ColumnsProperty =
     AvaloniaProperty.Register<DataGrid, ObservableCollection<BaseColumn>?>(nameof(Columns));
 
+        /// <summary>
+        /// 列集合，定义表格各列的绑定与显示方式。
+        /// </summary>
         public ObservableCollection<BaseColumn>? Columns
         {
             get => GetValue(ColumnsProperty);
@@ -73,6 +82,9 @@ namespace Av.DataGrid
         public static readonly StyledProperty<bool> IsTextSelectableProperty =
             AvaloniaProperty.Register<DataGrid, bool>(nameof(IsTextSelectable), true);
 
+        /// <summary>
+        /// 只读单元格文本是否可选中复制，默认 <c>true</c>。
+        /// </summary>
         public bool IsTextSelectable
         {
             get => GetValue(IsTextSelectableProperty);
@@ -85,6 +97,9 @@ namespace Av.DataGrid
         public static readonly StyledProperty<ICommand?> RowClickCommandProperty =
             AvaloniaProperty.Register<DataGrid, ICommand?>(nameof(RowClickCommand));
 
+        /// <summary>
+        /// 行点击命令。
+        /// </summary>
         public ICommand? RowClickCommand
         {
             get => GetValue(RowClickCommandProperty);
@@ -92,7 +107,9 @@ namespace Av.DataGrid
         }
 
         #region 表头样式
-        // 表头字体大小
+        /// <summary>
+        /// 表头文字字号的样式属性。
+        /// </summary>
         public static readonly StyledProperty<double?> HeaderFontSizeProperty =
             AvaloniaProperty.Register<DataGrid, double?>(nameof(HeaderFontSize));
 
@@ -120,7 +137,9 @@ namespace Av.DataGrid
             return 14.0;
         }
 
-        // 表头字体
+        /// <summary>
+        /// 表头文字字体的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontFamily?> HeaderFontFamilyProperty =
             AvaloniaProperty.Register<DataGrid, FontFamily?>(nameof(HeaderFontFamily));
 
@@ -147,7 +166,9 @@ namespace Av.DataGrid
             return FontFamily.Default;
         }
 
-        // 表头字体粗细
+        /// <summary>
+        /// 表头文字字重的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontWeight?> HeaderFontWeightProperty =
             AvaloniaProperty.Register<DataGrid, FontWeight?>(nameof(HeaderFontWeight));
 
@@ -174,7 +195,9 @@ namespace Av.DataGrid
             return FontWeight.SemiBold;
         }
 
-        // 表头字体样式
+        /// <summary>
+        /// 表头文字字形的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontStyle?> HeaderFontStyleProperty =
             AvaloniaProperty.Register<DataGrid, FontStyle?>(nameof(HeaderFontStyle));
 
@@ -201,7 +224,9 @@ namespace Av.DataGrid
             return FontStyle.Normal;
         }
 
-        // 表头文字颜色
+        /// <summary>
+        /// 表头文字画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> HeaderForegroundProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(HeaderForeground));
 
@@ -229,7 +254,9 @@ namespace Av.DataGrid
             return null;
         }
 
-        // 表头背景色
+        /// <summary>
+        /// 表头背景画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> HeaderBackgroundProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(HeaderBackground));
 
@@ -253,7 +280,9 @@ namespace Av.DataGrid
             return null;
         }
 
-        // 表头边框颜色
+        /// <summary>
+        /// 表头边框画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> HeaderBorderBrushProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(HeaderBorderBrush));
         /// <summary>
@@ -280,7 +309,9 @@ namespace Av.DataGrid
             return null;
         }
 
-        // 表头水平对齐
+        /// <summary>
+        /// 表头内容水平对齐方式的样式属性。
+        /// </summary>
         public static readonly StyledProperty<HorizontalAlignment> HeaderHorizontalAlignmentProperty =
             AvaloniaProperty.Register<DataGrid, HorizontalAlignment>(nameof(HeaderHorizontalAlignment), HorizontalAlignment.Center);
 
@@ -291,7 +322,9 @@ namespace Av.DataGrid
             set => SetValue(HeaderHorizontalAlignmentProperty, value);
         }
 
-        // 表头垂直对齐
+        /// <summary>
+        /// 表头内容垂直对齐方式的样式属性。
+        /// </summary>
         public static readonly StyledProperty<VerticalAlignment> HeaderVerticalAlignmentProperty =
             AvaloniaProperty.Register<DataGrid, VerticalAlignment>(nameof(HeaderVerticalAlignment), VerticalAlignment.Center);
 
@@ -301,7 +334,9 @@ namespace Av.DataGrid
             get => GetValue(HeaderVerticalAlignmentProperty);
             set => SetValue(HeaderVerticalAlignmentProperty, value);
         }
-        // 表头行高
+        /// <summary>
+        /// 表头行高的样式属性，默认 <c>40</c> 像素。
+        /// </summary>
         public static readonly StyledProperty<GridLength> HeaderRowHeightProperty =
             AvaloniaProperty.Register<DataGrid, GridLength>(nameof(HeaderRowHeight), new GridLength(40, GridUnitType.Pixel));
 
@@ -317,7 +352,9 @@ namespace Av.DataGrid
 
         #region 内容区样式
 
-        // 内容区字体大小
+        /// <summary>
+        /// 表体区文字字号的样式属性。
+        /// </summary>
         public static readonly StyledProperty<double?> BodyFontSizeProperty =
             AvaloniaProperty.Register<DataGrid, double?>(nameof(BodyFontSize));
         /// <summary>
@@ -344,7 +381,9 @@ namespace Av.DataGrid
             return 14.0;
         }
 
-        // 内容区字体
+        /// <summary>
+        /// 表体区文字字体的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontFamily?> BodyFontFamilyProperty =
             AvaloniaProperty.Register<DataGrid, FontFamily?>(nameof(BodyFontFamily));
         /// <summary>
@@ -371,7 +410,9 @@ namespace Av.DataGrid
             return FontFamily.Default;
         }
 
-        // 内容区字体粗细
+        /// <summary>
+        /// 表体区文字字重的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontWeight?> BodyFontWeightProperty =
             AvaloniaProperty.Register<DataGrid, FontWeight?>(nameof(BodyFontWeight));
         /// <summary>
@@ -398,7 +439,9 @@ namespace Av.DataGrid
             return FontWeight.Normal;
         }
 
-        // 内容区字体样式
+        /// <summary>
+        /// 表体区文字字形的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontStyle?> BodyFontStyleProperty =
             AvaloniaProperty.Register<DataGrid, FontStyle?>(nameof(BodyFontStyle));
         /// <summary>
@@ -425,7 +468,9 @@ namespace Av.DataGrid
             return FontStyle.Normal;
         }
 
-        // 内容区文字颜色
+        /// <summary>
+        /// 表体区文字画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> BodyForegroundProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(BodyForeground));
         /// <summary>
@@ -452,7 +497,9 @@ namespace Av.DataGrid
             return null;
         }
 
-        // 内容区背景色
+        /// <summary>
+        /// 表体区背景画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> BodyBackgroundProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(BodyBackground));
         /// <summary>
@@ -475,7 +522,9 @@ namespace Av.DataGrid
             return null;
         }
 
-        // 单元格边框颜色
+        /// <summary>
+        /// 表体单元格边框画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> CellBorderBrushProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(CellBorderBrush));
 
@@ -502,7 +551,9 @@ namespace Av.DataGrid
             return null;
         }
 
-        // 行高
+        /// <summary>
+        /// 表体区行高的样式属性，默认 <c>36</c> 像素。
+        /// </summary>
         public static readonly StyledProperty<GridLength> BodyRowHeightProperty =
             AvaloniaProperty.Register<DataGrid, GridLength>(nameof(BodyRowHeight), new GridLength(36, GridUnitType.Pixel));
         /// <summary>
@@ -520,6 +571,9 @@ namespace Av.DataGrid
 
 
 
+        /// <summary>
+        /// 选中行背景画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> SelectedRowBackgroundProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(SelectedRowBackground));
         /// <summary>
@@ -531,6 +585,9 @@ namespace Av.DataGrid
             set => SetValue(SelectedRowBackgroundProperty, value);
         }
 
+        /// <summary>
+        /// 当前编辑行索引的样式属性，默认 <c>-1</c>。
+        /// </summary>
         public static readonly StyledProperty<int> CurrentEditingRowProperty =
            AvaloniaProperty.Register<DataGrid, int>(nameof(CurrentEditingRow), -1);
         /// <summary>
@@ -543,7 +600,9 @@ namespace Av.DataGrid
             set => SetValue(CurrentEditingRowProperty, value);
         }
 
-        // 多选支持
+        /// <summary>
+        /// 是否多选的样式属性，默认 <c>false</c>（单选）。
+        /// </summary>
         public static readonly StyledProperty<bool> IsMultipleProperty =
             AvaloniaProperty.Register<DataGrid, bool>(nameof(IsMultiple), false);
         /// <summary>
@@ -555,6 +614,9 @@ namespace Av.DataGrid
             set => SetValue(IsMultipleProperty, value);
         }
 
+        /// <summary>
+        /// 选中项集合的样式属性。
+        /// </summary>
         public static readonly StyledProperty<ObservableCollection<object>?> SelectedItemsProperty =
             AvaloniaProperty.Register<DataGrid, ObservableCollection<object>?>(nameof(SelectedItems));
         /// <summary>
@@ -566,7 +628,9 @@ namespace Av.DataGrid
             set => SetValue(SelectedItemsProperty, value);
         }
 
-        // 命令和事件
+        /// <summary>
+        /// 单行勾选状态变化命令的样式属性。
+        /// </summary>
         public static readonly StyledProperty<ICommand?> ItemCheckStatusChangedCommandProperty =
             AvaloniaProperty.Register<DataGrid, ICommand?>(nameof(ItemCheckStatusChangedCommand));
         /// <summary>
@@ -583,12 +647,19 @@ namespace Av.DataGrid
         /// （全选/取消全选、脏行镜像同步）期间被抑制，不会逐行回弹；<see cref="SelectedItems"/> 与数据项
         /// <c>IsSelected</c> 属性已同步完成后再触发。MVVM 中可用 <see cref="ItemCheckStatusChangedCommand"/> 代替。</summary>
         public event EventHandler<ItemCheckStatusChangedEventArgs>? ItemCheckStatusChanged;
+        /// <summary>
+        /// 触发 <see cref="ItemCheckStatusChanged"/> 事件。
+        /// </summary>
+        /// <param name="rowData">勾选状态变化的行对应的原始数据对象。</param>
+        /// <param name="isChecked">本次变化后的勾选状态。</param>
         protected virtual void OnItemCheckStatusChanged(object rowData, bool isChecked)
         {
             ItemCheckStatusChanged?.Invoke(this, new ItemCheckStatusChangedEventArgs(rowData, isChecked));
         }
 
-        // 多选列宽配置
+        /// <summary>
+        /// 多选列宽度的样式属性，默认 <c>40</c> 像素。
+        /// </summary>
         public static readonly StyledProperty<GridLength> SelectionColumnWidthProperty =
             AvaloniaProperty.Register<DataGrid, GridLength>(nameof(SelectionColumnWidth), new GridLength(40, GridUnitType.Pixel));
         /// <summary>
@@ -600,7 +671,9 @@ namespace Av.DataGrid
             set => SetValue(SelectionColumnWidthProperty, value);
         }
 
-        // 全选命令和事件
+        /// <summary>
+        /// 全选/取消全选命令的样式属性。
+        /// </summary>
         public static readonly StyledProperty<ICommand?> AllItemCheckStatusChangedCommandProperty =
             AvaloniaProperty.Register<DataGrid, ICommand?>(nameof(AllItemCheckStatusChangedCommand));
         /// <summary>
@@ -621,6 +694,12 @@ namespace Av.DataGrid
         /// Avalonia ScrollChangedEventArgs 只携带增量，触底检测需要绝对量，故由 DataGrid 从内部 ScrollViewer 现取。</summary>
         public sealed class DataGridScrollChangedEventArgs : EventArgs
         {
+            /// <summary>
+            /// 初始化 <see cref="DataGridScrollChangedEventArgs"/> 实例。
+            /// </summary>
+            /// <param name="offsetY">垂直滚动偏移（像素）。</param>
+            /// <param name="viewportHeight">可视区高度（像素）。</param>
+            /// <param name="extentHeight">内容总高度（像素）。</param>
             public DataGridScrollChangedEventArgs(double offsetY, double viewportHeight, double extentHeight)
             {
                 OffsetY = offsetY;
@@ -641,6 +720,10 @@ namespace Av.DataGrid
 
         /// <summary>滚动中继（内部 ScrollViewer 滚动转发，供 SelectTable 服务端滚动触底加载等外部消费）。</summary>
         public event EventHandler<DataGridScrollChangedEventArgs>? ScrollChanged;
+        /// <summary>
+        /// 触发 <see cref="AllItemCheckStatusChanged"/> 事件。
+        /// </summary>
+        /// <param name="isChecked"><c>true</c> 表示已全选，<c>false</c> 表示已全部取消。</param>
         protected virtual void OnAllItemCheckStatusChanged(bool isChecked)
         {
             AllItemCheckStatusChanged?.Invoke(this, new AllItemCheckStatusChangedEventArgs(isChecked));
@@ -648,7 +731,9 @@ namespace Av.DataGrid
 
         #region 排序图标样式
 
-        // 排序图标颜色（未激活状态）
+        /// <summary>
+        /// 未激活状态排序图标画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> SortIconBrushProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(SortIconBrush));
         /// <summary>
@@ -660,7 +745,9 @@ namespace Av.DataGrid
             set => SetValue(SortIconBrushProperty, value);
         }
 
-        // 激活状态排序图标颜色
+        /// <summary>
+        /// 激活状态排序图标画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> ActiveSortIconBrushProperty =
             AvaloniaProperty.Register<DataGrid, IBrush?>(nameof(ActiveSortIconBrush));
         /// <summary>
@@ -672,7 +759,9 @@ namespace Av.DataGrid
             set => SetValue(ActiveSortIconBrushProperty, value);
         }
 
-        // 排序图标大小
+        /// <summary>
+        /// 排序图标大小的样式属性，默认 <c>12</c>。
+        /// </summary>
         public static readonly StyledProperty<double> SortIconSizeProperty =
             AvaloniaProperty.Register<DataGrid, double>(nameof(SortIconSize), 12.0);
         /// <summary>
@@ -691,6 +780,9 @@ namespace Av.DataGrid
         /// </summary>
         public static readonly StyledProperty<bool> CanUserReorderColumnsProperty =
             AvaloniaProperty.Register<DataGrid, bool>(nameof(CanUserReorderColumns), false);
+        /// <summary>
+        /// 是否允许用户拖拽重排列顺序，默认 <c>false</c>。
+        /// </summary>
         public bool CanUserReorderColumns
         {
             get => GetValue(CanUserReorderColumnsProperty);
@@ -711,6 +803,11 @@ namespace Av.DataGrid
         /// <summary>该行在本次变化后的勾选状态：<c>true</c> = 已选中（已加入 <c>SelectedItems</c>）、
         /// <c>false</c> = 已取消选中。</summary>
         public bool IsChecked { get; }
+        /// <summary>
+        /// 初始化 <see cref="ItemCheckStatusChangedEventArgs"/> 实例。
+        /// </summary>
+        /// <param name="rowData">触发勾选变化的行对应的原始数据对象。</param>
+        /// <param name="isChecked">该行在本次变化后的勾选状态。</param>
         public ItemCheckStatusChangedEventArgs(object rowData, bool isChecked)
         {
             RowData = rowData;
@@ -726,6 +823,10 @@ namespace Av.DataGrid
         /// <summary>本次全选操作后的整体状态：<c>true</c> = 已全选、<c>false</c> = 已全部取消。
         /// 该事件只表达"全选/取消全选"这一次操作，不携带具体行数据。</summary>
         public bool IsChecked { get; }
+        /// <summary>
+        /// 初始化 <see cref="AllItemCheckStatusChangedEventArgs"/> 实例。
+        /// </summary>
+        /// <param name="isChecked">本次全选操作后的整体状态。</param>
         public AllItemCheckStatusChangedEventArgs(bool isChecked)
         {
             IsChecked = isChecked;

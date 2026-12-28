@@ -97,6 +97,8 @@ public partial class Select
 
     private void UpdateDisplayText()
     {
+        SyncAutomationLabels();
+
         if (IsMultiSelect)
         {
             UpdateTagsDisplayInternal();
@@ -522,6 +524,8 @@ public partial class Select
     private void OnSelectedItemsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         if (_stateManager.IsSynchronizing) return;
+
+        SyncAutomationLabels();
 
         // 立即更新Tag显示（多选模式下）
         if (IsMultiSelect)

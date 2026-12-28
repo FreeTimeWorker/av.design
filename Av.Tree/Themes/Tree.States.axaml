@@ -2,34 +2,34 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Av.Tree">
 
-	<!-- Tree ¿Ø¼þ×´Ì¬ÑùÊ½ -->
+	<!-- Tree æŽ§ä»¶çŠ¶æ€æ ·å¼ -->
 	
-	<!-- Õý³£×´Ì¬ -->
+	<!-- æ­£å¸¸çŠ¶æ€ -->
 	<Style Selector="local|Tree">
 		<Setter Property="Opacity" Value="1"/>
 	</Style>
 
-	<!-- ½ûÓÃ×´Ì¬£ºÎÄ×ÖÓÃÊµÉ«½ûÓÃÇ°¾°£¬²»ÔÙ¶ÔÕû¿ÃÊ÷Ì× Opacity£¨»áÓëÐÐÄÚÎÄ×ÖÉ«Ïà³Ë£© -->
+	<!-- ç¦ç”¨çŠ¶æ€ï¼šæ–‡å­—ç”¨å®žè‰²ç¦ç”¨å‰æ™¯ï¼Œä¸å†å¯¹æ•´æ£µæ ‘å¥— Opacityï¼ˆä¼šä¸Žè¡Œå†…æ–‡å­—è‰²ç›¸ä¹˜ï¼‰ -->
 	<Style Selector="local|Tree:disabled">
 		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.Disabled.Foreground}"/>
 	</Style>
 
-	<!-- ½¹µã×´Ì¬ -->
+	<!-- ç„¦ç‚¹çŠ¶æ€ -->
 	<Style Selector="local|Tree:focus-within">
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.Border.Focus}"/>
 	</Style>
 
-	<!-- ÐüÍ£×´Ì¬ -->
+	<!-- æ‚¬åœçŠ¶æ€ -->
 	<Style Selector="local|Tree:pointerover">
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.Border.Hover}"/>
 	</Style>
 
-	<!-- ÐÐÐüÍ£×´Ì¬ÑùÊ½ -->
+	<!-- è¡Œæ‚¬åœçŠ¶æ€æ ·å¼ -->
 	<Style Selector="Border.TreeRowBorder:pointerover">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Hover}"/>
 	</Style>
 
-	<!-- ÐÐÑ¡ÖÐ×´Ì¬ÑùÊ½ -->
+	<!-- è¡Œé€‰ä¸­çŠ¶æ€æ ·å¼ -->
 	<Style Selector="Border.TreeRowBorder.Selected">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Selected}"/>
 	</Style>
@@ -38,14 +38,14 @@
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Selected.Hover}"/>
 	</Style>
 
-	<!-- ±à¼­×´Ì¬ÑùÊ½ -->
+	<!-- ç¼–è¾‘çŠ¶æ€æ ·å¼ -->
 	<Style Selector="Border.TreeRowBorder.Editing">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Row.Editing}"/>
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.CellEditor.Border}"/>
 		<Setter Property="BorderThickness" Value="1"/>
 	</Style>
 
-	<!-- µ¥Ôª¸ñÊäÈë¿ò±à¼­×´Ì¬ -->
+	<!-- å•å…ƒæ ¼è¾“å…¥æ¡†ç¼–è¾‘çŠ¶æ€ -->
 	<Style Selector="TextBox.TreeCellEditor">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.CellEditor.Background}"/>
 		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.Tree.CellEditor.Foreground}"/>
@@ -55,13 +55,13 @@
 		<Setter Property="Margin" Value="1"/>
 	</Style>
 
-	<!-- Ê÷ÐÎ½ÚµãËõ½øÈÝÆ÷ -->
+	<!-- æ ‘å½¢èŠ‚ç‚¹ç¼©è¿›å®¹å™¨ -->
 	<Style Selector="StackPanel.TreeNodeIndent">
 		<Setter Property="Orientation" Value="Horizontal"/>
 		<Setter Property="VerticalAlignment" Value="Center"/>
 	</Style>
 
-	<!-- Ê÷ÐÎÍ¼±êÑùÊ½ -->
+	<!-- æ ‘å½¢å›¾æ ‡æ ·å¼ -->
 	<Style Selector="Path.TreeIcon">
 		<Setter Property="Fill" Value="{DynamicResource Av.Brush.Tree.ExpandIcon}"/>
 		<Setter Property="Stretch" Value="Uniform"/>
@@ -73,7 +73,7 @@
 		<Setter Property="Fill" Value="{DynamicResource Av.Brush.Tree.ExpandIcon.Hover}"/>
 	</Style>
 
-	<!-- ÅÅÐòÍ¼±ê×´Ì¬ÑùÊ½ -->
+	<!-- æŽ’åºå›¾æ ‡çŠ¶æ€æ ·å¼ -->
 	<Style Selector="Path.SortIcon">
 		<Setter Property="Fill" Value="{DynamicResource Av.Brush.Tree.Sort.Icon}"/>
 		<Setter Property="Opacity" Value="0.6"/>
@@ -85,7 +85,7 @@
 		<Setter Property="Opacity" Value="1"/>
 	</Style>
 
-	<!-- ÁÐ±êÌâ×´Ì¬ÑùÊ½ -->
+	<!-- åˆ—æ ‡é¢˜çŠ¶æ€æ ·å¼ -->
 	<Style Selector="Border.ColumnHeader">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.Tree.Header.Background}"/>
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Tree.Header.Border}"/>

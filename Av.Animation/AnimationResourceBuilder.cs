@@ -8,6 +8,9 @@ using Av.Animation.Runtime.Easing;
 
 namespace Av.Animation;
 
+/// <summary>
+/// 动画资源构建器：将 <see cref="TokenGraph"/> 中的动画类字面量令牌（Duration/Easing/Transition 等）发射到指定的资源字典。
+/// </summary>
 public static class AnimationResourceBuilder
 {
     private static readonly string[] AnimationCategories = new[]

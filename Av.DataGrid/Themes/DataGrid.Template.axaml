@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Av.DataGrid">
 
-	<!-- DataGrid ¿Ø¼þµÄÖ÷ÒªÄ£°å -->
+	<!-- DataGrid æŽ§ä»¶çš„ä¸»è¦æ¨¡æ¿ -->
 	<Style Selector="local|DataGrid">
 		<Setter Property="Template">
 			<ControlTemplate>
@@ -11,7 +11,7 @@
 						BorderThickness="{TemplateBinding BorderThickness}" 
 						CornerRadius="{TemplateBinding CornerRadius}">
 					<Grid RowDefinitions="Auto,*">
-						<!-- ±íÍ·¹Ì¶¨ÇøÓò -->
+						<!-- è¡¨å¤´å›ºå®šåŒºåŸŸ -->
 						<Border Grid.Row="0"
 								Background="{TemplateBinding HeaderBackground}"
 								BorderBrush="{TemplateBinding HeaderBorderBrush}"
@@ -19,7 +19,7 @@
 							<Grid x:Name="HeaderGrid"/>
 						</Border>
 						
-						<!-- ±íÌå¿É¹ö¶¯ÇøÓò -->
+						<!-- è¡¨ä½“å¯æ»šåŠ¨åŒºåŸŸ -->
 						<ScrollViewer Grid.Row="1" 
 									  HorizontalScrollBarVisibility="Auto" 
 									  VerticalScrollBarVisibility="Auto" 

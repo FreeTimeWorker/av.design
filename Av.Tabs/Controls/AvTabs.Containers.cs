@@ -70,9 +70,8 @@ public partial class AvTabs
         }
         // AvTabItem 直用：保留其 Header / Content / Icon / IsClosable / IsDisabled
 
-        // 无障碍名称（Av.Tabs.md §15.1）
-        var headerText = tabItem.Header?.ToString() ?? string.Empty;
-        AutomationProperties.SetName(tabItem, headerText);
+        // 无障碍名称（Av.Tabs.md §15.1），以及选中/禁用状态语义
+        tabItem.SyncAutomationState();
 
         tabItem.IsVisible = true;
 

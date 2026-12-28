@@ -22,19 +22,19 @@ BreadcrumbItem
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Separator` | `object` | get; set | 项间分隔符内容。为 `string` 时直接显示文本；为对象时需配 AvBreadcrumb.SeparatorTemplate。默认 `"/"`。 |
-| `SeparatorTemplate` | `IDataTemplate` | get; set | 分隔符内容模板。`null` 且 AvBreadcrumb.Separator 为 `string` 时按纯文本渲染。 |
-| `MaxVisible` | `int` | get; set | 最多可见项数。`0` = 不折叠；`< 3` 且触发折叠时按 3 钳制（折叠至少需要「首 + 省略号 + 尾」3 个槽位）。 |
-| `IsClickable` | `bool` | get; set | 全局开关：`false` 时所有项不可点击（纯展示），不接收焦点。 |
-| `LastItemIsLink` | `bool` | get; set | 最后一项是否可点击。`false`（遵循习惯）时最后一项视为当前页，即使有 `Command` 也不触发。 |
-| `TextPath` | `string` | get; set | 对象数据源显示文本的反射路径（如 `"Name"`），不区分大小写。 |
+| `Separator` | `object` | get; set | 项间分隔符内容；默认 `"/"`。 |
+| `SeparatorTemplate` | `IDataTemplate` | get; set | 分隔符内容模板；为 `null` 且 AvBreadcrumb.Separator 为字符串时按纯文本渲染。 |
+| `MaxVisible` | `int` | get; set | 最多可见项数；`0` 表示不折叠，触发折叠时至少保留 3 个槽位。 |
+| `IsClickable` | `bool` | get; set | 全局点击开关；为 `false` 时所有项不可点击且不接收焦点。 |
+| `LastItemIsLink` | `bool` | get; set | 最后一项是否可点击；为 `false` 时最后一项视为当前页，即使绑定了命令也不触发。 |
+| `TextPath` | `string` | get; set | 对象数据源显示文本的反射路径，不区分大小写。 |
 | `IconPath` | `string` | get; set | 对象数据源图标的反射路径。 |
-| `CommandPath` | `string` | get; set | 对象数据源命令的反射路径（属性类型 System.Windows.Input.ICommand）。已设置但读取结果非 `ICommand` 时该项不可点击。 |
+| `CommandPath` | `string` | get; set | 对象数据源命令的反射路径（属性类型应为 System.Windows.Input.ICommand）。 |
 | `CommandParameterPath` | `string` | get; set | 对象数据源命令参数的反射路径。 |
-| `IsCurrentPath` | `string` | get; set | 对象数据源「当前页」标记的反射路径（属性类型 `bool`）。 |
-| `IsDisabledPath` | `string` | get; set | 对象数据源「禁用」标记的反射路径（属性类型 `bool`）。 |
-| `EllipsisText` | `string` | get; set | 折叠省略号显示文本。默认 `"…"`。 |
-| `CollapseBehavior` | `BreadcrumbCollapseBehavior` | get; set | 折叠展开方式：BreadcrumbCollapseBehavior.ExpandAll（MVP）/ BreadcrumbCollapseBehavior.Dropdown（预留，当前退化为 ExpandAll）。 |
+| `IsCurrentPath` | `string` | get; set | 对象数据源“当前页”标记的反射路径（属性类型应为 `bool`）。 |
+| `IsDisabledPath` | `string` | get; set | 对象数据源“禁用”标记的反射路径（属性类型应为 `bool`）。 |
+| `EllipsisText` | `string` | get; set | 折叠省略号的显示文本，默认 `"…"`。 |
+| `CollapseBehavior` | `BreadcrumbCollapseBehavior` | get; set | 折叠展开方式：BreadcrumbCollapseBehavior.ExpandAll 或 BreadcrumbCollapseBehavior.Dropdown（预留，当前退化为展开全部）。 |
 | `IsExpanded` | `bool` | get | 折叠是否已展开（只读）。 |
 | `HasMore` | `bool` | get | 数据源是否存在被折叠的项（只读）。 |
 
@@ -68,16 +68,16 @@ AvBreadcrumbItem.EllipsisClicked
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Text` | `string` | get; set | 便捷文本属性。显示优先级：`Content`（继承，显式设置时优先）→ `Text`。 |
-| `Icon` | `object` | get; set | 图标内容（Geometry / 图标资源键 / 任意对象 + 模板）。为 `null` 时隐藏图标区。 |
-| `Command` | `ICommand` | get; set | 点击时执行的命令。绑定失败静默（不抛异常）。 |
+| `Text` | `string` | get; set | 便捷文本属性；显示优先级为 `Content`（显式设置时）优先于 AvBreadcrumbItem.Text。 |
+| `Icon` | `object` | get; set | 图标内容（Geometry、图标资源键或任意对象加模板）；为 `null` 时隐藏图标区。 |
+| `Command` | `ICommand` | get; set | 点击时执行的命令；绑定失败时静默忽略。 |
 | `CommandParameter` | `object` | get; set | 命令参数。 |
-| `IsCurrent` | `bool` | get; set | 当前页标记，渲染为 Active 色且不可点击（即使 `LastItemIsLink = true` 也优先遵循）。 |
-| `IsDisabled` | `bool` | get; set | 禁用该项：不可点击、不可聚焦、`:disabled` 样式。 |
-| `IsLast` | `bool` | get; set | 是否为最后一项（内部维护，由 `AvBreadcrumb` 在容器准备阶段注入）。为 `true` 时隐藏分隔符、按当前页规则处理点击。 |
-| `IsEllipsis` | `bool` | get; set | 是否为折叠省略号项（内部维护，`AvBreadcrumb` 生成省略号容器时置 `true`）。省略号项不渲染分隔符、可聚焦、点击触发 AvBreadcrumbItem.EllipsisClicked。 |
-| `Separator` | `object` | get; set | 项间分隔符内容（内部维护，由 `AvBreadcrumb` 在容器准备阶段注入）。 |
-| `SeparatorTemplate` | `IDataTemplate` | get; set | 分隔符内容模板（内部维护，由 `AvBreadcrumb` 在容器准备阶段注入）。 |
+| `IsCurrent` | `bool` | get; set | 当前页标记；为 `true` 时渲染为 Active 色且不可点击。 |
+| `IsDisabled` | `bool` | get; set | 禁用该项：不可点击、不可聚焦，并应用 `:disabled` 样式。 |
+| `IsLast` | `bool` | get; set | 是否为最后一项（由 AvBreadcrumb 注入）；为 `true` 时隐藏分隔符并按当前页规则处理点击。 |
+| `IsEllipsis` | `bool` | get; set | 是否为折叠省略号项；省略号项不渲染分隔符，点击触发 AvBreadcrumbItem.EllipsisClicked。 |
+| `Separator` | `object` | get; set | 项间分隔符内容（由 AvBreadcrumb 注入）。 |
+| `SeparatorTemplate` | `IDataTemplate` | get; set | 分隔符内容模板（由 AvBreadcrumb 注入）。 |
 
 | 事件 | 类型 | 说明 |
 |---|---|---|

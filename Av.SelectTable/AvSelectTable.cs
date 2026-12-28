@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -74,14 +75,32 @@ public partial class AvSelectTable : TemplatedControl, Av.Select.IAvSelectDropDo
         FilterFormContentProperty.Changed.AddClassHandler<AvSelectTable>((p, _) => p.OnFilterFormContentChanged());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvSelectTable"/> 实例，创建列与过滤列集合，并订阅隧道回车事件用于表单提交。
+    /// </summary>
     public AvSelectTable()
     {
         Columns ??= new ObservableCollection<BaseColumn>();
         FilterColumns ??= new ObservableCollection<string>();
+        Focusable = true;
+        IsTabStop = true;
+        SyncAutomationName();
         // 回车 = 提交顶部插槽的筛选表单（§18#14）。必须用隧道路由：插槽里的下拉（ComboBox 等）会在自己的
         // KeyDown 里处理回车并终止上浮，冒泡订阅收不到（实测 combo 来源的回车冒泡不进面板）。隧道先经面板、
         // 再到目标控件；handledEventsToo 兜住已被标记处理的回车。
         AddHandler(KeyDownEvent, OnPanelKeyDown, RoutingStrategies.Tunnel, handledEventsToo: true);
+    }
+
+    private string? _autoAutomationName;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = !string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "表格选择面板";
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
     }
 
     /// <summary>宿主 Select 外壳（Select.Host 附加属性，随 DropDownContent 挂载注入）。裸面板（无外壳）时为空。</summary>
@@ -107,9 +126,13 @@ public partial class AvSelectTable : TemplatedControl, Av.Select.IAvSelectDropDo
         }
     }
 
+    /// <summary>
+    /// 应用控件模板：定位内部数据表格、空态、状态文本与筛选表单承载部件，并订阅勾选状态事件。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        SyncAutomationName();
         _dataGrid = e.NameScope.Find<Av.DataGrid.DataGrid>(PartDataGrid);
         _emptyText = e.NameScope.Find<TextBlock>(PartEmptyText);
         _dataGridHost = e.NameScope.Find<Grid>(PartDataGridHost);

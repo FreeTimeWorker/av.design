@@ -8,9 +8,9 @@ using System.ComponentModel.DataAnnotations;
 namespace Design.Views.TextBoxDemo;
 
 /// <summary>
-/// AvTextBox ×é¼şÑİÊ¾ ViewModel£¨5 ÇøÑİÊ¾ + FormItem ¼¯³ÉĞ£Ñé£©¡£
-/// ¸²¸Ç AvTextBox È«²¿¶ÔÍâÊôĞÔ£ºText/Placeholder/IsReadOnly/IsClearable/MaxLength/InputType/
-/// ShowCount/Prefix/Suffix/PrefixIcon/SuffixIcon/HasError/ErrorMessage/Size/Variant/DebounceDelay/AcceptsReturn¡£
+/// AvTextBox ç»„ä»¶æ¼”ç¤º ViewModelï¼ˆ5 åŒºæ¼”ç¤º + FormItem é›†æˆæ ¡éªŒï¼‰ã€‚
+/// è¦†ç›– AvTextBox å…¨éƒ¨å¯¹å¤–å±æ€§ï¼šText/Placeholder/IsReadOnly/IsClearable/MaxLength/InputType/
+/// ShowCount/Prefix/Suffix/PrefixIcon/SuffixIcon/HasError/ErrorMessage/Size/Variant/DebounceDelay/AcceptsReturnã€‚
 /// </summary>
 public partial class TextBoxDemoViewModel : ViewModelBase
 {
@@ -22,7 +22,7 @@ public partial class TextBoxDemoViewModel : ViewModelBase
         FormModel = new UserFormModel();
     }
 
-    // ===== Çø 1£º»ù´¡¹¦ÄÜ =====
+    // ===== åŒº 1ï¼šåŸºç¡€åŠŸèƒ½ =====
     [ObservableProperty]
     private string _basicText = "";
 
@@ -30,13 +30,13 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     private string _placeholderText = "";
 
     [ObservableProperty]
-    private string _readOnlyText = "ÕâÊÇÖ»¶ÁÎÄ±¾£¬ÎŞ·¨±à¼­";
+    private string _readOnlyText = "è¿™æ˜¯åªè¯»æ–‡æœ¬ï¼Œæ— æ³•ç¼–è¾‘";
 
     [ObservableProperty]
-    private string _clearableText = "µãÓÒ²à ¡Á Çå¿ÕÎÒ";
+    private string _clearableText = "ç‚¹å³ä¾§ Ã— æ¸…ç©ºæˆ‘";
 
     [ObservableProperty]
-    private string _multilineText = "ÕâÊÇÒ»¸ö¶àĞĞÎÄ±¾¿ò¡£\nÖ§³Ö»»ĞĞÊäÈë¡£\n¿É×ÔÓÉ±à¼­¡£";
+    private string _multilineText = "è¿™æ˜¯ä¸€ä¸ªå¤šè¡Œæ–‡æœ¬æ¡†ã€‚\næ”¯æŒæ¢è¡Œè¾“å…¥ã€‚\nå¯è‡ªç”±ç¼–è¾‘ã€‚";
 
     [ObservableProperty]
     private string _passwordText = "";
@@ -47,7 +47,7 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     [ObservableProperty]
     private string _emailText = "";
 
-    // ===== Çø 2£ºVariant£¨ÈıÖÖÊÓ¾õ±äÌå£© =====
+    // ===== åŒº 2ï¼šVariantï¼ˆä¸‰ç§è§†è§‰å˜ä½“ï¼‰ =====
     [ObservableProperty]
     private string _outlineText = "";
 
@@ -57,7 +57,7 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     [ObservableProperty]
     private string _underlineText = "";
 
-    // ===== Çø 3£ºSize£¨XS / SM / MD / LG£© =====
+    // ===== åŒº 3ï¼šSizeï¼ˆXS / SM / MD / LGï¼‰ =====
     [ObservableProperty]
     private string _sizeXsText = "";
 
@@ -70,7 +70,7 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     [ObservableProperty]
     private string _sizeLgText = "";
 
-    // ===== Çø 4£ºÇ°ºó×º + ¼ÆÊı + ·À¶¶ =====
+    // ===== åŒº 4ï¼šå‰åç¼€ + è®¡æ•° + é˜²æŠ– =====
     [ObservableProperty]
     private string _prefixText = "";
 
@@ -87,9 +87,9 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     private string _debounceText = "";
 
     [ObservableProperty]
-    private string _debounceOutput = "ÊäÈëºó 500ms ÏÔÊ¾ÓÚ´Ë";
+    private string _debounceOutput = "è¾“å…¥å 500ms æ˜¾ç¤ºäºæ­¤";
 
-    // ===== Çø 5£ºĞ£Ñé´íÎó£¨º¬ FormItem ¼¯³É£© =====
+    // ===== åŒº 5ï¼šæ ¡éªŒé”™è¯¯ï¼ˆå« FormItem é›†æˆï¼‰ =====
     [ObservableProperty]
     private string _manualErrorText = "";
 
@@ -100,12 +100,12 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     private string _manualErrorMessage = "";
 
     /// <summary>
-    /// FormItem ¼¯³É³¡¾°Ê¹ÓÃµÄÄ£ĞÍ£¨º¬ DataAnnotations£©¡£
+    /// FormItem é›†æˆåœºæ™¯ä½¿ç”¨çš„æ¨¡å‹ï¼ˆå« DataAnnotationsï¼‰ã€‚
     /// </summary>
     [ObservableProperty]
     private UserFormModel _formModel;
 
-    // ===== ÃüÁî =====
+    // ===== å‘½ä»¤ =====
     [RelayCommand]
     private void ClearAll()
     {
@@ -121,15 +121,15 @@ public partial class TextBoxDemoViewModel : ViewModelBase
     [RelayCommand]
     private void FillSample()
     {
-        BasicText = "Ê¾ÀıÎÄ±¾";
+        BasicText = "ç¤ºä¾‹æ–‡æœ¬";
         PlaceholderText = "";
-        ClearableText = "¿ÉÇå¿ÕÄÚÈİ";
+        ClearableText = "å¯æ¸…ç©ºå†…å®¹";
         PasswordText = "P@ssw0rd";
         NumberText = "12345";
         EmailText = "user@example.com";
-        OutlineText = "Outline ±äÌå";
-        FilledText = "Filled ±äÌå";
-        UnderlineText = "Underline ±äÌå";
+        OutlineText = "Outline å˜ä½“";
+        FilledText = "Filled å˜ä½“";
+        UnderlineText = "Underline å˜ä½“";
         SizeXsText = "XS";
         SizeSmText = "SM";
         SizeMdText = "MD";
@@ -137,56 +137,56 @@ public partial class TextBoxDemoViewModel : ViewModelBase
         PrefixText = "abc";
         SuffixText = "100";
         IconAffixText = "keyword";
-        CountText = "×Ö·û¼ÆÊıÑİÊ¾";
+        CountText = "å­—ç¬¦è®¡æ•°æ¼”ç¤º";
     }
 
     [RelayCommand]
     private void ToggleManualError()
     {
         ManualHasError = !ManualHasError;
-        ManualErrorMessage = ManualHasError ? "ÕâÊÇÍ¨¹ı ErrorMessage ÊÖ¶¯ÉèÖÃµÄ´íÎóÌáÊ¾" : "";
+        ManualErrorMessage = ManualHasError ? "è¿™æ˜¯é€šè¿‡ ErrorMessage æ‰‹åŠ¨è®¾ç½®çš„é”™è¯¯æç¤º" : "";
     }
 
     [RelayCommand]
     private void GoBack() => _navigationService.GoBack();
 
-    // ·À¶¶ÑİÊ¾£ºDebounceText ±ä»¯Ê±£¨AvTextBox ÄÚ²¿·À¶¶»áÑÓ³Ù´¥·¢ TextProperty Í¨Öª£¬
-    // ÕâÀïÖ±½Ó¹Û²ì×îÖÕÖµ¼´¿É£¬Ä£Äâ"ÊäÈëÍ£Ö¹ºó²Å´¦Àí"£©¡£
+    // é˜²æŠ–æ¼”ç¤ºï¼šDebounceText å˜åŒ–æ—¶ï¼ˆAvTextBox å†…éƒ¨é˜²æŠ–ä¼šå»¶è¿Ÿè§¦å‘ TextProperty é€šçŸ¥ï¼Œ
+    // è¿™é‡Œç›´æ¥è§‚å¯Ÿæœ€ç»ˆå€¼å³å¯ï¼Œæ¨¡æ‹Ÿ"è¾“å…¥åœæ­¢åæ‰å¤„ç†"ï¼‰ã€‚
     partial void OnDebounceTextChanged(string value)
     {
         DebounceOutput = string.IsNullOrEmpty(value)
-            ? "ÊäÈëºó 500ms ÏÔÊ¾ÓÚ´Ë"
-            : $"[{DateTime.Now:HH:mm:ss.fff}] ÒÑ²¶»ñ£º{value}";
+            ? "è¾“å…¥å 500ms æ˜¾ç¤ºäºæ­¤"
+            : $"[{DateTime.Now:HH:mm:ss.fff}] å·²æ•è·ï¼š{value}";
     }
 }
 
 /// <summary>
-/// FormItem ¼¯³ÉÑİÊ¾ÓÃµÄ±íµ¥Ä£ĞÍ£¨´ø DataAnnotations Ğ£Ñé¹æÔò£©¡£
-/// ¼Ì³Ğ ObservableValidator ÒÔÖ§³Ö CommunityToolkit Ğ£ÑéÌØĞÔ×Ô¶¯Éú³É¡£
+/// FormItem é›†æˆæ¼”ç¤ºç”¨çš„è¡¨å•æ¨¡å‹ï¼ˆå¸¦ DataAnnotations æ ¡éªŒè§„åˆ™ï¼‰ã€‚
+/// ç»§æ‰¿ ObservableValidator ä»¥æ”¯æŒ CommunityToolkit æ ¡éªŒç‰¹æ€§è‡ªåŠ¨ç”Ÿæˆã€‚
 /// </summary>
 public partial class UserFormModel : ObservableValidator
 {
     [ObservableProperty]
-    [Required(ErrorMessage = "ÓÃ»§Ãû²»ÄÜÎª¿Õ")]
-    [StringLength(20, MinimumLength = 3, ErrorMessage = "ÓÃ»§Ãû³¤¶ÈĞëÎª 3-20 ×Ö·û")]
+    [Required(ErrorMessage = "ç”¨æˆ·åä¸èƒ½ä¸ºç©º")]
+    [StringLength(20, MinimumLength = 3, ErrorMessage = "ç”¨æˆ·åé•¿åº¦é¡»ä¸º 3-20 å­—ç¬¦")]
     private string _userName = "";
 
     [ObservableProperty]
-    [Required(ErrorMessage = "ÓÊÏä²»ÄÜÎª¿Õ")]
-    [EmailAddress(ErrorMessage = "ÇëÊäÈëºÏ·¨µÄÓÊÏäµØÖ·")]
+    [Required(ErrorMessage = "é‚®ç®±ä¸èƒ½ä¸ºç©º")]
+    [EmailAddress(ErrorMessage = "è¯·è¾“å…¥åˆæ³•çš„é‚®ç®±åœ°å€")]
     private string _email = "";
 
     [ObservableProperty]
-    [Required(ErrorMessage = "ÃÜÂë²»ÄÜÎª¿Õ")]
-    [StringLength(32, MinimumLength = 6, ErrorMessage = "ÃÜÂë³¤¶ÈĞëÎª 6-32 ×Ö·û")]
+    [Required(ErrorMessage = "å¯†ç ä¸èƒ½ä¸ºç©º")]
+    [StringLength(32, MinimumLength = 6, ErrorMessage = "å¯†ç é•¿åº¦é¡»ä¸º 6-32 å­—ç¬¦")]
     private string _password = "";
 
     [ObservableProperty]
-    [RegularExpression(@"^1[3-9]\d{9}$", ErrorMessage = "ÇëÊäÈëºÏ·¨µÄÊÖ»úºÅ")]
+    [RegularExpression(@"^1[3-9]\d{9}$", ErrorMessage = "è¯·è¾“å…¥åˆæ³•çš„æ‰‹æœºå·")]
     private string _phone = "";
 
     [ObservableProperty]
-    [Url(ErrorMessage = "ÇëÊäÈëºÏ·¨µÄ URL")]
+    [Url(ErrorMessage = "è¯·è¾“å…¥åˆæ³•çš„ URL")]
     private string _website = "";
 
     [ObservableProperty]

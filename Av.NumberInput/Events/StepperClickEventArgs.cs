@@ -20,6 +20,14 @@ public sealed class StepperClickEventArgs : RoutedEventArgs
     /// <summary>类型化访问器：事件源（<c>AvNumberInput</c> 实例）。</summary>
     public new Controls.AvNumberInput? Source => base.Source as Controls.AvNumberInput;
 
+    /// <summary>
+    /// 初始化 <see cref="StepperClickEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源（数字输入控件）。</param>
+    /// <param name="direction">步进方向（增加或减少）。</param>
+    /// <param name="isLongPress">是否由长按重复触发。</param>
+    /// <param name="repeatCount">本次长按序列内的累计重复次数。</param>
     public StepperClickEventArgs(
         RoutedEvent routedEvent,
         Controls.AvNumberInput source,

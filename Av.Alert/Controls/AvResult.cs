@@ -1,4 +1,6 @@
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -73,6 +75,9 @@ public partial class AvResult : TemplatedControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvResult"/> 实例并刷新伪类。
+    /// </summary>
     public AvResult()
     {
         UpdatePseudoClasses();
@@ -82,34 +87,115 @@ public partial class AvResult : TemplatedControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 结果状态：成功、信息、警告、错误、404 或 500，决定默认图标与配色。
+    /// </summary>
     public ResultStatus Status
     {
         get => GetValue(StatusProperty);
         set => SetValue(StatusProperty, value);
     }
 
+    /// <summary>
+    /// 结果标题；为 <c>null</c> 时不渲染标题行。
+    /// </summary>
     public object? Title
     {
         get => GetValue(TitleProperty);
         set => SetValue(TitleProperty, value);
     }
 
+    /// <summary>
+    /// 结果描述（可选），位于标题下方并自动换行；为 <c>null</c> 时不渲染描述行。
+    /// </summary>
     public object? Description
     {
         get => GetValue(DescriptionProperty);
         set => SetValue(DescriptionProperty, value);
     }
 
+    /// <summary>
+    /// 自定义大图标几何；非空时覆盖 <see cref="Status"/> 对应的默认图标。
+    /// </summary>
     public Geometry? Icon
     {
         get => GetValue(IconProperty);
         set => SetValue(IconProperty, value);
     }
 
+    /// <summary>
+    /// 操作区内容（按钮组等）；为 <c>null</c> 时不渲染操作区。
+    /// </summary>
     public object? Extra
     {
         get => GetValue(ExtraProperty);
         set => SetValue(ExtraProperty, value);
+    }
+
+    #endregion
+
+    #region 无障碍
+
+    private string? _autoAutomationName;
+    private string? _autoHelpText;
+    private string? _autoItemStatus;
+
+    private static string? ExtractText(object? value) => value switch
+    {
+        string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+        TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+        _ => null,
+    };
+
+    private string GetStatusText() => Status switch
+    {
+        ResultStatus.Info => "信息",
+        ResultStatus.Warning => "警告",
+        ResultStatus.Error => "错误",
+        ResultStatus.NotFound404 => "页面不存在",
+        ResultStatus.ServerError500 => "服务器错误",
+        _ => "成功",
+    };
+
+    private void SyncAutomationLabels()
+    {
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Pane);
+        }
+
+        var title = ExtractText(Title);
+        var description = ExtractText(Description);
+        var statusText = GetStatusText();
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = title ?? description ?? (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "结果");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        var currentHelp = AutomationProperties.GetHelpText(this);
+        var nextHelp = title != null ? description : null;
+        if (string.IsNullOrEmpty(currentHelp) || currentHelp == _autoHelpText)
+        {
+            _autoHelpText = nextHelp;
+            if (nextHelp == null)
+            {
+                if (!string.IsNullOrEmpty(currentHelp)) AutomationProperties.SetHelpText(this, string.Empty);
+            }
+            else if (currentHelp != nextHelp)
+            {
+                AutomationProperties.SetHelpText(this, nextHelp);
+            }
+        }
+
+        var currentStatus = AutomationProperties.GetItemStatus(this);
+        if (string.IsNullOrEmpty(currentStatus) || currentStatus == _autoItemStatus)
+        {
+            _autoItemStatus = statusText;
+            if (currentStatus != statusText) AutomationProperties.SetItemStatus(this, statusText);
+        }
     }
 
     #endregion

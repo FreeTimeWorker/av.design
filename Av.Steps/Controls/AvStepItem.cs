@@ -98,6 +98,9 @@ public class AvStepItem : TemplatedControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvStepItem"/> 实例，并刷新伪类与可点击/焦点状态。
+    /// </summary>
     public AvStepItem()
     {
         UpdatePseudoClasses();
@@ -108,72 +111,108 @@ public class AvStepItem : TemplatedControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 步骤序号（0 基），界面显示为 <c>Index + 1</c>。
+    /// </summary>
     public int Index
     {
         get => GetValue(IndexProperty);
         set => SetValue(IndexProperty, value);
     }
 
+    /// <summary>
+    /// 步骤标题。
+    /// </summary>
     public string? Title
     {
         get => GetValue(TitleProperty);
         set => SetValue(TitleProperty, value);
     }
 
+    /// <summary>
+    /// 步骤描述。
+    /// </summary>
     public string? Description
     {
         get => GetValue(DescriptionProperty);
         set => SetValue(DescriptionProperty, value);
     }
 
+    /// <summary>
+    /// 自定义图标内容；非空时替代默认的序号/对勾/错误图标。
+    /// </summary>
     public object? Icon
     {
         get => GetValue(IconProperty);
         set => SetValue(IconProperty, value);
     }
 
+    /// <summary>
+    /// 最终生效状态（由父级 <see cref="AvSteps"/> 推导后注入），驱动 <c>:status-*</c> 伪类。
+    /// </summary>
     public StepsStatus Status
     {
         get => GetValue(StatusProperty);
         set => SetValue(StatusProperty, value);
     }
 
+    /// <summary>
+    /// 是否禁用：禁用时不可点击、不可聚焦，文字与圆圈弱化显示。
+    /// </summary>
     public bool IsDisabled
     {
         get => GetValue(IsDisabledProperty);
         set => SetValue(IsDisabledProperty, value);
     }
 
+    /// <summary>
+    /// 是否为最后一步（为 <c>true</c> 时隐藏尾部连接线）。
+    /// </summary>
     public bool IsLast
     {
         get => GetValue(IsLastProperty);
         set => SetValue(IsLastProperty, value);
     }
 
+    /// <summary>
+    /// 是否可点击（由父级 <see cref="AvSteps.IsClickable"/> 注入）。
+    /// </summary>
     public bool IsClickable
     {
         get => GetValue(IsClickableProperty);
         set => SetValue(IsClickableProperty, value);
     }
 
+    /// <summary>
+    /// 布局方向（由父级注入，决定连接线走向）。
+    /// </summary>
     public StepsDirection Direction
     {
         get => GetValue(DirectionProperty);
         set => SetValue(DirectionProperty, value);
     }
 
+    /// <summary>
+    /// 标签位置（由父级注入）。
+    /// </summary>
     public StepsLabelPlacement LabelPlacement
     {
         get => GetValue(LabelPlacementProperty);
         set => SetValue(LabelPlacementProperty, value);
     }
 
+    /// <summary>
+    /// 视觉变体（由父级注入）。
+    /// </summary>
     public StepsVariant Variant
     {
         get => GetValue(VariantProperty);
         set => SetValue(VariantProperty, value);
     }
 
+    /// <summary>
+    /// 尺寸档位（由父级注入，驱动 <c>:size-*</c> 伪类）。
+    /// </summary>
     public StepsSize Size
     {
         get => GetValue(SizeProperty);
@@ -186,6 +225,9 @@ public class AvStepItem : TemplatedControl
 
     private TextBlock? _partNumber;
 
+    /// <summary>
+    /// 应用控件模板：定位序号文本部件并刷新序号显示。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -208,6 +250,9 @@ public class AvStepItem : TemplatedControl
 
     #region 输入：点击 / 键盘（§11）
 
+    /// <summary>
+    /// 处理鼠标按下：可点击且未禁用时，左键按下触发内部点击事件。
+    /// </summary>
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
@@ -223,6 +268,9 @@ public class AvStepItem : TemplatedControl
         }
     }
 
+    /// <summary>
+    /// 处理键盘输入：可点击且未禁用时，Enter 或 Space 等价于鼠标点击。
+    /// </summary>
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
@@ -288,6 +336,16 @@ public class AvStepItem : TemplatedControl
         // §12 无障碍：状态同时以文本承载（非仅颜色）；当前步声明「当前步骤」
         AutomationProperties.SetName(this, Title ?? string.Empty);
         AutomationProperties.SetHelpText(this, Status == StepsStatus.Process ? "当前步骤" : string.Empty);
+        var statusText = Status switch
+        {
+            StepsStatus.Wait => "等待中",
+            StepsStatus.Process => "进行中",
+            StepsStatus.Finish => "已完成",
+            StepsStatus.Error => "出错",
+            _ => string.Empty,
+        };
+        if (IsDisabled) statusText = string.IsNullOrEmpty(statusText) ? "已禁用" : $"{statusText}，已禁用";
+        AutomationProperties.SetItemStatus(this, statusText);
     }
 
     #endregion

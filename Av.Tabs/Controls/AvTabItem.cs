@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -78,6 +79,7 @@ public class AvTabItem : ContentControl
 
     static AvTabItem()
     {
+        HeaderProperty.Changed.AddClassHandler<AvTabItem>((o, _) => o.SyncAutomationState());
         IsDisabledProperty.Changed.AddClassHandler<AvTabItem>((o, _) => o.OnDisabledStateChanged());
         IsEnabledProperty.Changed.AddClassHandler<AvTabItem>((o, _) => o.OnDisabledStateChanged());
         IsClosableProperty.Changed.AddClassHandler<AvTabItem>((o, _) => o.ClosableStateChanged?.Invoke(o, EventArgs.Empty));
@@ -87,10 +89,65 @@ public class AvTabItem : ContentControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvTabItem"/> 实例，并启用其作为键盘焦点单元的焦点能力。
+    /// </summary>
     public AvTabItem()
     {
         // 项为键盘焦点单元（Av.Tabs.md §9 焦点链）
         Focusable = true;
+        SyncAutomationState();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private string? ResolveHeaderText()
+    {
+        var headerText = Header switch
+        {
+            string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+            TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+            not null => Header!.ToString()?.Trim(),
+            _ => null
+        };
+        if (!string.IsNullOrWhiteSpace(headerText)) return headerText;
+        if (Content is string contentText && !string.IsNullOrWhiteSpace(contentText)) return contentText.Trim();
+        return null;
+    }
+
+    internal void SyncAutomationState()
+    {
+        var headerText = ResolveHeaderText();
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = !string.IsNullOrWhiteSpace(headerText)
+            ? headerText!
+            : (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "标签页");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        var nextStatus = IsSelected ? "已选中" : "未选中";
+        if (IsDisabled || !IsEnabled) nextStatus += "，已禁用";
+        var currentStatus = AutomationProperties.GetItemStatus(this);
+        if (string.IsNullOrEmpty(currentStatus) || currentStatus == _autoItemStatus)
+        {
+            _autoItemStatus = nextStatus;
+            if (currentStatus != nextStatus) AutomationProperties.SetItemStatus(this, nextStatus);
+        }
+
+        UpdateCloseButtonAutomation(headerText);
+    }
+
+    private void UpdateCloseButtonAutomation(string? headerText)
+    {
+        if (_partCloseButton == null) return;
+        AutomationProperties.SetName(_partCloseButton,
+            string.IsNullOrWhiteSpace(headerText) ? "关闭标签页" : $"关闭 {headerText}");
+        AutomationProperties.SetHelpText(_partCloseButton, "关闭当前标签页");
+        _partCloseButton.Focusable = true;
     }
 
     #endregion
@@ -142,6 +199,7 @@ public class AvTabItem : ContentControl
         _isSelected = value;
         RaisePropertyChanged(IsSelectedProperty, old, _isSelected);
         PseudoClasses.Set(":selected", value);
+        SyncAutomationState();
     }
 
     /// <summary>
@@ -171,6 +229,9 @@ public class AvTabItem : ContentControl
 
     private Button? _partCloseButton;
 
+    /// <summary>
+    /// 应用控件模板：定位关闭按钮部件并重新订阅其点击事件。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -186,6 +247,7 @@ public class AvTabItem : ContentControl
         {
             _partCloseButton.Click += OnCloseButtonClick;
         }
+        SyncAutomationState();
     }
 
     private void OnCloseButtonClick(object? sender, RoutedEventArgs e)
@@ -237,6 +299,7 @@ public class AvTabItem : ContentControl
     {
         PseudoClasses.Set(":disabled", IsDisabled || !IsEnabled);
         ClosableStateChanged?.Invoke(this, EventArgs.Empty);
+        SyncAutomationState();
     }
 
     #endregion

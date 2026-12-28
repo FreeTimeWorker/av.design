@@ -62,10 +62,12 @@ public partial class AvDateTimePicker
         }
         if (_partCalendarPanel is not null)
         {
+            _partCalendarPanel.RemoveHandler(InputElement.KeyDownEvent, OnPanelKeyDown);
             _partCalendarPanel.DateSelected -= OnCalendarDateSelected;
         }
         if (_partTimePanel is not null)
         {
+            _partTimePanel.RemoveHandler(InputElement.KeyDownEvent, OnPanelKeyDown);
             _partTimePanel.TimeSelected -= OnTimeSelected;
             _partTimePanel.SelectedTimeChanged -= OnTimePanelSelectedTimeChanged;
         }
@@ -85,10 +87,14 @@ public partial class AvDateTimePicker
         }
         if (_partCalendarPanel is not null)
         {
+            _partCalendarPanel.AddHandler(InputElement.KeyDownEvent, OnPanelKeyDown,
+                RoutingStrategies.Tunnel, handledEventsToo: true);
             _partCalendarPanel.DateSelected += OnCalendarDateSelected;
         }
         if (_partTimePanel is not null)
         {
+            _partTimePanel.AddHandler(InputElement.KeyDownEvent, OnPanelKeyDown,
+                RoutingStrategies.Tunnel, handledEventsToo: true);
             _partTimePanel.TimeSelected += OnTimeSelected;
             _partTimePanel.SelectedTimeChanged += OnTimePanelSelectedTimeChanged;
         }
@@ -105,6 +111,13 @@ public partial class AvDateTimePicker
     #endregion
 
     #region 事件处理器
+
+    private void OnPanelKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || e.Key != Key.Escape || !IsDropDownOpen) return;
+        SetCurrentValue(IsDropDownOpenProperty, false);
+        e.Handled = true;
+    }
 
     /// <summary>触发按钮点击 → 打开/关闭 Popup。</summary>
     private void OnTriggerButtonClick(object? sender, RoutedEventArgs e)

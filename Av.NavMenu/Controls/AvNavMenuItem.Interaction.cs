@@ -28,6 +28,9 @@ public partial class AvNavMenuItem
 {
     #region 模板
 
+    /// <summary>
+    /// 应用控件模板：定位项根容器、图标/标题/箭头/子项宿主，并刷新缩进、内容与展开态。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -572,6 +575,9 @@ public partial class AvNavMenuItem
 
     #region 指针输入
 
+    /// <summary>
+    /// 处理指针按下：左键按下且菜单项可用时进入按下态、获取焦点并通知所属菜单。
+    /// </summary>
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
@@ -588,18 +594,27 @@ public partial class AvNavMenuItem
         }
     }
 
+    /// <summary>
+    /// 处理指针释放：清除按下态。
+    /// </summary>
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
         PseudoClasses.Set(":pressed", false);
     }
 
+    /// <summary>
+    /// 处理指针捕获丢失：清除按下态。
+    /// </summary>
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
         base.OnPointerCaptureLost(e);
         PseudoClasses.Set(":pressed", false);
     }
 
+    /// <summary>
+    /// 处理指针进入：垂直模式或折叠态下，悬停有子级的父项时安排延迟弹出子菜单。
+    /// </summary>
     protected override void OnPointerEntered(PointerEventArgs e)
     {
         base.OnPointerEntered(e);
@@ -613,6 +628,9 @@ public partial class AvNavMenuItem
         }
     }
 
+    /// <summary>
+    /// 处理指针离开：通知所属菜单安排延迟关闭子菜单。
+    /// </summary>
     protected override void OnPointerExited(PointerEventArgs e)
     {
         base.OnPointerExited(e);

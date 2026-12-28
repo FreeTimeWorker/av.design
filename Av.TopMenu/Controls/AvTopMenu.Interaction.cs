@@ -34,6 +34,9 @@ public partial class AvTopMenu
     private Border? _root;
     private StackPanel? _itemsHost;
 
+    /// <summary>
+    /// 应用控件模板：定位根容器与条目宿主，重建菜单项并恢复预置展开链。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);

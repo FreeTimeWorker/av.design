@@ -15,48 +15,48 @@ namespace Av.Theme.Runtime;
 
 /// <summary>
 /// ThemeManager simplified for new key prefixes (Av.Double.*, Av.Thickness.*).
-/// Ö÷Ìâ¹ÜÀíÆ÷£º¸ºÔğ°Ñ ThemeDefinition ÖĞµÄµ÷É«°å¡¢ÓïÒåÓ³Éä¡¢×ÖÃæÁÏµÈ×ÊÔ´×ª»»³É Avalonia ÔËĞĞÊ± ResourceDictionary¡£
-/// Ö§³ÖµÄÓïÒåÇ°×ºÊ¾Àı£ºAv.Color.*, Av.Brush.*, Av.FontSize.*, Av.Double.*, Av.Thickness.*, Av.Corner.*, Av.Duration.* µÈ¡£
+/// ä¸»é¢˜ç®¡ç†å™¨ï¼šè´Ÿè´£æŠŠ ThemeDefinition ä¸­çš„è°ƒè‰²æ¿ã€è¯­ä¹‰æ˜ å°„ã€å­—é¢æ–™ç­‰èµ„æºè½¬æ¢æˆ Avalonia è¿è¡Œæ—¶ ResourceDictionaryã€‚
+/// æ”¯æŒçš„è¯­ä¹‰å‰ç¼€ç¤ºä¾‹ï¼šAv.Color.*, Av.Brush.*, Av.FontSize.*, Av.Double.*, Av.Thickness.*, Av.Corner.*, Av.Duration.* ç­‰ã€‚
 /// </summary>
 public sealed class ThemeManager
 {
     /// <summary>
-    /// µ¥ÀıÊµÀı¡£// Singleton instance
+    /// å•ä¾‹å®ä¾‹ã€‚// Singleton instance
     /// </summary>
     public static ThemeManager Instance { get; } = new();
 
-    private readonly object _gate = new(); // Ïß³ÌËø / synchronization gate
-    private ThemeDefinition? _current;      // µ±Ç°ÒÑÓ¦ÓÃµÄÖ÷Ìâ¶¨Òå current theme
-    private IThemeLogger _logger = NullThemeLogger.Instance; // ÈÕÖ¾ÊµÏÖ logger
-    private double _motionScale = 1.0; // ÔËĞĞÊ± Motion Ëõ·Å£¨Reduced Motion ¿ÉÉèÖÃÎª 0~1£©/ animation scale factor
+    private readonly object _gate = new(); // çº¿ç¨‹é” / synchronization gate
+    private ThemeDefinition? _current;      // å½“å‰å·²åº”ç”¨çš„ä¸»é¢˜å®šä¹‰ current theme
+    private IThemeLogger _logger = NullThemeLogger.Instance; // æ—¥å¿—å®ç° logger
+    private double _motionScale = 1.0; // è¿è¡Œæ—¶ Motion ç¼©æ”¾ï¼ˆReduced Motion å¯è®¾ç½®ä¸º 0~1ï¼‰/ animation scale factor
 
-    /// <summary>µ±Ç°Ö÷Ìâ£¨¿ÉÄÜÎª null ±íÊ¾Î´¼ÓÔØ£©¡£</summary>
+    /// <summary>å½“å‰ä¸»é¢˜ï¼ˆå¯èƒ½ä¸º null è¡¨ç¤ºæœªåŠ è½½ï¼‰ã€‚</summary>
     public ThemeDefinition? Current => _current;
 
-    /// <summary>Ö÷Ìâ±ä¸üÊÂ¼ş£ºµ±µ÷ÓÃ Apply() ºó£¨°üÀ¨Çå¿Õ£©´¥·¢¡£</summary>
+    /// <summary>ä¸»é¢˜å˜æ›´äº‹ä»¶ï¼šå½“è°ƒç”¨ Apply() åï¼ˆåŒ…æ‹¬æ¸…ç©ºï¼‰è§¦å‘ã€‚</summary>
     public event EventHandler<ThemeDefinition?>? ThemeChanged;
 
     private ThemeManager() { }
 
     /// <summary>
-    /// ÉèÖÃÈÕÖ¾ÊµÏÖ¡£
+    /// è®¾ç½®æ—¥å¿—å®ç°ã€‚
     /// </summary>
     public void SetLogger(IThemeLogger logger) => _logger = logger ?? NullThemeLogger.Instance;
 
     /// <summary>
-    /// ÉèÖÃ¶¯Ğ§Ëõ·Å (0=½ûÓÃ¶¯»­, 1=Õı³£)¡£ÔÚÏÂ´Î Apply Ê±ÉúĞ§£»ÈçĞèÁ¢¼´Ë¢ĞÂ£¬¿ÉÊÖ¶¯ÖØĞÂµ÷ÓÃ Apply(Current)¡£
+    /// è®¾ç½®åŠ¨æ•ˆç¼©æ”¾ (0=ç¦ç”¨åŠ¨ç”», 1=æ­£å¸¸)ã€‚åœ¨ä¸‹æ¬¡ Apply æ—¶ç”Ÿæ•ˆï¼›å¦‚éœ€ç«‹å³åˆ·æ–°ï¼Œå¯æ‰‹åŠ¨é‡æ–°è°ƒç”¨ Apply(Current)ã€‚
     /// Set motion / animation scale (0 disables, 1 normal). Re-apply current theme to make it effective immediately.
     /// </summary>
     public void SetMotionScale(double scale)
     {
         if (scale < 0) scale = 0;
-        if (scale > 2) scale = 2; // ÉÏÏŞ±£»¤ / clamp upper bound
+        if (scale > 2) scale = 2; // ä¸Šé™ä¿æŠ¤ / clamp upper bound
         lock (_gate)
         {
-            if (Math.Abs(_motionScale - scale) < 0.0001) return; // ÈôÎ´±ä»¯ÔòºöÂÔ / ignore if no change
+            if (Math.Abs(_motionScale - scale) < 0.0001) return; // è‹¥æœªå˜åŒ–åˆ™å¿½ç•¥ / ignore if no change
             _motionScale = scale;
         }
-        // ÈôÒÑÓĞÖ÷Ìâ£¬Ö÷¶¯ÖØĞÂÓ¦ÓÃÒÔË¢ĞÂ¶¯Ğ§×ÊÔ´
+        // è‹¥å·²æœ‰ä¸»é¢˜ï¼Œä¸»åŠ¨é‡æ–°åº”ç”¨ä»¥åˆ·æ–°åŠ¨æ•ˆèµ„æº
         if (Current != null)
         {
             Apply(Current);
@@ -64,7 +64,7 @@ public sealed class ThemeManager
     }
 
     /// <summary>
-    /// µ±Ç°¶¯Ğ§Ëõ·Å£¨0=½ûÓÃ¶¯»­£¬1=Õı³££©¡£×é¼ş¾İ´ËÅĞ¶Ï ReducedMotion ½µ¼¶¡£
+    /// å½“å‰åŠ¨æ•ˆç¼©æ”¾ï¼ˆ0=ç¦ç”¨åŠ¨ç”»ï¼Œ1=æ­£å¸¸ï¼‰ã€‚ç»„ä»¶æ®æ­¤åˆ¤æ–­ ReducedMotion é™çº§ã€‚
     /// Current motion scale (0 disables animations, 1 normal). Components use it for ReducedMotion fallback.
     /// </summary>
     public double MotionScale
@@ -79,7 +79,7 @@ public sealed class ThemeManager
     }
 
     /// <summary>
-    /// Ó¦ÓÃÖ÷Ìâ£¨¿ÉÎª null ±íÊ¾Çå¿Õ£©¡£ÖØ¸´µ÷ÓÃÍ¬Ò»¸öÊµÀıÊ±£¬Èç¹û½ö½öÊÇ¶¯Ğ§Ëõ·Å±ä»¯Ò²»áÖØĞÂ·¢Éä£»Òò´Ë²»Ö±½Ó return¡£
+    /// åº”ç”¨ä¸»é¢˜ï¼ˆå¯ä¸º null è¡¨ç¤ºæ¸…ç©ºï¼‰ã€‚é‡å¤è°ƒç”¨åŒä¸€ä¸ªå®ä¾‹æ—¶ï¼Œå¦‚æœä»…ä»…æ˜¯åŠ¨æ•ˆç¼©æ”¾å˜åŒ–ä¹Ÿä¼šé‡æ–°å‘å°„ï¼›å› æ­¤ä¸ç›´æ¥ returnã€‚
     /// Apply a theme. If theme is null clears existing tagged dictionary. Re-applying same reference is idempotent except motion scale refresh.
     /// </summary>
     public void Apply(ThemeDefinition? theme)
@@ -89,20 +89,20 @@ public sealed class ThemeManager
             if (ReferenceEquals(theme, _current) && theme != null)
             {
                 _logger.Debug("ThemeManager.Apply: same theme instance, skipping.");
-                // µ«Èç¹ûÖ»ÊÇ MotionScale ¸Ä±ä£¬ĞèÒª¼ÌĞøÖØĞÂ·¢Éä£»Òò´Ë²»Ö±½Ó return¡£
+                // ä½†å¦‚æœåªæ˜¯ MotionScale æ”¹å˜ï¼Œéœ€è¦ç»§ç»­é‡æ–°å‘å°„ï¼›å› æ­¤ä¸ç›´æ¥ returnã€‚
             }
 
             var app = Application.Current;
             if (app == null)
             {
-                // Ó¦ÓÃ³ÌĞò»¹Î´³õÊ¼»¯£¨ÀıÈçÔçÆÚÉúÃüÖÜÆÚ£©Ê±¼ÇÂ¼¾¯¸æ£¬ÈÔÈ»¸üĞÂÄÚ²¿×´Ì¬¡£
+                // åº”ç”¨ç¨‹åºè¿˜æœªåˆå§‹åŒ–ï¼ˆä¾‹å¦‚æ—©æœŸç”Ÿå‘½å‘¨æœŸï¼‰æ—¶è®°å½•è­¦å‘Šï¼Œä»ç„¶æ›´æ–°å†…éƒ¨çŠ¶æ€ã€‚
                 _logger.Warn("ThemeManager.Apply: Application.Current is null.");
                 _current = theme; // still update state
                 ThemeChanged?.Invoke(this, _current);
                 return;
             }
 
-            // ²éÕÒÒÑ×¢ÈëµÄÖ÷Ìâ×ÊÔ´×Öµä£¨ÒÔ Tag==AvTheme ±ê¼Ç£©¡£
+            // æŸ¥æ‰¾å·²æ³¨å…¥çš„ä¸»é¢˜èµ„æºå­—å…¸ï¼ˆä»¥ Tag==AvTheme æ ‡è®°ï¼‰ã€‚
             var merged = app.Resources.MergedDictionaries; // IList<IResourceProvider>
             int existingIndex = -1;
             ResourceDictionary? existingDict = null;
@@ -118,7 +118,7 @@ public sealed class ThemeManager
 
             if (theme == null)
             {
-                // ´«Èë null => Çå³ıÖ÷Ìâ×ÊÔ´×Öµä¡£
+                // ä¼ å…¥ null => æ¸…é™¤ä¸»é¢˜èµ„æºå­—å…¸ã€‚
                 if (existingIndex >= 0)
                 {
                     merged.RemoveAt(existingIndex);
@@ -129,14 +129,14 @@ public sealed class ThemeManager
                 return;
             }
 
-            // ĞÂ½¨Ö÷Ìâ×ÊÔ´×Öµä£¬²¢±ê¼Ç Tag=AvTheme ±ãÓÚÊ¶±ğÓëÌæ»»¡£
+            // æ–°å»ºä¸»é¢˜èµ„æºå­—å…¸ï¼Œå¹¶æ ‡è®° Tag=AvTheme ä¾¿äºè¯†åˆ«ä¸æ›¿æ¢ã€‚
             var newDict = new ResourceDictionary { ["Tag"] = "AvTheme" };
 
             // Collect motion literal staging so we can process transitions after durations/easings exist.
             var motionLiteral = new List<(string key,string raw)>();
 
-            // 0. ´¦Àí×ÖÃæÁ¿£¨·ÇÑÕÉ«£©ÀàĞÍµÄ tokens£¬ÀıÈç Double / Thickness / Corner / FontSize / FontFamily / Duration µÈ¡£
-            // ±éÀúËùÓĞÓïÒå×ÊÔ´ÖĞÒÔ literal: ¿ªÍ·µÄÀ´Ô´£¬²¢¸ù¾İ Key Ç°×º½âÎöÎª¾ßÌåÀàĞÍ¡£
+            // 0. å¤„ç†å­—é¢é‡ï¼ˆéé¢œè‰²ï¼‰ç±»å‹çš„ tokensï¼Œä¾‹å¦‚ Double / Thickness / Corner / FontSize / FontFamily / Duration ç­‰ã€‚
+            // éå†æ‰€æœ‰è¯­ä¹‰èµ„æºä¸­ä»¥ literal: å¼€å¤´çš„æ¥æºï¼Œå¹¶æ ¹æ® Key å‰ç¼€è§£æä¸ºå…·ä½“ç±»å‹ã€‚
             foreach (var kv in theme.Semantic)
             {
                 var key = kv.Key;
@@ -151,7 +151,7 @@ public sealed class ThemeManager
                     continue;
                 }
 
-                object obj = raw; // Ä¬ÈÏ×Ö·û´® / default keep raw string
+                object obj = raw; // é»˜è®¤å­—ç¬¦ä¸² / default keep raw string
                 try
                 {
                     if (key.StartsWith("Av.FontSize."))
@@ -176,17 +176,17 @@ public sealed class ThemeManager
                     }
                     else if (key.StartsWith("Av.Geometry."))
                     {
-                        // Í¼±ê/¼¸ºÎ×Ê²ú£ºPath mini-language Â·¾¶´® -> StreamGeometry£¨Í³Ò»Í¼±êÓïÑÔµÚ 1 ²ã£©
+                        // å›¾æ ‡/å‡ ä½•èµ„äº§ï¼šPath mini-language è·¯å¾„ä¸² -> StreamGeometryï¼ˆç»Ÿä¸€å›¾æ ‡è¯­è¨€ç¬¬ 1 å±‚ï¼‰
                         obj = Avalonia.Media.StreamGeometry.Parse(raw);
                     }
                     else if (key.StartsWith("Av.BoxShadows."))
                     {
-                        // ¿Õ¸ñ·Ö¸ôµÄÒõÓ°Öµ£¬Èç "0 2 8 0 #26000000"£¨¶àÒõÓ°ÒÔ¶ººÅ·Ö¸ô£©
+                        // ç©ºæ ¼åˆ†éš”çš„é˜´å½±å€¼ï¼Œå¦‚ "0 2 8 0 #26000000"ï¼ˆå¤šé˜´å½±ä»¥é€—å·åˆ†éš”ï¼‰
                         obj = Avalonia.Media.BoxShadows.Parse(raw);
                     }
                     else if (key.StartsWith("Av.Duration."))
                     {
-                        // ÒÑÇ¨ÒÆµ½ Av.Animation£¬Ö±½Ó±£ÁôÔ­Ê¼×Ö·û´®»òºöÂÔ
+                        // å·²è¿ç§»åˆ° Av.Animationï¼Œç›´æ¥ä¿ç•™åŸå§‹å­—ç¬¦ä¸²æˆ–å¿½ç•¥
                         obj = raw;
                     }
                 }
@@ -197,14 +197,14 @@ public sealed class ThemeManager
                 newDict[key] = obj;
             }
 
-            // 0.5 ´¦ÀíÔË¶¯Àà Token£¨Easing / Transition£©£¬ÔÚ»ù´¡±êÁ¿Ö®ºó·¢Éä
+            // 0.5 å¤„ç†è¿åŠ¨ç±» Tokenï¼ˆEasing / Transitionï¼‰ï¼Œåœ¨åŸºç¡€æ ‡é‡ä¹‹åå‘å°„
             foreach (var (mKey, mRaw) in motionLiteral)
             {
                 try
                 {
                     if (mKey.StartsWith("Av.Duration."))
                     {
-                        // Duration: ³¢ÊÔ½âÎöÎª TimeSpan
+                        // Duration: å°è¯•è§£æä¸º TimeSpan
                         if (int.TryParse(mRaw, out var ms))
                             newDict[mKey] = System.TimeSpan.FromMilliseconds(ms);
                         else if (System.TimeSpan.TryParse(mRaw, out var ts))
@@ -214,14 +214,14 @@ public sealed class ThemeManager
                     }
                     else if (mKey.StartsWith("Av.Easing."))
                     {
-                        // Easing: ½âÎöÎª Avalonia Easing ¶ÔÏó£¨XAML Transition.Easing ÎªÇ¿ÀàĞÍ£¬
-                        // DynamicResource °ó¶¨×Ö·û´®»áÅ× InvalidCastException£©¡£Óë
-                        // AnimationResourceBuilder.Emit ¹²ÓÃ MotionTokens Îï»¯Âß¼­£¬±£Ö¤ÀàĞÍÒ»ÖÂ¡£
+                        // Easing: è§£æä¸º Avalonia Easing å¯¹è±¡ï¼ˆXAML Transition.Easing ä¸ºå¼ºç±»å‹ï¼Œ
+                        // DynamicResource ç»‘å®šå­—ç¬¦ä¸²ä¼šæŠ› InvalidCastExceptionï¼‰ã€‚ä¸
+                        // AnimationResourceBuilder.Emit å…±ç”¨ MotionTokens ç‰©åŒ–é€»è¾‘ï¼Œä¿è¯ç±»å‹ä¸€è‡´ã€‚
                         newDict[mKey] = Tokens.MotionTokens.MaterializeEasing(mRaw);
                     }
                     else if (mKey.StartsWith("Av.Transition."))
                     {
-                        // Transition: ´æ´¢Îª DSL ×Ö·û´®£¬ÓÉ¶¯»­ÏµÍ³½âÎö
+                        // Transition: å­˜å‚¨ä¸º DSL å­—ç¬¦ä¸²ï¼Œç”±åŠ¨ç”»ç³»ç»Ÿè§£æ
                         newDict[mKey] = mRaw;
                     }
                     else
@@ -235,7 +235,7 @@ public sealed class ThemeManager
                 }
             }
 
-            // 1. ·¢Éäµ÷É«°åÑÕÉ«Óë»­Ë¢£º°Ñ ThemeDefinition.Palettes ÖĞµÄ OKLCH Êı¾İ×ª»»Îª sRGB Color ºÍ SolidColorBrush¡£
+            // 1. å‘å°„è°ƒè‰²æ¿é¢œè‰²ä¸ç”»åˆ·ï¼šæŠŠ ThemeDefinition.Palettes ä¸­çš„ OKLCH æ•°æ®è½¬æ¢ä¸º sRGB Color å’Œ SolidColorBrushã€‚
             foreach (var (paletteName, steps) in theme.Palettes)
             {
                 foreach (var (step, oklch) in steps)
@@ -243,14 +243,14 @@ public sealed class ThemeManager
                     var colorKey = $"Av.Color.{paletteName}.{step}";
                     var brushKey = $"Av.Brush.{paletteName}.{step}";
                     var avaloniaColor = oklch.ToRgb();
-                    newDict[colorKey] = avaloniaColor;        // ÑÕÉ«¶ÔÏó
-                    newDict[brushKey] = new SolidColorBrush(avaloniaColor); // ¶ÔÓ¦»­Ë¢
+                    newDict[colorKey] = avaloniaColor;        // é¢œè‰²å¯¹è±¡
+                    newDict[brushKey] = new SolidColorBrush(avaloniaColor); // å¯¹åº”ç”»åˆ·
                 }
             }
 
-            // 2. ½âÎöÓïÒåÓ³Éä£¨Color / Brush£©¡£ÕâÀïµÄ SemanticResource.Source ÓĞ¶àÖÖÓï·¨£º
+            // 2. è§£æè¯­ä¹‰æ˜ å°„ï¼ˆColor / Brushï¼‰ã€‚è¿™é‡Œçš„ SemanticResource.Source æœ‰å¤šç§è¯­æ³•ï¼š
             //    palette:Name:Step  / color:ExistingColorKey / brush:ExistingBrushKey / oklch:L:C:H / literal:value
-            // ÏÈÊÕ¼¯ÑÕÉ«ºÍ»­Ë¢ÀàµÄ Key£¬ÔÙ³¢ÊÔ½âÎö£¬Î´½âÎö³É¹¦µÄµÚ¶şÂÖÖØÊÔ£¨´¦ÀíÇ°ºóÒÀÀµ£©¡£
+            // å…ˆæ”¶é›†é¢œè‰²å’Œç”»åˆ·ç±»çš„ Keyï¼Œå†å°è¯•è§£æï¼Œæœªè§£ææˆåŠŸçš„ç¬¬äºŒè½®é‡è¯•ï¼ˆå¤„ç†å‰åä¾èµ–ï¼‰ã€‚
             var colors = theme.Semantic.Values.Where(s => s.Key.StartsWith("Av.Color.")).OrderBy(s => s.Key).ToList();
             var brushes = theme.Semantic.Values.Where(s => s.Key.StartsWith("Av.Brush.")).OrderBy(s => s.Key).ToList();
 
@@ -266,7 +266,7 @@ public sealed class ThemeManager
 
             if (unresolved.Count > 0)
             {
-                // µÚ¶şÂÖÔÙ³¢ÊÔÒ»´Î£¨Ä³Ğ© Key ¿ÉÄÜÔÚµÚÒ»ÂÖºó¾ß±¸ÁË½âÎöÌõ¼ş£©¡£
+                // ç¬¬äºŒè½®å†å°è¯•ä¸€æ¬¡ï¼ˆæŸäº› Key å¯èƒ½åœ¨ç¬¬ä¸€è½®åå…·å¤‡äº†è§£ææ¡ä»¶ï¼‰ã€‚
                 var still = new List<SemanticResource>();
                 foreach (var sr in unresolved)
                 {
@@ -281,9 +281,9 @@ public sealed class ThemeManager
                 }
             }
 
-            // ×¢Èë»òÌæ»»×ÊÔ´×Öµä¡£Ê¹ÓÃ RemoveAt + Insert Ìæ´úË÷Òı¸³Öµ£¬
-            // È·±£ Avalonia µÄ ResourceDictionary ÕıÈ·´¥·¢ ResourcesChanged ÊÂ¼ş£¬
-            // Ê¹ Popup ÄÚµÄ DynamicResource ÒıÓÃÒ²ÄÜ±»ÖØĞÂ½âÎö¡£
+            // æ³¨å…¥æˆ–æ›¿æ¢èµ„æºå­—å…¸ã€‚ä½¿ç”¨ RemoveAt + Insert æ›¿ä»£ç´¢å¼•èµ‹å€¼ï¼Œ
+            // ç¡®ä¿ Avalonia çš„ ResourceDictionary æ­£ç¡®è§¦å‘ ResourcesChanged äº‹ä»¶ï¼Œ
+            // ä½¿ Popup å†…çš„ DynamicResource å¼•ç”¨ä¹Ÿèƒ½è¢«é‡æ–°è§£æã€‚
             if (existingIndex >= 0)
             {
                 merged.RemoveAt(existingIndex);
@@ -297,21 +297,21 @@ public sealed class ThemeManager
             }
 
             _current = theme;
-            ThemeChanged?.Invoke(this, _current); // ´¥·¢ÊÂ¼şÍ¨Öª¶©ÔÄÕßÖ÷Ìâ×ÊÔ´ÒÑË¢ĞÂ¡£
+            ThemeChanged?.Invoke(this, _current); // è§¦å‘äº‹ä»¶é€šçŸ¥è®¢é˜…è€…ä¸»é¢˜èµ„æºå·²åˆ·æ–°ã€‚
         }
     }
 
-    /// <summary>³¢ÊÔ½âÎö double£¬Í³Ò»Ê¹ÓÃ InvariantCulture¡£</summary>
+    /// <summary>å°è¯•è§£æ doubleï¼Œç»Ÿä¸€ä½¿ç”¨ InvariantCultureã€‚</summary>
     private static bool TryParseDouble(string raw, out double d)
         => double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out d);
 
     /// <summary>
-    /// ½âÎö Thickness ×ÖÃæÁ¿£º
-    /// 1 => Uniform£»2 => (lr, tb)£»4 => (l, t, r, b)¡£ÆäËü³¤¶ÈÍË»¯ÎªµÚÒ»¸öÖµ¡£
+    /// è§£æ Thickness å­—é¢é‡ï¼š
+    /// 1 => Uniformï¼›2 => (lr, tb)ï¼›4 => (l, t, r, b)ã€‚å…¶å®ƒé•¿åº¦é€€åŒ–ä¸ºç¬¬ä¸€ä¸ªå€¼ã€‚
     /// </summary>
     private Thickness ParseThicknessList(string key, string raw)
     {
-        // Ö§³Ö: 1 => uniform; 2 => (lr, tb); 4 => l,t,r,b
+        // æ”¯æŒ: 1 => uniform; 2 => (lr, tb); 4 => l,t,r,b
         var parts = raw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (parts.Length == 0)
         {
@@ -338,11 +338,11 @@ public sealed class ThemeManager
     }
 
     /// <summary>
-    /// ½âÎö CornerRadius ×ÖÃæÁ¿£º1 => uniform£»4 => TL,TR,BR,BL¡£
+    /// è§£æ CornerRadius å­—é¢é‡ï¼š1 => uniformï¼›4 => TL,TR,BR,BLã€‚
     /// </summary>
     private CornerRadius ParseCornerRadiusList(string key, string raw)
     {
-        // Ö§³Ö: 1 => uniform; 4 => TL,TR,BR,BL
+        // æ”¯æŒ: 1 => uniform; 4 => TL,TR,BR,BL
         var parts = raw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (parts.Length == 0)
         {
@@ -367,15 +367,15 @@ public sealed class ThemeManager
         };
     }
 
-    /// <summary>¼ÇÂ¼×ÖÃæÁ¿½âÎöÊ§°ÜµÄ¾¯¸æ¡£</summary>
+    /// <summary>è®°å½•å­—é¢é‡è§£æå¤±è´¥çš„è­¦å‘Šã€‚</summary>
     private void WarnExpect(string key, string raw, string expect)
         => _logger.Warn($"Literal token '{key}' value '{raw}' not valid for expected {expect}.");
 
     /// <summary>
-    /// ¹¹½¨ FontFamily£¬Ö§³Ö£º
-    ///  1. ÎÄ¼şÂ·¾¶ + #FamilyName ĞÎÊ½£¨Ïà¶Ô BaseDirectory ×Ô¶¯½âÎö¾ø¶ÔÂ·¾¶£©¡£
-    ///  2. Ö±½ÓµÄ×ÖÌå×åÃû³Æ£¨Segoe UI µÈ£©¡£
-    ///  3. ¶à¸öºòÑ¡ÒÔ¶ººÅ·Ö¸ô£¨×Ô¶¯»ØÍË£©¡£
+    /// æ„å»º FontFamilyï¼Œæ”¯æŒï¼š
+    ///  1. æ–‡ä»¶è·¯å¾„ + #FamilyName å½¢å¼ï¼ˆç›¸å¯¹ BaseDirectory è‡ªåŠ¨è§£æç»å¯¹è·¯å¾„ï¼‰ã€‚
+    ///  2. ç›´æ¥çš„å­—ä½“æ—åç§°ï¼ˆSegoe UI ç­‰ï¼‰ã€‚
+    ///  3. å¤šä¸ªå€™é€‰ä»¥é€—å·åˆ†éš”ï¼ˆè‡ªåŠ¨å›é€€ï¼‰ã€‚
     /// </summary>
     private FontFamily BuildFontFamilyWithFallback(string raw, string key)
     {
@@ -454,13 +454,13 @@ public sealed class ThemeManager
     }
 
     /// <summary>
-    /// ½âÎöÓïÒå×ÊÔ´£º¸ù¾İ source Óï·¨²éÕÒ/Éú³É¶ÔÓ¦µÄÑÕÉ«»ò»­Ë¢¡£Ö§³ÖÍ¸Ã÷¶È Alpha ¸²¸Ç¡£
+    /// è§£æè¯­ä¹‰èµ„æºï¼šæ ¹æ® source è¯­æ³•æŸ¥æ‰¾/ç”Ÿæˆå¯¹åº”çš„é¢œè‰²æˆ–ç”»åˆ·ã€‚æ”¯æŒé€æ˜åº¦ Alpha è¦†ç›–ã€‚
     /// </summary>
     private bool TryResolveSemantic(ResourceDictionary dict, SemanticResource sr)
     {
         var key = sr.Key;
         var source = sr.Source;
-        if (string.IsNullOrWhiteSpace(source)) return true; // ¿Õ×Ö·û´®ÊÓÎªÒÑ½âÎö£¨ÎŞ²Ù×÷£©
+        if (string.IsNullOrWhiteSpace(source)) return true; // ç©ºå­—ç¬¦ä¸²è§†ä¸ºå·²è§£æï¼ˆæ— æ“ä½œï¼‰
 
         if (source.StartsWith("palette:", StringComparison.OrdinalIgnoreCase))
         {
@@ -492,7 +492,7 @@ public sealed class ThemeManager
         }
         else if (source.StartsWith("brush:", StringComparison.OrdinalIgnoreCase))
         {
-            // brush:ExistingBrushKey (Ö±½ÓÒıÓÃÒÑÓĞ Brush)
+            // brush:ExistingBrushKey (ç›´æ¥å¼•ç”¨å·²æœ‰ Brush)
             var brushRef = source.Substring("brush:".Length);
             if (dict.TryGetValue(brushRef, out var brushObj) && brushObj is Avalonia.Media.Brush b)
             {
@@ -503,7 +503,7 @@ public sealed class ThemeManager
         }
         else if (source.StartsWith("oklch:", StringComparison.OrdinalIgnoreCase))
         {
-            // oklch:L:C:H Ö±½ÓÄÚÁª L C H ÊıÖµ
+            // oklch:L:C:H ç›´æ¥å†…è” L C H æ•°å€¼
             var parts = source.Split(':');
             if (parts.Length == 4 &&
                 double.TryParse(parts[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var L) &&
@@ -526,14 +526,14 @@ public sealed class ThemeManager
         }
         else if (source.StartsWith("literal:", StringComparison.OrdinalIgnoreCase))
         {
-            // literal:xxx => Ö±½Ó×÷Îª×Ö·û´®·ÅÈë¡£¶ÔÓÚ·ÇÑÕÉ«×ÖÃæÁ¿ÔÚÇ°ÃæÒÑ´¦Àí£¬ÕâÀïÖ»Îª¼æÈİ¡£
+            // literal:xxx => ç›´æ¥ä½œä¸ºå­—ç¬¦ä¸²æ”¾å…¥ã€‚å¯¹äºéé¢œè‰²å­—é¢é‡åœ¨å‰é¢å·²å¤„ç†ï¼Œè¿™é‡Œåªä¸ºå…¼å®¹ã€‚
             var literal = source.Substring("literal:".Length);
             dict[key] = literal;
             return true;
         }
         else if (source.StartsWith("#"))
         {
-            // Ê®Áù½øÖÆÑÕÉ«£º#RRGGBB / #AARRGGBB£¨Color.Parse Á½ÖÖ¸ñÊ½¾ùÖ§³Ö£©
+            // åå…­è¿›åˆ¶é¢œè‰²ï¼š#RRGGBB / #AARRGGBBï¼ˆColor.Parse ä¸¤ç§æ ¼å¼å‡æ”¯æŒï¼‰
             try
             {
                 var color = Avalonia.Media.Color.Parse(source);
@@ -555,8 +555,8 @@ public sealed class ThemeManager
     }
 
     /// <summary>
-    /// ½«½âÎöºÃµÄ»ù´¡ÑÕÉ«£¨¿É´ø alpha ¸²¸Ç£©·¢ÉäÎªÄ¿±ê Key£º
-    /// Èç¹ûÊÇ Av.Color.* => ´æ´¢ Color£»Av.Brush.* => ´æ´¢ SolidColorBrush£»ÆäËüÇé¿öÒ²Ä¬ÈÏ´æ Color¡£
+    /// å°†è§£æå¥½çš„åŸºç¡€é¢œè‰²ï¼ˆå¯å¸¦ alpha è¦†ç›–ï¼‰å‘å°„ä¸ºç›®æ ‡ Keyï¼š
+    /// å¦‚æœæ˜¯ Av.Color.* => å­˜å‚¨ Colorï¼›Av.Brush.* => å­˜å‚¨ SolidColorBrushï¼›å…¶å®ƒæƒ…å†µä¹Ÿé»˜è®¤å­˜ Colorã€‚
     /// </summary>
     private void EmitTarget(ResourceDictionary dict, string targetKey, Avalonia.Media.Color baseColor, double? alpha)
     {

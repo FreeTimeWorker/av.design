@@ -5,46 +5,46 @@ using Av.Theme.Runtime;
 namespace Av.Theme.Contrast;
 
 /// <summary>
-/// Phase 6 Ä¬ÈÏÎÄ±¾¶Ô±È²ßÂÔÊµÏÖ¡£
-/// ²ßÂÔËµÃ÷£º
-///  1. ÒÔ Neutral µ÷É«°åÖĞ (Light=50 / Dark=700) µÄ L ×÷Îª´ú±í±³¾°ÁÁ¶È backgroundL¡£
-///  2. Èô backgroundL > 0.55 ÊÓÎª¡°Ç³µ×¡±¡ú ²ÉÓÃÉîÉ«ÎÄ×Ö»ù×¼ (Primary¡Ö0.18 / Secondary¡Ö0.32)¡£
-///     ·ñÔòÊÓÎª¡°Éîµ×¡±¡ú ²ÉÓÃÇ³É«ÎÄ×Ö»ù×¼ (Primary¡Ö0.87 / Secondary¡Ö0.74)¡£
-///  3. Inverse È¡Óë Primary Ïà·´µÄÃ÷¶È¶Ë£»Disabled ÔÚ Secondary »ù´¡ÉÏ¸½¼Ó alpha=0.7 Ë¥¼õ£¨ÈÔ±£³Ö ¡İ3:1 ¿É¶Á£©¡£
-///  4. Chroma ¹Ì¶¨ 0.02£¨½üÖĞĞÔ»Ò£¬±£Ö¤¿É¶Á£©£¬Hue ¸´ÓÃÖ÷Ìâ PrimaryHue ±£³ÖĞ­µ÷¡£
-///  5. ½á¹ûÒÔ source ±í´ïÊ½ oklch:L:C:H + Alpha Êä³ö£¬ÓÉ ThemeManager ½âÎöÉú³ÉÑÕÉ« / Brush¡£
+/// Phase 6 é»˜è®¤æ–‡æœ¬å¯¹æ¯”ç­–ç•¥å®ç°ã€‚
+/// ç­–ç•¥è¯´æ˜ï¼š
+///  1. ä»¥ Neutral è°ƒè‰²æ¿ä¸­ (Light=50 / Dark=700) çš„ L ä½œä¸ºä»£è¡¨èƒŒæ™¯äº®åº¦ backgroundLã€‚
+///  2. è‹¥ backgroundL > 0.55 è§†ä¸ºâ€œæµ…åº•â€â†’ é‡‡ç”¨æ·±è‰²æ–‡å­—åŸºå‡† (Primaryâ‰ˆ0.18 / Secondaryâ‰ˆ0.32)ã€‚
+///     å¦åˆ™è§†ä¸ºâ€œæ·±åº•â€â†’ é‡‡ç”¨æµ…è‰²æ–‡å­—åŸºå‡† (Primaryâ‰ˆ0.87 / Secondaryâ‰ˆ0.74)ã€‚
+///  3. Inverse å–ä¸ Primary ç›¸åçš„æ˜åº¦ç«¯ï¼›Disabled åœ¨ Secondary åŸºç¡€ä¸Šé™„åŠ  alpha=0.7 è¡°å‡ï¼ˆä»ä¿æŒ â‰¥3:1 å¯è¯»ï¼‰ã€‚
+///  4. Chroma å›ºå®š 0.02ï¼ˆè¿‘ä¸­æ€§ç°ï¼Œä¿è¯å¯è¯»ï¼‰ï¼ŒHue å¤ç”¨ä¸»é¢˜ PrimaryHue ä¿æŒåè°ƒã€‚
+///  5. ç»“æœä»¥ source è¡¨è¾¾å¼ oklch:L:C:H + Alpha è¾“å‡ºï¼Œç”± ThemeManager è§£æç”Ÿæˆé¢œè‰² / Brushã€‚
 /// </summary>
 public sealed class DefaultContrastAdjuster : IContrastAdjuster
 {
     /// <summary>
-    /// ¸ù¾İ×´Ì¬ (Primary / Secondary / Inverse / Disabled) Éú³É¶ÔÓ¦ OKLCH ÓïÒå×ÊÔ´Ó³Éä¡£
+    /// æ ¹æ®çŠ¶æ€ (Primary / Secondary / Inverse / Disabled) ç”Ÿæˆå¯¹åº” OKLCH è¯­ä¹‰èµ„æºæ˜ å°„ã€‚
     /// </summary>
-    /// <param name="theme">µ±Ç°Ö÷Ìâ¶¨Òå£¨Ìá¹©µ÷É«°åÓëÖ÷É«»ù×¼£©¡£</param>
-    /// <param name="fullKey">ÍêÕû×ÊÔ´¼ü£¨Av.Brush.Text.*£©¡£</param>
-    /// <param name="state">ÎÄ±¾×´Ì¬Ã¶¾Ù×Ö·û´®¡£</param>
-    /// <returns>´øÓĞ OKLCH source µÄ <see cref="SemanticResource"/>¡£</returns>
+    /// <param name="theme">å½“å‰ä¸»é¢˜å®šä¹‰ï¼ˆæä¾›è°ƒè‰²æ¿ä¸ä¸»è‰²åŸºå‡†ï¼‰ã€‚</param>
+    /// <param name="fullKey">å®Œæ•´èµ„æºé”®ï¼ˆAv.Brush.Text.*ï¼‰ã€‚</param>
+    /// <param name="state">æ–‡æœ¬çŠ¶æ€æšä¸¾å­—ç¬¦ä¸²ã€‚</param>
+    /// <returns>å¸¦æœ‰ OKLCH source çš„ <see cref="SemanticResource"/>ã€‚</returns>
     public SemanticResource MapTextBrush(ThemeDefinition theme, string fullKey, string state)
     {
-        // 1. ¼ÆËã´ú±í±³¾°ÁÁ¶È£¨Óë Surface.Base µÄ Neutral ½×Ò»ÖÂ£©
-        double backgroundL = 0.6; // Ä¬ÈÏ¶µµ×
+        // 1. è®¡ç®—ä»£è¡¨èƒŒæ™¯äº®åº¦ï¼ˆä¸ Surface.Base çš„ Neutral é˜¶ä¸€è‡´ï¼‰
+        double backgroundL = 0.6; // é»˜è®¤å…œåº•
         if (theme.Palettes.TryGetValue("Neutral", out var neutral))
         {
             if (theme.IsDark && neutral.TryGetValue("700", out var n700)) backgroundL = n700.L;
             else if (!theme.IsDark && neutral.TryGetValue("50", out var n50)) backgroundL = n50.L;
         }
 
-        bool lightBackground = backgroundL > 0.55; // ãĞÖµ¿É³éÏóÅäÖÃ
-        double hue = theme.PrimaryBase.H;          // Ê¹ÓÃÖ÷É« Hue ±£³ÖÌåÏµÍ³Ò»
-        const double chroma = 0.02;                // ¹Ì¶¨µÍÉ«¶ÈÌáÉı¿É¶ÁĞÔ
+        bool lightBackground = backgroundL > 0.55; // é˜ˆå€¼å¯æŠ½è±¡é…ç½®
+        double hue = theme.PrimaryBase.H;          // ä½¿ç”¨ä¸»è‰² Hue ä¿æŒä½“ç³»ç»Ÿä¸€
+        const double chroma = 0.02;                // å›ºå®šä½è‰²åº¦æå‡å¯è¯»æ€§
 
-        // 2. °´±³¾°Àà±ğÉè¶¨Ö÷/´ÎÎÄ±¾Ä¿±êÃ÷¶È
+        // 2. æŒ‰èƒŒæ™¯ç±»åˆ«è®¾å®šä¸»/æ¬¡æ–‡æœ¬ç›®æ ‡æ˜åº¦
         double primaryL = lightBackground ? 0.18 : 0.87;
-        double secondaryL = lightBackground ? 0.32 : 0.74; // Secondary ¸ü¿¿½ü±³¾°£¬²ã¼¶¸üµÍ
-        double inversePrimaryL = lightBackground ? 0.87 : 0.18; // Inverse Óë Primary ¶Ôµ÷
-        double disabledAlpha = 0.7; // Disabled Í¸Ã÷¶ÈË¥¼õ£¨0.45 Ê±Ç³µ×ÉÏÖ»Ê£ ~2.4:1£¬ÄÚÈİ²»¿É±æ£©
+        double secondaryL = lightBackground ? 0.32 : 0.74; // Secondary æ›´é è¿‘èƒŒæ™¯ï¼Œå±‚çº§æ›´ä½
+        double inversePrimaryL = lightBackground ? 0.87 : 0.18; // Inverse ä¸ Primary å¯¹è°ƒ
+        double disabledAlpha = 0.7; // Disabled é€æ˜åº¦è¡°å‡ï¼ˆ0.45 æ—¶æµ…åº•ä¸Šåªå‰© ~2.4:1ï¼Œå†…å®¹ä¸å¯è¾¨ï¼‰
 
-        double chosenL;      // Ñ¡ÖĞµÄÄ¿±êÃ÷¶È
-        double? alpha = null; // ¿ÉÑ¡Í¸Ã÷¶È
+        double chosenL;      // é€‰ä¸­çš„ç›®æ ‡æ˜åº¦
+        double? alpha = null; // å¯é€‰é€æ˜åº¦
         switch (state)
         {
             case "Primary":
@@ -54,13 +54,13 @@ public sealed class DefaultContrastAdjuster : IContrastAdjuster
             case "Inverse":
                 chosenL = inversePrimaryL; break;
             case "Disabled":
-                chosenL = secondaryL; // Óë Secondary »ùµ÷Ò»ÖÂÔÙ¼ÓÍ¸Ã÷¶È
+                chosenL = secondaryL; // ä¸ Secondary åŸºè°ƒä¸€è‡´å†åŠ é€æ˜åº¦
                 alpha = disabledAlpha; break;
             default:
-                chosenL = primaryL; break; // Î´Öª×´Ì¬»ØÍË Primary
+                chosenL = primaryL; break; // æœªçŸ¥çŠ¶æ€å›é€€ Primary
         }
 
-        // 3. Éú³É OKLCH Source ±í´ïÊ½ (oklch:L:C:H)
+        // 3. ç”Ÿæˆ OKLCH Source è¡¨è¾¾å¼ (oklch:L:C:H)
         string src = string.Create(CultureInfo.InvariantCulture, $"oklch:{chosenL:F4}:{chroma:F4}:{hue:F1}");
         return new SemanticResource(fullKey, src, alpha);
     }

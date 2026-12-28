@@ -9,7 +9,9 @@ using Avalonia.Layout;
 
 namespace Av.Animation.Diagnostics;
 
-// Simple diagnostics window (code-only) to list parser issues and active animations.
+/// <summary>
+/// 动画诊断窗口（纯代码构建）：列出解析器问题与当前在播动画，并支持手动刷新与清空问题列表。
+/// </summary>
 public sealed class DiagnosticsWindow : Window, IDisposable
 {
     private readonly ListBox _issuesList;
@@ -24,6 +26,9 @@ public sealed class DiagnosticsWindow : Window, IDisposable
     /// 仅用于人眼诊断：没初始化或没有动画时为空集合。</summary>
     public ObservableCollection<string> Active { get; } = new();
 
+    /// <summary>
+    /// 初始化 <see cref="DiagnosticsWindow"/> 实例，构建界面、填充诊断数据并启动定时刷新。
+    /// </summary>
     public DiagnosticsWindow()
     {
         Width = 640;

@@ -36,6 +36,9 @@ public partial class AvPagination
 
     private bool _suspendSizeChanger;
 
+    /// <summary>
+    /// 应用控件模板：解绑旧模板事件、定位各部件并重新订阅按钮、下拉框与输入框事件。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         DetachParts();
@@ -57,6 +60,17 @@ public partial class AvPagination
         if (_pagesHost != null) _pagesHost.AddHandler(Button.ClickEvent, OnPageButtonClick, RoutingStrategies.Bubble);
         if (_pageSizeBox != null) _pageSizeBox.SelectionChanged += OnPageSizeSelectionChanged;
         if (_jumpBox != null) _jumpBox.KeyDown += OnJumpBoxKeyDown;
+
+        if (_pageSizeBox != null)
+        {
+            AutomationProperties.SetName(_pageSizeBox, "每页条数");
+            AutomationProperties.SetHelpText(_pageSizeBox, "选择每页显示的条数");
+        }
+        if (_jumpBox != null)
+        {
+            AutomationProperties.SetName(_jumpBox, "跳转页码");
+            AutomationProperties.SetHelpText(_jumpBox, "输入页码后按 Enter 跳转");
+        }
 
         UpdateSectionVisibility();
         UpdateSizeChangerOptions();
@@ -123,11 +137,16 @@ public partial class AvPagination
         if (entry.IsEllipsis) return;
 
         if (control is not Button button) return;
+        var isCurrent = entry.PageIndex == PageIndex;
+        button.IsEnabled = !IsDisabled;
         button.Content = entry.PageIndex.ToString(CultureInfo.InvariantCulture);
         button.Tag = entry.PageIndex;
-        button.Classes.Set("active", entry.PageIndex == PageIndex);
+        button.Classes.Set("active", isCurrent);
         AutomationProperties.SetName(button, $"第 {entry.PageIndex} 页");
-        AutomationProperties.SetHelpText(button, entry.PageIndex == PageIndex ? "当前页" : null);
+        AutomationProperties.SetHelpText(button, isCurrent ? "当前页" : null);
+        var status = isCurrent ? "当前页" : string.Empty;
+        if (IsDisabled) status = string.IsNullOrEmpty(status) ? "已禁用" : $"{status}，已禁用";
+        AutomationProperties.SetItemStatus(button, string.IsNullOrEmpty(status) ? null : status);
     }
 
     private void OnPageButtonClick(object? sender, RoutedEventArgs e)
@@ -165,14 +184,18 @@ public partial class AvPagination
     {
         if (_prevButton != null)
         {
-            _prevButton.IsEnabled = !IsDisabled && HasPrevPage;
+            var enabled = !IsDisabled && HasPrevPage;
+            _prevButton.IsEnabled = enabled;
             AutomationProperties.SetName(_prevButton, "上一页");
+            AutomationProperties.SetItemStatus(_prevButton, enabled ? null : "已禁用");
         }
 
         if (_nextButton != null)
         {
-            _nextButton.IsEnabled = !IsDisabled && HasNextPage;
+            var enabled = !IsDisabled && HasNextPage;
+            _nextButton.IsEnabled = enabled;
             AutomationProperties.SetName(_nextButton, "下一页");
+            AutomationProperties.SetItemStatus(_nextButton, enabled ? null : "已禁用");
         }
 
         if (_root != null)
@@ -187,6 +210,7 @@ public partial class AvPagination
         UpdatePseudoClasses();
         UpdateNavigationState();
         UpdateSizeChangerSelection();
+        RebuildPages();
     }
 
     #endregion
@@ -254,6 +278,9 @@ public partial class AvPagination
 
     #region 键盘（文档 §10）
 
+    /// <summary>
+    /// 处理键盘输入：方向键在页按钮间移动焦点，Home/End 跳到首/末页等。
+    /// </summary>
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);

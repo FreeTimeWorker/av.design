@@ -1,5 +1,7 @@
 using System;
+using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -52,6 +54,10 @@ public partial class AvSlider : TemplatedControl
         IsReadOnlyProperty.Changed.AddClassHandler<AvSlider>((o, _) => o.UpdatePseudoClasses());
         IsEnabledProperty.Changed.AddClassHandler<AvSlider>((o, _) => o.UpdatePseudoClasses());
         IsTooltipVisibleProperty.Changed.AddClassHandler<AvSlider>((o, _) => o.UpdatePseudoClasses());
+
+        // 无障碍默认名称与状态随标题/数值同步
+        HeaderProperty.Changed.AddClassHandler<AvSlider>((o, _) => o.SyncAutomationName());
+        ValueProperty.Changed.AddClassHandler<AvSlider>((o, _) => { o.SyncAutomationName(); o.SyncAutomationStatus(); });
     }
 
     #endregion
@@ -86,9 +92,45 @@ public partial class AvSlider : TemplatedControl
     /// <summary>创建 AvSlider 实例。</summary>
     public AvSlider()
     {
+        Focusable = true;
+        IsTabStop = true;
         UpdatePseudoClasses();
         _committedValue = Value;
+        SyncAutomationName();
+        SyncAutomationStatus();
     }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = BuildAutomationName();
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        if (!string.IsNullOrWhiteSpace(Header)) return Header!.Trim();
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!;
+        return $"滑块 {FormatValue(Value)}";
+    }
+
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = $"当前值 {FormatValue(Value)}";
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
+    }
+
+    private static string FormatValue(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
 
     #endregion
 

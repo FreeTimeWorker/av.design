@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
@@ -151,6 +152,9 @@ public partial class AvNavMenu : TemplatedControl
         WidthProperty.Changed.AddClassHandler<AvNavMenu>((o, e) => o.OnWidthChanged(e));
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvNavMenu"/> 实例，订阅主题变化与菜单键盘/焦点事件，并刷新主题模式与宽度。
+    /// </summary>
     public AvNavMenu()
     {
         // 全局主题变体变化 → Auto 模式重新解析明暗
@@ -162,6 +166,7 @@ public partial class AvNavMenu : TemplatedControl
         // 焦点链：Tab 进入菜单时落在当前选中项（§9.1）
         AddHandler(GotFocusEvent, OnMenuGotFocus, RoutingStrategies.Bubble);
 
+        AutomationProperties.SetName(this, "导航菜单");
         ResolveThemeMode();
         UpdatePseudoClasses();
         UpdateWidth();

@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -200,6 +201,41 @@ public static class AvTooltip
 
     #region 属性联动实现
 
+    private sealed class AutoHelpState
+    {
+        public string? Text;
+    }
+
+    private static readonly ConditionalWeakTable<Control, AutoHelpState> AutoHelpStates = new();
+
+    private static void UpdateHostAutomation(Control host)
+    {
+        var content = host.GetValue(ContentProperty) ?? host.GetValue(TipProperty);
+        var text = content switch
+        {
+            string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+            TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+            _ => null
+        };
+        var state = AutoHelpStates.GetOrCreateValue(host);
+        var current = AutomationProperties.GetHelpText(host);
+        if (!string.IsNullOrEmpty(current) && current != state.Text) return;
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            if (current == state.Text && !string.IsNullOrEmpty(current))
+            {
+                AutomationProperties.SetHelpText(host, string.Empty);
+            }
+            state.Text = null;
+        }
+        else if (current != text)
+        {
+            AutomationProperties.SetHelpText(host, text!);
+            state.Text = text;
+        }
+    }
+
     private static void OnContentChanged(Control host, AvaloniaPropertyChangedEventArgs e)
     {
         var manager = TooltipManager.GetInstance(host);
@@ -210,11 +246,13 @@ public static class AvTooltip
         {
             manager.Hide();
             manager.Detach();
+            UpdateHostAutomation(host);
             return;
         }
 
         manager.Attach(host);
         manager.UpdateContent(content);
+        UpdateHostAutomation(host);
     }
 
     private static void OnTipChanged(Control host, AvaloniaPropertyChangedEventArgs e)
@@ -235,6 +273,7 @@ public static class AvTooltip
                 manager?.Hide();
                 manager?.Detach();
             }
+            UpdateHostAutomation(host);
         }
     }
 

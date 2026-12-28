@@ -230,12 +230,21 @@ FormItem 可显式覆盖任何继承属性，优先级为：**FormItem 显式值
 
 | 内部控件 | 自动绑定的属性 |
 |----------|----------------|
-| `TextBox` | `Text` |
+| `TextBox` / `AvTextBox` | `Text` |
 | `ComboBox` | `SelectedItem` |
 | `CheckBox` | `IsChecked` |
-| `DatePicker` | `SelectedDate` |
+| `RadioButton` | `IsChecked` |
+| `ToggleButton`（含 `AvSwitch`） | `IsChecked` |
+| `DatePicker` / `AvDatePicker` | `SelectedDate` |
 | `TimePicker` | `SelectedTime` |
-| `NumericUpDown` | `Value` |
+| `NumericUpDown` / `AvNumberInput` | `Value` |
+| `Slider` | `Value` |
+| `AvDateRangePicker` | `StartDate` |
+| `AvDateTimePicker` | `SelectedDateTime` |
+| `AvTimePicker` | `SelectedTime` |
+| `AvSelect` | 单选 `SelectedValue` / 多选 `SelectedValues` |
+
+> `AvSelectTree` 是纯下拉面板，本身没有值属性；放在 `AvSelect` 的 `DropDownContent` 中时，由 `AvSelect` 行自动绑定（单选 `SelectedValue` / 多选 `SelectedValues`）。
 
 ### 使用方式
 

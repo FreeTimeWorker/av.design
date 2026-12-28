@@ -5,7 +5,7 @@ using Av.FormItem.Resources;
 namespace Av.FormItem.Services
 {
     /// <summary>
-    /// ¸ß¼¶±¾µØ»¯·şÎñÊµÏÖ
+    /// é«˜çº§æœ¬åœ°åŒ–æœåŠ¡å®ç°
     /// </summary>
     public class AdvancedLocalizationService : ILocalizationService
     {
@@ -14,12 +14,12 @@ namespace Av.FormItem.Services
         private readonly LocalizationOptions _options;
 
         /// <summary>
-        /// ÎÄ»¯±ä¸üÊÂ¼ş
+        /// æ–‡åŒ–å˜æ›´äº‹ä»¶
         /// </summary>
         public event EventHandler<CultureChangedEventArgs>? CultureChanged;
 
         /// <summary>
-        /// µ±Ç°ÎÄ»¯ĞÅÏ¢
+        /// å½“å‰æ–‡åŒ–ä¿¡æ¯
         /// </summary>
         public CultureInfo CurrentCulture
         {
@@ -28,26 +28,30 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// Ö§³ÖµÄÎÄ»¯ÁĞ±í
+        /// æ”¯æŒçš„æ–‡åŒ–åˆ—è¡¨
         /// </summary>
         public CultureInfo[] SupportedCultures => _options.SupportedCultures;
 
+        /// <summary>
+        /// åˆå§‹åŒ– <see cref="AdvancedLocalizationService"/> å®ä¾‹ã€‚
+        /// </summary>
+        /// <param name="options">æœ¬åœ°åŒ–é€‰é¡¹ï¼›ä¸º <c>null</c> æ—¶ä½¿ç”¨é»˜è®¤é…ç½®ã€‚</param>
         public AdvancedLocalizationService(LocalizationOptions? options = null)
         {
             _options = options ?? new LocalizationOptions();
             _resourceManager = new ResourceManager(_options.ResourceBaseName, typeof(Strings).Assembly);
             
-            // ³õÊ¼»¯µ±Ç°ÎÄ»¯
+            // åˆå§‹åŒ–å½“å‰æ–‡åŒ–
             _currentCulture = _options.EnableAutoCultureDetection 
                 ? GetBestMatchCulture(CultureInfo.CurrentUICulture)
                 : _options.DefaultCulture;
         }
 
         /// <summary>
-        /// »ñÈ¡±¾µØ»¯×Ö·û´®
+        /// è·å–æœ¬åœ°åŒ–å­—ç¬¦ä¸²
         /// </summary>
-        /// <param name="key">×ÊÔ´¼ü</param>
-        /// <returns>±¾µØ»¯×Ö·û´®</returns>
+        /// <param name="key">èµ„æºé”®</param>
+        /// <returns>æœ¬åœ°åŒ–å­—ç¬¦ä¸²</returns>
         public string GetString(string key)
         {
             try
@@ -62,11 +66,11 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// »ñÈ¡¸ñÊ½»¯µÄ±¾µØ»¯×Ö·û´®
+        /// è·å–æ ¼å¼åŒ–çš„æœ¬åœ°åŒ–å­—ç¬¦ä¸²
         /// </summary>
-        /// <param name="key">×ÊÔ´¼ü</param>
-        /// <param name="args">¸ñÊ½»¯²ÎÊı</param>
-        /// <returns>¸ñÊ½»¯µÄ±¾µØ»¯×Ö·û´®</returns>
+        /// <param name="key">èµ„æºé”®</param>
+        /// <param name="args">æ ¼å¼åŒ–å‚æ•°</param>
+        /// <returns>æ ¼å¼åŒ–çš„æœ¬åœ°åŒ–å­—ç¬¦ä¸²</returns>
         public string GetString(string key, params object[] args)
         {
             try
@@ -85,10 +89,10 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// ¼ì²éÊÇ·ñÖ§³ÖÖ¸¶¨ÎÄ»¯
+        /// æ£€æŸ¥æ˜¯å¦æ”¯æŒæŒ‡å®šæ–‡åŒ–
         /// </summary>
-        /// <param name="culture">ÎÄ»¯ĞÅÏ¢</param>
-        /// <returns>ÊÇ·ñÖ§³Ö</returns>
+        /// <param name="culture">æ–‡åŒ–ä¿¡æ¯</param>
+        /// <returns>æ˜¯å¦æ”¯æŒ</returns>
         public bool IsCultureSupported(CultureInfo culture)
         {
             return _options.SupportedCultures.Any(c => 
@@ -97,9 +101,9 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// ÉèÖÃÎÄ»¯
+        /// è®¾ç½®æ–‡åŒ–
         /// </summary>
-        /// <param name="culture">ÎÄ»¯ĞÅÏ¢</param>
+        /// <param name="culture">æ–‡åŒ–ä¿¡æ¯</param>
         public void SetCulture(CultureInfo culture)
         {
             if (culture == null)
@@ -113,29 +117,29 @@ namespace Av.FormItem.Services
                 _currentCulture = newCulture;
                 CultureInfo.CurrentUICulture = _currentCulture;
                 
-                // ´¥·¢ÎÄ»¯±ä¸üÊÂ¼ş
+                // è§¦å‘æ–‡åŒ–å˜æ›´äº‹ä»¶
                 CultureChanged?.Invoke(this, new CultureChangedEventArgs(oldCulture, newCulture));
             }
         }
 
         /// <summary>
-        /// »ñÈ¡×î¼ÑÆ¥ÅäµÄÎÄ»¯
+        /// è·å–æœ€ä½³åŒ¹é…çš„æ–‡åŒ–
         /// </summary>
-        /// <param name="requestedCulture">ÇëÇóµÄÎÄ»¯</param>
-        /// <returns>×î¼ÑÆ¥ÅäµÄÎÄ»¯</returns>
+        /// <param name="requestedCulture">è¯·æ±‚çš„æ–‡åŒ–</param>
+        /// <returns>æœ€ä½³åŒ¹é…çš„æ–‡åŒ–</returns>
         private CultureInfo GetBestMatchCulture(CultureInfo requestedCulture)
         {
-            // Ê×ÏÈ³¢ÊÔÍêÈ«Æ¥Åä
+            // é¦–å…ˆå°è¯•å®Œå…¨åŒ¹é…
             var exactMatch = _options.SupportedCultures.FirstOrDefault(c => 
                 c.Name.Equals(requestedCulture.Name, StringComparison.OrdinalIgnoreCase));
             if (exactMatch != null) return exactMatch;
 
-            // È»ºó³¢ÊÔÓïÑÔÆ¥Åä
+            // ç„¶åå°è¯•è¯­è¨€åŒ¹é…
             var languageMatch = _options.SupportedCultures.FirstOrDefault(c =>
                 c.TwoLetterISOLanguageName.Equals(requestedCulture.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
             if (languageMatch != null) return languageMatch;
 
-            // ·µ»ØÄ¬ÈÏÎÄ»¯
+            // è¿”å›é»˜è®¤æ–‡åŒ–
             return _options.DefaultCulture;
         }
     }

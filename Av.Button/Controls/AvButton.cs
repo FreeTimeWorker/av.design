@@ -1,5 +1,6 @@
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Presenters;
@@ -85,33 +86,46 @@ public enum IconType
 public partial class AvButton : ContentControl
 {
     #region Dependency Properties
+    /// <summary>按钮视觉变体的样式属性，默认 <see cref="ButtonVariant.Primary"/>。</summary>
     public static readonly StyledProperty<ButtonVariant> VariantProperty =
         AvaloniaProperty.Register<AvButton, ButtonVariant>("Variant", ButtonVariant.Primary);
+    /// <summary>按钮尺寸的样式属性，默认 <see cref="ButtonSize.MD"/>。</summary>
     public static readonly StyledProperty<ButtonSize> SizeProperty =
         AvaloniaProperty.Register<AvButton, ButtonSize>("Size", ButtonSize.MD);
+    /// <summary>加载态的样式属性。</summary>
     public static readonly StyledProperty<bool> IsLoadingProperty =
         AvaloniaProperty.Register<AvButton, bool>("IsLoading");
+    /// <summary>字形图标文本的样式属性。</summary>
     public static readonly StyledProperty<string?> GlyphProperty =
         AvaloniaProperty.Register<AvButton, string?>("Glyph");
+    /// <summary>字形图标字体的样式属性。</summary>
     public static readonly StyledProperty<FontFamily?> GlyphFontFamilyProperty =
         AvaloniaProperty.Register<AvButton, FontFamily?>("GlyphFontFamily");
+    /// <summary>字形图标字号的样式属性，默认 <c>14</c>。</summary>
     public static readonly StyledProperty<double> GlyphFontSizeProperty =
         AvaloniaProperty.Register<AvButton, double>("GlyphFontSize", 14d);
+    /// <summary>矢量图标的样式属性。</summary>
     public static readonly StyledProperty<Geometry?> GeometryIconProperty =
         AvaloniaProperty.Register<AvButton, Geometry?>("GeometryIcon");
+    /// <summary>位图图标的样式属性。</summary>
     public static readonly StyledProperty<IImage?> ImageIconProperty =
         AvaloniaProperty.Register<AvButton, IImage?>("ImageIcon");
+    /// <summary>图标相对文字位置的样式属性，默认 <see cref="IconPlacement.Left"/>。</summary>
     public static readonly StyledProperty<IconPlacement> IconPlacementProperty =
         AvaloniaProperty.Register<AvButton, IconPlacement>("IconPlacement", IconPlacement.Left);
+    /// <summary>图标通道的样式属性，默认 <see cref="IconType.Auto"/>。</summary>
     public static readonly StyledProperty<IconType> IconTypeProperty =
         AvaloniaProperty.Register<AvButton, IconType>("IconType", IconType.Auto);
+    /// <summary>点击命令的样式属性。</summary>
     public static readonly StyledProperty<ICommand?> CommandProperty =
         AvaloniaProperty.Register<AvButton, ICommand?>("Command");
+    /// <summary>命令参数的样式属性。</summary>
     public static readonly StyledProperty<object?> CommandParameterProperty =
         AvaloniaProperty.Register<AvButton, object?>("CommandParameter");
     #endregion
 
     #region Routed Events
+    /// <summary>点击路由事件（冒泡）的注册字段。</summary>
     public static readonly RoutedEvent<RoutedEventArgs> ClickEvent =
         RoutedEvent.Register<AvButton, RoutedEventArgs>("Click", RoutingStrategies.Bubble);
     /// <summary>点击时触发（冒泡路由事件）：鼠标左键在按钮边界内释放、且不处于加载态、且已启用时才触发。
@@ -151,6 +165,7 @@ public partial class AvButton : ContentControl
 
     static AvButton()
     {
+        ContentControl.ContentProperty.Changed.AddClassHandler<AvButton>((b, _) => b.SyncAutomationName());
         VariantProperty.Changed.AddClassHandler<AvButton>((b, _) => b.UpdatePseudoClasses());
         SizeProperty.Changed.AddClassHandler<AvButton>((b, _) => b.UpdatePseudoClasses());
         IsLoadingProperty.Changed.AddClassHandler<AvButton>((b, _) => { b.UpdatePseudoClasses(); b.UpdateLoadingState(); });
@@ -161,12 +176,63 @@ public partial class AvButton : ContentControl
         IconTypeProperty.Changed.AddClassHandler<AvButton>((b, _) => b.UpdateIconVisuals());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvButton"/> 实例并刷新伪类。
+    /// </summary>
     public AvButton()
     {
+        Focusable = true;
+        IsTabStop = true;
         UpdatePseudoClasses();
+        SyncAutomationName();
         // Animation behavior configuration migrated to XAML style setters.
     }
 
+    /// <summary>
+    /// 键盘激活：Enter / Space 在可执行时触发 Click 与 Command。
+    /// </summary>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.Handled) return;
+        if (e.Key is not (Key.Enter or Key.Space)) return;
+
+        e.Handled = true;
+        if (!CanExecuteMain) return;
+
+        RaiseEvent(new RoutedEventArgs(ClickEvent));
+        Command?.Execute(CommandParameter);
+    }
+
+    private string? _autoAutomationName;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = BuildAutomationName();
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        var contentText = Content switch
+        {
+            string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+            TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+            _ => null
+        };
+        if (!string.IsNullOrEmpty(contentText)) return contentText;
+        if (ToolTip.GetTip(this) is string tip && !string.IsNullOrWhiteSpace(tip)) return tip.Trim();
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!;
+        return "按钮";
+    }
+
+    /// <summary>
+    /// 处理指针按下：加载态时拦截事件，否则交由基类处理。
+    /// </summary>
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         if (IsLoading) { e.Handled = true; return; }
@@ -174,6 +240,9 @@ public partial class AvButton : ContentControl
         // Ripple auto-triggered by TransitionBehavior (configured in XAML).
     }
      
+    /// <summary>
+    /// 处理指针释放：加载态时拦截事件；左键在按钮边界内释放且可执行时触发点击事件并执行命令。
+    /// </summary>
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         if (IsLoading) { e.Handled = true; return; }
@@ -222,6 +291,9 @@ public partial class AvButton : ContentControl
     private TextBlock? _contentPresenterPart;
     private Control? _loaderOverlayPart;
 
+    /// <summary>
+    /// 应用控件模板：定位图标、内容与加载遮罩部件，并刷新图标与加载状态。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -286,9 +358,10 @@ public partial class AvButton : ContentControl
         if (stack != null)
         {
             bool anyIconVisible = showGeometry || showBitmap || showGlyph;
+            var gap = Application.Current?.FindResource("Av.Double.ButtonIconGap.MD");
             stack.Spacing = (!_contentPresenterPart.IsVisible || !anyIconVisible)
                 ? 0
-                :  (double)(Application.Current?.FindResource("Av.Double.ButtonIconGap.MD") ?? 6d);
+                : (gap is double d ? d : 6d);
         }
     }
 }

@@ -13,6 +13,12 @@ public sealed class AnimationService : IAnimationService
     private readonly AnimationRunner _runner;
     private readonly IServiceProvider _services;
 
+    /// <summary>
+    /// 初始化 <see cref="AnimationService"/> 实例。
+    /// </summary>
+    /// <param name="registry">过渡描述符注册表。</param>
+    /// <param name="runner">底层动画运行器。</param>
+    /// <param name="services">供适配器解析依赖的服务提供者。</param>
     public AnimationService(ITransitionRegistry registry, AnimationRunner runner, IServiceProvider services)
     {
         _registry = registry;

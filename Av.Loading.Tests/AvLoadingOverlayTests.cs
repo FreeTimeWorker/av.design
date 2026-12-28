@@ -9,6 +9,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Av.Loading.Controls;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Loading.Tests;
 
@@ -36,7 +37,7 @@ public class AvLoadingOverlayTests
         {
             Name = "loading-overlay-tests",
             IsDark = false,
-            KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml",
+            KeysTomlPath = KeysTomlPath,
         }).Theme;
         Av.Theme.Runtime.ThemeManager.Instance.Apply(theme);
 

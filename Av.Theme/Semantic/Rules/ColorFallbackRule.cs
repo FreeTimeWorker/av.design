@@ -4,11 +4,11 @@ using Av.Theme.Contrast;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// Color ¼¶±ðµÄÍ¨ÓÃ»ØÍË¹æÔò£º
-/// µ±×ÊÔ´¼üÐÎÈç Av.Color.* ÇÒÎ´±»¸ü¾ßÌåµÄ¹æÔòÆ¥ÅäÊ±£¬°´ÕÕÈçÏÂ²ßÂÔÑ¡ÔñÀ´Ô´£º
-///  1. Èô°üº¬µÚÈý¶Î(Èç Av.Color.Primary.*)£¬ÔòÊ¹ÓÃ¸Ã¶Î×÷Îªµ÷É«°åÃû³Æ palette:{paletteName}:500
-///  2. ·ñÔò»ØÍËµ½ Primary µ÷É«°åµÄ 500 ½×¡£
-/// Ìá¹©Ò»¸öºÏÀíµÄÄ¬ÈÏÉ«½×£¬±ÜÃâÓïÒåÓ³ÉäÈ±Ê§µ¼ÖÂµÄÎ´½âÎö Key¡£
+/// Color çº§åˆ«çš„é€šç”¨å›žé€€è§„åˆ™ï¼š
+/// å½“èµ„æºé”®å½¢å¦‚ Av.Color.* ä¸”æœªè¢«æ›´å…·ä½“çš„è§„åˆ™åŒ¹é…æ—¶ï¼ŒæŒ‰ç…§å¦‚ä¸‹ç­–ç•¥é€‰æ‹©æ¥æºï¼š
+///  1. è‹¥åŒ…å«ç¬¬ä¸‰æ®µ(å¦‚ Av.Color.Primary.*)ï¼Œåˆ™ä½¿ç”¨è¯¥æ®µä½œä¸ºè°ƒè‰²æ¿åç§° palette:{paletteName}:500
+///  2. å¦åˆ™å›žé€€åˆ° Primary è°ƒè‰²æ¿çš„ 500 é˜¶ã€‚
+/// æä¾›ä¸€ä¸ªåˆç†çš„é»˜è®¤è‰²é˜¶ï¼Œé¿å…è¯­ä¹‰æ˜ å°„ç¼ºå¤±å¯¼è‡´çš„æœªè§£æž Keyã€‚
 /// </summary>
 internal sealed class ColorFallbackRule : ISemanticRule
 {
@@ -16,7 +16,7 @@ internal sealed class ColorFallbackRule : ISemanticRule
     {
         if (segments[1] == "Color")
         {
-            // Av.Color.[PaletteName?].X => palette:PaletteName:500 £¨Ã»ÓÐ PaletteName Ê±Ê¹ÓÃ Primary£©
+            // Av.Color.[PaletteName?].X => palette:PaletteName:500 ï¼ˆæ²¡æœ‰ PaletteName æ—¶ä½¿ç”¨ Primaryï¼‰
             var paletteName = segments.Length > 2 ? segments[2] : "Primary";
             mapped = new SemanticResource(key, $"palette:{paletteName}:500");
             return true;

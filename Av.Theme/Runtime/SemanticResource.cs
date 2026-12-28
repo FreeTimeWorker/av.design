@@ -3,21 +3,21 @@ using System;
 namespace Av.Theme.Runtime;
 
 /// <summary>
-/// ÓïÒå×ÊÔ´Ó³ÉäÌõÄ¿£º¼ÇÂ¼Ä¿±ê Key ÓëÆäÀ´Ô´±í´ïÊ½ Source£¨ÒÔ¼°¿ÉÑ¡ Alpha£©¡£
-/// Source Óï·¨Ê¾Àı£ºpalette:Primary:500 / color:Av.Color.Primary.500 / brush:Av.Brush.Primary.500 / oklch:L:C:H / literal:value¡£
-/// Alpha Èô´æÔÚÔÚ×îÖÕ·¢Éä½×¶Î¸²¸Ç A Í¨µÀ¡£
+/// è¯­ä¹‰èµ„æºæ˜ å°„æ¡ç›®ï¼šè®°å½•ç›®æ ‡ Key ä¸å…¶æ¥æºè¡¨è¾¾å¼ Sourceï¼ˆä»¥åŠå¯é€‰ Alphaï¼‰ã€‚
+/// Source è¯­æ³•ç¤ºä¾‹ï¼špalette:Primary:500 / color:Av.Color.Primary.500 / brush:Av.Brush.Primary.500 / oklch:L:C:H / literal:valueã€‚
+/// Alpha è‹¥å­˜åœ¨åœ¨æœ€ç»ˆå‘å°„é˜¶æ®µè¦†ç›– A é€šé“ã€‚
 /// </summary>
 public sealed class SemanticResource
 {
-    /// <summary>Ä¿±ê×ÊÔ´¼ü£¨Av.Color.* / Av.Brush.* / Av.FontSize.* µÈ£©¡£</summary>
+    /// <summary>ç›®æ ‡èµ„æºé”®ï¼ˆAv.Color.* / Av.Brush.* / Av.FontSize.* ç­‰ï¼‰ã€‚</summary>
     public string Key { get; }
-    /// <summary>À´Ô´±í´ïÊ½£¨½âÎöÂß¼­ÓÉ ThemeManager ¸ºÔğ£©¡£</summary>
+    /// <summary>æ¥æºè¡¨è¾¾å¼ï¼ˆè§£æé€»è¾‘ç”± ThemeManager è´Ÿè´£ï¼‰ã€‚</summary>
     public string Source { get; }
-    /// <summary>¿ÉÑ¡Í¸Ã÷¶È£¨0~1£©¡£</summary>
+    /// <summary>å¯é€‰é€æ˜åº¦ï¼ˆ0~1ï¼‰ã€‚</summary>
     public double? Alpha { get; }
 
     /// <summary>
-    /// ¹¹ÔìÓïÒå×ÊÔ´¡£
+    /// æ„é€ è¯­ä¹‰èµ„æºã€‚
     /// </summary>
     public SemanticResource(string key, string source, double? alpha = null)
     {

@@ -104,6 +104,9 @@ public partial class AvCard : ContentControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvCard"/> 实例，设置无障碍语义并刷新伪类。
+    /// </summary>
     public AvCard()
     {
         // §12 无障碍：卡片语义角色（group）
@@ -117,66 +120,99 @@ public partial class AvCard : ContentControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 卡片头部内容，可为任意对象；为 <c>null</c> 时不渲染头部。
+    /// </summary>
     public object? Header
     {
         get => GetValue(HeaderProperty);
         set => SetValue(HeaderProperty, value);
     }
 
+    /// <summary>
+    /// 头部数据模板；为 <c>null</c> 时按默认规则呈现 <see cref="Header"/>。
+    /// </summary>
     public IDataTemplate? HeaderTemplate
     {
         get => GetValue(HeaderTemplateProperty);
         set => SetValue(HeaderTemplateProperty, value);
     }
 
+    /// <summary>
+    /// 卡片底部内容，位于上分隔线之下；为 <c>null</c> 时不渲染底部区域。
+    /// </summary>
     public object? Footer
     {
         get => GetValue(FooterProperty);
         set => SetValue(FooterProperty, value);
     }
 
+    /// <summary>
+    /// 底部数据模板。
+    /// </summary>
     public IDataTemplate? FooterTemplate
     {
         get => GetValue(FooterTemplateProperty);
         set => SetValue(FooterTemplateProperty, value);
     }
 
+    /// <summary>
+    /// 右上角操作区内容（如按钮组），不属于头部折叠点击区。
+    /// </summary>
     public object? Extra
     {
         get => GetValue(ExtraProperty);
         set => SetValue(ExtraProperty, value);
     }
 
+    /// <summary>
+    /// 操作区数据模板。
+    /// </summary>
     public IDataTemplate? ExtraTemplate
     {
         get => GetValue(ExtraTemplateProperty);
         set => SetValue(ExtraTemplateProperty, value);
     }
 
+    /// <summary>
+    /// 头部是否可折叠；为 <c>true</c> 时显示折叠箭头且头部可点击/可聚焦。
+    /// </summary>
     public bool IsCollapsible
     {
         get => GetValue(IsCollapsibleProperty);
         set => SetValue(IsCollapsibleProperty, value);
     }
 
+    /// <summary>
+    /// 受控折叠状态（支持双向绑定），仅在 <see cref="IsCollapsible"/> 为 <c>true</c> 时生效。
+    /// </summary>
     public bool IsCollapsed
     {
         get => GetValue(IsCollapsedProperty);
         set => SetValue(IsCollapsedProperty, value);
     }
 
+    /// <summary>
+    /// 是否显示 1px 描边，默认 <c>true</c>。
+    /// </summary>
     public bool IsBordered
     {
         get => GetValue(IsBorderedProperty);
         set => SetValue(IsBorderedProperty, value);
     }
 
+    /// <summary>
+    /// 是否开启悬停阴影抬升，默认 <c>false</c>。
+    /// </summary>
     public bool Hoverable
     {
         get => GetValue(HoverableProperty);
         set => SetValue(HoverableProperty, value);
     }
 
+    /// <summary>
+    /// 尺寸档位：XS/SM/MD/LG，联动内边距、头部字号与圆角。
+    /// </summary>
     public CardSize Size
     {
         get => GetValue(SizeProperty);
@@ -187,6 +223,9 @@ public partial class AvCard : ContentControl
 
     #region OnApplyTemplate
 
+    /// <summary>
+    /// 应用控件模板：解绑旧模板处理器与折叠动画，重新定位各模板部件并挂接交互事件。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);

@@ -1,4 +1,6 @@
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -61,6 +63,9 @@ public partial class AvAvatar : TemplatedControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvAvatar"/> 实例，禁用焦点并刷新伪类。
+    /// </summary>
     public AvAvatar()
     {
         // §14.2：纯展示，无键盘行为
@@ -124,6 +129,9 @@ public partial class AvAvatar : TemplatedControl
     private Path? _partIcon;
     private TextBlock? _partText;
 
+    /// <summary>
+    /// 应用控件模板：定位根容器与图像/图标/文本部件，并订阅根容器尺寸变化。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -230,7 +238,22 @@ public partial class AvAvatar : TemplatedControl
         PseudoClasses.Set(":shape-circle", Shape == AvatarShape.Circle);
         PseudoClasses.Set(":shape-square", Shape == AvatarShape.Square);
         PseudoClasses.Set(":has-color", Color is not null);
+
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Image);
+        }
+        var currentName = AutomationProperties.GetName(this);
+        var text = string.IsNullOrWhiteSpace(Text?.ToString()) ? null : Text!.ToString()!.Trim();
+        var nextName = text ?? (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "头像");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
     }
+
+    private string? _autoAutomationName;
 
     #endregion
 }

@@ -5,32 +5,32 @@ namespace Av.Theme.Tokens;
 
 /// <summary>
 /// Phase 3: In-memory token declaration models parsed from keys.toml.
-/// ´ú±í keys.toml ÖĞÒ»¸ö [[tokens]] ·Ö×éµÄÉùÃ÷ĞÅÏ¢£¨ÓïÒå·Ö×é£©¡£
+/// ä»£è¡¨ keys.toml ä¸­ä¸€ä¸ª [[tokens]] åˆ†ç»„çš„å£°æ˜ä¿¡æ¯ï¼ˆè¯­ä¹‰åˆ†ç»„ï¼‰ã€‚
 /// </summary>
 public sealed class TokenGroup
 {
-    /// <summary>×éÃû³Æ£¨Èç Primary / Neutral / Text£©¡£</summary>
+    /// <summary>ç»„åç§°ï¼ˆå¦‚ Primary / Neutral / Textï¼‰ã€‚</summary>
     public string Name { get; }
-    /// <summary>É«½×»ò±äÌå¼¯ºÏ£¨50..900 µÈ£©¡£Îª¿Õ±íÊ¾²»°´É«½×ÅÉÉú¡£</summary>
+    /// <summary>è‰²é˜¶æˆ–å˜ä½“é›†åˆï¼ˆ50..900 ç­‰ï¼‰ã€‚ä¸ºç©ºè¡¨ç¤ºä¸æŒ‰è‰²é˜¶æ´¾ç”Ÿã€‚</summary>
     public string[] Variants { get; }
-    /// <summary>Ä£Ê½¼¯ºÏ£¨Èç Surface µÄ Base / Container / Raised£©¡£</summary>
+    /// <summary>æ¨¡å¼é›†åˆï¼ˆå¦‚ Surface çš„ Base / Container / Raisedï¼‰ã€‚</summary>
     public string[] Modes { get; }
-    /// <summary>×´Ì¬¼¯ºÏ£¨Èç Text µÄ Primary / Secondary / Disabled£©¡£Ö§³Öµã·Ö²ã¼¶¡£</summary>
+    /// <summary>çŠ¶æ€é›†åˆï¼ˆå¦‚ Text çš„ Primary / Secondary / Disabledï¼‰ã€‚æ”¯æŒç‚¹åˆ†å±‚çº§ã€‚</summary>
     public string[] States { get; }
-    /// <summary>ÊÇ·ñÎª×é¼ş×÷ÓÃÓò£¨scoped=true£©£¬Ö»Ó°ÏìÓïÒå²ã¼¶×éÖ¯¡£</summary>
+    /// <summary>æ˜¯å¦ä¸ºç»„ä»¶ä½œç”¨åŸŸï¼ˆscoped=trueï¼‰ï¼Œåªå½±å“è¯­ä¹‰å±‚çº§ç»„ç»‡ã€‚</summary>
     public bool Scoped { get; }
-    /// <summary>½ÇÉ«£¨accent / neutral / info / success / warning / error µÈ£¬ÓÃÓÚÅÉÉú Hue£©¡£</summary>
+    /// <summary>è§’è‰²ï¼ˆaccent / neutral / info / success / warning / error ç­‰ï¼Œç”¨äºæ´¾ç”Ÿ Hueï¼‰ã€‚</summary>
     public string? Role { get; }
-    /// <summary>·ÇÑÕÉ«Àà Kind£ºfont / size / thickness / radius / double µÈ¡£</summary>
+    /// <summary>éé¢œè‰²ç±» Kindï¼šfont / size / thickness / radius / double ç­‰ã€‚</summary>
     public string? Kind { get; } // font, size, spacing, radius, etc.
-    /// <summary>µ± Kind ´æÔÚ²¢Ìá¹© values= Óï·¨Ê±£¬¼ÇÂ¼¼üÖµ¶Ô£¨literal Ô­Ê¼ÄÚÈİ£©¡£</summary>
+    /// <summary>å½“ Kind å­˜åœ¨å¹¶æä¾› values= è¯­æ³•æ—¶ï¼Œè®°å½•é”®å€¼å¯¹ï¼ˆliteral åŸå§‹å†…å®¹ï¼‰ã€‚</summary>
     public IReadOnlyDictionary<string,string> Values { get; } // for non-color kinds
 
-    /// <summary>ÊÇ·ñ°üº¬ÏÔÊ½·ÇÑÕÉ« literal Öµ¼¯ºÏ¡£</summary>
+    /// <summary>æ˜¯å¦åŒ…å«æ˜¾å¼éé¢œè‰² literal å€¼é›†åˆã€‚</summary>
     public bool HasExplicitValues => Values.Count > 0 && !string.IsNullOrWhiteSpace(Kind);
 
     /// <summary>
-    /// ¹¹Ôì TokenGroup¡£
+    /// æ„é€  TokenGroupã€‚
     /// </summary>
     public TokenGroup(string name, string[]? variants, string[]? modes, string[]? states, bool scoped, string? role, string? kind = null, Dictionary<string,string>? values = null)
     {
@@ -46,21 +46,21 @@ public sealed class TokenGroup
 }
 
 /// <summary>
-/// ½âÎöºóµÄ tokens Óï·¨Í¼£º°üº¬ËùÓĞ×é¡¢Éú³ÉµÄ×ÊÔ´¼ü¼¯ºÏÒÔ¼° literal Öµ×Öµä¡£
+/// è§£æåçš„ tokens è¯­æ³•å›¾ï¼šåŒ…å«æ‰€æœ‰ç»„ã€ç”Ÿæˆçš„èµ„æºé”®é›†åˆä»¥åŠ literal å€¼å­—å…¸ã€‚
 /// </summary>
 public sealed class TokenGraph
 {
-    /// <summary>ÎÄ¼ş meta.version¡£</summary>
+    /// <summary>æ–‡ä»¶ meta.versionã€‚</summary>
     public int Version { get; }
-    /// <summary>ËùÓĞ TokenGroup ÁĞ±í¡£</summary>
+    /// <summary>æ‰€æœ‰ TokenGroup åˆ—è¡¨ã€‚</summary>
     public IReadOnlyList<TokenGroup> Groups { get; }
-    /// <summary>Éú³ÉµÄ Av.* ×ÊÔ´¼ü¼¯ºÏ£¨²»º¬ literal-only ¼ü£©¡£</summary>
+    /// <summary>ç”Ÿæˆçš„ Av.* èµ„æºé”®é›†åˆï¼ˆä¸å« literal-only é”®ï¼‰ã€‚</summary>
     public HashSet<string> ResourceKeys { get; }
-    /// <summary>literal ¼üÖµ×Öµä£¨Av.Double.* / Av.FontSize.* µÈ£©¡£key -> Ô­Ê¼Öµ×Ö·û´®¡£</summary>
+    /// <summary>literal é”®å€¼å­—å…¸ï¼ˆAv.Double.* / Av.FontSize.* ç­‰ï¼‰ã€‚key -> åŸå§‹å€¼å­—ç¬¦ä¸²ã€‚</summary>
     public Dictionary<string,string> LiteralValues { get; } // key -> raw literal value (used for non-color kinds)
 
     /// <summary>
-    /// ¹¹Ôì TokenGraph¡£
+    /// æ„é€  TokenGraphã€‚
     /// </summary>
     public TokenGraph(int version, IReadOnlyList<TokenGroup> groups, HashSet<string> resourceKeys, Dictionary<string,string>? literalValues = null)
     {

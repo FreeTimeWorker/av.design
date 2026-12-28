@@ -15,6 +15,13 @@ public class DisplayModeChangedEventArgs : RoutedEventArgs
     /// <summary>变更后 DisplayMode。</summary>
     public DatePickerMode NewMode { get; }
 
+    /// <summary>
+    /// 初始化 <see cref="DisplayModeChangedEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源。</param>
+    /// <param name="oldMode">变更前的视图模式。</param>
+    /// <param name="newMode">变更后的视图模式。</param>
     public DisplayModeChangedEventArgs(
         RoutedEvent routedEvent,
         object? source,

@@ -1,4 +1,6 @@
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 
 namespace Av.Empty.Controls;
@@ -21,9 +23,15 @@ namespace Av.Empty.Controls;
 /// </remarks>
 public class AvEmpty : ContentControl
 {
+    /// <summary>
+    /// 描述文字的样式属性。
+    /// </summary>
     public static readonly StyledProperty<string?> DescriptionProperty =
         AvaloniaProperty.Register<AvEmpty, string?>(nameof(Description));
 
+    /// <summary>
+    /// 图标内容的样式属性。
+    /// </summary>
     public static readonly StyledProperty<object?> IconProperty =
         AvaloniaProperty.Register<AvEmpty, object?>(nameof(Icon));
 
@@ -32,6 +40,9 @@ public class AvEmpty : ContentControl
         DescriptionProperty.Changed.AddClassHandler<AvEmpty>((o, _) => o.UpdatePseudoClasses());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvEmpty"/> 实例并刷新伪类。
+    /// </summary>
     public AvEmpty()
     {
         UpdatePseudoClasses();
@@ -51,9 +62,25 @@ public class AvEmpty : ContentControl
         set => SetValue(IconProperty, value);
     }
 
+    private string? _autoAutomationName;
+
     private void UpdatePseudoClasses()
     {
         PseudoClasses.Set(":has-description", !string.IsNullOrEmpty(Description));
         PseudoClasses.Set(":no-description", string.IsNullOrEmpty(Description));
+
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Pane);
+        }
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = !string.IsNullOrWhiteSpace(Description)
+            ? Description!.Trim()
+            : (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "暂无数据");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
     }
 }

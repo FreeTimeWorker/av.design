@@ -18,12 +18,18 @@ public partial class AvCard
     public static readonly RoutedEvent<RoutedEventArgs> ExpandedEvent =
         RoutedEvent.Register<AvCard, RoutedEventArgs>(nameof(Expanded), RoutingStrategies.Bubble);
 
+    /// <summary>
+    /// 卡片进入折叠态后触发的冒泡路由事件。
+    /// </summary>
     public event EventHandler<RoutedEventArgs>? Collapsed
     {
         add => AddHandler(CollapsedEvent, value);
         remove => RemoveHandler(CollapsedEvent, value);
     }
 
+    /// <summary>
+    /// 卡片进入展开态后触发的冒泡路由事件。
+    /// </summary>
     public event EventHandler<RoutedEventArgs>? Expanded
     {
         add => AddHandler(ExpandedEvent, value);

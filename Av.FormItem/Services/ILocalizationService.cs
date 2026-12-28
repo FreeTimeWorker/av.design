@@ -3,65 +3,70 @@ using System.Globalization;
 namespace Av.FormItem.Services
 {
     /// <summary>
-    /// ±¾µØ»¯·şÎñ½Ó¿Ú
+    /// æœ¬åœ°åŒ–æœåŠ¡æ¥å£
     /// </summary>
     public interface ILocalizationService
     {
         /// <summary>
-        /// µ±Ç°ÎÄ»¯ĞÅÏ¢
+        /// å½“å‰æ–‡åŒ–ä¿¡æ¯
         /// </summary>
         CultureInfo CurrentCulture { get; set; }
 
         /// <summary>
-        /// Ö§³ÖµÄÎÄ»¯ÁĞ±í
+        /// æ”¯æŒçš„æ–‡åŒ–åˆ—è¡¨
         /// </summary>
         CultureInfo[] SupportedCultures { get; }
 
         /// <summary>
-        /// ÎÄ»¯±ä¸üÊÂ¼ş
+        /// æ–‡åŒ–å˜æ›´äº‹ä»¶
         /// </summary>
         event EventHandler<CultureChangedEventArgs> CultureChanged;
 
         /// <summary>
-        /// »ñÈ¡±¾µØ»¯×Ö·û´®
+        /// è·å–æœ¬åœ°åŒ–å­—ç¬¦ä¸²
         /// </summary>
-        /// <param name="key">×ÊÔ´¼ü</param>
-        /// <returns>±¾µØ»¯×Ö·û´®</returns>
+        /// <param name="key">èµ„æºé”®</param>
+        /// <returns>æœ¬åœ°åŒ–å­—ç¬¦ä¸²</returns>
         string GetString(string key);
 
         /// <summary>
-        /// »ñÈ¡¸ñÊ½»¯µÄ±¾µØ»¯×Ö·û´®
+        /// è·å–æ ¼å¼åŒ–çš„æœ¬åœ°åŒ–å­—ç¬¦ä¸²
         /// </summary>
-        /// <param name="key">×ÊÔ´¼ü</param>
-        /// <param name="args">¸ñÊ½»¯²ÎÊı</param>
-        /// <returns>¸ñÊ½»¯µÄ±¾µØ»¯×Ö·û´®</returns>
+        /// <param name="key">èµ„æºé”®</param>
+        /// <param name="args">æ ¼å¼åŒ–å‚æ•°</param>
+        /// <returns>æ ¼å¼åŒ–çš„æœ¬åœ°åŒ–å­—ç¬¦ä¸²</returns>
         string GetString(string key, params object[] args);
 
         /// <summary>
-        /// ¼ì²éÊÇ·ñÖ§³ÖÖ¸¶¨ÎÄ»¯
+        /// æ£€æŸ¥æ˜¯å¦æ”¯æŒæŒ‡å®šæ–‡åŒ–
         /// </summary>
-        /// <param name="culture">ÎÄ»¯ĞÅÏ¢</param>
-        /// <returns>ÊÇ·ñÖ§³Ö</returns>
+        /// <param name="culture">æ–‡åŒ–ä¿¡æ¯</param>
+        /// <returns>æ˜¯å¦æ”¯æŒ</returns>
         bool IsCultureSupported(CultureInfo culture);
 
         /// <summary>
-        /// ÉèÖÃÎÄ»¯
+        /// è®¾ç½®æ–‡åŒ–
         /// </summary>
-        /// <param name="culture">ÎÄ»¯ĞÅÏ¢</param>
+        /// <param name="culture">æ–‡åŒ–ä¿¡æ¯</param>
         void SetCulture(CultureInfo culture);
     }
 
     /// <summary>
-    /// ÎÄ»¯±ä¸üÊÂ¼ş²ÎÊı
+    /// æ–‡åŒ–å˜æ›´äº‹ä»¶å‚æ•°
     /// </summary>
     public class CultureChangedEventArgs : EventArgs
     {
-        /// <summary>±ä¸üÇ°ÉúĞ§µÄÎÄ»¯ĞÅÏ¢£¨¼´·şÎñÄÚ²¿¼ÇÂ¼µÄµ±Ç°ÎÄ»¯£¬¿ÉÎª <c>null</c> ½öµ±ÊµÏÖÎ´×ö¹ı³õÊ¼»¯£©¡£</summary>
+        /// <summary>å˜æ›´å‰ç”Ÿæ•ˆçš„æ–‡åŒ–ä¿¡æ¯ï¼ˆå³æœåŠ¡å†…éƒ¨è®°å½•çš„å½“å‰æ–‡åŒ–ï¼Œå¯ä¸º <c>null</c> ä»…å½“å®ç°æœªåšè¿‡åˆå§‹åŒ–ï¼‰ã€‚</summary>
         public CultureInfo OldCulture { get; }
 
-        /// <summary>±ä¸üºóÉúĞ§µÄÎÄ»¯ĞÅÏ¢¡£<b>²»Ò»¶¨ÊÇµ÷ÓÃ·½ÇëÇóµÄÄÇ¸ö</b>£ºÈôÇëÇóµÄÎÄ»¯²»ÔÚ <c>SupportedCultures</c> ÖĞ£¬ÊµÏÖ»áÏÈ½µ¼¶Îª¾«È·Æ¥Åä¡¢ÔÙ½µ¼¶ÎªÍ¬ÓïÑÔÆ¥Åä£¨<c>GetBestMatchCulture</c>£©¡£</summary>
+        /// <summary>å˜æ›´åç”Ÿæ•ˆçš„æ–‡åŒ–ä¿¡æ¯ã€‚<b>ä¸ä¸€å®šæ˜¯è°ƒç”¨æ–¹è¯·æ±‚çš„é‚£ä¸ª</b>ï¼šè‹¥è¯·æ±‚çš„æ–‡åŒ–ä¸åœ¨ <c>SupportedCultures</c> ä¸­ï¼Œå®ç°ä¼šå…ˆé™çº§ä¸ºç²¾ç¡®åŒ¹é…ã€å†é™çº§ä¸ºåŒè¯­è¨€åŒ¹é…ï¼ˆ<c>GetBestMatchCulture</c>ï¼‰ã€‚</summary>
         public CultureInfo NewCulture { get; }
 
+        /// <summary>
+        /// åˆå§‹åŒ– <see cref="CultureChangedEventArgs"/> å®ä¾‹ã€‚
+        /// </summary>
+        /// <param name="oldCulture">å˜æ›´å‰ç”Ÿæ•ˆçš„æ–‡åŒ–ä¿¡æ¯ã€‚</param>
+        /// <param name="newCulture">å˜æ›´åç”Ÿæ•ˆçš„æ–‡åŒ–ä¿¡æ¯ã€‚</param>
         public CultureChangedEventArgs(CultureInfo oldCulture, CultureInfo newCulture)
         {
             OldCulture = oldCulture;

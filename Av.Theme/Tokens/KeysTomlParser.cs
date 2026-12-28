@@ -9,6 +9,9 @@ using Av.Theme.Runtime;
 
 namespace Av.Theme.Tokens;
 
+/// <summary>
+/// keys.toml è§£æå™¨ï¼šå°† keys.toml æ–‡æœ¬è§£æä¸º <see cref="TokenGraph"/>ï¼Œå¹¶æ´¾ç”Ÿé¢œè‰²/ç”»åˆ·åŠå­—é¢é‡ä»¤ç‰Œèµ„æºé”®ã€‚
+/// </summary>
 public static class KeysTomlParser
 {
     private static readonly Dictionary<string,string> KindCategoryMap = new(StringComparer.OrdinalIgnoreCase)
@@ -33,17 +36,17 @@ public static class KeysTomlParser
     };
 
     /// <summary>
-    /// °Ñ keys.toml ÎÄ±¾½âÎöÎª <see cref="TokenGraph"/>£¨´Ê·¨Í¼±í£©£º¶ÁÈ¡ <c>[meta].version</c>£¬ÖğÌõ½âÎö <c>[[tokens]]</c> ·Ö×é£¬
-    /// ²¢°´ variants/modes/states ¹æÔòÅÉÉúÈ«²¿ <c>Av.{Color|Brush}.{×éÃû}[.{±äÌå|Ä£Ê½}][.{×´Ì¬...}]</c> ×ÊÔ´¼ü£¨·ÇÑÕÉ«Àà Kind µÄ values= ½øÈë literal Öµ×Öµä£©¡£
+    /// æŠŠ keys.toml æ–‡æœ¬è§£æä¸º <see cref="TokenGraph"/>ï¼ˆè¯æ³•å›¾è¡¨ï¼‰ï¼šè¯»å– <c>[meta].version</c>ï¼Œé€æ¡è§£æ <c>[[tokens]]</c> åˆ†ç»„ï¼Œ
+    /// å¹¶æŒ‰ variants/modes/states è§„åˆ™æ´¾ç”Ÿå…¨éƒ¨ <c>Av.{Color|Brush}.{ç»„å}[.{å˜ä½“|æ¨¡å¼}][.{çŠ¶æ€...}]</c> èµ„æºé”®ï¼ˆéé¢œè‰²ç±» Kind çš„ values= è¿›å…¥ literal å€¼å­—å…¸ï¼‰ã€‚
     /// </summary>
-    /// <param name="tomlContent">keys.toml È«ÎÄ¡£¿Õ°×/¿Õ´®Ö±½ÓÅ× <see cref="ArgumentException"/>¡£</param>
-    /// <param name="sourceName">½öÓÃÓÚÕï¶ÏĞÅÏ¢ÖĞ±ê×¢À´Ô´£¨Ò»°ãÊÇÎÄ¼şÂ·¾¶£©£»È±Ê¡Îª <c>"&lt;memory&gt;"</c>¡£</param>
-    /// <param name="logger">½âÎöÆÚ¸æ¾¯³ö¿Ú£¨Èç"ÅÉÉú³öµÄ¼üÖØ¸´"£©£»null Ê±Ê¹ÓÃ¾²Ä¬ÈÕÖ¾Æ÷¡£ÈÕÖ¾²»¸Ä±ä½âÎö½á¹û¡£</param>
-    /// <returns>½âÎö½á¹û <see cref="TokenGraph"/>£º°æ±¾ºÅ + È«²¿·Ö×é + Éú³ÉµÄ¼ü¼¯ºÏ + literal Öµ×Öµä¡£</returns>
-    /// <exception cref="ArgumentException">ÄÚÈİÎª¿Õ°×/¿Õ´®¡£</exception>
+    /// <param name="tomlContent">keys.toml å…¨æ–‡ã€‚ç©ºç™½/ç©ºä¸²ç›´æ¥æŠ› <see cref="ArgumentException"/>ã€‚</param>
+    /// <param name="sourceName">ä»…ç”¨äºè¯Šæ–­ä¿¡æ¯ä¸­æ ‡æ³¨æ¥æºï¼ˆä¸€èˆ¬æ˜¯æ–‡ä»¶è·¯å¾„ï¼‰ï¼›ç¼ºçœä¸º <c>"&lt;memory&gt;"</c>ã€‚</param>
+    /// <param name="logger">è§£ææœŸå‘Šè­¦å‡ºå£ï¼ˆå¦‚"æ´¾ç”Ÿå‡ºçš„é”®é‡å¤"ï¼‰ï¼›null æ—¶ä½¿ç”¨é™é»˜æ—¥å¿—å™¨ã€‚æ—¥å¿—ä¸æ”¹å˜è§£æç»“æœã€‚</param>
+    /// <returns>è§£æç»“æœ <see cref="TokenGraph"/>ï¼šç‰ˆæœ¬å· + å…¨éƒ¨åˆ†ç»„ + ç”Ÿæˆçš„é”®é›†åˆ + literal å€¼å­—å…¸ã€‚</returns>
+    /// <exception cref="ArgumentException">å†…å®¹ä¸ºç©ºç™½/ç©ºä¸²ã€‚</exception>
     /// <exception cref="FormatException">
-    /// ½âÎöÊ§°Ü¼´**Å×Òì³£**£¨²»·µ»ØÕï¶Ï¼¯ºÏ£©£ºTOML Óï·¨´íÎó£¨ÄÚ²ã <c>TomlException</c> ×÷Îª InnerException£©¡¢È±ÉÙ <c>[[tokens]]</c> Êı×é¡¢
-    /// ±íÏî²»ÊÇ table¡¢±ØÌî×Ö¶Î£¨<c>name</c>£©È±Ê§»òÎª¿Õ¡£ÅÉÉú³öÖØ¸´¼üÊ±Ö»¼ÇÒ»Ìõ logger ¸æ¾¯¡¢²»Å×¡£
+    /// è§£æå¤±è´¥å³**æŠ›å¼‚å¸¸**ï¼ˆä¸è¿”å›è¯Šæ–­é›†åˆï¼‰ï¼šTOML è¯­æ³•é”™è¯¯ï¼ˆå†…å±‚ <c>TomlException</c> ä½œä¸º InnerExceptionï¼‰ã€ç¼ºå°‘ <c>[[tokens]]</c> æ•°ç»„ã€
+    /// è¡¨é¡¹ä¸æ˜¯ tableã€å¿…å¡«å­—æ®µï¼ˆ<c>name</c>ï¼‰ç¼ºå¤±æˆ–ä¸ºç©ºã€‚æ´¾ç”Ÿå‡ºé‡å¤é”®æ—¶åªè®°ä¸€æ¡ logger å‘Šè­¦ã€ä¸æŠ›ã€‚
     /// </exception>
     public static TokenGraph Parse(string tomlContent, string? sourceName = null, IThemeLogger? logger = null)
     {
@@ -80,7 +83,7 @@ public static class KeysTomlParser
             if (row is not TomlTable tbl)
                 throw new FormatException($"tokens entry at index {idx} is not a table");
 
-            // »ù´¡×Ö¶Î½âÎö
+            // åŸºç¡€å­—æ®µè§£æ
             string? name = tbl.TryGetValue("name", out var nObj) ? nObj as string : null;
             if (string.IsNullOrWhiteSpace(name)) throw CreateFieldException("name", tbl, sourceName);
 
@@ -97,7 +100,7 @@ public static class KeysTomlParser
                 states = stArr.OfType<object>().Select(o => o.ToString()!).ToArray();
 
             bool scoped = false;
-            if (tbl.TryGetValue("scoped", out var scObj) && scObj is bool b) scoped = b; // µ±Ç°Âß¼­ÓëÎ´ scoped ÏàÍ¬£¬Ô¤ÁôÀ©Õ¹
+            if (tbl.TryGetValue("scoped", out var scObj) && scObj is bool b) scoped = b; // å½“å‰é€»è¾‘ä¸æœª scoped ç›¸åŒï¼Œé¢„ç•™æ‰©å±•
 
             string? role = null;
             if (tbl.TryGetValue("role", out var roleObj) && roleObj is string rs) role = rs;
@@ -105,7 +108,7 @@ public static class KeysTomlParser
             string? kind = null;
             if (tbl.TryGetValue("kind", out var kindObj) && kindObj is string ks) kind = ks;
 
-            // values = ["Name=Value", ...] ½öÔÚ kind ·Ç¿ÕÊ±ÉúĞ§£¬Éú³É literal ¼ü¡£
+            // values = ["Name=Value", ...] ä»…åœ¨ kind éç©ºæ—¶ç”Ÿæ•ˆï¼Œç”Ÿæˆ literal é”®ã€‚
             Dictionary<string,string>? values = null;
             if (tbl.TryGetValue("values", out var valuesObj) && valuesObj is TomlArray valuesArr)
             {
@@ -126,19 +129,19 @@ public static class KeysTomlParser
             groups.Add(new TokenGroup(name!, variants, modes, states, scoped, role, kind, values));
         }
 
-        // ¹¹½¨×ÊÔ´¼ü¼¯ºÏÓë literal ×Öµä
+        // æ„å»ºèµ„æºé”®é›†åˆä¸ literal å­—å…¸
         var keySet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var literal = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var g in groups)
         {
-            // ´¦Àí·ÇÑÕÉ«Àà literal ×ÊÔ´£ºAv.{Category}.(GroupName.)ValueKey
+            // å¤„ç†éé¢œè‰²ç±» literal èµ„æºï¼šAv.{Category}.(GroupName.)ValueKey
             if (g.HasExplicitValues && !string.IsNullOrWhiteSpace(g.Kind) && KindCategoryMap.TryGetValue(g.Kind, out var cat))
             {
                 foreach (var kv in g.Values)
                 {
                     string key = string.Equals(g.Name, cat, StringComparison.OrdinalIgnoreCase)
-                        ? $"Av.{cat}.{kv.Key}" // Èô×éÃûÓëÀà±ğÍ¬Ãû£¬±ÜÃâÖØ¸´
+                        ? $"Av.{cat}.{kv.Key}" // è‹¥ç»„åä¸ç±»åˆ«åŒåï¼Œé¿å…é‡å¤
                         : $"Av.{cat}.{g.Name}.{kv.Key}";
                     if (!keySet.Add(key))
                     {
@@ -146,21 +149,21 @@ public static class KeysTomlParser
                     }
                     literal[key] = kv.Value;
                 }
-                continue; // literal-only£¬²»ÔÙÅÉÉú Color/Brush ¼ü
+                continue; // literal-onlyï¼Œä¸å†æ´¾ç”Ÿ Color/Brush é”®
             }
 
             bool hasVariants = g.Variants.Length > 0;
             bool hasModes = g.Modes.Length > 0;
             bool hasStates = g.States.Length > 0;
 
-            // ÎŞ±äÌå/Ä£Ê½/×´Ì¬ => »ù´¡ Color + Brush
+            // æ— å˜ä½“/æ¨¡å¼/çŠ¶æ€ => åŸºç¡€ Color + Brush
             if (!hasVariants && !hasModes && !hasStates)
             {
                 EmitBase("Color", g, null, null);
                 EmitBase("Brush", g, null, null);
             }
 
-            // ±äÌåÅÉÉú£¨º¬×´Ì¬ => ½öÎª Brush ÅÉÉú×´Ì¬¼ü£©
+            // å˜ä½“æ´¾ç”Ÿï¼ˆå«çŠ¶æ€ => ä»…ä¸º Brush æ´¾ç”ŸçŠ¶æ€é”®ï¼‰
             if (hasVariants)
             {
                 foreach (var v in g.Variants)
@@ -176,7 +179,7 @@ public static class KeysTomlParser
                     }
                 }
             }
-            // Ä£Ê½ÅÉÉú
+            // æ¨¡å¼æ´¾ç”Ÿ
             if (hasModes)
             {
                 foreach (var m in g.Modes)
@@ -192,7 +195,7 @@ public static class KeysTomlParser
                     }
                 }
             }
-            // ½ö×´Ì¬£¨ÎŞ±äÌå/Ä£Ê½£© => Ö»ÅÉÉú Brush ×´Ì¬¼ü
+            // ä»…çŠ¶æ€ï¼ˆæ— å˜ä½“/æ¨¡å¼ï¼‰ => åªæ´¾ç”Ÿ Brush çŠ¶æ€é”®
             if (!hasVariants && !hasModes && hasStates)
             {
                 foreach (var st in g.States)
@@ -204,11 +207,11 @@ public static class KeysTomlParser
 
         return new TokenGraph(version, groups, keySet, literal);
 
-        // Éú³É»ù´¡¼ü£ºAv.{Category}.{GroupName}[.{Variant|Mode}][.State[.Sub]]
+        // ç”ŸæˆåŸºç¡€é”®ï¼šAv.{Category}.{GroupName}[.{Variant|Mode}][.State[.Sub]]
         void EmitBase(string category, TokenGroup g, string? variantOrMode, string? state)
         {
             var segments = new List<string> {"Av", category};
-            segments.Add(g.Name); // µ±Ç°ÊµÏÖ scoped Óë·ñÍ³Ò»´¦Àí£¬Ô¤ÁôÎ´À´²îÒì»¯
+            segments.Add(g.Name); // å½“å‰å®ç° scoped ä¸å¦ç»Ÿä¸€å¤„ç†ï¼Œé¢„ç•™æœªæ¥å·®å¼‚åŒ–
             if (!string.IsNullOrWhiteSpace(variantOrMode)) segments.Add(variantOrMode);
             if (!string.IsNullOrWhiteSpace(state))
             {

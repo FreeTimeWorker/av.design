@@ -6,9 +6,9 @@ using Av.Theme.Contrast;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// Surface ±³¾°²ã¼¶¹æÔò£º
-/// Æ¥Åä Av.(Color|Brush).Surface.(Base|Container|Raised)
-/// ¸ù¾İ°µ/ÁÁÄ£Ê½Ñ¡Ôñ Neutral µ÷É«°åµÄ²»Í¬½×À´ÌåÏÖ²ã¼¶¹ØÏµ£¬Brush Í¨¹ıÒıÓÃ¶ÔÓ¦ Color ¼üÊµÏÖ¡£
+/// Surface èƒŒæ™¯å±‚çº§è§„åˆ™ï¼š
+/// åŒ¹é… Av.(Color|Brush).Surface.(Base|Container|Raised)
+/// æ ¹æ®æš—/äº®æ¨¡å¼é€‰æ‹© Neutral è°ƒè‰²æ¿çš„ä¸åŒé˜¶æ¥ä½“ç°å±‚çº§å…³ç³»ï¼ŒBrush é€šè¿‡å¼•ç”¨å¯¹åº” Color é”®å®ç°ã€‚
 /// </summary>
 internal sealed class SurfaceRule : ISemanticRule
 {

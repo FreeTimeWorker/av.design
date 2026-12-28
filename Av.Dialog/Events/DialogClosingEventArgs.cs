@@ -14,6 +14,12 @@ public class DialogClosingEventArgs : RoutedEventArgs
     /// <summary>是否取消关闭。</summary>
     public bool Cancel { get; set; }
 
+    /// <summary>
+    /// 初始化 <see cref="DialogClosingEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="sender">事件源。</param>
+    /// <param name="result">拟定的响应结果。</param>
     public DialogClosingEventArgs(RoutedEvent routedEvent, object? sender, DialogResult result)
         : base(routedEvent, sender)
     {

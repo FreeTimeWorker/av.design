@@ -46,21 +46,21 @@ Tree组件的选择逻辑处理部分
 |---|---|---|---|
 | `LastClickedRowIndex` | `int` | get; set | 上一次点击的行索引 |
 | `CurrentClickedRowIndex` | `int` | get; set | 当前点击的行索引 |
-| `ItemsSource` | `IEnumerable` | get; set | 数据源 |
-| `Columns` | `ObservableCollection<BaseColumn>` | get; set | 列集合 |
+| `ItemsSource` | `IEnumerable` | get; set | 树形数据源，元素通常为带主键/父键字段的扁平数据对象。 |
+| `Columns` | `ObservableCollection<BaseColumn>` | get; set | 列集合，定义树形表格的列及其绑定、宽度等配置。 |
 | `Editable` | `bool` | get; set | 是否可编辑，默认 `true`。为 `false` 时不再进入行编辑态：全部单元格按只读呈现 （与列自身的 `IsReadOnly` 叠加生效）。 |
-| `RowClickCommand` | `ICommand` | get; set | 行点击命令 |
-| `IdField` | `string` | get; set | 主键字段名，用于标识节点的唯一ID |
-| `ParentIdField` | `string` | get; set | 父节点ID字段名，用于建立父子关系 |
-| `ExpandAll` | `bool` | get; set | 是否默认展开全部节点 |
-| `IndentWidth` | `double` | get; set | 树形缩进宽度，每一层级的缩进像素 |
-| `TreeCellBinding` | `string` | get; set | 树形单元格绑定字段，用于指定哪一列显示树形结构，应该是列的Binding属性名，为空时自动选择第一个非SelectionColumn列 |
-| `TreeIconSize` | `double` | get; set | 树形展开/折叠图标大小 |
-| `TreeIconSpacingLeft` | `double` | get; set | 展开/折叠图标左间距（缩进与图标之间的最小间距） |
-| `TreeIconSpacingRight` | `double` | get; set | 展开/折叠图标右间距（图标与文字之间的最小间距） |
-| `TreeIconBrush` | `IBrush` | get; set | 树形展开/折叠图标颜色 |
-| `TreeIconHoverBrush` | `IBrush` | get; set | 树形展开/折叠图标悬停颜色 |
-| `RenderHeader` | `bool` | get; set | 是否渲染表头，默认为True |
+| `RowClickCommand` | `ICommand` | get; set | 行点击命令，参数为被点击行对应的原始数据对象。 |
+| `IdField` | `string` | get; set | 主键字段名，默认 `Id`。 |
+| `ParentIdField` | `string` | get; set | 父节点 ID 字段名，默认 `ParentId`。 |
+| `ExpandAll` | `bool` | get; set | 是否默认展开全部节点，默认 `true`。 |
+| `IndentWidth` | `double` | get; set | 每一层级的缩进像素宽度，默认 `10`。 |
+| `TreeCellBinding` | `string` | get; set | 显示树形结构的列绑定字段名；为空时自动选择第一个非选择列。 |
+| `TreeIconSize` | `double` | get; set | 树形展开/折叠图标大小，默认 `16`。 |
+| `TreeIconSpacingLeft` | `double` | get; set | 展开/折叠图标左间距，默认 `4`。 |
+| `TreeIconSpacingRight` | `double` | get; set | 展开/折叠图标右间距，默认 `8`。 |
+| `TreeIconBrush` | `IBrush` | get; set | 树形展开/折叠图标颜色。 |
+| `TreeIconHoverBrush` | `IBrush` | get; set | 树形展开/折叠图标悬停颜色。 |
+| `RenderHeader` | `bool` | get; set | 是否渲染表头，默认 `true`。 |
 | `HeaderFontSize` | `double` | get; set | 表头文字字号。默认 `null`（未显式设置），此时依次回退控件自身的 `FontSize`、再回退 14。 注意 getter 返回的是"生效值"而非 `SetValue` 写入的原始值。 |
 | `HeaderFontFamily` | `FontFamily` | get; set | 表头文字字体。默认 `null`（未显式设置），此时回退控件自身的 `FontFamily` （非 `FontFamily.Default` 时），再回退 `FontFamily.Default`。 |
 | `HeaderFontWeight` | `FontWeight` | get; set | 表头文字字重。默认 `null`（未显式设置），此时回退控件自身的 `FontWeight` （非 `Normal` 时），再回退 `SemiBold`——表头默认比表体更粗。 |
@@ -96,7 +96,7 @@ Tree组件的选择逻辑处理部分
 | `SortIconBrush` | `IBrush` | get; set | 排序图标颜色（未激活状态） |
 | `ActiveSortIconBrush` | `IBrush` | get; set | 激活状态排序图标颜色，为null时使用HeaderForeground |
 | `SortIconSize` | `double` | get; set | 排序图标大小 |
-| `CanUserReorderColumns` | `bool` | get; set | 是否允许用户拖拽重排列顺序，默认False |
+| `CanUserReorderColumns` | `bool` | get; set | 是否允许用户拖拽重排列顺序，默认 `false`。 |
 
 | 事件 | 类型 | 说明 |
 |---|---|---|
@@ -105,13 +105,13 @@ Tree组件的选择逻辑处理部分
 
 | 方法 | 返回 | 说明 |
 |---|---|---|
-| `ToggleNodeExpansion(TreeNode node)` | `void` | 切换节点展开/折叠状态 |
 | `HandleNodeSelectionChanged(TreeNode node, bool isSelected)` | `void` | 处理节点选择状态变化 |
 | `CanSelectNode(TreeNode node)` | `bool` | 检查节点是否可以选择 |
 | `IsNodeSelectable(TreeNode node)` | `bool` | 节点是否可选（**结构级 + 数据级**判定，不含随选择数量变化的状态约束）： 数据级 = Av.Tree.Tree.IsSelectableMember 字段为 false 或 Av.Tree.Tree.SelectablePredicate 返回 false； 结构级 = Constrained 模式下 Av.Tree.ConstrainedSelectionType.LeafNodesOnly（非叶不可选）与 Av.Tree.ConstrainedSelectionType.SpecificLevel（非目标层级不可选）。 Av.Tree.ConstrainedSelectionType.MaxCount 属状态约束（随已选数量变化），不在此判定。   用途：勾选框可用性、禁用行文字置灰、点击拦截、全选/级联的参与域判定。 与   Av.Tree.Tree.CanSelectNode(Av.Tree.TreeNode)   的区别：本方法不含"已选中可取消"与 MaxCount 计数放行。 |
 | `SelectNode(TreeNode node, bool isSelected)` | `void` | 程序化选择节点 |
 | `SelectDataItem(object dataItem, bool isSelected)` | `void` | 程序化选择数据项 |
 | `ClearAllSelection()` | `void` | 清空所有选择 |
+| `ToggleNodeExpansion(TreeNode node)` | `void` | 切换节点展开/折叠状态 |
 
 **依赖属性字段**（51 个，均与同名属性一一对应）：`ItemsSourceProperty`、`ColumnsProperty`、`EditableProperty`、`RowClickCommandProperty`、`IdFieldProperty`、`ParentIdFieldProperty`、`ExpandAllProperty`、`IndentWidthProperty`、`TreeCellBindingProperty`、`TreeIconSizeProperty`、`TreeIconSpacingLeftProperty`、`TreeIconSpacingRightProperty`、`TreeIconBrushProperty`、`TreeIconHoverBrushProperty`、`RenderHeaderProperty`、`HeaderFontSizeProperty`、`HeaderFontFamilyProperty`、`HeaderFontWeightProperty`、`HeaderFontStyleProperty`、`HeaderForegroundProperty`、`HeaderBackgroundProperty`、`HeaderBorderBrushProperty`、`HeaderHorizontalAlignmentProperty`、`HeaderVerticalAlignmentProperty`、`HeaderRowHeightProperty`、`BodyFontSizeProperty`、`BodyFontFamilyProperty`、`BodyFontWeightProperty`、`BodyFontStyleProperty`、`BodyForegroundProperty`、`NodeDisabledForegroundProperty`、`BodyBackgroundProperty`、`CellBorderBrushProperty`、`BodyRowHeightProperty`、`SelectionModeProperty`、`ConstrainedSelectionTypeProperty`、`MaxSelectionCountProperty`、`SelectableSpecificLevelProperty`、`IsSelectableMemberProperty`、`SelectablePredicateProperty`、`SelectedRowBackgroundProperty`、`CurrentEditingRowProperty`、`IsMultipleProperty`、`SelectedItemsProperty`、`ItemCheckStatusChangedCommandProperty`、`SelectionColumnWidthProperty`、`AllItemCheckStatusChangedCommandProperty`、`SortIconBrushProperty`、`ActiveSortIconBrushProperty`、`SortIconSizeProperty`、`CanUserReorderColumnsProperty`
 

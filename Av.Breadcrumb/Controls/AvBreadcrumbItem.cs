@@ -161,60 +161,90 @@ public partial class AvBreadcrumbItem : ContentControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 便捷文本属性；显示优先级为 <c>Content</c>（显式设置时）优先于 <see cref="Text"/>。
+    /// </summary>
     public string? Text
     {
         get => GetValue(TextProperty);
         set => SetValue(TextProperty, value);
     }
 
+    /// <summary>
+    /// 图标内容（Geometry、图标资源键或任意对象加模板）；为 <c>null</c> 时隐藏图标区。
+    /// </summary>
     public object? Icon
     {
         get => GetValue(IconProperty);
         set => SetValue(IconProperty, value);
     }
 
+    /// <summary>
+    /// 点击时执行的命令；绑定失败时静默忽略。
+    /// </summary>
     public ICommand? Command
     {
         get => GetValue(CommandProperty);
         set => SetValue(CommandProperty, value);
     }
 
+    /// <summary>
+    /// 命令参数。
+    /// </summary>
     public object? CommandParameter
     {
         get => GetValue(CommandParameterProperty);
         set => SetValue(CommandParameterProperty, value);
     }
 
+    /// <summary>
+    /// 当前页标记；为 <c>true</c> 时渲染为 Active 色且不可点击。
+    /// </summary>
     public bool IsCurrent
     {
         get => GetValue(IsCurrentProperty);
         set => SetValue(IsCurrentProperty, value);
     }
 
+    /// <summary>
+    /// 禁用该项：不可点击、不可聚焦，并应用 <c>:disabled</c> 样式。
+    /// </summary>
     public bool IsDisabled
     {
         get => GetValue(IsDisabledProperty);
         set => SetValue(IsDisabledProperty, value);
     }
 
+    /// <summary>
+    /// 是否为最后一项（由 <see cref="AvBreadcrumb"/> 注入）；为 <c>true</c> 时隐藏分隔符并按当前页规则处理点击。
+    /// </summary>
     public bool IsLast
     {
         get => GetValue(IsLastProperty);
         set => SetValue(IsLastProperty, value);
     }
 
+    /// <summary>
+    /// 是否为折叠省略号项；省略号项不渲染分隔符，点击触发 <see cref="EllipsisClicked"/>。
+    /// </summary>
     public bool IsEllipsis
     {
         get => GetValue(IsEllipsisProperty);
         set => SetValue(IsEllipsisProperty, value);
     }
 
+    /// <summary>
+    /// 项间分隔符内容（由 <see cref="AvBreadcrumb"/> 注入）。
+    /// </summary>
     public object? Separator
     {
         get => GetValue(SeparatorProperty);
         set => SetValue(SeparatorProperty, value);
     }
 
+    /// <summary>
+    /// 分隔符内容模板（由 <see cref="AvBreadcrumb"/> 注入）。
+    /// </summary>
     public IDataTemplate? SeparatorTemplate
     {
         get => GetValue(SeparatorTemplateProperty);

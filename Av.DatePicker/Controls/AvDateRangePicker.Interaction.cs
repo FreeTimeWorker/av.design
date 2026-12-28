@@ -62,11 +62,13 @@ public partial class AvDateRangePicker
         }
         if (_partLeftCalendar is not null)
         {
+            _partLeftCalendar.RemoveHandler(InputElement.KeyDownEvent, OnCalendarPanelKeyDown);
             _partLeftCalendar.DateSelected -= OnLeftCalendarDateSelected;
             _partLeftCalendar.HoverDateChanged -= OnCalendarHoverDateChanged;
         }
         if (_partRightCalendar is not null)
         {
+            _partRightCalendar.RemoveHandler(InputElement.KeyDownEvent, OnCalendarPanelKeyDown);
             _partRightCalendar.DateSelected -= OnRightCalendarDateSelected;
             _partRightCalendar.HoverDateChanged -= OnCalendarHoverDateChanged;
         }
@@ -86,11 +88,15 @@ public partial class AvDateRangePicker
         }
         if (_partLeftCalendar is not null)
         {
+            _partLeftCalendar.AddHandler(InputElement.KeyDownEvent, OnCalendarPanelKeyDown,
+                RoutingStrategies.Tunnel, handledEventsToo: true);
             _partLeftCalendar.DateSelected += OnLeftCalendarDateSelected;
             _partLeftCalendar.HoverDateChanged += OnCalendarHoverDateChanged;
         }
         if (_partRightCalendar is not null)
         {
+            _partRightCalendar.AddHandler(InputElement.KeyDownEvent, OnCalendarPanelKeyDown,
+                RoutingStrategies.Tunnel, handledEventsToo: true);
             _partRightCalendar.DateSelected += OnRightCalendarDateSelected;
             _partRightCalendar.HoverDateChanged += OnCalendarHoverDateChanged;
         }
@@ -276,6 +282,17 @@ public partial class AvDateRangePicker
     #endregion
 
     #region 键盘处理
+
+    private void OnCalendarPanelKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || e.Key != Key.Escape || !IsDropDownOpen) return;
+        StartDate = _committedRange.Start;
+        EndDate = _committedRange.End;
+        _isSelectingEnd = false;
+        _tempStartDate = null;
+        SetCurrentValue(IsDropDownOpenProperty, false);
+        e.Handled = true;
+    }
 
     /// <inheritdoc/>
     protected override void OnKeyDown(KeyEventArgs e)

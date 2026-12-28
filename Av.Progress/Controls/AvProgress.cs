@@ -1,6 +1,8 @@
 using System;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -26,27 +28,51 @@ public class AvProgress : TemplatedControl
 {
     #region Styled Properties
 
+    /// <summary>
+    /// 当前进度值的样式属性，默认 <c>0</c>。
+    /// </summary>
     public static readonly StyledProperty<double> ValueProperty =
         AvaloniaProperty.Register<AvProgress, double>(nameof(Value), 0);
 
+    /// <summary>
+    /// 最大值的样式属性，默认 <c>100</c>。
+    /// </summary>
     public static readonly StyledProperty<double> MaxProperty =
         AvaloniaProperty.Register<AvProgress, double>(nameof(Max), 100);
 
+    /// <summary>
+    /// 进度形态（线性/环形）的样式属性。
+    /// </summary>
     public static readonly StyledProperty<ProgressType> TypeProperty =
         AvaloniaProperty.Register<AvProgress, ProgressType>(nameof(Type), ProgressType.Line);
 
+    /// <summary>
+    /// 尺寸档位的样式属性。
+    /// </summary>
     public static readonly StyledProperty<ProgressSize> SizeProperty =
         AvaloniaProperty.Register<AvProgress, ProgressSize>(nameof(Size), ProgressSize.MD);
 
+    /// <summary>
+    /// 进度状态（语义色）的样式属性。
+    /// </summary>
     public static readonly StyledProperty<ProgressStatus> StatusProperty =
         AvaloniaProperty.Register<AvProgress, ProgressStatus>(nameof(Status), ProgressStatus.Active);
 
+    /// <summary>
+    /// 是否显示进度文本的样式属性，默认 <c>true</c>。
+    /// </summary>
     public static readonly StyledProperty<bool> ShowTextProperty =
         AvaloniaProperty.Register<AvProgress, bool>(nameof(ShowText), true);
 
+    /// <summary>
+    /// 进度文本格式串的样式属性。
+    /// </summary>
     public static readonly StyledProperty<string?> FormatProperty =
         AvaloniaProperty.Register<AvProgress, string?>(nameof(Format));
 
+    /// <summary>
+    /// 描边宽度的样式属性，默认 <c>6</c>。
+    /// </summary>
     public static readonly StyledProperty<double> StrokeWidthProperty =
         AvaloniaProperty.Register<AvProgress, double>(nameof(StrokeWidth), 6);
 
@@ -57,9 +83,15 @@ public class AvProgress : TemplatedControl
     private double _percent;
     private string _percentText = "0%";
 
+    /// <summary>
+    /// 只读进度百分比（0~100）的直连属性。
+    /// </summary>
     public static readonly DirectProperty<AvProgress, double> PercentProperty =
         AvaloniaProperty.RegisterDirect<AvProgress, double>(nameof(Percent), o => o._percent);
 
+    /// <summary>
+    /// 只读进度文本的直连属性。
+    /// </summary>
     public static readonly DirectProperty<AvProgress, string> PercentTextProperty =
         AvaloniaProperty.RegisterDirect<AvProgress, string>(nameof(PercentText), o => o._percentText);
 
@@ -82,6 +114,9 @@ public class AvProgress : TemplatedControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvProgress"/> 实例，并刷新百分比、文本与伪类。
+    /// </summary>
     public AvProgress()
     {
         UpdatePercent();
@@ -161,6 +196,9 @@ public class AvProgress : TemplatedControl
 
     private Grid? _partTrackGrid;
 
+    /// <summary>
+    /// 应用控件模板：定位轨道网格部件并刷新视觉状态。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -193,6 +231,7 @@ public class AvProgress : TemplatedControl
         var oldText = _percentText;
         _percentText = BuildPercentText(percent, value, max);
         RaisePropertyChanged(PercentTextProperty, oldText, _percentText);
+        SyncAutomationLabels();
     }
 
     /// <summary>
@@ -245,6 +284,55 @@ public class AvProgress : TemplatedControl
         PseudoClasses.Set(":status-success", Status == ProgressStatus.Success);
         PseudoClasses.Set(":status-warning", Status == ProgressStatus.Warning);
         PseudoClasses.Set(":status-error", Status == ProgressStatus.Error);
+        SyncAutomationLabels();
+    }
+
+    #endregion
+
+    #region 无障碍
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+    private string? _autoHelpText;
+
+    private string GetStatusText() => Status switch
+    {
+        ProgressStatus.Success => "已完成",
+        ProgressStatus.Warning => "警告",
+        ProgressStatus.Error => "出错",
+        _ => "进行中",
+    };
+
+    private void SyncAutomationLabels()
+    {
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.ProgressBar);
+        }
+
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = !string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "进度条";
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        var currentStatus = AutomationProperties.GetItemStatus(this);
+        var nextStatus = _percentText;
+        if (string.IsNullOrEmpty(currentStatus) || currentStatus == _autoItemStatus)
+        {
+            _autoItemStatus = nextStatus;
+            if (currentStatus != nextStatus) AutomationProperties.SetItemStatus(this, nextStatus);
+        }
+
+        var currentHelp = AutomationProperties.GetHelpText(this);
+        var nextHelp = GetStatusText();
+        if (string.IsNullOrEmpty(currentHelp) || currentHelp == _autoHelpText)
+        {
+            _autoHelpText = nextHelp;
+            if (currentHelp != nextHelp) AutomationProperties.SetHelpText(this, nextHelp);
+        }
     }
 
     #endregion

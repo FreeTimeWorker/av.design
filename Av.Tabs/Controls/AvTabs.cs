@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -128,10 +129,14 @@ public partial class AvTabs : ItemsControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvTabs"/> 实例：禁用自身焦点、刷新伪类，并订阅条目集合与布局更新事件。
+    /// </summary>
     public AvTabs()
     {
         // 焦点落在标签项上（Av.Tabs.md §6.1）
         Focusable = false;
+        AutomationProperties.SetName(this, "标签页");
 
         UpdatePseudoClasses();
 
@@ -149,6 +154,9 @@ public partial class AvTabs : ItemsControl
 
     #region OnApplyTemplate
 
+    /// <summary>
+    /// 应用控件模板：解绑旧模板事件，定位各部件并订阅按钮与滚动事件，最后同步布局与指示条。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         // 解绑旧模板事件（主题热切换重建模板时）
@@ -168,6 +176,9 @@ public partial class AvTabs : ItemsControl
         if (_partAddButton is not null)
         {
             _partAddButton.Click += OnAddButtonClick;
+            AutomationProperties.SetName(_partAddButton, "添加标签页");
+            AutomationProperties.SetHelpText(_partAddButton, "添加新标签页");
+            _partAddButton.Focusable = true;
         }
 
         if (_partScrollViewer is not null)
@@ -286,12 +297,18 @@ public partial class AvTabs : ItemsControl
 
     #region 生命周期（ThemeManager 订阅随可视树挂载/卸载，避免单例事件泄漏）
 
+    /// <summary>
+    /// 挂载到可视树时订阅主题变化事件，用于响应主题切换与动效缩放变化。
+    /// </summary>
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
         ThemeManager.Instance.ThemeChanged += OnThemeManagerThemeChanged;
     }
 
+    /// <summary>
+    /// 从可视树卸载时取消订阅主题变化事件，避免单例事件泄漏。
+    /// </summary>
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);

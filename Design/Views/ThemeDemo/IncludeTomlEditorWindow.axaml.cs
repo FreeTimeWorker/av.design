@@ -24,7 +24,7 @@ public partial class IncludeTomlEditorWindow : Window
     public IncludeTomlEditorWindow()
     {
         InitializeComponent();
-        // Avalonia 12: ¿ª·¢Õß¹¤¾ßÓÉ App È«¾Ö¹Ò½Ó£¨AttachDeveloperTools£©£¬Window ²»ÔÙµ¥¶À AttachDevTools
+        // Avalonia 12: å¼€å‘è€…å·¥å…·ç”± App å…¨å±€æŒ‚æ¥ï¼ˆAttachDeveloperToolsï¼‰ï¼ŒWindow ä¸å†å•ç‹¬ AttachDevTools
         WireEvents();
     }
 
@@ -69,18 +69,18 @@ public partial class IncludeTomlEditorWindow : Window
         {
             if (!File.Exists(filePath))
             {
-                SetStatus($"ÎÄ¼ş²»´æÔÚ: {filePath}", true);
+                SetStatus($"æ–‡ä»¶ä¸å­˜åœ¨: {filePath}", true);
                 return;
             }
             _filePath = filePath;
             var text = File.ReadAllText(filePath);
             if (_editorBox != null) _editorBox.Text = text;
             if (_filePathBlock != null) _filePathBlock.Text = filePath;
-            SetStatus("ÒÑ¼ÓÔØ", false);
+            SetStatus("å·²åŠ è½½", false);
         }
         catch (Exception ex)
         {
-            SetStatus($"¼ÓÔØÊ§°Ü: {ex.Message}", true);
+            SetStatus($"åŠ è½½å¤±è´¥: {ex.Message}", true);
         }
     }
 
@@ -88,17 +88,17 @@ public partial class IncludeTomlEditorWindow : Window
     {
         if (_filePath == null || _editorBox == null)
         {
-            SetStatus("ÎŞÎÄ¼ş", true);
+            SetStatus("æ— æ–‡ä»¶", true);
             return;
         }
         try
         {
             File.WriteAllText(_filePath, _editorBox.Text ?? string.Empty);
-            SetStatus("±£´æ³É¹¦", false);
+            SetStatus("ä¿å­˜æˆåŠŸ", false);
         }
         catch (Exception ex)
         {
-            SetStatus($"±£´æÊ§°Ü: {ex.Message}", true);
+            SetStatus($"ä¿å­˜å¤±è´¥: {ex.Message}", true);
         }
     }
 
@@ -106,7 +106,7 @@ public partial class IncludeTomlEditorWindow : Window
     {
         if (_editorBox == null)
         {
-            SetStatus("ÎŞÄÚÈİ", true);
+            SetStatus("æ— å†…å®¹", true);
             return;
         }
         try
@@ -114,16 +114,16 @@ public partial class IncludeTomlEditorWindow : Window
             var doc = Tomlyn.Parsing.SyntaxParser.Parse(_editorBox.Text ?? string.Empty);
             if (doc.HasErrors)
             {
-                SetStatus("Óï·¨´íÎó: " + string.Join("; ", doc.Diagnostics), true);
+                SetStatus("è¯­æ³•é”™è¯¯: " + string.Join("; ", doc.Diagnostics), true);
             }
             else
             {
-                SetStatus("Óï·¨Í¨¹ı", false);
+                SetStatus("è¯­æ³•é€šè¿‡", false);
             }
         }
         catch (Exception ex)
         {
-            SetStatus($"Ğ£ÑéÒì³£: {ex.Message}", true);
+            SetStatus($"æ ¡éªŒå¼‚å¸¸: {ex.Message}", true);
         }
     }
 

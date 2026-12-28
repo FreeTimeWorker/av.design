@@ -16,6 +16,7 @@ using Av.Pagination.Enums;
 using Av.Pagination.Events;
 using Av.Theme.Runtime;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Pagination.Tests;
 
@@ -27,8 +28,6 @@ namespace Av.Pagination.Tests;
 [Collection("Avalonia")]
 public class AvPaginationInteractionTests
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     private static ThemeDefinition? _themeDef;
 
     private static void EnsureTheme()

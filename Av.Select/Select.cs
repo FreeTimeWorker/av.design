@@ -50,11 +50,15 @@ public partial class Select : TemplatedControl
 
     #region Constructor
 
+    /// <summary>初始化 <see cref="Select"/> 的新实例，并创建默认的选中项集合。</summary>
     public Select()
     {
         SelectedItems = new ObservableCollection<object>();
         SelectedValues = new ObservableCollection<object>();
-        
+
+        SyncAutomationLabels();
+        SyncAutomationStatus();
+
         // 监听属性变化
         PropertyChanged += OnPropertyChanged;
         
@@ -69,6 +73,7 @@ public partial class Select : TemplatedControl
 
     #region Template Methods
 
+    /// <summary>应用控件模板时绑定模板部件，并初始化事件、键盘导航与选中状态显示。</summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         // 🔧 关键修复：保护生命周期，防止重复初始化
@@ -205,6 +210,7 @@ public partial class Select : TemplatedControl
         }
     }
 
+    /// <summary>控件重新附加到视觉树时恢复事件处理并刷新显示状态。</summary>
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
@@ -225,6 +231,7 @@ public partial class Select : TemplatedControl
         }
     }
 
+    /// <summary>控件从视觉树分离时重置键盘导航并清理事件订阅。</summary>
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);

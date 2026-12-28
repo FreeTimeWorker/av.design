@@ -13,15 +13,27 @@ public class CircleProgressView : Control
 {
     #region Styled Properties
 
+    /// <summary>
+    /// 进度百分比（0~100）的样式属性。
+    /// </summary>
     public static readonly StyledProperty<double> PercentProperty =
         AvaloniaProperty.Register<CircleProgressView, double>(nameof(Percent));
 
+    /// <summary>
+    /// 圆弧线宽（像素）的样式属性，默认 <c>6</c>。
+    /// </summary>
     public static readonly StyledProperty<double> StrokeWidthProperty =
         AvaloniaProperty.Register<CircleProgressView, double>(nameof(StrokeWidth), 6);
 
+    /// <summary>
+    /// 底环画刷的样式属性。
+    /// </summary>
     public static readonly StyledProperty<IBrush?> TrackBrushProperty =
         AvaloniaProperty.Register<CircleProgressView, IBrush?>(nameof(TrackBrush));
 
+    /// <summary>
+    /// 前景弧画刷的样式属性。
+    /// </summary>
     public static readonly StyledProperty<IBrush?> FillBrushProperty =
         AvaloniaProperty.Register<CircleProgressView, IBrush?>(nameof(FillBrush));
 
@@ -79,6 +91,9 @@ public class CircleProgressView : Control
         set => SetValue(FillBrushProperty, value);
     }
 
+    /// <summary>
+    /// 计算期望尺寸：返回边长为 <c>StrokeWidth * 2 + 10</c> 的正方形。
+    /// </summary>
     protected override Size MeasureOverride(Size availableSize)
     {
         var size = StrokeWidth * 2 + 10;

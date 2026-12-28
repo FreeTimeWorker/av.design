@@ -4,23 +4,23 @@ using Avalonia.Media;
 namespace Av.Theme.Coloring;
 
 /// <summary>
-/// sRGB (Avalonia Color) Óë OKLCH Ö®¼äµÄ×ª»»¸¨Öú£¨Í¨¹ı OKLab ÖĞ¼ä¿Õ¼ä£©¡£
-/// ÊµÏÖ²Î¿¼ Bjorn Ottosson ¹«¹²ÁìÓòÊ¾Àı£¬×öÁËÇáÎ¢µ÷Õû£»µ±Ç°²ÉÓÃ¼òµ¥²Ã¼ô½øÈë sRGB É«Óò¡£
+/// sRGB (Avalonia Color) ä¸ OKLCH ä¹‹é—´çš„è½¬æ¢è¾…åŠ©ï¼ˆé€šè¿‡ OKLab ä¸­é—´ç©ºé—´ï¼‰ã€‚
+/// å®ç°å‚è€ƒ Bjorn Ottosson å…¬å…±é¢†åŸŸç¤ºä¾‹ï¼Œåšäº†è½»å¾®è°ƒæ•´ï¼›å½“å‰é‡‡ç”¨ç®€å•è£å‰ªè¿›å…¥ sRGB è‰²åŸŸã€‚
 /// </summary>
 internal static class ColorConverter
 {
     /// <summary>
-    /// ½« sRGB ÑÕÉ«×ª»»Îª OKLCH¡£
-    /// ²½Öè£ºsRGB->ÏßĞÔRGB -> OKLab(L,a,b) -> OKLCH(L,C,H)¡£
+    /// å°† sRGB é¢œè‰²è½¬æ¢ä¸º OKLCHã€‚
+    /// æ­¥éª¤ï¼šsRGB->çº¿æ€§RGB -> OKLab(L,a,b) -> OKLCH(L,C,H)ã€‚
     /// </summary>
     public static OklchColor RgbToOklch(Color color)
     {
-        // ¹éÒ»»¯µ½ 0..1
+        // å½’ä¸€åŒ–åˆ° 0..1
         double r = SrgbToLinear(color.R / 255.0);
         double g = SrgbToLinear(color.G / 255.0);
         double b = SrgbToLinear(color.B / 255.0);
 
-        // ÏßĞÔ RGB ¡ú OKLab µÄ LMS ±ä»»
+        // çº¿æ€§ RGB â†’ OKLab çš„ LMS å˜æ¢
         double l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b;
         double m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b;
         double s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b;
@@ -29,12 +29,12 @@ internal static class ColorConverter
         double m_ = Math.Cbrt(m);
         double s_ = Math.Cbrt(s);
 
-        // OKLab ·ÖÁ¿
+        // OKLab åˆ†é‡
         double L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
         double a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
         double b2 = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
 
-        // OKLab ¡ú OKLCH
+        // OKLab â†’ OKLCH
         double C = Math.Sqrt(a * a + b2 * b2);
         double Hrad = Math.Atan2(b2, a);
         double H = Hrad * 180.0 / Math.PI;
@@ -44,7 +44,7 @@ internal static class ColorConverter
     }
 
     /// <summary>
-    /// ½« OKLCH ×ª»Ø sRGB (Avalonia Color)¡£Ê¹ÓÃ¼òµ¥²Ã¼ôÈ·±£·ÖÁ¿Î»ÓÚ [0,1]¡£
+    /// å°† OKLCH è½¬å› sRGB (Avalonia Color)ã€‚ä½¿ç”¨ç®€å•è£å‰ªç¡®ä¿åˆ†é‡ä½äº [0,1]ã€‚
     /// </summary>
     public static Color OklchToRgb(in OklchColor oklch)
     {
@@ -54,7 +54,7 @@ internal static class ColorConverter
         double a = C * Math.Cos(Hrad);
         double b = C * Math.Sin(Hrad);
 
-        // OKLCH -> OKLab (ÒÑµÃ L,a,b)
+        // OKLCH -> OKLab (å·²å¾— L,a,b)
         double l_ = L + 0.3963377774 * a + 0.2158037573 * b;
         double m_ = L - 0.1055613458 * a - 0.0638541728 * b;
         double s_ = L - 0.0894841775 * a - 1.2914855480 * b;
@@ -63,12 +63,12 @@ internal static class ColorConverter
         double m = m_ * m_ * m_;
         double s = s_ * s_ * s_;
 
-        // OKLab -> ÏßĞÔ RGB
+        // OKLab -> çº¿æ€§ RGB
         double r = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
         double g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
         double b2 = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
 
-        // ²Ã¼ô½øÈë sRGB É«Óò£¨¼òµ¥ clipping£¬Î´À´¿ÉÉı¼¶Îª¸üÆ½»¬µÄÉ«ÓòÓ³Éä²ßÂÔ£©¡£
+        // è£å‰ªè¿›å…¥ sRGB è‰²åŸŸï¼ˆç®€å• clippingï¼Œæœªæ¥å¯å‡çº§ä¸ºæ›´å¹³æ»‘çš„è‰²åŸŸæ˜ å°„ç­–ç•¥ï¼‰ã€‚
         r = Math.Clamp(r, 0, 1);
         g = Math.Clamp(g, 0, 1);
         b2 = Math.Clamp(b2, 0, 1);
@@ -80,14 +80,14 @@ internal static class ColorConverter
         return Color.FromRgb(R, G, B);
     }
 
-    /// <summary>sRGB ·ÖÁ¿ ¡ú ÏßĞÔ RGB¡£</summary>
+    /// <summary>sRGB åˆ†é‡ â†’ çº¿æ€§ RGBã€‚</summary>
     private static double SrgbToLinear(double c)
     {
         if (c <= 0.04045) return c / 12.92;
         return Math.Pow((c + 0.055) / 1.055, 2.4);
     }
 
-    /// <summary>ÏßĞÔ RGB ·ÖÁ¿ ¡ú sRGB¡£</summary>
+    /// <summary>çº¿æ€§ RGB åˆ†é‡ â†’ sRGBã€‚</summary>
     private static double LinearToSrgb(double c)
     {
         if (c <= 0.0031308) return 12.92 * c;

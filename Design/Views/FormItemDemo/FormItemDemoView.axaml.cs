@@ -6,7 +6,7 @@ using Avalonia.Markup.Xaml;
 namespace Design.Views.FormItemDemo
 {
     /// <summary>
-    /// FormItem ÑİÊ¾Ò³ÃæÊÓÍ¼
+    /// FormItem æ¼”ç¤ºé¡µé¢è§†å›¾
     /// </summary>
     public partial class FormItemDemoView : UserControl
     {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -56,10 +57,10 @@ public partial class AvDateTimePicker : TemplatedControl
         TimeShortcutsProperty.Changed.AddClassHandler<AvDateTimePicker>((o, _) => o.SyncToPanels());
 
         // 视觉属性 → 转发到 TextBox
-        PlaceholderProperty.Changed.AddClassHandler<AvDateTimePicker>((o, _) => o.SyncToTextBox());
+        PlaceholderProperty.Changed.AddClassHandler<AvDateTimePicker>((o, _) => { o.SyncToTextBox(); o.SyncAutomationLabels(); });
         IsClearableProperty.Changed.AddClassHandler<AvDateTimePicker>((o, _) => { o.SyncToTextBox(); o.UpdatePseudoClasses(); });
         HasErrorProperty.Changed.AddClassHandler<AvDateTimePicker>((o, _) => { o.SyncToTextBox(); o.UpdatePseudoClasses(); });
-        ErrorMessageProperty.Changed.AddClassHandler<AvDateTimePicker>((o, _) => o.SyncToTextBox());
+        ErrorMessageProperty.Changed.AddClassHandler<AvDateTimePicker>((o, _) => { o.SyncToTextBox(); o.SyncAutomationLabels(); });
 
         // 尺寸/变体 → 伪类
         SizeProperty.Changed.AddClassHandler<AvDateTimePicker>((o, _) => o.UpdatePseudoClasses());
@@ -119,6 +120,68 @@ public partial class AvDateTimePicker : TemplatedControl
         _committedDateTimeCache = SelectedDateTime;
         _effectiveIsEnabled = IsEnabled;
         RefreshDisplayText();
+        SyncAutomationLabels();
+        SyncAutomationStatus();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+    private string? _autoHelpText;
+
+    private void SyncAutomationLabels()
+    {
+        var currentName = AutomationProperties.GetName(this);
+        var currentHelp = AutomationProperties.GetHelpText(this);
+
+        var placeholder = string.IsNullOrWhiteSpace(Placeholder) ? null : Placeholder!.Trim();
+        var display = string.IsNullOrWhiteSpace(DisplayText) ? null : DisplayText.Trim();
+        var error = string.IsNullOrWhiteSpace(ErrorMessage) ? null : ErrorMessage!.Trim();
+        string nextName;
+        string? nextHelp;
+        if (placeholder != null)
+        {
+            nextName = placeholder;
+            nextHelp = error ?? display;
+        }
+        else if (display != null)
+        {
+            nextName = display;
+            nextHelp = error;
+        }
+        else
+        {
+            nextName = !string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "日期时间选择框";
+            nextHelp = error;
+        }
+
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        if (string.IsNullOrEmpty(currentHelp) || currentHelp == _autoHelpText)
+        {
+            _autoHelpText = nextHelp;
+            if (nextHelp == null)
+            {
+                if (!string.IsNullOrEmpty(currentHelp)) AutomationProperties.SetHelpText(this, string.Empty);
+            }
+            else if (currentHelp != nextHelp)
+            {
+                AutomationProperties.SetHelpText(this, nextHelp);
+            }
+        }
+    }
+
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = IsDropDownOpen ? "已展开" : "已折叠";
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
     }
 
     #endregion
@@ -186,6 +249,7 @@ public partial class AvDateTimePicker : TemplatedControl
             Dispatcher.UIThread.Post(() => _partTextBox?.Focus(), DispatcherPriority.Input);
         }
         UpdatePseudoClasses();
+        SyncAutomationStatus();
     }
 
     #endregion
@@ -199,6 +263,7 @@ public partial class AvDateTimePicker : TemplatedControl
         var old = _displayText;
         _displayText = newText;
         RaisePropertyChanged(DisplayTextProperty, old, _displayText);
+        SyncAutomationLabels();
     }
 
     /// <summary>格式化日期时间显示文本。</summary>

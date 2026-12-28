@@ -5,38 +5,38 @@ using Av.Theme.Coloring;
 namespace Av.Theme.Palettes;
 
 /// <summary>
-/// Éú³É 10 ½×£¨50..900£©OKLCH µ÷É«°å£¬Ö§³Ö Light / Dark Á½Ì×¹Ì¶¨Ã÷¶È·Ö²¼¡£
-/// Chroma °´ÖĞĞÄÆ«ÖÃÔöÇ¿£¬ÖĞ¶Î¸üÏÊÃ÷£¬Á½¶Ë½µµÍ±¥ºÍ¶ÈÒÔÌáÉı²ã´Î¡£
+/// ç”Ÿæˆ 10 é˜¶ï¼ˆ50..900ï¼‰OKLCH è°ƒè‰²æ¿ï¼Œæ”¯æŒ Light / Dark ä¸¤å¥—å›ºå®šæ˜åº¦åˆ†å¸ƒã€‚
+/// Chroma æŒ‰ä¸­å¿ƒåç½®å¢å¼ºï¼Œä¸­æ®µæ›´é²œæ˜ï¼Œä¸¤ç«¯é™ä½é¥±å’Œåº¦ä»¥æå‡å±‚æ¬¡ã€‚
 /// </summary>
 public static class PaletteGenerator
 {
     private static readonly string[] Steps = {"50","100","200","300","400","500","600","700","800","900"};
 
-    // Light / Dark ¹Ì¶¨ L ·Ö²¼£¬¿ÉÍ¨¹ı PaletteConfig ¸²Ğ´
+    // Light / Dark å›ºå®š L åˆ†å¸ƒï¼Œå¯é€šè¿‡ PaletteConfig è¦†å†™
     private static readonly double[] LightL = {0.97,0.93,0.87,0.80,0.73,0.66,0.58,0.50,0.42,0.35};
     private static readonly double[] DarkL  = {0.82,0.74,0.66,0.58,0.50,0.44,0.38,0.32,0.27,0.22};
 
     /// <summary>
-    /// Éú³Éµ÷É«°å£º·µ»Ø ±äÌå(50..900) -> OklchColor¡£
+    /// ç”Ÿæˆè°ƒè‰²æ¿ï¼šè¿”å› å˜ä½“(50..900) -> OklchColorã€‚
     /// </summary>
-    /// <param name="baseColor">»ù×¼ OKLCH£¨Ö÷ÒªÊ¹ÓÃÆä C/H£©¡£</param>
-    /// <param name="isDark">ÊÇ·ñ°µÉ«Ä£Ê½¡£</param>
-    /// <param name="config">¿ÉÑ¡×Ô¶¨Òå L ·Ö²¼¡£</param>
+    /// <param name="baseColor">åŸºå‡† OKLCHï¼ˆä¸»è¦ä½¿ç”¨å…¶ C/Hï¼‰ã€‚</param>
+    /// <param name="isDark">æ˜¯å¦æš—è‰²æ¨¡å¼ã€‚</param>
+    /// <param name="config">å¯é€‰è‡ªå®šä¹‰ L åˆ†å¸ƒã€‚</param>
     public static Dictionary<string, OklchColor> Generate(OklchColor baseColor, bool isDark, PaletteConfig? config = null)
     {
         var result = new Dictionary<string, OklchColor>(StringComparer.OrdinalIgnoreCase);
         var Larr = isDark ? (config?.DarkDistribution ?? DarkL) : (config?.LightDistribution ?? LightL);
         if (Larr.Length != 10) throw new ArgumentException("Distribution must have 10 entries", nameof(config));
 
-        double Cb = baseColor.C; // »ù×¼É«¶È
-        double Hb = baseColor.H; // »ù×¼É«Ïà
+        double Cb = baseColor.C; // åŸºå‡†è‰²åº¦
+        double Hb = baseColor.H; // åŸºå‡†è‰²ç›¸
         int n = Larr.Length;
         for (int i = 0; i < n; i++)
         {
-            double progress = i / (double)(n - 1);          // 0..1 Î»ÖÃ
-            double centerBias = 1 - Math.Abs(0.5 - progress) * 0.7; // ÖĞ¼äÌáÉı£¬¶ËµãÑ¹µÍ
-            double C = Cb * (0.85 + 0.30 * centerBias);     // µ÷Õûºó C
-            double L = Larr[i];                             // Ã÷¶ÈÈ¡·Ö²¼Öµ
+            double progress = i / (double)(n - 1);          // 0..1 ä½ç½®
+            double centerBias = 1 - Math.Abs(0.5 - progress) * 0.7; // ä¸­é—´æå‡ï¼Œç«¯ç‚¹å‹ä½
+            double C = Cb * (0.85 + 0.30 * centerBias);     // è°ƒæ•´å C
+            double L = Larr[i];                             // æ˜åº¦å–åˆ†å¸ƒå€¼
             var oklch = new OklchColor(L, C, Hb);
             result[Steps[i]] = oklch;
         }

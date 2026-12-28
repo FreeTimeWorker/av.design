@@ -24,6 +24,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
         AvaloniaProperty.Register<AvSelectTable, IEnumerable?>(nameof(ItemsSource));
 
+    /// <summary>
+    /// 表格数据源。
+    /// </summary>
     public IEnumerable? ItemsSource
     {
         get => GetValue(ItemsSourceProperty);
@@ -34,6 +37,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<ObservableCollection<BaseColumn>?> ColumnsProperty =
         AvaloniaProperty.Register<AvSelectTable, ObservableCollection<BaseColumn>?>(nameof(Columns));
 
+    /// <summary>
+    /// 列集合。
+    /// </summary>
     public ObservableCollection<BaseColumn>? Columns
     {
         get => GetValue(ColumnsProperty);
@@ -44,6 +50,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<bool> AutoGenerateColumnsProperty =
         AvaloniaProperty.Register<AvSelectTable, bool>(nameof(AutoGenerateColumns), false);
 
+    /// <summary>
+    /// 是否在未显式提供列时按数据项公共属性自动生成列。
+    /// </summary>
     public bool AutoGenerateColumns
     {
         get => GetValue(AutoGenerateColumnsProperty);
@@ -56,6 +65,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<bool> IsMultipleProperty =
         AvaloniaProperty.Register<AvSelectTable, bool>(nameof(IsMultiple), false);
 
+    /// <summary>
+    /// 面板声明多选；存在宿主外壳时以外壳设置为准。
+    /// </summary>
     public bool IsMultiple
     {
         get => GetValue(IsMultipleProperty);
@@ -66,6 +78,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<string> SelectionBindingPathProperty =
         AvaloniaProperty.Register<AvSelectTable, string>(nameof(SelectionBindingPath), "IsSelected");
 
+    /// <summary>
+    /// 勾选写回数据对象的属性名，默认 <c>IsSelected</c>。
+    /// </summary>
     public string SelectionBindingPath
     {
         get => GetValue(SelectionBindingPathProperty);
@@ -76,6 +91,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<bool> SelectedRowVisualProperty =
         AvaloniaProperty.Register<AvSelectTable, bool>(nameof(SelectedRowVisual), true);
 
+    /// <summary>
+    /// 打开面板时是否定位并高亮当前值所在行（单选）。
+    /// </summary>
     public bool SelectedRowVisual
     {
         get => GetValue(SelectedRowVisualProperty);
@@ -89,6 +107,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<ObservableCollection<string>?> FilterColumnsProperty =
         AvaloniaProperty.Register<AvSelectTable, ObservableCollection<string>?>(nameof(FilterColumns));
 
+    /// <summary>
+    /// 客户端过滤参与列白名单；为空时所有非选择列参与过滤。
+    /// </summary>
     public ObservableCollection<string>? FilterColumns
     {
         get => GetValue(FilterColumnsProperty);
@@ -99,6 +120,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<SelectTableFilterMode> FilterModeProperty =
         AvaloniaProperty.Register<AvSelectTable, SelectTableFilterMode>(nameof(FilterMode), SelectTableFilterMode.Client);
 
+    /// <summary>
+    /// 过滤执行方：客户端本地过滤或服务端加载器过滤，默认客户端。
+    /// </summary>
     public SelectTableFilterMode FilterMode
     {
         get => GetValue(FilterModeProperty);
@@ -109,6 +133,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<bool> CaseSensitiveProperty =
         AvaloniaProperty.Register<AvSelectTable, bool>(nameof(CaseSensitive), false);
 
+    /// <summary>
+    /// 客户端过滤是否大小写敏感，默认 <c>false</c>。
+    /// </summary>
     public bool CaseSensitive
     {
         get => GetValue(CaseSensitiveProperty);
@@ -119,6 +146,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<int> DebounceMillisecondsProperty =
         AvaloniaProperty.Register<AvSelectTable, int>(nameof(DebounceMilliseconds), 250);
 
+    /// <summary>
+    /// 服务端模式过滤防抖毫秒数，默认 <c>250</c>。
+    /// </summary>
     public int DebounceMilliseconds
     {
         get => GetValue(DebounceMillisecondsProperty);
@@ -130,6 +160,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<Func<AvSelectTableQuery, CancellationToken, Task<AvSelectTableResult>>?> ItemsLoaderProperty =
         AvaloniaProperty.Register<AvSelectTable, Func<AvSelectTableQuery, CancellationToken, Task<AvSelectTableResult>>?>(nameof(ItemsLoader));
 
+    /// <summary>
+    /// 服务端查询委托；服务端模式下为空时查询会进入错误态。
+    /// </summary>
     public Func<AvSelectTableQuery, CancellationToken, Task<AvSelectTableResult>>? ItemsLoader
     {
         get => GetValue(ItemsLoaderProperty);
@@ -142,6 +175,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<object?> FilterFormContentProperty =
         AvaloniaProperty.Register<AvSelectTable, object?>(nameof(FilterFormContent));
 
+    /// <summary>
+    /// 顶部条件筛选表单内容；为 <c>null</c> 时不显示表单区。
+    /// </summary>
     public object? FilterFormContent
     {
         get => GetValue(FilterFormContentProperty);
@@ -155,6 +191,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<System.Collections.Generic.IReadOnlyList<AvSelectTableCondition>?> ConditionsProperty =
         AvaloniaProperty.Register<AvSelectTable, System.Collections.Generic.IReadOnlyList<AvSelectTableCondition>?>(nameof(Conditions));
 
+    /// <summary>
+    /// 当前生效的条件组（AND 语义）；引用替换时按过滤模式触发重新查询。
+    /// </summary>
     public System.Collections.Generic.IReadOnlyList<AvSelectTableCondition>? Conditions
     {
         get => GetValue(ConditionsProperty);
@@ -167,6 +206,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<GridLength> HeaderRowHeightProperty =
         AvaloniaProperty.Register<AvSelectTable, GridLength>(nameof(HeaderRowHeight), new GridLength(40, GridUnitType.Pixel));
 
+    /// <summary>
+    /// 透传给内部表格的表头行高，默认 <c>40</c> 像素。
+    /// </summary>
     public GridLength HeaderRowHeight
     {
         get => GetValue(HeaderRowHeightProperty);
@@ -177,6 +219,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<GridLength> BodyRowHeightProperty =
         AvaloniaProperty.Register<AvSelectTable, GridLength>(nameof(BodyRowHeight), new GridLength(36, GridUnitType.Pixel));
 
+    /// <summary>
+    /// 透传给内部表格的表体行高，默认 <c>36</c> 像素。
+    /// </summary>
     public GridLength BodyRowHeight
     {
         get => GetValue(BodyRowHeightProperty);
@@ -187,6 +232,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<string> EmptyTextProperty =
         AvaloniaProperty.Register<AvSelectTable, string>(nameof(EmptyText), "无匹配数据");
 
+    /// <summary>
+    /// 空态文本（无数据或过滤无结果时共用）。
+    /// </summary>
     public string EmptyText
     {
         get => GetValue(EmptyTextProperty);
@@ -199,6 +247,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<ICommand?> RowClickCommandProperty =
         AvaloniaProperty.Register<AvSelectTable, ICommand?>(nameof(RowClickCommand));
 
+    /// <summary>
+    /// 透传给内部表格的行点击命令。
+    /// </summary>
     public ICommand? RowClickCommand
     {
         get => GetValue(RowClickCommandProperty);
@@ -209,6 +260,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<ICommand?> ItemCheckStatusChangedCommandProperty =
         AvaloniaProperty.Register<AvSelectTable, ICommand?>(nameof(ItemCheckStatusChangedCommand));
 
+    /// <summary>
+    /// 透传给内部表格的行勾选状态变化命令。
+    /// </summary>
     public ICommand? ItemCheckStatusChangedCommand
     {
         get => GetValue(ItemCheckStatusChangedCommandProperty);
@@ -221,6 +275,9 @@ public partial class AvSelectTable
     public static readonly StyledProperty<ICommand?> SelectionSubmittedCommandProperty =
         AvaloniaProperty.Register<AvSelectTable, ICommand?>(nameof(SelectionSubmittedCommand));
 
+    /// <summary>
+    /// 提交选择命令，参数为 <see cref="SelectTableSelectionSubmittedEventArgs"/>。
+    /// </summary>
     public ICommand? SelectionSubmittedCommand
     {
         get => GetValue(SelectionSubmittedCommandProperty);

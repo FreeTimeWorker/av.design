@@ -278,5 +278,5 @@ public class EnumFlagToDescriptionConverter : IValueConverter
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-        => throw new NotImplementedException();
+        => throw new NotSupportedException("EnumFlagConverter 仅支持单向转换（枚举→文本）");
 }

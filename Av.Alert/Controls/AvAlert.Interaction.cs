@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
@@ -27,6 +28,9 @@ public partial class AvAlert
 
     #region OnApplyTemplate
 
+    /// <summary>
+    /// 应用控件模板：重新订阅关闭按钮点击，定位图标部件并刷新图标几何。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -40,6 +44,10 @@ public partial class AvAlert
         if (_partCloseButton is not null)
         {
             _partCloseButton.Click += OnCloseButtonClick;
+            AutomationProperties.SetName(_partCloseButton, "关闭提示");
+            AutomationProperties.SetHelpText(_partCloseButton, "关闭当前提示");
+            _partCloseButton.Focusable = true;
+            _partCloseButton.IsTabStop = true;
         }
 
         _partIcon = e.NameScope.Find<Path>(AlertParts.Icon);
@@ -165,6 +173,7 @@ public partial class AvAlert
         PseudoClasses.Set(":has-title", Title != null);
         PseudoClasses.Set(":has-description", Description != null);
         PseudoClasses.Set(":has-action", Action != null);
+        SyncAutomationLabels();
     }
 
     #endregion

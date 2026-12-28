@@ -15,23 +15,23 @@ DialogService
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
 | `Title` | `string` | get; set | 对话框标题。 |
-| `ShowCloseButton` | `bool` | get; set | 是否显示关闭按钮。默认 `true`。 |
-| `CloseOnMask` | `bool` | get; set | 点击遮罩是否关闭。默认 `true`。 |
-| `CloseOnEscape` | `bool` | get; set | 按 ESC 是否关闭。默认 `true`。 |
-| `Size` | `DialogSize` | get; set | 尺寸变体。默认 DialogSize.MD。 |
-| `Buttons` | `IList<DialogButton>` | get; set | 按钮集合。 |
+| `ShowCloseButton` | `bool` | get; set | 是否显示关闭按钮，默认 `true`。 |
+| `CloseOnMask` | `bool` | get; set | 点击遮罩是否关闭，默认 `true`。 |
+| `CloseOnEscape` | `bool` | get; set | 按 ESC 是否关闭，默认 `true`。 |
+| `Size` | `DialogSize` | get; set | 尺寸变体，默认 DialogSize.MD。 |
+| `Buttons` | `IList<DialogButton>` | get; set | 底部按钮集合。 |
 | `DefaultButton` | `DialogResult?` | get; set | 默认聚焦按钮（回车触发）。 |
-| `CancelButton` | `DialogResult?` | get; set | ESC 触发的按钮。默认 DialogResult.Cancel。 |
+| `CancelButton` | `DialogResult?` | get; set | ESC 触发的按钮，默认 DialogResult.Cancel。 |
 | `IsOpen` | `bool` | get; set | 是否打开。 |
-| `DialogId` | `string` | get; set | 唯一标识。 |
-| `HasTitle` | `bool` | get | 是否有标题。 |
-| `HasButtons` | `bool` | get | 是否有按钮。 |
+| `DialogId` | `string` | get; set | 对话框唯一标识。 |
+| `HasTitle` | `bool` | get | 是否有标题（只读）。 |
+| `HasButtons` | `bool` | get | 是否有底部按钮（只读）。 |
 
 | 事件 | 类型 | 说明 |
 |---|---|---|
-| `Opened` | `EventHandler<RoutedEventArgs>` | 对话框打开后触发。 |
-| `Closed` | `EventHandler<DialogClosedEventArgs>` | 对话框关闭后触发。 |
-| `Closing` | `EventHandler<DialogClosingEventArgs>` | 对话框即将关闭时触发（可取消）。 |
+| `Opened` | `EventHandler<RoutedEventArgs>` | 对话框打开后触发的冒泡路由事件。 |
+| `Closed` | `EventHandler<DialogClosedEventArgs>` | 对话框关闭后触发的冒泡路由事件。 |
+| `Closing` | `EventHandler<DialogClosingEventArgs>` | 对话框即将关闭时触发的冒泡路由事件（可通过事件参数取消关闭）。 |
 
 **依赖属性字段**（12 个，均与同名属性一一对应）：`TitleProperty`、`ShowCloseButtonProperty`、`CloseOnMaskProperty`、`CloseOnEscapeProperty`、`SizeProperty`、`ButtonsProperty`、`DefaultButtonProperty`、`CancelButtonProperty`、`IsOpenProperty`、`DialogIdProperty`、`HasTitleProperty`、`HasButtonsProperty`
 
@@ -80,7 +80,7 @@ DialogOverlay：对话框遮罩层控件，继承自 Avalonia.Controls.Panel。
 
 | 事件 | 类型 | 说明 |
 |---|---|---|
-| `MaskClick` | `EventHandler<RoutedEventArgs>` | 遮罩点击事件。 |
+| `MaskClick` | `EventHandler<RoutedEventArgs>` | 遮罩被点击时触发的冒泡路由事件。 |
 
 **依赖属性字段**（3 个，均与同名属性一一对应）：`MaskBrushProperty`、`MaskClosableProperty`、`CurrentDialogProperty`
 

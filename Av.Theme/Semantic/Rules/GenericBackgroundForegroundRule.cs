@@ -4,10 +4,10 @@ using Av.Theme.Contrast;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// Í¨ÓÃ Background / Foreground ¹æÔò£º
-/// µ±¼üĞÎÈç Av.Brush.*.Background »ò Av.Brush.*.Foreground ÇÒÎ´±»¸ü¾ßÌå¹æÔò´¦ÀíÊ±£º
-///  - Background ÒÀ¾İ°µ/ÁÁÄ£Ê½Ñ¡Ôñ Neutral »ù´¡½× (Dark:700 / Light:50)
-///  - Foreground ÒÀ¾İ°µ/ÁÁÄ£Ê½Ñ¡Ôñ¶Ô±È½× (Dark:Neutral:50 / Light:Neutral:900)
+/// é€šç”¨ Background / Foreground è§„åˆ™ï¼š
+/// å½“é”®å½¢å¦‚ Av.Brush.*.Background æˆ– Av.Brush.*.Foreground ä¸”æœªè¢«æ›´å…·ä½“è§„åˆ™å¤„ç†æ—¶ï¼š
+///  - Background ä¾æ®æš—/äº®æ¨¡å¼é€‰æ‹© Neutral åŸºç¡€é˜¶ (Dark:700 / Light:50)
+///  - Foreground ä¾æ®æš—/äº®æ¨¡å¼é€‰æ‹©å¯¹æ¯”é˜¶ (Dark:Neutral:50 / Light:Neutral:900)
 /// </summary>
 internal sealed class GenericBackgroundForegroundRule : ISemanticRule
 {

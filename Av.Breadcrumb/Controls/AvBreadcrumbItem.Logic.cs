@@ -136,7 +136,7 @@ public partial class AvBreadcrumbItem
             else
             {
                 AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Text);
-                AutomationProperties.SetItemStatus(this, IsCurrent ? "current" : null);
+                AutomationProperties.SetItemStatus(this, IsDisabled ? "已禁用" : (IsCurrent ? "current" : null));
             }
         }
 

@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Av.Alert.Enums;
@@ -81,6 +82,9 @@ public partial class AvAlert : TemplatedControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvAlert"/> 实例，设置无障碍标识并刷新伪类。
+    /// </summary>
     public AvAlert()
     {
         // §12 无障碍：语义角色
@@ -93,40 +97,123 @@ public partial class AvAlert : TemplatedControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 提示类型：信息、成功、警告或错误，决定配色与默认图标。
+    /// </summary>
     public AlertType Type
     {
         get => GetValue(TypeProperty);
         set => SetValue(TypeProperty, value);
     }
 
+    /// <summary>
+    /// 提示标题；为 <c>null</c> 时不渲染标题行。
+    /// </summary>
     public object? Title
     {
         get => GetValue(TitleProperty);
         set => SetValue(TitleProperty, value);
     }
 
+    /// <summary>
+    /// 提示正文（可选），位于标题下方并自动换行；为 <c>null</c> 时不渲染正文行。
+    /// </summary>
     public object? Description
     {
         get => GetValue(DescriptionProperty);
         set => SetValue(DescriptionProperty, value);
     }
 
+    /// <summary>
+    /// 是否显示关闭按钮，默认 <c>false</c>。
+    /// </summary>
     public bool Closable
     {
         get => GetValue(ClosableProperty);
         set => SetValue(ClosableProperty, value);
     }
 
+    /// <summary>
+    /// 是否显示类型图标，默认 <c>true</c>。
+    /// </summary>
     public bool ShowIcon
     {
         get => GetValue(ShowIconProperty);
         set => SetValue(ShowIconProperty, value);
     }
 
+    /// <summary>
+    /// 右侧操作区内容；为 <c>null</c> 时不渲染操作区。
+    /// </summary>
     public object? Action
     {
         get => GetValue(ActionProperty);
         set => SetValue(ActionProperty, value);
+    }
+
+    #endregion
+
+    #region 无障碍
+
+    private string? _autoAutomationName;
+    private string? _autoHelpText;
+    private string? _autoItemStatus;
+
+    private static string? ExtractText(object? value) => value switch
+    {
+        string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+        TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+        _ => null,
+    };
+
+    private string GetTypeText() => Type switch
+    {
+        AlertType.Success => "成功",
+        AlertType.Warning => "警告",
+        AlertType.Error => "错误",
+        _ => "信息",
+    };
+
+    private void SyncAutomationLabels()
+    {
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Pane);
+        }
+        AutomationProperties.SetLiveSetting(this, AutomationLiveSetting.Polite);
+
+        var title = ExtractText(Title);
+        var description = ExtractText(Description);
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = title ?? description ?? (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "提示");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        var currentHelp = AutomationProperties.GetHelpText(this);
+        var nextHelp = title != null ? description : null;
+        if (string.IsNullOrEmpty(currentHelp) || currentHelp == _autoHelpText)
+        {
+            _autoHelpText = nextHelp;
+            if (nextHelp == null)
+            {
+                if (!string.IsNullOrEmpty(currentHelp)) AutomationProperties.SetHelpText(this, string.Empty);
+            }
+            else if (currentHelp != nextHelp)
+            {
+                AutomationProperties.SetHelpText(this, nextHelp);
+            }
+        }
+
+        var currentStatus = AutomationProperties.GetItemStatus(this);
+        var nextStatus = GetTypeText();
+        if (string.IsNullOrEmpty(currentStatus) || currentStatus == _autoItemStatus)
+        {
+            _autoItemStatus = nextStatus;
+            if (currentStatus != nextStatus) AutomationProperties.SetItemStatus(this, nextStatus);
+        }
     }
 
     #endregion

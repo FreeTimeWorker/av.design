@@ -90,6 +90,15 @@ public sealed class AnimationRunner
 
  private readonly List<ActiveSequence> _sequences = new();
 
+ /// <summary>
+ /// 创建动画运行器并订阅时间源的帧心跳。
+ /// </summary>
+ /// <param name="timeSource">帧时间源。</param>
+ /// <param name="easings">缓动曲线提供者。</param>
+ /// <param name="durations">时长提供者。</param>
+ /// <param name="valueResolver">起止值解析器。</param>
+ /// <param name="options">运行选项。</param>
+ /// <param name="adapters">动画适配器集合（按注册顺序匹配步骤）。</param>
  public AnimationRunner(ITimeSource timeSource, IEasingProvider easings, IDurationProvider durations, IValueResolver valueResolver, AnimationOptions options, IEnumerable<IAnimationAdapter> adapters)
  {
  _time = timeSource;

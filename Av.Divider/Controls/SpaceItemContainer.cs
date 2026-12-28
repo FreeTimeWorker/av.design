@@ -22,6 +22,9 @@ public class SpaceItemContainer : StackPanel
     /// <summary>是否为最后一项（由 AvSpace 按容器索引维护，文档 §6.2）。</summary>
     public bool IsLastItem { get; set; }
 
+    /// <summary>
+    /// 初始化 <see cref="SpaceItemContainer"/> 实例，创建内容与分隔符两个承载部件。
+    /// </summary>
     public SpaceItemContainer()
     {
         // 子项 0：PART_Content —— 业务内容承载

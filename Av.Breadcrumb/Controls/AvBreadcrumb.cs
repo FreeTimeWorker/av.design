@@ -149,6 +149,7 @@ public partial class AvBreadcrumb : ItemsControl
     {
         // 无障碍根标识（§12）
         AutomationProperties.SetAutomationId(this, "Breadcrumb");
+        AutomationProperties.SetName(this, "面包屑导航");
 
         // 监听子项冒泡的省略号点击 → 展开全部（MVP，§6.3 / §16 Dropdown 预留）
         AddHandler(AvBreadcrumbItem.EllipsisClickedEvent, OnChildEllipsisClicked);
@@ -158,78 +159,118 @@ public partial class AvBreadcrumb : ItemsControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 项间分隔符内容；默认 <c>"/"</c>。
+    /// </summary>
     public object? Separator
     {
         get => GetValue(SeparatorProperty);
         set => SetValue(SeparatorProperty, value);
     }
 
+    /// <summary>
+    /// 分隔符内容模板；为 <c>null</c> 且 <see cref="Separator"/> 为字符串时按纯文本渲染。
+    /// </summary>
     public IDataTemplate? SeparatorTemplate
     {
         get => GetValue(SeparatorTemplateProperty);
         set => SetValue(SeparatorTemplateProperty, value);
     }
 
+    /// <summary>
+    /// 最多可见项数；<c>0</c> 表示不折叠，触发折叠时至少保留 3 个槽位。
+    /// </summary>
     public int MaxVisible
     {
         get => GetValue(MaxVisibleProperty);
         set => SetValue(MaxVisibleProperty, value);
     }
 
+    /// <summary>
+    /// 全局点击开关；为 <c>false</c> 时所有项不可点击且不接收焦点。
+    /// </summary>
     public bool IsClickable
     {
         get => GetValue(IsClickableProperty);
         set => SetValue(IsClickableProperty, value);
     }
 
+    /// <summary>
+    /// 最后一项是否可点击；为 <c>false</c> 时最后一项视为当前页，即使绑定了命令也不触发。
+    /// </summary>
     public bool LastItemIsLink
     {
         get => GetValue(LastItemIsLinkProperty);
         set => SetValue(LastItemIsLinkProperty, value);
     }
 
+    /// <summary>
+    /// 对象数据源显示文本的反射路径，不区分大小写。
+    /// </summary>
     public string? TextPath
     {
         get => GetValue(TextPathProperty);
         set => SetValue(TextPathProperty, value);
     }
 
+    /// <summary>
+    /// 对象数据源图标的反射路径。
+    /// </summary>
     public string? IconPath
     {
         get => GetValue(IconPathProperty);
         set => SetValue(IconPathProperty, value);
     }
 
+    /// <summary>
+    /// 对象数据源命令的反射路径（属性类型应为 <see cref="ICommand"/>）。
+    /// </summary>
     public string? CommandPath
     {
         get => GetValue(CommandPathProperty);
         set => SetValue(CommandPathProperty, value);
     }
 
+    /// <summary>
+    /// 对象数据源命令参数的反射路径。
+    /// </summary>
     public string? CommandParameterPath
     {
         get => GetValue(CommandParameterPathProperty);
         set => SetValue(CommandParameterPathProperty, value);
     }
 
+    /// <summary>
+    /// 对象数据源“当前页”标记的反射路径（属性类型应为 <c>bool</c>）。
+    /// </summary>
     public string? IsCurrentPath
     {
         get => GetValue(IsCurrentPathProperty);
         set => SetValue(IsCurrentPathProperty, value);
     }
 
+    /// <summary>
+    /// 对象数据源“禁用”标记的反射路径（属性类型应为 <c>bool</c>）。
+    /// </summary>
     public string? IsDisabledPath
     {
         get => GetValue(IsDisabledPathProperty);
         set => SetValue(IsDisabledPathProperty, value);
     }
 
+    /// <summary>
+    /// 折叠省略号的显示文本，默认 <c>"…"</c>。
+    /// </summary>
     public string? EllipsisText
     {
         get => GetValue(EllipsisTextProperty);
         set => SetValue(EllipsisTextProperty, value);
     }
 
+    /// <summary>
+    /// 折叠展开方式：<see cref="BreadcrumbCollapseBehavior.ExpandAll"/> 或
+    /// <see cref="BreadcrumbCollapseBehavior.Dropdown"/>（预留，当前退化为展开全部）。
+    /// </summary>
     public BreadcrumbCollapseBehavior CollapseBehavior
     {
         get => GetValue(CollapseBehaviorProperty);

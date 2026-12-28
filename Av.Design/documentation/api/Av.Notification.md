@@ -31,7 +31,7 @@ AvNotification：单条通知卡片（标题 + 正文 + 可选关闭按钮）。
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `ClosedEvent` | `RoutedEvent<RoutedEventArgs>` | 关闭时触发（冒泡路由事件）。先由 AvNotification.Close 或模板里的关闭按钮触发。 |
+| `ClosedEvent` | `RoutedEvent<RoutedEventArgs>` | 关闭路由事件（冒泡）的注册字段。 |
 
 
 ## `Av.Notification.Enums.NotificationPlacement`

@@ -2,9 +2,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Av.DataGrid">
 
-	<!-- DataGrid ¸¨ÖúÑùÊ½ -->
+	<!-- DataGrid è¾…åŠ©æ ·å¼ -->
 	
-	<!-- ÁÐµ÷Õû´óÐ¡ÊÖ±úÑùÊ½ -->
+	<!-- åˆ—è°ƒæ•´å¤§å°æ‰‹æŸ„æ ·å¼ -->
 	<Style Selector="Border.ColumnResizeHandle">
 		<Setter Property="Background" Value="Transparent"/>
 		<Setter Property="Width" Value="6"/>
@@ -13,7 +13,7 @@
 		<Setter Property="VerticalAlignment" Value="Stretch"/>
 	</Style>
 
-	<!-- ÅÅÐò°´Å¥ÑùÊ½ -->
+	<!-- æŽ’åºæŒ‰é’®æ ·å¼ -->
 	<Style Selector="Button.SortButton">
 		<Setter Property="Background" Value="Transparent"/>
 		<Setter Property="BorderBrush" Value="Transparent"/>
@@ -23,12 +23,12 @@
 		<Setter Property="VerticalAlignment" Value="Center"/>
 	</Style>
 
-	<!-- ÐüÍ£×´Ì¬µÄÅÅÐò°´Å¥ -->
+	<!-- æ‚¬åœçŠ¶æ€çš„æŽ’åºæŒ‰é’® -->
 	<Style Selector="Button.SortButton:pointerover">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.DataGrid.Sort.Button.Hover}"/>
 	</Style>
 
-	<!-- °´ÏÂ×´Ì¬µÄÅÅÐò°´Å¥ -->
+	<!-- æŒ‰ä¸‹çŠ¶æ€çš„æŽ’åºæŒ‰é’® -->
 	<Style Selector="Button.SortButton:pressed">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.DataGrid.Sort.Button.Pressed}"/>
 	</Style>

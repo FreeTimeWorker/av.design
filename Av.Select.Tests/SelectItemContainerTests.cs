@@ -76,7 +76,7 @@ public class SelectItemContainerTests
 
             var brush = RootBrush(container);
             Assert.NotNull(brush);
-            Assert.Equal(Color.Parse("#33007ACC"), brush!.Color); // fallback Av.Brush.Select.Option.Selected
+            Assert.Equal(Color.Parse("#2E00BDEC"), brush!.Color); // fallback Av.Brush.Select.Option.Selected
         }
         finally { window.Close(); }
     }
@@ -113,7 +113,7 @@ public class SelectItemContainerTests
 
             var brush = RootBrush(container);
             Assert.NotNull(brush);
-            Assert.Equal(Color.Parse("#48007ACC"), brush!.Color); // fallback Av.Brush.Select.Option.Selected.Hover
+            Assert.Equal(Color.Parse("#4700BDEC"), brush!.Color); // fallback Av.Brush.Select.Option.Selected.Hover
         }
         finally { window.Close(); }
     }
@@ -131,8 +131,8 @@ public class SelectItemContainerTests
 
             // 背景不是选中淡色/悬停色即视为"未铺底"（null=透明与 Transparent 皆可）
             var bg = container.Background as ISolidColorBrush;
-            Assert.NotEqual(Color.Parse("#33007ACC"), bg?.Color ?? Colors.Transparent);
-            Assert.NotEqual(Color.Parse("#48007ACC"), bg?.Color ?? Colors.Transparent);
+            Assert.NotEqual(Color.Parse("#2E00BDEC"), bg?.Color ?? Colors.Transparent);
+            Assert.NotEqual(Color.Parse("#4700BDEC"), bg?.Color ?? Colors.Transparent);
             Assert.NotEqual(Color.Parse("#14000000"), bg?.Color ?? Colors.Transparent);
         }
         finally { window.Close(); }
@@ -149,7 +149,7 @@ public class SelectItemContainerTests
         {
             container.IsSelected = true;
             Dispatcher.UIThread.RunJobs();
-            Assert.Equal(Color.Parse("#33007ACC"), RootBrush(container)!.Color);
+            Assert.Equal(Color.Parse("#2E00BDEC"), RootBrush(container)!.Color);
 
             // ApplyKeyboardHighlight 语义：本地背景覆盖选中淡底，IsHighlighted 伪类随置
             container.Background = Brushes.Gold;
@@ -163,7 +163,7 @@ public class SelectItemContainerTests
             container.IsHighlighted = false;
             Dispatcher.UIThread.RunJobs();
             Assert.DoesNotContain(":highlighted", container.Classes);
-            Assert.Equal(Color.Parse("#33007ACC"), RootBrush(container)!.Color);
+            Assert.Equal(Color.Parse("#2E00BDEC"), RootBrush(container)!.Color);
         }
         finally { window.Close(); }
     }

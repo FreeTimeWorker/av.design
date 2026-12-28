@@ -55,6 +55,9 @@ public partial class AvDivider : TemplatedControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvDivider"/> 实例并刷新伪类。
+    /// </summary>
     public AvDivider()
     {
         // 非交互控件（文档 §9）：不进入 Tab 导航链；模板中已设置 Focusable=False，此处兜底。
@@ -65,24 +68,36 @@ public partial class AvDivider : TemplatedControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 分割线方向：水平或垂直。
+    /// </summary>
     public DividerOrientation Orientation
     {
         get => GetValue(OrientationProperty);
         set => SetValue(OrientationProperty, value);
     }
 
+    /// <summary>
+    /// 中间内容（文字或任意自定义内容）；为 <c>null</c> 时渲染单条贯穿线。
+    /// </summary>
     public object? Content
     {
         get => GetValue(ContentProperty);
         set => SetValue(ContentProperty, value);
     }
 
+    /// <summary>
+    /// 内容在分割线中的位置：左、居中或右（垂直方向映射为顶、居中或底）。
+    /// </summary>
     public DividerContentPosition ContentPosition
     {
         get => GetValue(ContentPositionProperty);
         set => SetValue(ContentPositionProperty, value);
     }
 
+    /// <summary>
+    /// 线型：实线、虚线或点线。
+    /// </summary>
     public DividerVariant Variant
     {
         get => GetValue(VariantProperty);

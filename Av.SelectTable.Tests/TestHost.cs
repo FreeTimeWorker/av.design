@@ -4,6 +4,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using System.Reflection;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.SelectTable.Tests;
 
@@ -13,8 +14,6 @@ namespace Av.SelectTable.Tests;
 /// </summary>
 internal static class TestHost
 {
-    public const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     /// <summary>主题注入：面板依赖 Select/DataGrid 两组件主题（SelectTable 模板内部承载 DataGrid，
     /// 其模板/默认样式由 Av.DataGrid.Generic 提供）——三者全挂 + 真实 keys 主题。</summary>
     public static void EnsureThemeLoaded()

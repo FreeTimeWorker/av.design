@@ -15,16 +15,18 @@
 
 > 类 · 继承自 `Avalonia.Controls.Primitives.TemplatedControl`
 
+数据表格控件：支持扁平数据源、列配置、多选、行内编辑、排序、列拖拽重排与行虚拟化。
+
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
 | `LastClickedRowIndex` | `int` | get; set | 上一次点击的行索引 |
 | `CurrentClickedRowIndex` | `int` | get; set | 当前点击的行索引 |
-| `CornerRadius` | `CornerRadius` | get; set | 圆角属性 |
-| `ItemsSource` | `IEnumerable` | get; set | 数据源 |
-| `Columns` | `ObservableCollection<BaseColumn>` | get; set | 列集合 |
+| `CornerRadius` | `CornerRadius` | get; set | 控件圆角，默认 `4`。 |
+| `ItemsSource` | `IEnumerable` | get; set | 数据源集合。 |
+| `Columns` | `ObservableCollection<BaseColumn>` | get; set | 列集合，定义表格各列的绑定与显示方式。 |
 | `Editable` | `bool` | get; set | 是否可编辑，默认 `true`。为 `false` 时不再进入行编辑态：全部单元格按只读呈现 （与列自身的 `IsReadOnly` 叠加生效）。 |
-| `IsTextSelectable` | `bool` | get; set | 只读单元格文本是否可选中复制（默认 true）。开启时默认只读单元格改用 `SelectableTextBlock`： 可拖选、可 Ctrl+C 复制；带 `ReadOnlyTemplate` 的列，模板里的纯文本 `TextBlock` 也会被 自动升级为 `SelectableTextBlock`（见 `UpgradeReadOnlyTextSelection`）。 关闭后只读文本一律退回普通 `TextBlock`（无可选能力）。 |
-| `RowClickCommand` | `ICommand` | get; set | 行点击命令 |
+| `IsTextSelectable` | `bool` | get; set | 只读单元格文本是否可选中复制，默认 `true`。 |
+| `RowClickCommand` | `ICommand` | get; set | 行点击命令。 |
 | `HeaderFontSize` | `double` | get; set | 表头文字字号。默认 `null`（未显式设置），此时依次回退控件自身的 `FontSize`、再回退 14。 注意 getter 返回的是"生效值"而非 `SetValue` 写入的原始值。 |
 | `HeaderFontFamily` | `FontFamily` | get; set | 表头文字字体。默认 `null`（未显式设置），此时回退控件自身的 `FontFamily` （非 `FontFamily.Default` 时），再回退 `FontFamily.Default`。 |
 | `HeaderFontWeight` | `FontWeight` | get; set | 表头文字字重。默认 `null`（未显式设置），此时回退控件自身的 `FontWeight` （非 `Normal` 时），再回退 `SemiBold`——表头默认比表体更粗。 |
@@ -53,7 +55,7 @@
 | `SortIconBrush` | `IBrush` | get; set | 排序图标颜色（未激活状态） |
 | `ActiveSortIconBrush` | `IBrush` | get; set | 激活状态排序图标颜色，为null时使用HeaderForeground |
 | `SortIconSize` | `double` | get; set | 排序图标大小 |
-| `CanUserReorderColumns` | `bool` | get; set | 是否允许用户拖拽重排列顺序，默认False |
+| `CanUserReorderColumns` | `bool` | get; set | 是否允许用户拖拽重排列顺序，默认 `false`。 |
 
 | 事件 | 类型 | 说明 |
 |---|---|---|
@@ -63,8 +65,8 @@
 
 | 方法 | 返回 | 说明 |
 |---|---|---|
-| `SetAllChecked(bool isChecked)` | `void` | 批量设置全部数据项的勾选状态（全选/取消全选）。 单次遍历完成 SelectedItems 镜像 + 数据写回 + 行勾选刷新 + 表头同步， 全程抑制逐项 PropertyChanged 反应，只触发一次 AllItemCheckStatusChanged。 表头全选 CheckBox 与外部（工具栏按钮/ViewModel）统一走此入口，避免 n 次重建风暴。 |
 | `RefreshHeader()` | `void` | 重新渲染表头。列 Header 等在运行时被外部修改后调用（如 DataContext 就绪后按数据模型补表头）。 |
+| `SetAllChecked(bool isChecked)` | `void` | 批量设置全部数据项的勾选状态（全选/取消全选）。 单次遍历完成 SelectedItems 镜像 + 数据写回 + 行勾选刷新 + 表头同步， 全程抑制逐项 PropertyChanged 反应，只触发一次 AllItemCheckStatusChanged。 表头全选 CheckBox 与外部（工具栏按钮/ViewModel）统一走此入口，避免 n 次重建风暴。 |
 
 **依赖属性字段**（35 个，均与同名属性一一对应）：`CornerRadiusProperty`、`ItemsSourceProperty`、`ColumnsProperty`、`EditableProperty`、`IsTextSelectableProperty`、`RowClickCommandProperty`、`HeaderFontSizeProperty`、`HeaderFontFamilyProperty`、`HeaderFontWeightProperty`、`HeaderFontStyleProperty`、`HeaderForegroundProperty`、`HeaderBackgroundProperty`、`HeaderBorderBrushProperty`、`HeaderHorizontalAlignmentProperty`、`HeaderVerticalAlignmentProperty`、`HeaderRowHeightProperty`、`BodyFontSizeProperty`、`BodyFontFamilyProperty`、`BodyFontWeightProperty`、`BodyFontStyleProperty`、`BodyForegroundProperty`、`BodyBackgroundProperty`、`CellBorderBrushProperty`、`BodyRowHeightProperty`、`SelectedRowBackgroundProperty`、`CurrentEditingRowProperty`、`IsMultipleProperty`、`SelectedItemsProperty`、`ItemCheckStatusChangedCommandProperty`、`SelectionColumnWidthProperty`、`AllItemCheckStatusChangedCommandProperty`、`SortIconBrushProperty`、`ActiveSortIconBrushProperty`、`SortIconSizeProperty`、`CanUserReorderColumnsProperty`
 

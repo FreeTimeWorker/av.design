@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Verify (build / test / doc gate / pack)
+        run: bash scripts/verify.sh
+
+      - name: Upload NuGet package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: av-design-pack
+          path: Artifacts/pack/*.nupkg
+          if-no-files-found: warn

@@ -113,6 +113,10 @@ namespace Av.Tree
         /// <see cref="ParentId"/>、<see cref="Parent"/>、<see cref="Level"/> 等普通自动属性赋值均不触发。</summary>
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        /// <summary>
+        /// 触发 <see cref="PropertyChanged"/> 事件，通知指定属性已变更。
+        /// </summary>
+        /// <param name="propertyName">发生变化的属性名。</param>
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

@@ -1,5 +1,7 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -347,7 +349,12 @@ public partial class AvToastItem : ContentControl
         if (_partCloseButton is not null)
         {
             _partCloseButton.Click += OnCloseButtonClick;
+            AutomationProperties.SetName(_partCloseButton, "关闭提示");
+            AutomationProperties.SetHelpText(_partCloseButton, "关闭此提示");
+            _partCloseButton.Focusable = true;
+            _partCloseButton.IsTabStop = true;
         }
+        SyncAutomationLabels();
     }
 
     #endregion
@@ -506,6 +513,55 @@ public partial class AvToastItem : ContentControl
         PseudoClasses.Set(":has-icon", ShowIcon && _effectiveIcon is not null);
         PseudoClasses.Set(":has-progress", ShowProgress);
         PseudoClasses.Set(":paused", IsPaused);
+        SyncAutomationLabels();
+    }
+
+    #endregion
+
+    #region 无障碍
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private string GetTypeText() => Type switch
+    {
+        ToastType.Success => "成功",
+        ToastType.Warning => "警告",
+        ToastType.Error => "错误",
+        _ => "信息",
+    };
+
+    private void SyncAutomationLabels()
+    {
+        AutomationProperties.SetLiveSetting(this, AutomationLiveSetting.Polite);
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Text);
+        }
+
+        var currentName = AutomationProperties.GetName(this);
+        var message = string.IsNullOrWhiteSpace(Message)
+            ? (Content switch
+            {
+                string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+                TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+                _ => null
+            })
+            : Message!.Trim();
+        var nextName = message ?? (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "提示");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        var nextStatus = GetTypeText();
+        var currentStatus = AutomationProperties.GetItemStatus(this);
+        if (string.IsNullOrEmpty(currentStatus) || currentStatus == _autoItemStatus)
+        {
+            _autoItemStatus = nextStatus;
+            if (currentStatus != nextStatus) AutomationProperties.SetItemStatus(this, nextStatus);
+        }
     }
 
     #endregion

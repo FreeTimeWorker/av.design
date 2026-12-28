@@ -5,27 +5,35 @@ using Av.Theme.Coloring;
 namespace Av.Theme.Runtime;
 
 /// <summary>
-/// Ö÷Ìâ¶¨Òå£¨ÄÚ´æÄ£ĞÍ£©£º°üº¬µ÷É«°å¼¯ºÏÓëÓïÒå×ÊÔ´Ó³Éä¡£
+/// ä¸»é¢˜å®šä¹‰ï¼ˆå†…å­˜æ¨¡å‹ï¼‰ï¼šåŒ…å«è°ƒè‰²æ¿é›†åˆä¸è¯­ä¹‰èµ„æºæ˜ å°„ã€‚
 /// </summary>
 public sealed class ThemeDefinition
 {
-    /// <summary>Ö÷ÌâÃû³Æ¡£</summary>
+    /// <summary>ä¸»é¢˜åç§°ã€‚</summary>
     public string Name { get; }
-    /// <summary>ÊÇ·ñ°µÉ«Ä£Ê½¡£</summary>
+    /// <summary>æ˜¯å¦æš—è‰²æ¨¡å¼ã€‚</summary>
     public bool IsDark { get; }
-    /// <summary>Ö÷É«»ù×¼£¨½ö×÷¼ÇÂ¼£¬µ÷É«°åÉú³ÉÊ±ÒÑÕ¹¿ª£©¡£</summary>
+    /// <summary>ä¸»è‰²åŸºå‡†ï¼ˆä»…ä½œè®°å½•ï¼Œè°ƒè‰²æ¿ç”Ÿæˆæ—¶å·²å±•å¼€ï¼‰ã€‚</summary>
     public OklchColor PrimaryBase { get; }
 
     /// <summary>
-    /// µ÷É«°å×Öµä£ºPaletteName -> (Step -> OklchColor)¡£
+    /// è°ƒè‰²æ¿å­—å…¸ï¼šPaletteName -> (Step -> OklchColor)ã€‚
     /// </summary>
     public Dictionary<string, Dictionary<string, OklchColor>> Palettes { get; }
 
     /// <summary>
-    /// ÓïÒå×ÊÔ´Ó³Éä£ºKey -> SemanticResource£¨ÑÓ³Ù½âÎöµ½Êµ¼Ê Color/Brush£©¡£
+    /// è¯­ä¹‰èµ„æºæ˜ å°„ï¼šKey -> SemanticResourceï¼ˆå»¶è¿Ÿè§£æåˆ°å®é™… Color/Brushï¼‰ã€‚
     /// </summary>
     public Dictionary<string, SemanticResource> Semantic { get; }
 
+    /// <summary>
+    /// åˆå§‹åŒ– <see cref="ThemeDefinition"/> å®ä¾‹ã€‚
+    /// </summary>
+    /// <param name="name">ä¸»é¢˜åç§°ï¼Œä¸èƒ½ä¸º <c>null</c>ã€‚</param>
+    /// <param name="isDark">æ˜¯å¦ä¸ºæš—è‰²æ¨¡å¼ã€‚</param>
+    /// <param name="primaryBase">ä¸»è‰²åŸºå‡†ã€‚</param>
+    /// <param name="palettes">è°ƒè‰²æ¿é›†åˆï¼›ä¸º <c>null</c> æ—¶åˆ›å»ºç©ºå­—å…¸ã€‚</param>
+    /// <param name="semantic">è¯­ä¹‰èµ„æºæ˜ å°„ï¼›ä¸º <c>null</c> æ—¶åˆ›å»ºç©ºå­—å…¸ã€‚</param>
     public ThemeDefinition(
         string name,
         bool isDark,

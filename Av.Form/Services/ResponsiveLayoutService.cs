@@ -7,28 +7,28 @@ using Av.Form.Models;
 namespace Av.Form.Services;
 
 /// <summary>
-/// ÏìÓ¦Ê½²¼¾Ö·şÎñ
-/// ¸ºÔğ¶Ïµã¼ì²âºÍ²¼¾Ö¼ÆËã
+/// å“åº”å¼å¸ƒå±€æœåŠ¡
+/// è´Ÿè´£æ–­ç‚¹æ£€æµ‹å’Œå¸ƒå±€è®¡ç®—
 /// </summary>
 public class ResponsiveLayoutService
 {
-    #region ¾²Ì¬¶ÏµãÅäÖÃ
+    #region é™æ€æ–­ç‚¹é…ç½®
 
     /// <summary>
-    /// Ä¬ÈÏ¶ÏµãÅäÖÃ
-    /// »ùÓÚ³£¼ûµÄWebÏìÓ¦Ê½Éè¼Æ±ê×¼
+    /// é»˜è®¤æ–­ç‚¹é…ç½®
+    /// åŸºäºå¸¸è§çš„Webå“åº”å¼è®¾è®¡æ ‡å‡†
     /// </summary>
     public static readonly Dictionary<ResponsiveBreakpoint, double> DefaultBreakpoints = new()
     {
-        { ResponsiveBreakpoint.XS, 0 },     // 0px+    - ÊÖ»úÊúÆÁ
-        { ResponsiveBreakpoint.SM, 576 },   // 576px+  - ÊÖ»úºáÆÁ/Ğ¡Æ½°å
-        { ResponsiveBreakpoint.MD, 768 },   // 768px+  - Æ½°å
-        { ResponsiveBreakpoint.LG, 992 },   // 992px+  - Ğ¡ÆÁ×ÀÃæ
-        { ResponsiveBreakpoint.XL, 1200 }   // 1200px+ - ´óÆÁ×ÀÃæ
+        { ResponsiveBreakpoint.XS, 0 },     // 0px+    - æ‰‹æœºç«–å±
+        { ResponsiveBreakpoint.SM, 576 },   // 576px+  - æ‰‹æœºæ¨ªå±/å°å¹³æ¿
+        { ResponsiveBreakpoint.MD, 768 },   // 768px+  - å¹³æ¿
+        { ResponsiveBreakpoint.LG, 992 },   // 992px+  - å°å±æ¡Œé¢
+        { ResponsiveBreakpoint.XL, 1200 }   // 1200px+ - å¤§å±æ¡Œé¢
     };
 
     /// <summary>
-    /// ¶ÏµãÃû³ÆÓ³Éä
+    /// æ–­ç‚¹åç§°æ˜ å°„
     /// </summary>
     public static readonly Dictionary<string, ResponsiveBreakpoint> BreakpointNameMapping = new()
     {
@@ -41,7 +41,7 @@ public class ResponsiveLayoutService
 
     #endregion
 
-    #region ×Ö¶Î
+    #region å­—æ®µ
 
     private readonly Dictionary<ResponsiveBreakpoint, double> _customBreakpoints;
     private ResponsiveBreakpoint _currentBreakpoint = ResponsiveBreakpoint.MD;
@@ -49,17 +49,17 @@ public class ResponsiveLayoutService
 
     #endregion
 
-    #region ¹¹Ôìº¯Êı
+    #region æ„é€ å‡½æ•°
 
     /// <summary>
-    /// Ê¹ÓÃÄ¬ÈÏ¶ÏµãÅäÖÃ´´½¨ÊµÀı
+    /// ä½¿ç”¨é»˜è®¤æ–­ç‚¹é…ç½®åˆ›å»ºå®ä¾‹
     /// </summary>
     public ResponsiveLayoutService() : this(DefaultBreakpoints)
     {
     }
 
     /// <summary>
-    /// Ê¹ÓÃ×Ô¶¨Òå¶ÏµãÅäÖÃ´´½¨ÊµÀı
+    /// ä½¿ç”¨è‡ªå®šä¹‰æ–­ç‚¹é…ç½®åˆ›å»ºå®ä¾‹
     /// </summary>
     public ResponsiveLayoutService(Dictionary<ResponsiveBreakpoint, double> customBreakpoints)
     {
@@ -68,30 +68,30 @@ public class ResponsiveLayoutService
 
     #endregion
 
-    #region ÊôĞÔ
+    #region å±æ€§
 
     /// <summary>
-    /// µ±Ç°¶Ïµã
+    /// å½“å‰æ–­ç‚¹
     /// </summary>
     public ResponsiveBreakpoint CurrentBreakpoint => _currentBreakpoint;
 
     /// <summary>
-    /// ÉÏ´Î¼ÆËãµÄ¿í¶È
+    /// ä¸Šæ¬¡è®¡ç®—çš„å®½åº¦
     /// </summary>
     public double LastWidth => _lastWidth;
 
     #endregion
 
-    #region ¹«¹²·½·¨
+    #region å…¬å…±æ–¹æ³•
 
     /// <summary>
-    /// ¸ù¾İ¿í¶ÈÈ·¶¨µ±Ç°¶Ïµã
+    /// æ ¹æ®å®½åº¦ç¡®å®šå½“å‰æ–­ç‚¹
     /// </summary>
     public ResponsiveBreakpoint DetermineBreakpoint(double width)
     {
         _lastWidth = width;
 
-        // ´Ó´óµ½Ğ¡¼ì²é¶Ïµã
+        // ä»å¤§åˆ°å°æ£€æŸ¥æ–­ç‚¹
         var sortedBreakpoints = _customBreakpoints
             .OrderByDescending(bp => bp.Value)
             .ToList();
@@ -105,25 +105,25 @@ public class ResponsiveLayoutService
             }
         }
 
-        // Èç¹û¶¼²»Æ¥Åä£¬·µ»Ø×îĞ¡µÄ¶Ïµã
+        // å¦‚æœéƒ½ä¸åŒ¹é…ï¼Œè¿”å›æœ€å°çš„æ–­ç‚¹
         _currentBreakpoint = ResponsiveBreakpoint.XS;
         return ResponsiveBreakpoint.XS;
     }
 
     /// <summary>
-    /// ¼ì²é¶ÏµãÊÇ·ñ·¢Éú±ä»¯
+    /// æ£€æŸ¥æ–­ç‚¹æ˜¯å¦å‘ç”Ÿå˜åŒ–
     /// </summary>
     public bool HasBreakpointChanged(double width)
     {
-        // ÏÈ¼ÇÂ¼¾É¶Ïµã£ºDetermineBreakpoint ÄÚ²¿»á¸üĞÂ _currentBreakpoint£¬ÏÈ±È½ÏÔòºãÎª false
+        // å…ˆè®°å½•æ—§æ–­ç‚¹ï¼šDetermineBreakpoint å†…éƒ¨ä¼šæ›´æ–° _currentBreakpointï¼Œå…ˆæ¯”è¾ƒåˆ™æ’ä¸º false
         var previous = _currentBreakpoint;
         var newBreakpoint = DetermineBreakpoint(width);
         return newBreakpoint != previous;
     }
 
     /// <summary>
-    /// ½âÎöÏìÓ¦Ê½ÁĞÊıÅäÖÃ×Ö·û´®
-    /// ¸ñÊ½: "XS=1,SM=2,MD=3,LG=4,XL=6"
+    /// è§£æå“åº”å¼åˆ—æ•°é…ç½®å­—ç¬¦ä¸²
+    /// æ ¼å¼: "XS=1,SM=2,MD=3,LG=4,XL=6"
     /// </summary>
     public ResponsiveConfig ParseResponsiveColumns(string? configString)
     {
@@ -131,7 +131,7 @@ public class ResponsiveLayoutService
     }
 
     /// <summary>
-    /// ¸ù¾İ¶ÏµãºÍÏìÓ¦Ê½ÅäÖÃ¼ÆËãÁĞÊı
+    /// æ ¹æ®æ–­ç‚¹å’Œå“åº”å¼é…ç½®è®¡ç®—åˆ—æ•°
     /// </summary>
     public int CalculateColumns(ResponsiveBreakpoint breakpoint, ResponsiveConfig config)
     {
@@ -140,7 +140,7 @@ public class ResponsiveLayoutService
     }
 
     /// <summary>
-    /// ¸ù¾İ¿í¶ÈºÍÏìÓ¦Ê½ÅäÖÃ¼ÆËãÁĞÊı
+    /// æ ¹æ®å®½åº¦å’Œå“åº”å¼é…ç½®è®¡ç®—åˆ—æ•°
     /// </summary>
     public int CalculateColumns(double width, ResponsiveConfig config)
     {
@@ -149,30 +149,30 @@ public class ResponsiveLayoutService
     }
 
     /// <summary>
-    /// »ñÈ¡¶ÏµãµÄÏÔÊ¾Ãû³Æ
+    /// è·å–æ–­ç‚¹çš„æ˜¾ç¤ºåç§°
     /// </summary>
     public string GetBreakpointDisplayName(ResponsiveBreakpoint breakpoint)
     {
         return breakpoint switch
         {
-            ResponsiveBreakpoint.XS => "³¬Ğ¡ÆÁ",
-            ResponsiveBreakpoint.SM => "Ğ¡ÆÁ",
-            ResponsiveBreakpoint.MD => "ÖĞÆÁ",
-            ResponsiveBreakpoint.LG => "´óÆÁ",
-            ResponsiveBreakpoint.XL => "³¬´óÆÁ",
+            ResponsiveBreakpoint.XS => "è¶…å°å±",
+            ResponsiveBreakpoint.SM => "å°å±",
+            ResponsiveBreakpoint.MD => "ä¸­å±",
+            ResponsiveBreakpoint.LG => "å¤§å±",
+            ResponsiveBreakpoint.XL => "è¶…å¤§å±",
             _ => breakpoint.ToString()
         };
     }
 
     /// <summary>
-    /// »ñÈ¡¶ÏµãµÄ¿í¶È·¶Î§ÃèÊö
+    /// è·å–æ–­ç‚¹çš„å®½åº¦èŒƒå›´æè¿°
     /// </summary>
     public string GetBreakpointRange(ResponsiveBreakpoint breakpoint)
     {
         if (!_customBreakpoints.TryGetValue(breakpoint, out var minWidth))
-            return "Î´Öª";
+            return "æœªçŸ¥";
 
-        // ²éÕÒÏÂÒ»¸ö¶Ïµã×÷Îª×î´ó¿í¶È
+        // æŸ¥æ‰¾ä¸‹ä¸€ä¸ªæ–­ç‚¹ä½œä¸ºæœ€å¤§å®½åº¦
         var nextBreakpoint = GetNextBreakpoint(breakpoint);
         if (nextBreakpoint != null && _customBreakpoints.TryGetValue(nextBreakpoint.Value, out var maxWidth))
         {
@@ -184,10 +184,10 @@ public class ResponsiveLayoutService
 
     #endregion
 
-    #region Ë½ÓĞ·½·¨
+    #region ç§æœ‰æ–¹æ³•
 
     /// <summary>
-    /// »ñÈ¡ÏÂÒ»¸ö¶Ïµã
+    /// è·å–ä¸‹ä¸€ä¸ªæ–­ç‚¹
     /// </summary>
     private ResponsiveBreakpoint? GetNextBreakpoint(ResponsiveBreakpoint currentBreakpoint)
     {
@@ -202,10 +202,10 @@ public class ResponsiveLayoutService
 
     #endregion
 
-    #region ¾²Ì¬¹¤¾ß·½·¨
+    #region é™æ€å·¥å…·æ–¹æ³•
 
     /// <summary>
-    /// ´´½¨Ä¬ÈÏµÄÏìÓ¦Ê½ÅäÖÃ
+    /// åˆ›å»ºé»˜è®¤çš„å“åº”å¼é…ç½®
     /// </summary>
     public static ResponsiveConfig CreateDefaultResponsiveConfig()
     {
@@ -213,7 +213,7 @@ public class ResponsiveLayoutService
     }
 
     /// <summary>
-    /// ´Ó¶ÏµãÃû³Æ½âÎö¶ÏµãÃ¶¾Ù
+    /// ä»æ–­ç‚¹åç§°è§£ææ–­ç‚¹æšä¸¾
     /// </summary>
     public static ResponsiveBreakpoint? ParseBreakpointName(string? name)
     {
@@ -226,7 +226,7 @@ public class ResponsiveLayoutService
     }
 
     /// <summary>
-    /// ¼ì²é¶ÏµãÊÇ·ñÎªÒÆ¶¯Éè±¸¶Ïµã
+    /// æ£€æŸ¥æ–­ç‚¹æ˜¯å¦ä¸ºç§»åŠ¨è®¾å¤‡æ–­ç‚¹
     /// </summary>
     public static bool IsMobileBreakpoint(ResponsiveBreakpoint breakpoint)
     {
@@ -234,7 +234,7 @@ public class ResponsiveLayoutService
     }
 
     /// <summary>
-    /// ¼ì²é¶ÏµãÊÇ·ñÎª×ÀÃæÉè±¸¶Ïµã
+    /// æ£€æŸ¥æ–­ç‚¹æ˜¯å¦ä¸ºæ¡Œé¢è®¾å¤‡æ–­ç‚¹
     /// </summary>
     public static bool IsDesktopBreakpoint(ResponsiveBreakpoint breakpoint)
     {

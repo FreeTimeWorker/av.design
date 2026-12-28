@@ -70,6 +70,8 @@ Av.Animation.AnimationBootstrap.ReinitializeFromKeys(System.String,Avalonia.Cont
 
 > 类 · 静态类
 
+动画资源构建器：将 TokenGraph 中的动画类字面量令牌（Duration/Easing/Transition 等）发射到指定的资源字典。
+
 | 方法 | 返回 | 说明 |
 |---|---|---|
 | `Emit(TokenGraph graph, ResourceDictionary dict)` | `void` | Emit into a provided ResourceDictionary. |
@@ -363,6 +365,8 @@ Parser supporting: - Simple: Name=Kind:Duration:Easing - Parallel: Name=[K1:Dur:
 ## `Av.Animation.Diagnostics.DiagnosticsWindow`
 
 > 类 · 继承自 `Avalonia.Controls.Window`
+
+动画诊断窗口（纯代码构建）：列出解析器问题与当前在播动画，并支持手动刷新与清空问题列表。
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|

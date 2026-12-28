@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -26,6 +27,27 @@ public partial class AvSelectTable
 
     private void OnPanelKeyDown(object? sender, KeyEventArgs e)
     {
+        if (e.Key == Key.Tab)
+        {
+            if (TryMoveFocusWithinPanel((e.KeyModifiers & KeyModifiers.Shift) != 0))
+            {
+                e.Handled = true;
+            }
+            return;
+        }
+
+        if (e.Key == Key.Escape)
+        {
+            if (IsNestedPopupOpen()) return;
+            if (Host is { IsDropDownOpen: true } host)
+            {
+                host.IsDropDownOpen = false;
+                host.Focus();
+                e.Handled = true;
+            }
+            return;
+        }
+
         if (e.Key != Key.Enter && e.Key != Key.Return) return;
         if (FilterFormContent == null) return; // 没有查询表单：回车不做面板级处理
         if (IsNestedPopupOpen()) return;       // 面板里下拉已展开：回车是"选中该项"，让位给下拉
@@ -47,5 +69,31 @@ public partial class AvSelectTable
             if (popup.IsOpen) return true;
         }
         return false;
+    }
+
+    /// <summary>Tab/Shift+Tab 在面板内循环移动焦点，避免弹层内焦点逃逸到外层页面。</summary>
+    private bool TryMoveFocusWithinPanel(bool shift)
+    {
+        var focusable = this.GetVisualDescendants().OfType<Control>()
+            .Where(c => !ReferenceEquals(c, this) && c.Focusable && c.IsEffectivelyEnabled &&
+                        c.IsEffectivelyVisible && c.IsAttachedToVisualTree())
+            .ToList();
+        if (focusable.Count == 0)
+        {
+            Focus();
+            return true;
+        }
+
+        var focused = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
+        var index = focused is null ? -1 : focusable.IndexOf(focused);
+        if (index < 0)
+        {
+            focusable[shift ? ^1 : 0].Focus();
+            return true;
+        }
+
+        var next = (index + (shift ? -1 : 1) + focusable.Count) % focusable.Count;
+        focusable[next].Focus();
+        return true;
     }
 }

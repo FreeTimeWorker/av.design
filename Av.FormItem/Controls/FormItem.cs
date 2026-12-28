@@ -266,6 +266,9 @@ namespace Av.FormItem.Controls
             get => GetValue(CustomValidatorProperty);
             set => SetValue(CustomValidatorProperty, value);
         }
+        /// <summary>
+        /// 初始化 <see cref="FormItem"/> 实例：订阅模板应用、主题与本地化变更事件，并注册绑定路径联动。
+        /// </summary>
         public FormItem()
         {
             
@@ -584,6 +587,10 @@ namespace Av.FormItem.Controls
                 TimePicker timePicker => timePicker.SelectedTime,
                 Av.NumberInput.Controls.AvNumberInput avNumberInput => avNumberInput.Value,
                 global::Av.DatePicker.Controls.AvDatePicker avDatePicker => avDatePicker.SelectedDate,
+                global::Av.DatePicker.Controls.AvDateRangePicker avDateRangePicker => avDateRangePicker.StartDate,
+                global::Av.DatePicker.Controls.AvDateTimePicker avDateTimePicker => avDateTimePicker.SelectedDateTime,
+                global::Av.DatePicker.Controls.AvTimePicker avTimePicker => avTimePicker.SelectedTime,
+                // ToggleButton 分支已覆盖 AvSwitch（继承自 ToggleButton，值属性为 IsChecked）
                 // 添加对Av.Select的支持
                 Av.Select.Select select => select.IsMultiSelect ? select.SelectedValues : select.SelectedValue,
                 _ => null
@@ -595,7 +602,6 @@ namespace Av.FormItem.Controls
         /// </summary>
         private void ApplyBindingByControlType(Control control, BindingBase binding)
         {
-            //TODO 增加更多的控件类型Binding支持
             switch (control)
             {
                 case Av.TextBox.Controls.AvTextBox avTextBox:
@@ -634,6 +640,15 @@ namespace Av.FormItem.Controls
                 case global::Av.DatePicker.Controls.AvDatePicker avDatePicker:
                     avDatePicker.Bind(global::Av.DatePicker.Controls.AvDatePicker.SelectedDateProperty, binding);
                     break;
+                case global::Av.DatePicker.Controls.AvDateRangePicker avDateRangePicker:
+                    avDateRangePicker.Bind(global::Av.DatePicker.Controls.AvDateRangePicker.StartDateProperty, binding);
+                    break;
+                case global::Av.DatePicker.Controls.AvDateTimePicker avDateTimePicker:
+                    avDateTimePicker.Bind(global::Av.DatePicker.Controls.AvDateTimePicker.SelectedDateTimeProperty, binding);
+                    break;
+                case global::Av.DatePicker.Controls.AvTimePicker avTimePicker:
+                    avTimePicker.Bind(global::Av.DatePicker.Controls.AvTimePicker.SelectedTimeProperty, binding);
+                    break;
                 // 添加对Av.Select的支持
                 case Av.Select.Select select:
                     if (select.IsMultiSelect)
@@ -669,7 +684,10 @@ namespace Av.FormItem.Controls
                 { typeof(global::Avalonia.Controls.DatePicker), global::Avalonia.Controls.DatePicker.SelectedDateProperty },
                 { typeof(TimePicker), TimePicker.SelectedTimeProperty },
                 { typeof(Av.NumberInput.Controls.AvNumberInput), Av.NumberInput.Controls.AvNumberInput.ValueProperty },
-                { typeof(global::Av.DatePicker.Controls.AvDatePicker), global::Av.DatePicker.Controls.AvDatePicker.SelectedDateProperty }
+                { typeof(global::Av.DatePicker.Controls.AvDatePicker), global::Av.DatePicker.Controls.AvDatePicker.SelectedDateProperty },
+                { typeof(global::Av.DatePicker.Controls.AvDateRangePicker), global::Av.DatePicker.Controls.AvDateRangePicker.StartDateProperty },
+                { typeof(global::Av.DatePicker.Controls.AvDateTimePicker), global::Av.DatePicker.Controls.AvDateTimePicker.SelectedDateTimeProperty },
+                { typeof(global::Av.DatePicker.Controls.AvTimePicker), global::Av.DatePicker.Controls.AvTimePicker.SelectedTimeProperty }
             };
 
             // 特殊处理Av.Select控件
@@ -718,7 +736,7 @@ namespace Av.FormItem.Controls
             {
                 if (kvp.Key.IsAssignableFrom(control.GetType()))
                 {
-                    var binding = control.GetBindingObservable(kvp.Value);
+                    var binding = BindingOperations.GetBindingExpressionBase(control, kvp.Value);
                     if (binding != null)
                         return true;
                 }
@@ -746,7 +764,10 @@ namespace Av.FormItem.Controls
                 { typeof(global::Avalonia.Controls.DatePicker), global::Avalonia.Controls.DatePicker.SelectedDateProperty },
                 { typeof(TimePicker), TimePicker.SelectedTimeProperty },
                 { typeof(Av.NumberInput.Controls.AvNumberInput), Av.NumberInput.Controls.AvNumberInput.ValueProperty },
-                { typeof(global::Av.DatePicker.Controls.AvDatePicker), global::Av.DatePicker.Controls.AvDatePicker.SelectedDateProperty }
+                { typeof(global::Av.DatePicker.Controls.AvDatePicker), global::Av.DatePicker.Controls.AvDatePicker.SelectedDateProperty },
+                { typeof(global::Av.DatePicker.Controls.AvDateRangePicker), global::Av.DatePicker.Controls.AvDateRangePicker.StartDateProperty },
+                { typeof(global::Av.DatePicker.Controls.AvDateTimePicker), global::Av.DatePicker.Controls.AvDateTimePicker.SelectedDateTimeProperty },
+                { typeof(global::Av.DatePicker.Controls.AvTimePicker), global::Av.DatePicker.Controls.AvTimePicker.SelectedTimeProperty }
             };
 
             // 特殊处理Av.Select控件

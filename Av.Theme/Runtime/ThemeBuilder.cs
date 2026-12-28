@@ -60,6 +60,11 @@ public static class ThemeBuilder
         public ThemeDefinition Theme { get; }
         /// <summary>若 ProduceToml=true，包含序列化 TOML；否则为 null。</summary>
         public string? Toml { get; }
+        /// <summary>
+        /// 初始化 <see cref="Result"/> 实例。
+        /// </summary>
+        /// <param name="theme">构建出的主题对象。</param>
+        /// <param name="toml">序列化后的 TOML 文本；未生成时为 <c>null</c>。</param>
         public Result(ThemeDefinition theme, string? toml)
         { Theme = theme; Toml = toml; }
     }

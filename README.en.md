@@ -6,165 +6,112 @@ Avalonia UI Government & Enterprise Business Component Library
 [![.NET](https://img.shields.io/badge/.NET-10.0-brightgreen.svg)](https://dotnet.microsoft.com/download/dotnet/10.0)
 [![Avalonia](https://img.shields.io/badge/Avalonia-12.x-brightgreen.svg)](https://avaloniaui.net/)
 
-Av.Design is a Government & Enterprise Business Component Library based on the Avalonia UI framework, providing 40+ high-quality business components suitable for building enterprise-level desktop applications.
+Av.Design is a Government & Enterprise Business Component Library based on the Avalonia UI framework. It ships as a **single NuGet package** containing 39 component assemblies and a built-in default theme (driven by TOML design tokens). Consumers do not need to prepare theme files or register component styles manually — a single `AvDesignHost.Configure()` call enables the whole library.
 
 ## Features
 
-- **40+ Business Components**: Covers common business scenarios such as forms, tables, navigation, feedback, date/time, etc.
-- **Declarative Animations**: Declarative transition animations based on a token system
-- **Theme Customization**: Supports light/dark theme switching and primary color customization
-- **Comprehensive Accessibility Support**: Built-in screen reader support
-- **TypeScript-style Skill Documentation**: Quick reference guide for component usage
+- **39 Component Assemblies**: Covers forms, tables, navigation, feedback, date/time and other common business scenarios
+- **Declarative Animations**: Token-based declarative transition animations
+- **Theme Customization**: Built-in light/dark themes, theme variant switching, primary color customization and `*.user.toml` overrides
+- **Accessibility & Keyboard**: Base semantics and keyboard interaction, continuously being extended
+- **AI Usage Guide**: Text-based documentation and a Qwen Code skill bundled with the package
 
-## Component List
+## Component List (39)
 
-### Form Controls
-
-| Component | Namespace | Description |
-|------|----------|------|
-| AvButton | Av.Button | Button, supports variants, sizes, icons, loading states |
-| AvTextBox | Av.TextBox | Text Input Box |
-| AvNumberInput | Av.NumberInput | Number Input |
-| AvCheckBox / AvCheckBoxGroup | Av.CheckBox | Checkbox/Radio and Groups |
-| AvRadioButton / AvRadioGroup | Av.RadioButton | Radio Buttons and Groups |
-| AvSwitch | Av.Switch | Switch |
-| AvSlider / AvRangeSlider | Av.Slider | Slider |
-
-### Date & Time
-
-| Component | Namespace | Description |
-|------|----------|------|
-| AvDatePicker | Av.DatePicker | Date Picker |
-| AvDateRangePicker | Av.DatePicker | Date Range Picker |
-| AvDateTimePicker | Av.DatePicker | DateTime Picker |
-| AvTimePicker | Av.TimePicker | Time Picker |
-| AvCalendarPanel | Av.DatePicker | Calendar Panel |
-| AvTimePanel | Av.DatePicker | Time Panel |
-
-### Data Display
-
-| Component | Namespace | Description |
-|------|----------|------|
-| AvDataGrid | Av.DataGrid | Data Grid, supports virtualization, sorting, selection |
-| AvTree | Av.Tree | Tree Control |
-| Column / SelectionColumn | Av.Columns | Table Column Definitions |
-| AvCard | Av.Card | Card, supports collapse animation |
-| AvBreadcrumb | Av.Breadcrumb | Breadcrumb Navigation |
-
-### Selection Controls
-
-| Component | Namespace | Description |
-|------|----------|------|
-| Select | Av.Select | Dropdown Selection |
-| AvSelectTable | Av.SelectTable | Dropdown Table Selection |
-| AvSelectTree | Av.SelectTree | Dropdown Tree Selection |
-| AvDropdown | Av.Dropdown | Dropdown Menu |
-
-### Form Layout
-
-| Component | Namespace | Description |
-|------|----------|------|
-| Form | Av.Form | Form Container |
-| FormItem | Av.FormItem | Form Item |
-
-### Navigation
-
-| Component | Namespace | Description |
-|------|----------|------|
-| AvNavMenu | Av.NavMenu | Sidebar Navigation |
-| AvTopMenu | Av.TopMenu | Top Navigation |
-| AvTabs | Av.Tabs | Tabs |
-| AvSteps | Av.Steps | Steps |
-| AvPagination | Av.Pagination | Pagination |
-
-### Feedback
-
-| Component | Namespace | Description |
-|------|----------|------|
-| AvDialog | Av.Dialog | Dialog Box |
-| AvDrawer | Av.Drawer | Drawer |
-| AvAlert | Av.Alert | Alert Message |
-| AvNotification | Av.Notification | Notification |
-| AvToast | Av.Toast | Toast Notification |
-| AvLoading | Av.Loading | Loading Mask |
-
-### Status & Placeholders
-
-| Component | Namespace | Description |
-|------|----------|------|
-| AvProgress | Av.Progress | Progress Bar |
-| AvSkeleton | Av.Skeleton | Skeleton Screen |
-| AvEmpty | Av.Empty | Empty State |
-| AvTag | Av.Marker | Tag |
-| AvBadge | Av.Marker | Badge |
-| AvAvatar | Av.Marker | Avatar |
-| AvDivider | Av.Divider | Divider |
+| Category | Components |
+|---|---|
+| Basic Input | `AvButton` `AvTextBox` `AvNumberInput` `AvCheckBox` `AvRadioButton` `AvSwitch` `AvSlider` |
+| Date | `AvDatePicker` |
+| Data Selection | `AvSelect` `AvSelectTable` `AvSelectTree` `AvDropdown` |
+| Form | `AvForm` `AvFormItem` |
+| Data Display | `AvDataGrid` `AvTree` `Columns` (column system) `AvCard` |
+| Navigation | `AvNavMenu` `AvTopMenu` `AvTabs` `AvBreadcrumb` `AvSteps` |
+| Feedback | `AvDialog` `AvDrawer` `AvToast` `AvNotification` `AvTooltip` `AvAlert` `AvLoading` |
+| Status & Placeholder | `AvProgress` `AvSkeleton` `AvEmpty` `AvMarker` |
+| Layout & Decoration | `AvDivider` |
+| Pagination | `AvPagination` |
+| Infrastructure | `Av.Theme` (theme system) `Av.Animation` (declarative animation) |
+| Developer Tooling | `Av.Inspector` (visual tree debugging, triggered by env var `AV_INSPECT_PORT`, disabled in release builds) |
 
 ## Quick Start
 
-### 1. Install NuGet Package
+### Fastest Path: Generate a Skeleton from the Template
+
+```bash
+dotnet new install Av.Design.Templates
+dotnet new av-app -o MyApp
+cd MyApp
+dotnet run
+```
+
+The generated project already wires up component styles, the default theme and light/dark switching, with a navigation shell and two sample pages. Steps 1/2/3 below describe **manual integration into an existing project**.
+
+### 1. Install the NuGet Package
 
 ```bash
 dotnet add package Av.Design
 ```
 
-### 2. Configure App.axaml
+> Consuming projects must target `net10.0`. The package and templates are distributed via the team's internal BaGet feed (which also mirrors upstream dependencies such as Avalonia, ReactiveUI and Tomlyn). See [Av.Design/README.md](Av.Design/README.md) for feed configuration.
 
-```xml
-<Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="YourApp.App"
-             RequestedThemeVariant="Default">
-  <Application.Styles>
-    <StyleInclude Source="avares://Av.Design/Themes/Generic.axaml"/>
-  </Application.Styles>
-</Application>
-```
-
-### 3. Initialize App.axaml.cs
+### 2. One-Line Bootstrap (`App.axaml.cs`)
 
 ```csharp
-public override void OnFrameworkInitializationCompleted()
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using Av.Design;                      // ← add this line
+
+namespace MyApp;
+
+public partial class App : Application
 {
-    if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+
+    public override void OnFrameworkInitializationCompleted()
     {
-        desktop.MainWindow = new MainWindow();
+        AvDesignHost.Configure();     // ← the only required line: merges all component styles + applies the default theme + initializes animations
+
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            desktop.MainWindow = new MainWindow();
+
+        base.OnFrameworkInitializationCompleted();
     }
-    base.OnFrameworkInitializationCompleted();
 }
 ```
 
-### 4. Use Components
+`Configure()` is idempotent and must be called at this position (before `base` and before creating windows). `App.axaml` no longer needs `<StyleInclude>` for component styles; the default theme ships with the package. Just declare `RequestedThemeVariant` (e.g. `Light` / `Dark`) as needed.
+
+### 3. Use Components (`MainWindow.axaml`)
 
 ```xml
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:av="https://av.design/ui"
         Title="Av.Design Example">
-  <StackPanel Margin="20">
-    <av:AvButton Content="Click Me" Variant="Primary" />
-    <av:AvTextBox Placeholder="Please enter content" />
-    <av:AvDatePicker />
-  </StackPanel>
+    <StackPanel Margin="20" Spacing="12">
+        <av:AvButton Content="Submit" Variant="Primary" Size="Lg" />
+        <av:AvTextBox Watermark="Please enter a name" />
+        <av:AvSelect ItemsSource="{Binding Items}" />
+    </StackPanel>
 </Window>
 ```
+
+All components under `Av.Design` share the single XAML namespace `https://av.design/ui` (do not mix it with `https://github.com/avaloniaui`).
 
 ## Project Structure
 
 ```
 av-design/
-├── Av.Alert/              # Alert/Warning Component
-├── Av.Animation/          # Animation System
-├── Av.Breadcrumb/         # Breadcrumb Navigation
-├── Av.Button/             # Button Component
-├── Av.Card/               # Card Component
-├── Av.CheckBox/           # Checkbox Component
-├── Av.Columns/            # Table Column System
-├── Av.DataGrid/           # Data Grid
-├── Av.DatePicker/         # Date & Time Pickers
-├── Av.Design/             # Main Library Entry
-├── Av.Design.Skill/       # Usage Skill Guides
-├── Av.Design.Templates/   # Project Templates
+├── Av.Design/              # Single-package entry (AvDesignHost), bundled docs and API reference
+├── Av.*/                   # 39 component assembly projects (e.g. Av.Button, Av.Select, Av.DataGrid)
+├── Av.*.Tests/             # Unit tests per component
+├── Av.Design.Skill/        # AI coding assistant guide (Qwen Code skill)
+├── Av.Design.Templates/    # dotnet new project templates (av-app / av-gallery)
+├── Design/, Design.Desktop/ # Component library author workbench
+├── Gallery/                # Full sample app (41 demo pages + theme editor)
+├── Themes/                 # Default theme TOML design tokens
+├── scripts/                # One-command verification script
 └── README.md
 ```
 
@@ -192,25 +139,31 @@ Available transition types:
 
 ```csharp
 // Switch to Dark Theme
-Avalonia.Application.Current!.RequestedThemeVariant = ThemeVariant.Dark;
+AvDesignHost.SetThemeVariant(isDark: true);
 
 // Switch to Light Theme
-Avalonia.Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
+AvDesignHost.SetThemeVariant(isDark: false);
 ```
 
-### Custom Theme
+### Use a Custom Theme
 
-Import a custom theme file in `App.axaml`:
+Export `*.user.toml` from the "Theme Editor" in `av-gallery`, place it in your project's `Themes/` directory, and hook it up with one call at startup:
 
-```xml
-<Application.Styles>
-  <StyleInclude Source="avares://YourApp/Themes/Custom.axaml"/>
-</Application.Styles>
+```csharp
+AvDesignHost.Configure();
+
+var themeDir = Path.Combine(AppContext.BaseDirectory, "Themes");
+var userTheme = Directory.Exists(themeDir)
+    ? Directory.EnumerateFiles(themeDir, "*.user.toml").OrderBy(f => f, StringComparer.Ordinal).FirstOrDefault()
+    : null;
+if (userTheme != null) AvDesignHost.UseUserTheme(userTheme);
 ```
+
+Afterwards `AvDesignHost.SetThemeVariant(isDark)` preserves this override when switching themes. See [`documentation/guides/user-theme.md`](Av.Design/documentation/guides/user-theme.md) and [`documentation/guides/theme-customization.md`](Av.Design/documentation/guides/theme-customization.md) for details.
 
 ## Documentation
 
-For detailed usage documentation, please refer to the [Av.Design.Skill](Av.Design.Skill/) directory:
+See [Av.Design/README.md](Av.Design/README.md) and [documentation/index.md](Av.Design/documentation/index.md) for detailed documentation. Component quick references are in [Av.Design.Skill](Av.Design.Skill/):
 
 - [Component Quick Reference Guide](Av.Design.Skill/references/00-type-inventory.md)
 - [Integration & Global Conventions](Av.Design.Skill/references/01-setup-and-conventions.md)
@@ -233,6 +186,22 @@ Use Av.Design templates to quickly create projects:
 dotnet new install Av.Design.Templates
 dotnet new av-app -o MyApp
 ```
+
+## Development Verification
+
+Run the one-command verification before committing (restore/build → full tests → doc-comment gate → pack and inspect nupkg):
+
+```bash
+bash scripts/verify.sh
+```
+
+Windows (PowerShell 7+):
+
+```powershell
+pwsh scripts/verify.ps1
+```
+
+CI configurations live in `.github/workflows/ci.yml` (GitHub Actions) and `.workflows/verify.yml` (Gitee Go); both invoke the same `scripts/verify.sh`.
 
 ## System Requirements
 

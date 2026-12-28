@@ -1,0 +1,7 @@
+<Project>
+  <!-- 测试共享辅助代码（TestShared/TestRepoPaths.cs 等）：仅 *.Tests 项目自动编译，不污染非测试项目 -->
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests')) == true">
+    <Compile Include="$(MSBuildThisFileDirectory)TestShared\**\*.cs"
+             Link="TestShared\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

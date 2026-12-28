@@ -20,6 +20,14 @@ public sealed class SliderValueCommitEventArgs : RoutedEventArgs
     /// <summary>类型化访问器：事件源（<c>AvSlider</c> 实例）。</summary>
     public Controls.AvSlider? SourceControl => base.Source as Controls.AvSlider;
 
+    /// <summary>
+    /// 初始化 <see cref="SliderValueCommitEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源（滑块控件）。</param>
+    /// <param name="value">提交后的最终值。</param>
+    /// <param name="commitSource">提交源。</param>
+    /// <param name="isUserInitiated">是否为用户主动提交。</param>
     public SliderValueCommitEventArgs(
         RoutedEvent routedEvent,
         Controls.AvSlider source,

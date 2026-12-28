@@ -42,7 +42,7 @@ Av 按钮：6 种视觉变体（ButtonVariant）× 4 种尺寸（ButtonSize）�
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `ClickEvent` | `RoutedEvent<RoutedEventArgs>` | 点击时触发（冒泡路由事件）：鼠标左键在按钮边界内释放、且不处于加载态、且已启用时才触发。 触摸/键盘触发的交互不会引发本事件——这类场景请使用 AvButton.Command。 |
+| `ClickEvent` | `RoutedEvent<RoutedEventArgs>` | 点击路由事件（冒泡）的注册字段。 |
 
 
 ## `Av.Button.Controls.ButtonSize`

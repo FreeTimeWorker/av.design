@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -54,7 +55,7 @@ public partial class AvNumberInput : TemplatedControl
 
         // 代理属性变化 → 同步到内部 AvTextBox + 伪类刷新
         IsClearableProperty.Changed.AddClassHandler<AvNumberInput>((o, _) => { o.SyncToTextBox(); o.UpdatePseudoClasses(); });
-        PlaceholderProperty.Changed.AddClassHandler<AvNumberInput>((o, _) => o.SyncToTextBox());
+        PlaceholderProperty.Changed.AddClassHandler<AvNumberInput>((o, _) => { o.SyncToTextBox(); o.SyncAutomationName(); });
         DebounceDelayProperty.Changed.AddClassHandler<AvNumberInput>((o, _) => o.SyncToTextBox());
         PrefixProperty.Changed.AddClassHandler<AvNumberInput>((o, _) => o.SyncToTextBox());
         SuffixProperty.Changed.AddClassHandler<AvNumberInput>((o, _) => o.SyncToTextBox());
@@ -102,6 +103,33 @@ public partial class AvNumberInput : TemplatedControl
         _committedValueCache = Value;
         _effectiveIsEnabled = IsEnabled && !IsReadOnly;
         RefreshDisplayText();
+        SyncAutomationName();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoInnerAutomationName;
+
+    private void SyncAutomationName()
+    {
+        var next = BuildAutomationName();
+        ApplyAutoName(this, ref _autoAutomationName, next);
+        if (_partTextBox is not null)
+            ApplyAutoName(_partTextBox, ref _autoInnerAutomationName, next);
+    }
+
+    private static void ApplyAutoName(StyledElement target, ref string? autoSlot, string next)
+    {
+        var current = AutomationProperties.GetName(target);
+        if (!string.IsNullOrEmpty(current) && current != autoSlot) return;
+        autoSlot = next;
+        if (current != next) AutomationProperties.SetName(target, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        if (!string.IsNullOrWhiteSpace(Placeholder)) return Placeholder!.Trim();
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!;
+        return "数字输入框";
     }
 
     #endregion

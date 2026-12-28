@@ -39,16 +39,16 @@ AvAlert.Action
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Type` | `AlertType` | get; set | 提示类型：Info / Success / Warning / Error。决定成套配色（背景/边框/图标/左强调条）与默认图标几何。 变化时更新 `:type-*` 互斥伪类并刷新 PART_Icon.Data。默认 AlertType.Info。 |
-| `Title` | `object` | get; set | 提示标题（object?，经 ContentPresenter 呈现：字符串 → 自动 TextBlock，也可传任意控件）。 `null` 时不渲染标题行（联动 `:has-title` 伪类）。 |
-| `Description` | `object` | get; set | 提示正文（object?，可选），位于标题下方，自动换行。 `null` 时不渲染正文行（联动 `:has-description` 伪类）。与 AvAlert.Title 均 null 时仅显示图标 + 操作区/关闭按钮。 |
-| `Closable` | `bool` | get; set | 是否显示关闭按钮。true 时渲染 PART_CloseButton（可聚焦），点击 → `Close()` → 触发 `Closed` 路由事件。 联动 `:closable` 伪类。默认 false（与 Ant Design / Element Plus 一致）。 |
-| `ShowIcon` | `bool` | get; set | 是否显示类型图标（PART_Icon）。false 时隐藏图标、内容整体左移。 由模板 TemplateBinding 直绑控制，无伪类。默认 true。 |
-| `Action` | `object` | get; set | 右侧操作区内容（object?，如「查看详情」按钮、链接文本），位于标题行右侧、关闭按钮左侧。 `null` 时不渲染操作区（联动 `:has-action` 伪类）。 |
+| `Type` | `AlertType` | get; set | 提示类型：信息、成功、警告或错误，决定配色与默认图标。 |
+| `Title` | `object` | get; set | 提示标题；为 `null` 时不渲染标题行。 |
+| `Description` | `object` | get; set | 提示正文（可选），位于标题下方并自动换行；为 `null` 时不渲染正文行。 |
+| `Closable` | `bool` | get; set | 是否显示关闭按钮，默认 `false`。 |
+| `ShowIcon` | `bool` | get; set | 是否显示类型图标，默认 `true`。 |
+| `Action` | `object` | get; set | 右侧操作区内容；为 `null` 时不渲染操作区。 |
 
 | 事件 | 类型 | 说明 |
 |---|---|---|
-| `Closed` | `EventHandler<RoutedEventArgs>` | 关闭后触发（点击关闭按钮 / 调用 `Close()` 均触发，Bubble 路由）。 父级可订阅以感知关闭（如隐藏宿主区块、恢复可再次提示的状态）。   注意：外部直接设置   `IsVisible = false`   不触发本事件（显隐由宿主控制，事件只表达「用户关闭意图」）。 |
+| `Closed` | `EventHandler<RoutedEventArgs>` | 关闭后触发的冒泡路由事件（点击关闭按钮或调用 `Close()`）；外部直接设置 `IsVisible = false` 不触发。 |
 
 | 方法 | 返回 | 说明 |
 |---|---|---|
@@ -92,11 +92,11 @@ AvResult.Extra
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Status` | `ResultStatus` | get; set | 结果状态：Success / Info / Warning / Error / 404 / 500。 决定默认大图标几何（AvResult.EffectiveIcon）与配色（`:status-*` 互斥伪类，6 个）。 AvResult.Icon == null 时按状态取默认几何。默认 ResultStatus.Success（与 Ant Design Result 一致）。 |
-| `Title` | `object` | get; set | 结果标题（object?，如「支付成功」「页面不存在」），SemiBold 24px 居中。 `null` 时不渲染标题行（联动 `:has-title` 伪类）。 |
-| `Description` | `object` | get; set | 结果描述（object?，可选），标题下方 14px 次级色，自动换行（最大宽度 `Av.Double.Result.MaxWidth`）。 `null` 时不渲染描述行（联动 `:has-description` 伪类）。 |
-| `Icon` | `Geometry` | get; set | 自定义大图标几何（Geometry?）。非空时覆盖 Status 默认图标 （`EffectiveIcon = Icon ?? StatusDefaultGeometry(Status)`），颜色仍取当前 Status 的图标色。 联动 `:has-custom-icon` 伪类。 |
-| `Extra` | `object` | get; set | 操作区内容（object?，按钮组等），位于描述下方居中。 `null` 时不渲染（联动 `:has-extra` 伪类）。 |
+| `Status` | `ResultStatus` | get; set | 结果状态：成功、信息、警告、错误、404 或 500，决定默认图标与配色。 |
+| `Title` | `object` | get; set | 结果标题；为 `null` 时不渲染标题行。 |
+| `Description` | `object` | get; set | 结果描述（可选），位于标题下方并自动换行；为 `null` 时不渲染描述行。 |
+| `Icon` | `Geometry` | get; set | 自定义大图标几何；非空时覆盖 AvResult.Status 对应的默认图标。 |
+| `Extra` | `object` | get; set | 操作区内容（按钮组等）；为 `null` 时不渲染操作区。 |
 | `EffectiveIcon` | `Geometry` | get | 有效图标几何：`Icon ?? StatusDefaultGeometry(Status)`。 自定义图标（AvResult.Icon）非空时覆盖 Status 默认几何；颜色仍跟随 Status。 |
 
 **依赖属性字段**（5 个，均与同名属性一一对应）：`StatusProperty`、`TitleProperty`、`DescriptionProperty`、`IconProperty`、`ExtraProperty`

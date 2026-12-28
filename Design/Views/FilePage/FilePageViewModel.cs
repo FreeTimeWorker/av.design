@@ -123,7 +123,7 @@ public partial class FilePageViewModel : ViewModelBase
     }
     
     /// <summary>
-    /// Ìø×ªµ½ NewForm ÑİÊ¾Ò³Ãæ
+    /// è·³è½¬åˆ° NewForm æ¼”ç¤ºé¡µé¢
     /// </summary>
     [RelayCommand]
     public void GoToNewFormDemo()

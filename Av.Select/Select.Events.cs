@@ -143,6 +143,17 @@ public partial class Select
 
     private void OnPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
+        if (e.Property == PlaceholderProperty || e.Property == SelectedItemProperty ||
+            e.Property == SelectedItemsProperty || e.Property == IsMultiSelectProperty ||
+            e.Property == DisplayFormatterProperty)
+        {
+            SyncAutomationLabels();
+        }
+        if (e.Property == IsDropDownOpenProperty)
+        {
+            SyncAutomationStatus();
+        }
+
         // 使用标志位避免重复更新
         var needsDisplayUpdate = false;
         var needsItemsUpdate = false;
@@ -525,6 +536,8 @@ public partial class Select
 
     private void OnDropDownOpened()
     {
+        SyncAutomationStatus();
+
         // 单选模式下的处理
         if (!IsMultiSelect)
         {
@@ -583,6 +596,7 @@ public partial class Select
 
     private void OnDropDownClosed()
     {
+        SyncAutomationStatus();
         ExitFilterMode();
 
         if (!IsMultiSelect && IsFilterEnabled && _singleModeTextBox != null)

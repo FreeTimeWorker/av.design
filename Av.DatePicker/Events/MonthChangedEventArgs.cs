@@ -18,6 +18,14 @@ public class MonthChangedEventArgs : RoutedEventArgs
     /// <summary>增减的月份数（正=前进，负=后退）。</summary>
     public int MonthDelta { get; }
 
+    /// <summary>
+    /// 初始化 <see cref="MonthChangedEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源。</param>
+    /// <param name="oldMonth">变更前的显示月份。</param>
+    /// <param name="newMonth">变更后的显示月份。</param>
+    /// <param name="monthDelta">增减的月份数（正为前进，负为后退）。</param>
     public MonthChangedEventArgs(
         RoutedEvent routedEvent,
         object? source,

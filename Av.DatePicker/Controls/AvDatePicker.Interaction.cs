@@ -122,6 +122,7 @@ public partial class AvDatePicker
         if (_partClearButton is not null) _partClearButton.Click -= OnClearButtonClick;
         if (_partCalendarPanel is not null)
         {
+            _partCalendarPanel.RemoveHandler(InputElement.KeyDownEvent, OnCalendarPanelKeyDown);
             _partCalendarPanel.DateSelected -= OnCalendarPanelDateSelected;
             _partCalendarPanel.MonthChanged -= OnCalendarPanelMonthChanged;
             _partCalendarPanel.DisplayModeChanged -= OnCalendarPanelDisplayModeChanged;
@@ -164,6 +165,8 @@ public partial class AvDatePicker
             _partCalendarPanel.Shortcuts = Shortcuts;
 
             // 监听 CalendarPanel 事件
+            _partCalendarPanel.AddHandler(InputElement.KeyDownEvent, OnCalendarPanelKeyDown,
+                RoutingStrategies.Tunnel, handledEventsToo: true);
             _partCalendarPanel.DateSelected += OnCalendarPanelDateSelected;
             _partCalendarPanel.MonthChanged += OnCalendarPanelMonthChanged;
             _partCalendarPanel.DisplayModeChanged += OnCalendarPanelDisplayModeChanged;
@@ -334,6 +337,13 @@ public partial class AvDatePicker
     #endregion
 
     #region 内部 AvTextBox 键盘 — Enter/Space/Esc/Delete/F4
+
+    private void OnCalendarPanelKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || e.Key != Key.Escape || !IsDropDownOpen) return;
+        SetCurrentValue(IsDropDownOpenProperty, false);
+        e.Handled = true;
+    }
 
     private void OnTextBoxKeyDown(object? sender, KeyEventArgs e)
     {

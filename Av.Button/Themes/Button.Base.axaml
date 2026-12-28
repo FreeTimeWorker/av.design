@@ -6,7 +6,7 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Button.Border}" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Button.Content}" />
     <Setter Property="BorderThickness" Value="1" />
-    <!-- Ê¹ÓÃ Height£¨°²È«Öµ£©Ìæ´ú MinHeight£¬Ä¬ÈÏ²ÉÓÃ MD ³ß´ç£»²»ÉèÖÃ Margin ·ÀÖ¹´í¾õ -->
+    <!-- ä½¿ç”¨ Heightï¼ˆå®‰å…¨å€¼ï¼‰æ›¿ä»£ MinHeightï¼Œé»˜è®¤é‡‡ç”¨ MD å°ºå¯¸ï¼›ä¸è®¾ç½® Margin é˜²æ­¢é”™è§‰ -->
     <Setter Property="Height" Value="{DynamicResource Av.Double.ButtonSize.MD}" />
     <Setter Property="Padding" Value="{DynamicResource Av.Thickness.ButtonPadding.MD}" />
     <Setter Property="Margin" Value="0" />

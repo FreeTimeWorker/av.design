@@ -27,6 +27,15 @@ public sealed class SliderValueChangeEventArgs : RoutedEventArgs
     /// <summary>类型化访问器：事件源（<c>AvSlider</c> 实例）。</summary>
     public Controls.AvSlider? SourceControl => base.Source as Controls.AvSlider;
 
+    /// <summary>
+    /// 初始化 <see cref="SliderValueChangeEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源（滑块控件）。</param>
+    /// <param name="oldValue">旧数值。</param>
+    /// <param name="newValue">新数值（已钳制并吸附）。</param>
+    /// <param name="changeSource">触发源。</param>
+    /// <param name="isUserInitiated">是否为用户主动触发。</param>
     public SliderValueChangeEventArgs(
         RoutedEvent routedEvent,
         Controls.AvSlider source,

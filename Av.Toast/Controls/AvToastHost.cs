@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -86,6 +87,8 @@ public class AvToastHost : Panel
         VerticalAlignment = VerticalAlignment.Stretch;
         // 初始空态：OnItemsCollectionChanged 只在增删后触发，构造时需显式设置
         PseudoClasses.Set(":empty", true);
+        AutomationProperties.SetName(this, "提示消息");
+        AutomationProperties.SetLiveSetting(this, AutomationLiveSetting.Polite);
     }
 
     #endregion

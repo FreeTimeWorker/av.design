@@ -1,31 +1,31 @@
 namespace Av.Theme.Runtime;
 
 /// <summary>
-/// Ö÷ÌâÈÕÖ¾½Ó¿Ú¡£ÓÃÓÚÏòËŞÖ÷Êä³öµ÷ÊÔ / ĞÅÏ¢ / ¾¯¸æ / ´íÎóÈÕÖ¾¡£
-/// ¿ÉÓÉÓ¦ÓÃ²àÊµÏÖ½ÓÈëÈÎÒâÈÕÖ¾¿ò¼Ü£¨Serilog / NLog / ILogger µÈ£©¡£
+/// ä¸»é¢˜æ—¥å¿—æ¥å£ã€‚ç”¨äºå‘å®¿ä¸»è¾“å‡ºè°ƒè¯• / ä¿¡æ¯ / è­¦å‘Š / é”™è¯¯æ—¥å¿—ã€‚
+/// å¯ç”±åº”ç”¨ä¾§å®ç°æ¥å…¥ä»»æ„æ—¥å¿—æ¡†æ¶ï¼ˆSerilog / NLog / ILogger ç­‰ï¼‰ã€‚
 /// </summary>
 public interface IThemeLogger
 {
-    /// <summary>µ÷ÊÔ¼¶±ğÈÕÖ¾£¨¸ßÆµÏ¸½Ú£©¡£</summary>
+    /// <summary>è°ƒè¯•çº§åˆ«æ—¥å¿—ï¼ˆé«˜é¢‘ç»†èŠ‚ï¼‰ã€‚</summary>
     void Debug(string message);
-    /// <summary>ÆÕÍ¨ĞÅÏ¢ÈÕÖ¾¡£</summary>
+    /// <summary>æ™®é€šä¿¡æ¯æ—¥å¿—ã€‚</summary>
     void Info(string message);
-    /// <summary>¾¯¸æÈÕÖ¾£¨·ÇÖÂÃüÎÊÌâ£¬Èç×ÊÔ´Î´½âÎö£©¡£</summary>
+    /// <summary>è­¦å‘Šæ—¥å¿—ï¼ˆéè‡´å‘½é—®é¢˜ï¼Œå¦‚èµ„æºæœªè§£æï¼‰ã€‚</summary>
     void Warn(string message);
-    /// <summary>´íÎóÈÕÖ¾£¨»áÓ°Ïì¹¦ÄÜµÄÒì³££©¡£</summary>
+    /// <summary>é”™è¯¯æ—¥å¿—ï¼ˆä¼šå½±å“åŠŸèƒ½çš„å¼‚å¸¸ï¼‰ã€‚</summary>
     void Error(string message);
 }
 
 /// <summary>
-/// ¿ÕÊµÏÖÈÕÖ¾Æ÷£¨Ä¬ÈÏ£©¡£²»Êä³öÈÎºÎÄÚÈİ£¬±ÜÃâÔÚÎ´ÉèÖÃÈÕÖ¾Æ÷Ê±²úÉú¿ØÖÆÌ¨ÔëÉù¡£
+/// ç©ºå®ç°æ—¥å¿—å™¨ï¼ˆé»˜è®¤ï¼‰ã€‚ä¸è¾“å‡ºä»»ä½•å†…å®¹ï¼Œé¿å…åœ¨æœªè®¾ç½®æ—¥å¿—å™¨æ—¶äº§ç”Ÿæ§åˆ¶å°å™ªå£°ã€‚
 /// </summary>
 internal sealed class NullThemeLogger : IThemeLogger
 {
-    /// <summary>µ¥ÀıÊµÀı¡£</summary>
+    /// <summary>å•ä¾‹å®ä¾‹ã€‚</summary>
     public static readonly NullThemeLogger Instance = new();
     private NullThemeLogger() { }
-    public void Debug(string message) { /* ºöÂÔ */ }
-    public void Info(string message) { /* ºöÂÔ */ }
-    public void Warn(string message) { /* ºöÂÔ */ }
-    public void Error(string message) { /* ºöÂÔ */ }
+    public void Debug(string message) { /* å¿½ç•¥ */ }
+    public void Info(string message) { /* å¿½ç•¥ */ }
+    public void Warn(string message) { /* å¿½ç•¥ */ }
+    public void Error(string message) { /* å¿½ç•¥ */ }
 }

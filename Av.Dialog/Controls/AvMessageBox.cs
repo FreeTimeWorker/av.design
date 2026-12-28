@@ -91,6 +91,9 @@ public class AvMessageBox : AvDialog
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvMessageBox"/> 实例，计算默认图标、标题与按钮并刷新伪类。
+    /// </summary>
     public AvMessageBox()
     {
         UpdateEffectiveIcon();
@@ -240,6 +243,9 @@ public class AvMessageBox : AvDialog
     private Viewbox? _partIcon;
     private TextBlock? _partMessage;
 
+    /// <summary>
+    /// 应用控件模板：定位图标与消息文本部件。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -255,6 +261,13 @@ public class AvMessageBox : AvDialog
     private static readonly string[] TypeClasses = { ":info", ":warning", ":error", ":question" };
     private static readonly string[] ButtonClasses = { ":buttons-ok", ":buttons-okcancel", ":buttons-yesno", ":buttons-yesnocancel" };
 
+    /// <inheritdoc/>
+    protected override string? GetAutomationTitle() =>
+        string.IsNullOrWhiteSpace(Title) ? EffectiveTitle : Title;
+
+    /// <summary>
+    /// 刷新类型、图标显隐与按钮组合对应的伪类。
+    /// </summary>
     protected override void UpdatePseudoClasses()
     {
         base.UpdatePseudoClasses();

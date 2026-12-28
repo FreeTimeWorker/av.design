@@ -1,4 +1,6 @@
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
@@ -32,11 +34,39 @@ public class AvLoadingOverlay : ContentControl
         TipProperty.Changed.AddClassHandler<AvLoadingOverlay>((o, _) => o.SyncTip());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvLoadingOverlay"/> 实例，并禁用焦点。
+    /// </summary>
     public AvLoadingOverlay()
     {
         Focusable = false;
+        SyncAutomationLabels();
     }
 
+    private string? _autoAutomationName;
+
+    private void SyncAutomationLabels()
+    {
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.ProgressBar);
+        }
+        AutomationProperties.SetLiveSetting(this, AutomationLiveSetting.Polite);
+        AutomationProperties.SetItemStatus(this, "加载中");
+
+        var currentName = AutomationProperties.GetName(this);
+        var tip = string.IsNullOrWhiteSpace(Tip) ? null : Tip!.Trim();
+        var nextName = tip ?? (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "加载中");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+    }
+
+    /// <summary>
+    /// 应用控件模板：定位提示文本部件并同步提示文案显示。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -46,9 +76,12 @@ public class AvLoadingOverlay : ContentControl
 
     private void SyncTip()
     {
-        if (_tip == null) return;
-        bool hasTip = !string.IsNullOrWhiteSpace(Tip);
-        _tip.Text = Tip;
-        _tip.IsVisible = hasTip;
+        if (_tip != null)
+        {
+            bool hasTip = !string.IsNullOrWhiteSpace(Tip);
+            _tip.Text = Tip;
+            _tip.IsVisible = hasTip;
+        }
+        SyncAutomationLabels();
     }
 }

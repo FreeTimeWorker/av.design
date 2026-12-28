@@ -13,6 +13,9 @@ public sealed class CompositionTimeSource : ITimeSource
 
     private readonly DispatcherTimer _timer;
 
+    /// <summary>
+    /// 初始化 <see cref="CompositionTimeSource"/> 实例，并立即启动每 16ms 触发一次的 UI 线程帧定时器。
+    /// </summary>
     public CompositionTimeSource()
     {
         _timer = new DispatcherTimer(TimeSpan.FromMilliseconds(16), DispatcherPriority.Render, (_, _) => Tick?.Invoke());

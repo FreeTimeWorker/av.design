@@ -18,6 +18,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
         AvaloniaProperty.Register<AvSelectTree, IEnumerable?>(nameof(ItemsSource));
 
+    /// <summary>
+    /// 扁平树数据源（按 <see cref="IdField"/> 与 <see cref="ParentIdField"/> 建树）。
+    /// </summary>
     public IEnumerable? ItemsSource
     {
         get => GetValue(ItemsSourceProperty);
@@ -28,6 +31,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<string> IdFieldProperty =
         AvaloniaProperty.Register<AvSelectTree, string>(nameof(IdField), "Id");
 
+    /// <summary>
+    /// 节点主键字段名，默认 <c>Id</c>。
+    /// </summary>
     public string IdField
     {
         get => GetValue(IdFieldProperty);
@@ -38,6 +44,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<string> ParentIdFieldProperty =
         AvaloniaProperty.Register<AvSelectTree, string>(nameof(ParentIdField), "ParentId");
 
+    /// <summary>
+    /// 父节点键字段名，默认 <c>ParentId</c>。
+    /// </summary>
     public string ParentIdField
     {
         get => GetValue(ParentIdFieldProperty);
@@ -49,6 +58,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<ObservableCollection<BaseColumn>?> ColumnsProperty =
         AvaloniaProperty.Register<AvSelectTree, ObservableCollection<BaseColumn>?>(nameof(Columns));
 
+    /// <summary>
+    /// 列集合；多选时需为每个面板提供独立实例，避免勾选列互相污染。
+    /// </summary>
     public ObservableCollection<BaseColumn>? Columns
     {
         get => GetValue(ColumnsProperty);
@@ -59,6 +71,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<string?> TreeCellBindingProperty =
         AvaloniaProperty.Register<AvSelectTree, string?>(nameof(TreeCellBinding));
 
+    /// <summary>
+    /// 树形缩进列的列绑定名；为 <c>null</c> 时使用首个非勾选列。
+    /// </summary>
     public string? TreeCellBinding
     {
         get => GetValue(TreeCellBindingProperty);
@@ -71,6 +86,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<bool> ExpandAllProperty =
         AvaloniaProperty.Register<AvSelectTree, bool>(nameof(ExpandAll), true);
 
+    /// <summary>
+    /// 初始/清空检索后是否全展开，默认 <c>true</c>。
+    /// </summary>
     public bool ExpandAll
     {
         get => GetValue(ExpandAllProperty);
@@ -83,6 +101,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<bool> IsMultipleProperty =
         AvaloniaProperty.Register<AvSelectTree, bool>(nameof(IsMultiple), false);
 
+    /// <summary>
+    /// 是否多选；存在宿主外壳时以外壳的 IsMultiSelect 为准。
+    /// </summary>
     public bool IsMultiple
     {
         get => GetValue(IsMultipleProperty);
@@ -93,6 +114,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<TreeSelectionMode> SelectionModeProperty =
         AvaloniaProperty.Register<AvSelectTree, TreeSelectionMode>(nameof(SelectionMode), TreeSelectionMode.Independent);
 
+    /// <summary>
+    /// 树选择模式：独立、级联或受限。
+    /// </summary>
     public TreeSelectionMode SelectionMode
     {
         get => GetValue(SelectionModeProperty);
@@ -104,6 +128,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<ConstrainedSelectionType> ConstrainedSelectionTypeProperty =
         AvaloniaProperty.Register<AvSelectTree, ConstrainedSelectionType>(nameof(ConstrainedSelectionType), ConstrainedSelectionType.MaxCount);
 
+    /// <summary>
+    /// 受限模式下的限制类型：最大数量、仅叶节点或指定层级。
+    /// </summary>
     public ConstrainedSelectionType ConstrainedSelectionType
     {
         get => GetValue(ConstrainedSelectionTypeProperty);
@@ -114,6 +141,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<int> MaxSelectionCountProperty =
         AvaloniaProperty.Register<AvSelectTree, int>(nameof(MaxSelectionCount), int.MaxValue);
 
+    /// <summary>
+    /// 最大选择数量，默认 <see cref="int.MaxValue"/>（不限）。
+    /// </summary>
     public int MaxSelectionCount
     {
         get => GetValue(MaxSelectionCountProperty);
@@ -124,6 +154,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<int> SelectableSpecificLevelProperty =
         AvaloniaProperty.Register<AvSelectTree, int>(nameof(SelectableSpecificLevel), 0);
 
+    /// <summary>
+    /// 指定可选层级（0 为根层），仅在受限模式的指定层级类型下生效。
+    /// </summary>
     public int SelectableSpecificLevel
     {
         get => GetValue(SelectableSpecificLevelProperty);
@@ -135,6 +168,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<string?> IsSelectableMemberProperty =
         AvaloniaProperty.Register<AvSelectTree, string?>(nameof(IsSelectableMember));
 
+    /// <summary>
+    /// 节点可选性的数据成员名；取值为 <c>false</c> 时该节点禁用。
+    /// </summary>
     public string? IsSelectableMember
     {
         get => GetValue(IsSelectableMemberProperty);
@@ -146,6 +182,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<Func<object, bool>?> SelectablePredicateProperty =
         AvaloniaProperty.Register<AvSelectTree, Func<object, bool>?>(nameof(SelectablePredicate));
 
+    /// <summary>
+    /// 节点可选性谓词；返回 <c>false</c> 时该节点禁用。
+    /// </summary>
     public Func<object, bool>? SelectablePredicate
     {
         get => GetValue(SelectablePredicateProperty);
@@ -157,6 +196,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<string> SelectionBindingPathProperty =
         AvaloniaProperty.Register<AvSelectTree, string>(nameof(SelectionBindingPath), "IsSelected");
 
+    /// <summary>
+    /// 勾选写回数据属性名（契约占位，默认 <c>IsSelected</c>）。
+    /// </summary>
     public string SelectionBindingPath
     {
         get => GetValue(SelectionBindingPathProperty);
@@ -169,6 +211,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<ObservableCollection<string>?> SearchColumnsProperty =
         AvaloniaProperty.Register<AvSelectTree, ObservableCollection<string>?>(nameof(SearchColumns));
 
+    /// <summary>
+    /// 参与检索的列白名单；为空时使用默认检索列集合。
+    /// </summary>
     public ObservableCollection<string>? SearchColumns
     {
         get => GetValue(SearchColumnsProperty);
@@ -179,6 +224,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<ObservableCollection<string>?> AttachedSearchMembersProperty =
         AvaloniaProperty.Register<AvSelectTree, ObservableCollection<string>?>(nameof(AttachedSearchMembers));
 
+    /// <summary>
+    /// 附带检索数据列（参与匹配但不显示）。
+    /// </summary>
     public ObservableCollection<string>? AttachedSearchMembers
     {
         get => GetValue(AttachedSearchMembersProperty);
@@ -189,6 +237,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<IAvSelectTreeSearchProvider?> SearchProviderProperty =
         AvaloniaProperty.Register<AvSelectTree, IAvSelectTreeSearchProvider?>(nameof(SearchProvider));
 
+    /// <summary>
+    /// 个性化检索服务；为 <c>null</c> 时使用默认检索实现。
+    /// </summary>
     public IAvSelectTreeSearchProvider? SearchProvider
     {
         get => GetValue(SearchProviderProperty);
@@ -199,6 +250,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<bool> AutoExpandOnFilterProperty =
         AvaloniaProperty.Register<AvSelectTree, bool>(nameof(AutoExpandOnFilter), true);
 
+    /// <summary>
+    /// 筛选时是否自动展开命中路径，默认 <c>true</c>。
+    /// </summary>
     public bool AutoExpandOnFilter
     {
         get => GetValue(AutoExpandOnFilterProperty);
@@ -211,6 +265,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<GridLength> HeaderRowHeightProperty =
         AvaloniaProperty.Register<AvSelectTree, GridLength>(nameof(HeaderRowHeight), new GridLength(40, GridUnitType.Pixel));
 
+    /// <summary>
+    /// 表头行高，默认 <c>40</c> 像素。
+    /// </summary>
     public GridLength HeaderRowHeight
     {
         get => GetValue(HeaderRowHeightProperty);
@@ -221,6 +278,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<GridLength> BodyRowHeightProperty =
         AvaloniaProperty.Register<AvSelectTree, GridLength>(nameof(BodyRowHeight), new GridLength(36, GridUnitType.Pixel));
 
+    /// <summary>
+    /// 表体行高，默认 <c>36</c> 像素。
+    /// </summary>
     public GridLength BodyRowHeight
     {
         get => GetValue(BodyRowHeightProperty);
@@ -233,6 +293,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<bool?> ShowHeaderProperty =
         AvaloniaProperty.Register<AvSelectTree, bool?>(nameof(ShowHeader), null);
 
+    /// <summary>
+    /// 是否显示树表头；为 <c>null</c> 时按可见列数自动判定，显式布尔值覆盖自动判定。
+    /// </summary>
     public bool? ShowHeader
     {
         get => GetValue(ShowHeaderProperty);
@@ -243,6 +306,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<string> EmptyTextProperty =
         AvaloniaProperty.Register<AvSelectTree, string>(nameof(EmptyText), "");
 
+    /// <summary>
+    /// 空态文案（无数据或检索无命中时显示）。
+    /// </summary>
     public string EmptyText
     {
         get => GetValue(EmptyTextProperty);
@@ -256,6 +322,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<ICommand?> RowClickCommandProperty =
         AvaloniaProperty.Register<AvSelectTree, ICommand?>(nameof(RowClickCommand));
 
+    /// <summary>
+    /// 行点击命令，参数与底层树的点击参数一致。
+    /// </summary>
     public ICommand? RowClickCommand
     {
         get => GetValue(RowClickCommandProperty);
@@ -266,6 +335,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<ICommand?> ItemCheckStatusChangedCommandProperty =
         AvaloniaProperty.Register<AvSelectTree, ICommand?>(nameof(ItemCheckStatusChangedCommand));
 
+    /// <summary>
+    /// 行选中状态变化命令，参数为行数据对象。
+    /// </summary>
     public ICommand? ItemCheckStatusChangedCommand
     {
         get => GetValue(ItemCheckStatusChangedCommandProperty);
@@ -276,6 +348,9 @@ public partial class AvSelectTree
     public static readonly StyledProperty<ICommand?> AllItemCheckStatusChangedCommandProperty =
         AvaloniaProperty.Register<AvSelectTree, ICommand?>(nameof(AllItemCheckStatusChangedCommand));
 
+    /// <summary>
+    /// 全选/取消全选命令，参数为布尔值。
+    /// </summary>
     public ICommand? AllItemCheckStatusChangedCommand
     {
         get => GetValue(AllItemCheckStatusChangedCommandProperty);

@@ -1,106 +1,50 @@
 # Av.Design
 
- Avalonia UI 政企业务组件库
+Avalonia UI 政企业务组件库
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-10.0-brightgreen.svg)](https://dotnet.microsoft.com/download/dotnet/10.0)
 [![Avalonia](https://img.shields.io/badge/Avalonia-12.x-brightgreen.svg)](https://avaloniaui.net/)
 
-Av.Design 是一个基于 Avalonia UI 框架的政企业务组件库，提供 40+ 高质量业务组件，适用于构建企业级桌面应用。
+Av.Design 是一个基于 Avalonia UI 框架的政企业务组件库，以**单个 NuGet 包**分发 39 个组件程序集与内置默认主题（TOML 设计令牌驱动），适用于构建企业级桌面应用。消费方无需自己准备主题文件、无需手工注册组件样式，一行 `AvDesignHost.Configure()` 全库可用。
 
 ## 特性
 
-- **40+ 业务组件**：覆盖表单、表格、导航、反馈、日期时间等常见业务场景
+- **39 个组件程序集**：覆盖表单、表格、导航、反馈、日期时间等常见业务场景
 - **声明式动画**：基于令牌系统的声明式过渡动画
-- **主题定制**：支持明暗主题切换、主色定制
-- **完善的无障碍支持**：内置屏幕阅读器支持
-- **TypeScript 风格技能文档**：组件使用速查指南
+- **主题定制**：内置明 / 暗两套主题，支持切换主题变体、主色定制与 `*.user.toml` 增量覆盖
+- **无障碍与键盘**：基础语义与键盘交互，持续补齐中
+- **AI 使用指南**：随包附带文本化文档与 Qwen Code skill
 
-## 组件列表
+## 组件列表（39）
 
-### 表单控件
-
-| 组件 | 命名空间 | 说明 |
-|------|----------|------|
-| AvButton | Av.Button | 按钮，支持变体、尺寸、图标、加载状态 |
-| AvTextBox | Av.TextBox | 文本输入框 |
-| AvNumberInput | Av.NumberInput | 数字输入 |
-| AvCheckBox / AvCheckBoxGroup | Av.CheckBox | 单选/复选框及组 |
-| AvRadioButton / AvRadioGroup | Av.RadioButton | 单选按钮及组 |
-| AvSwitch | Av.Switch | 开关 |
-| AvSlider / AvRangeSlider | Av.Slider | 滑块 |
-
-### 日期时间
-
-| 组件 | 命名空间 | 说明 |
-|------|----------|------|
-| AvDatePicker | Av.DatePicker | 日期选择器 |
-| AvDateRangePicker | Av.DatePicker | 日期范围选择器 |
-| AvDateTimePicker | Av.DatePicker | 日期时间选择器 |
-| AvTimePicker | Av.TimePicker | 时间选择器 |
-| AvCalendarPanel | Av.DatePicker | 日历面板 |
-| AvTimePanel | Av.DatePicker | 时间选择面板 |
-
-### 数据展示
-
-| 组件 | 命名空间 | 说明 |
-|------|----------|------|
-| AvDataGrid | Av.DataGrid | 数据表格，支持虚拟化、排序、选择 |
-| AvTree | Av.Tree | 树形控件 |
-| Column / SelectionColumn | Av.Columns | 表格列定义 |
-| AvCard | Av.Card | 卡片，支持折叠动画 |
-| AvBreadcrumb | Av.Breadcrumb | 面包屑导航 |
-
-### 选择控件
-
-| 组件 | 命名空间 | 说明 |
-|------|----------|------|
-| Select | Av.Select | 下拉选择 |
-| AvSelectTable | Av.SelectTable | 下拉表格选择 |
-| AvSelectTree | Av.SelectTree | 下拉树选择 |
-| AvDropdown | Av.Dropdown | 下拉菜单 |
-
-### 表单布局
-
-| 组件 | 命名空间 | 说明 |
-|------|----------|------|
-| Form | Av.Form | 表单容器 |
-| FormItem | Av.FormItem | 表单项 |
-
-### 导航
-
-| 组件 | 命名空间 | 说明 |
-|------|----------|------|
-| AvNavMenu | Av.NavMenu | 侧边导航 |
-| AvTopMenu | Av.TopMenu | 顶部导航 |
-| AvTabs | Av.Tabs | 标签页 |
-| AvSteps | Av.Steps | 步骤条 |
-| AvPagination | Av.Pagination | 分页 |
-
-### 反馈
-
-| 组件 | 命名空间 | 说明 |
-|------|----------|------|
-| AvDialog | Av.Dialog | 对话框 |
-| AvDrawer | Av.Drawer | 抽屉 |
-| AvAlert | Av.Alert | 警告提示 |
-| AvNotification | Av.Notification | 通知 |
-| AvToast | Av.Toast | 轻提示 |
-| AvLoading | Av.Loading | 加载遮罩 |
-
-### 状态与占位
-
-| 组件 | 命名空间 | 说明 |
-|------|----------|------|
-| AvProgress | Av.Progress | 进度条 |
-| AvSkeleton | Av.Skeleton | 骨架屏 |
-| AvEmpty | Av.Empty | 空状态 |
-| AvTag | Av.Marker | 标签 |
-| AvBadge | Av.Marker | 徽标 |
-| AvAvatar | Av.Marker | 头像 |
-| AvDivider | Av.Divider | 分割线 |
+| 分类 | 组件 |
+|---|---|
+| 基础输入 | `AvButton` `AvTextBox` `AvNumberInput` `AvCheckBox` `AvRadioButton` `AvSwitch` `AvSlider` |
+| 日期 | `AvDatePicker` |
+| 数据选择 | `AvSelect` `AvSelectTable` `AvSelectTree` `AvDropdown` |
+| 表单 | `AvForm` `AvFormItem` |
+| 数据展示 | `AvDataGrid` `AvTree` `Columns`（列系统） `AvCard` |
+| 导航 | `AvNavMenu` `AvTopMenu` `AvTabs` `AvBreadcrumb` `AvSteps` |
+| 反馈 | `AvDialog` `AvDrawer` `AvToast` `AvNotification` `AvTooltip` `AvAlert` `AvLoading` |
+| 状态与占位 | `AvProgress` `AvSkeleton` `AvEmpty` `AvMarker` |
+| 布局装饰 | `AvDivider` |
+| 分页 | `AvPagination` |
+| 基础设施 | `Av.Theme`（主题系统） `Av.Animation`（声明式动画） |
+| 开发工具 | `Av.Inspector`（可视树调试，环境变量 `AV_INSPECT_PORT` 触发，发布版不启动） |
 
 ## 快速开始
+
+### 最快路径：用模板一键生成骨架
+
+```bash
+dotnet new install Av.Design.Templates
+dotnet new av-app -o MyApp
+cd MyApp
+dotnet run
+```
+
+生成的项目已接好组件样式、默认主题与明暗切换，含导航壳与两页示例。下面的 1/2/3 步是**手工接入既有项目**的做法。
 
 ### 1. 安装 NuGet 包
 
@@ -108,63 +52,66 @@ Av.Design 是一个基于 Avalonia UI 框架的政企业务组件库，提供 40
 dotnet add package Av.Design
 ```
 
-### 2. 配置 App.axaml
+> 消费方项目必须是 `net10.0`。包与模板由团队内网 BaGet 私服分发（同时镜像 Avalonia、ReactiveUI、Tomlyn 等上游依赖），包源配置见 [Av.Design/README.md](Av.Design/README.md)。
 
-```xml
-<Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="YourApp.App"
-             RequestedThemeVariant="Default">
-  <Application.Styles>
-    <StyleInclude Source="avares://Av.Design/Themes/Generic.axaml"/>
-  </Application.Styles>
-</Application>
-```
-
-### 3. 初始化 App.axaml.cs
+### 2. 一行引导（`App.axaml.cs`）
 
 ```csharp
-public override void OnFrameworkInitializationCompleted()
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using Av.Design;                      // ← 加这行
+
+namespace MyApp;
+
+public partial class App : Application
 {
-    if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+
+    public override void OnFrameworkInitializationCompleted()
     {
-        desktop.MainWindow = new MainWindow();
+        AvDesignHost.Configure();     // ← 唯一必写的一行：合并全部组件样式 + 应用默认主题 + 初始化动画
+
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            desktop.MainWindow = new MainWindow();
+
+        base.OnFrameworkInitializationCompleted();
     }
-    base.OnFrameworkInitializationCompleted();
 }
 ```
 
-### 4. 使用组件
+`Configure()` 幂等，且必须在 `base` 之前、窗口创建之前调用。`App.axaml` 不需要再 `<StyleInclude>` 组件样式，默认主题随包分发；只需按需声明 `RequestedThemeVariant`（如 `Light` / `Dark`）。
+
+### 3. 使用组件（`MainWindow.axaml`）
 
 ```xml
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:av="https://av.design/ui"
         Title="Av.Design 示例">
-  <StackPanel Margin="20">
-    <av:AvButton Content="点击我" Variant="Primary" />
-    <av:AvTextBox Placeholder="请输入内容" />
-    <av:AvDatePicker />
-  </StackPanel>
+    <StackPanel Margin="20" Spacing="12">
+        <av:AvButton Content="提交" Variant="Primary" Size="Lg" />
+        <av:AvTextBox Watermark="请输入名称" />
+        <av:AvSelect ItemsSource="{Binding Items}" />
+    </StackPanel>
 </Window>
 ```
+
+`Av.Design` 下所有组件的 XAML 命名空间统一为 `https://av.design/ui`（不要与 `https://github.com/avaloniaui` 混用）。
 
 ## 项目结构
 
 ```
 av-design/
-├── Av.Alert/              # 警告提示组件
-├── Av.Animation/          # 动画系统
-├── Av.Breadcrumb/         # 面包屑导航
-├── Av.Button/             # 按钮组件
-├── Av.Card/               # 卡片组件
-├── Av.CheckBox/           # 复选框组件
-├── Av.Columns/            # 表格列系统
-├── Av.DataGrid/           # 数据表格
-├── Av.DatePicker/         # 日期时间选择器
-├── Av.Design/             # 主库入口
-├── Av.Design.Skill/       # 使用指南技能
-├── Av.Design.Templates/   # 项目模板
+├── Av.Design/              # 单包入口（AvDesignHost）、包内文档与 API 参考
+├── Av.*/                   # 39 个组件程序集工程（如 Av.Button、Av.Select、Av.DataGrid）
+├── Av.*.Tests/             # 各组件单元测试
+├── Av.Design.Skill/        # AI 编码助手使用指南（Qwen Code skill）
+├── Av.Design.Templates/    # dotnet new 项目模板（av-app / av-gallery）
+├── Design/、Design.Desktop/ # 组件库作者工作台
+├── Gallery/                # 完整示例工程（41 个演示页 + 主题编辑器）
+├── Themes/                 # 默认主题 TOML 设计令牌
+├── scripts/                # 一键校验脚本
 └── README.md
 ```
 
@@ -192,25 +139,31 @@ Av.Animation 提供声明式过渡动画：
 
 ```csharp
 // 切换到深色主题
-Avalonia.Application.Current!.RequestedThemeVariant = ThemeVariant.Dark;
+AvDesignHost.SetThemeVariant(isDark: true);
 
 // 切换到浅色主题
-Avalonia.Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
+AvDesignHost.SetThemeVariant(isDark: false);
 ```
 
-### 自定义主题
+### 使用自定义主题
 
-在 `App.axaml` 中引入自定义主题文件：
+在 `av-gallery` 的「主题编辑器」里调好主题并导出 `*.user.toml`，放进项目的 `Themes/` 目录，启动时一行接入：
 
-```xml
-<Application.Styles>
-  <StyleInclude Source="avares://YourApp/Themes/Custom.axaml"/>
-</Application.Styles>
+```csharp
+AvDesignHost.Configure();
+
+var themeDir = Path.Combine(AppContext.BaseDirectory, "Themes");
+var userTheme = Directory.Exists(themeDir)
+    ? Directory.EnumerateFiles(themeDir, "*.user.toml").OrderBy(f => f, StringComparer.Ordinal).FirstOrDefault()
+    : null;
+if (userTheme != null) AvDesignHost.UseUserTheme(userTheme);
 ```
+
+之后 `AvDesignHost.SetThemeVariant(isDark)` 切明暗会自动带上这份覆盖。完整说明见包内 [`documentation/guides/user-theme.md`](Av.Design/documentation/guides/user-theme.md) 与 [`documentation/guides/theme-customization.md`](Av.Design/documentation/guides/theme-customization.md)。
 
 ## 文档
 
-详细使用文档请参考 [Av.Design.Skill](Av.Design.Skill/) 目录：
+详细文档见 [Av.Design/README.md](Av.Design/README.md) 与 [documentation/index.md](Av.Design/documentation/index.md)，组件使用速查见 [Av.Design.Skill](Av.Design.Skill/) 目录：
 
 - [组件速查指南](Av.Design.Skill/references/00-type-inventory.md)
 - [接入与全局约定](Av.Design.Skill/references/01-setup-and-conventions.md)
@@ -233,6 +186,22 @@ Avalonia.Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
 dotnet new install Av.Design.Templates
 dotnet new av-app -o MyApp
 ```
+
+## 开发校验
+
+提交前可运行一键校验（还原/构建 → 全量测试 → 文档注释门禁 → 打包并检查 nupkg）：
+
+```bash
+bash scripts/verify.sh
+```
+
+Windows（PowerShell 7+）：
+
+```powershell
+pwsh scripts/verify.ps1
+```
+
+CI 配置位于 `.github/workflows/ci.yml`（GitHub Actions）与 `.workflows/verify.yml`（Gitee Go），均调用同一份 `scripts/verify.sh`。
 
 ## 系统要求
 

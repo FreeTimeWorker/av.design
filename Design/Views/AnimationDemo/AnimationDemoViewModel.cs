@@ -13,7 +13,7 @@ public partial class AnimationDemoViewModel : ViewModelBase
     private bool _isAnimationRunning = false;
 
     [ObservableProperty]
-    private string _animationStatus = "»¶Ó­Ê¹ÓÃ¶¯»­ÑİÊ¾Ò³Ãæ";
+    private string _animationStatus = "æ¬¢è¿ä½¿ç”¨åŠ¨ç”»æ¼”ç¤ºé¡µé¢";
 
     public AnimationDemoViewModel()
     {
@@ -35,27 +35,27 @@ public partial class AnimationDemoViewModel : ViewModelBase
     public void StartBasicAnimation()
     {
         IsAnimationRunning = true;
-        AnimationStatus = "»ù´¡¶¯»­ÔËĞĞÖĞ...";
+        AnimationStatus = "åŸºç¡€åŠ¨ç”»è¿è¡Œä¸­...";
     }
 
     [RelayCommand]
     public void StartTransformAnimation()
     {
         IsAnimationRunning = true;
-        AnimationStatus = "±ä»»¶¯»­ÔËĞĞÖĞ...";
+        AnimationStatus = "å˜æ¢åŠ¨ç”»è¿è¡Œä¸­...";
     }
 
     [RelayCommand]
     public void StartColorAnimation()
     {
         IsAnimationRunning = true;
-        AnimationStatus = "ÑÕÉ«¶¯»­ÔËĞĞÖĞ...";
+        AnimationStatus = "é¢œè‰²åŠ¨ç”»è¿è¡Œä¸­...";
     }
 
     [RelayCommand]
     public void StopAllAnimations()
     {
         IsAnimationRunning = false;
-        AnimationStatus = "ËùÓĞ¶¯»­ÒÑÍ£Ö¹";
+        AnimationStatus = "æ‰€æœ‰åŠ¨ç”»å·²åœæ­¢";
     }
 }

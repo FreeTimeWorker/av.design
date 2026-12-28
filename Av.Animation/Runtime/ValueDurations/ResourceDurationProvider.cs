@@ -14,6 +14,10 @@ public sealed class ResourceDurationProvider : IDurationProvider
     private readonly IDurationProvider _fallback;
     private double _motionScale = 1.0;
 
+    /// <summary>
+    /// 初始化 <see cref="ResourceDurationProvider"/> 实例。
+    /// </summary>
+    /// <param name="fallback">资源未命中时使用的回退时长提供者；为 <c>null</c> 时使用 <see cref="DefaultDurationProvider"/>。</param>
     public ResourceDurationProvider(IDurationProvider? fallback = null)
     {
         _fallback = fallback ?? new DefaultDurationProvider();

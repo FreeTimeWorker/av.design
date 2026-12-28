@@ -15,6 +15,7 @@ using Av.Theme.Runtime;
 using Av.TopMenu.Controls;
 using Av.TopMenu.Enums;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.TopMenu.Tests;
 
@@ -35,7 +36,6 @@ namespace Av.TopMenu.Tests;
 [Collection("Avalonia")]
 public class AvTopMenuHoverAsyncRegressionTests
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
     private static ThemeDefinition? _themeDef;
 
     private static void EnsureThemeLoaded()

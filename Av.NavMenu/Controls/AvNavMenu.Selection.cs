@@ -496,6 +496,7 @@ public partial class AvNavMenu
         UpdatePseudoClasses();
         PropagateCollapsed();
         UpdateCollapseIcon();
+        UpdateCollapseToggleAutomation();
         UpdateWidth();
         // 折叠切换关闭全部飞出面板（焦点留在折叠开关按钮上，不恢复到底部锚点）
         CloseAllPopups(restoreFocus: false);

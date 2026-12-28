@@ -82,6 +82,7 @@ public partial class AvTimePicker
         if (_partClearButton is not null) _partClearButton.Click -= OnClearButtonClick;
         if (_partTimePanel is not null)
         {
+            _partTimePanel.RemoveHandler(InputElement.KeyDownEvent, OnTimePanelKeyDown);
             _partTimePanel.TimeSelected -= OnTimePanelTimeSelected;
             _partTimePanel.MinTimeReached -= OnTimePanelMinTimeReached;
             _partTimePanel.MaxTimeReached -= OnTimePanelMaxTimeReached;
@@ -111,6 +112,8 @@ public partial class AvTimePicker
             SyncToTimePanel();
 
             // 监听 TimePanel 事件
+            _partTimePanel.AddHandler(InputElement.KeyDownEvent, OnTimePanelKeyDown,
+                RoutingStrategies.Tunnel, handledEventsToo: true);
             _partTimePanel.TimeSelected += OnTimePanelTimeSelected;
             _partTimePanel.MinTimeReached += OnTimePanelMinTimeReached;
             _partTimePanel.MaxTimeReached += OnTimePanelMaxTimeReached;
@@ -147,6 +150,13 @@ public partial class AvTimePicker
     #endregion
 
     #region 事件转发：TimePanel → AvTimePicker
+
+    private void OnTimePanelKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || e.Key != Key.Escape || !IsDropDownOpen) return;
+        SetCurrentValue(IsDropDownOpenProperty, false);
+        e.Handled = true;
+    }
 
     private void OnTimePanelTimeSelected(object? sender, TimeChangedEventArgs e)
     {

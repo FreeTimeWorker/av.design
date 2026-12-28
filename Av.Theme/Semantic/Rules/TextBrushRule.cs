@@ -4,7 +4,7 @@ using Av.Theme.Contrast;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// ÎÄ±¾Àà Brush ¹æÔò£ºÆ¥Åä Av.Brush.Text.{State}£¬Î¯ÍĞ¸ø IContrastAdjuster ÒÀ¾İ±³¾°ÁÁ¶È/Ö÷ÌâÄ£Ê½Éú³É OKLCH ÑÕÉ«¡£
+/// æ–‡æœ¬ç±» Brush è§„åˆ™ï¼šåŒ¹é… Av.Brush.Text.{State}ï¼Œå§”æ‰˜ç»™ IContrastAdjuster ä¾æ®èƒŒæ™¯äº®åº¦/ä¸»é¢˜æ¨¡å¼ç”Ÿæˆ OKLCH é¢œè‰²ã€‚
 /// </summary>
 internal sealed class TextBrushRule : ISemanticRule
 {

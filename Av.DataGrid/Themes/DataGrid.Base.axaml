@@ -2,9 +2,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Av.DataGrid">
 
-	<!-- DataGrid ¿Ø¼þµÄ»ù´¡ÑùÊ½ºÍÊôÐÔÉèÖÃ -->
+	<!-- DataGrid æŽ§ä»¶çš„åŸºç¡€æ ·å¼å’Œå±žæ€§è®¾ç½® -->
 	<Style Selector="local|DataGrid">
-		<!-- »ù´¡ÊôÐÔÉèÖÃ -->
+		<!-- åŸºç¡€å±žæ€§è®¾ç½® -->
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.DataGrid.Background}"/>
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Border}"/>
 		<Setter Property="Foreground" Value="{DynamicResource Av.Brush.DataGrid.Foreground}"/>
@@ -13,7 +13,7 @@
 		<Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.DataGrid}"/>
 		<Setter Property="FontSize" Value="{DynamicResource Av.FontSize.DataGrid}"/>
 
-		<!-- ±íÍ·ÑùÊ½ÊôÐÔ -->
+		<!-- è¡¨å¤´æ ·å¼å±žæ€§ -->
 		<Setter Property="HeaderBackground" Value="{DynamicResource Av.Brush.DataGrid.Header.Background}"/>
 		<Setter Property="HeaderBorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Header.Border}"/>
 		<Setter Property="HeaderForeground" Value="{DynamicResource Av.Brush.DataGrid.Header.Foreground}"/>
@@ -25,7 +25,7 @@
 		<Setter Property="HeaderHorizontalAlignment" Value="Center"/>
 		<Setter Property="HeaderVerticalAlignment" Value="Center"/>
 
-		<!-- ±íÌåÑùÊ½ÊôÐÔ -->
+		<!-- è¡¨ä½“æ ·å¼å±žæ€§ -->
 		<Setter Property="BodyBackground" Value="{DynamicResource Av.Brush.DataGrid.Body.Background}"/>
 		<Setter Property="BodyForeground" Value="{DynamicResource Av.Brush.DataGrid.Body.Foreground}"/>
 		<Setter Property="BodyFontFamily" Value="{DynamicResource Av.FontFamily.DataGrid}"/>
@@ -34,24 +34,24 @@
 		<Setter Property="BodyFontStyle" Value="Normal"/>
 		<Setter Property="BodyRowHeight" Value="36"/>
 
-		<!-- µ¥Ôª¸ñ±ß¿òÑùÊ½ -->
+		<!-- å•å…ƒæ ¼è¾¹æ¡†æ ·å¼ -->
 		<Setter Property="CellBorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Cell.Border}"/>
 
-		<!-- Ñ¡ÖÐÐÐÑùÊ½ -->
+		<!-- é€‰ä¸­è¡Œæ ·å¼ -->
 		<Setter Property="SelectedRowBackground" Value="{DynamicResource Av.Brush.DataGrid.Row.Selected}"/>
 
-		<!-- ÅÅÐòÍ¼±êÑùÊ½ -->
+		<!-- æŽ’åºå›¾æ ‡æ ·å¼ -->
 		<Setter Property="SortIconBrush" Value="{DynamicResource Av.Brush.DataGrid.Sort.Icon}"/>
 		<Setter Property="ActiveSortIconBrush" Value="{DynamicResource Av.Brush.DataGrid.Sort.Icon.Active}"/>
 		<Setter Property="SortIconSize" Value="12"/>
 
-		<!-- Ñ¡ÔñÁÐÑùÊ½ -->
+		<!-- é€‰æ‹©åˆ—æ ·å¼ -->
 		<Setter Property="SelectionColumnWidth" Value="40"/>
 
-		<!-- Ä¬ÈÏ¿É±à¼­×´Ì¬ -->
+		<!-- é»˜è®¤å¯ç¼–è¾‘çŠ¶æ€ -->
 		<Setter Property="Editable" Value="True"/>
 
-		<!-- ÆäËûÄ¬ÈÏÊôÐÔ -->
+		<!-- å…¶ä»–é»˜è®¤å±žæ€§ -->
 		<Setter Property="IsMultiple" Value="False"/>
 	</Style>
 </Styles>

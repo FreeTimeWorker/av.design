@@ -10,7 +10,7 @@
     <AssemblyName>Av.RadioButton</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.0.5" />
+    <PackageReference Include="Avalonia" />
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="Themes\**" />

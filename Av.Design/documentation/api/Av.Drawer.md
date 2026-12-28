@@ -11,22 +11,22 @@ AvDrawer：抽屉面板控件，继承自 Avalonia.Controls.ContentControl。
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
 | `Title` | `string` | get; set | 抽屉标题。 |
-| `Placement` | `DrawerPlacement` | get; set | 弹出方位。默认 DrawerPlacement.Right。 |
-| `Size` | `double` | get; set | 抽屉宽度（Left/Right）或高度（Top/Bottom）。默认 378。 |
+| `Placement` | `DrawerPlacement` | get; set | 弹出方位，默认右侧。 |
+| `Size` | `double` | get; set | 抽屉宽度（左右方位）或高度（上下方位），默认 `378`。 |
 | `IsOpen` | `bool` | get; set | 是否打开。 |
-| `ShowCloseButton` | `bool` | get; set | 是否显示关闭按钮。默认 `true`。 |
-| `CloseOnMask` | `bool` | get; set | 点击遮罩是否关闭。默认 `true`。 |
-| `CloseOnEscape` | `bool` | get; set | 按 ESC 是否关闭。默认 `true`。 |
-| `HasMask` | `bool` | get; set | 是否显示遮罩。默认 `true`。 |
-| `IsPush` | `bool` | get; set | 是否推挤主内容。默认 `false`。 |
-| `DrawerId` | `string` | get; set | 唯一标识。 |
-| `HasTitle` | `bool` | get | 是否有标题。 |
+| `ShowCloseButton` | `bool` | get; set | 是否显示关闭按钮，默认 `true`。 |
+| `CloseOnMask` | `bool` | get; set | 点击遮罩是否关闭，默认 `true`。 |
+| `CloseOnEscape` | `bool` | get; set | 按 ESC 是否关闭，默认 `true`。 |
+| `HasMask` | `bool` | get; set | 是否显示遮罩，默认 `true`。 |
+| `IsPush` | `bool` | get; set | 是否推挤主内容，默认 `false`。 |
+| `DrawerId` | `string` | get; set | 抽屉唯一标识。 |
+| `HasTitle` | `bool` | get | 是否有标题（只读）。 |
 
 | 事件 | 类型 | 说明 |
 |---|---|---|
-| `Opened` | `EventHandler<RoutedEventArgs>` | 抽屉打开后触发。 |
-| `Closed` | `EventHandler<DrawerClosedEventArgs>` | 抽屉关闭后触发。 |
-| `Closing` | `EventHandler<DrawerClosingEventArgs>` | 抽屉即将关闭时触发（可取消）。 |
+| `Opened` | `EventHandler<RoutedEventArgs>` | 抽屉打开后触发的冒泡路由事件。 |
+| `Closed` | `EventHandler<DrawerClosedEventArgs>` | 抽屉关闭后触发的冒泡路由事件。 |
+| `Closing` | `EventHandler<DrawerClosingEventArgs>` | 抽屉即将关闭时触发的冒泡路由事件（可通过事件参数取消关闭）。 |
 
 **依赖属性字段**（11 个，均与同名属性一一对应）：`TitleProperty`、`PlacementProperty`、`SizeProperty`、`IsOpenProperty`、`ShowCloseButtonProperty`、`CloseOnMaskProperty`、`CloseOnEscapeProperty`、`HasMaskProperty`、`IsPushProperty`、`DrawerIdProperty`、`HasTitleProperty`
 
@@ -48,7 +48,7 @@ DrawerOverlay：抽屉遮罩层控件，继承自 Avalonia.Controls.Panel。
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
 | `MaskBrush` | `IBrush` | get; set | 遮罩画刷。 |
-| `MaskClosable` | `bool` | get; set | 点击遮罩是否关闭抽屉。默认 `true`。 |
+| `MaskClosable` | `bool` | get; set | 点击遮罩是否关闭抽屉，默认 `true`。 |
 | `CurrentDrawer` | `AvDrawer` | get; set | 当前显示的抽屉。 |
 
 **依赖属性字段**（3 个，均与同名属性一一对应）：`MaskBrushProperty`、`MaskClosableProperty`、`CurrentDrawerProperty`

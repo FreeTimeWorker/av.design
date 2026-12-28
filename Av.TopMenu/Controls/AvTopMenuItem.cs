@@ -77,6 +77,9 @@ public partial class AvTopMenuItem : TemplatedControl
         IconSizeProperty.Changed.AddClassHandler<AvTopMenuItem>((o, _) => o.UpdatePseudoClasses());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvTopMenuItem"/> 实例并刷新伪类。
+    /// </summary>
     public AvTopMenuItem()
     {
         UpdatePseudoClasses();
@@ -187,6 +190,7 @@ public partial class AvTopMenuItem : TemplatedControl
                 Owner?.OnItemChildrenChanged(this);
                 break;
         }
+        SyncAutomationState();
     }
 
     private void OnChildrenCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -238,6 +242,7 @@ public partial class AvTopMenuItem : TemplatedControl
         PseudoClasses.Set(":leaf", !hasChildren);
         PseudoClasses.Set(":open", IsOpen);
         PseudoClasses.Set(":disabled", item?.IsDisabled ?? false);
+        SyncAutomationState();
     }
 
     #endregion

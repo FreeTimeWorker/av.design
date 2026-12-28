@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -19,7 +20,12 @@ public partial class AvDropdown : TemplatedControl, IMenuLevelHost
 
     static AvDropdown()
     {
-        IsDropDownOpenProperty.Changed.AddClassHandler<AvDropdown>((o, e) => o.OnIsDropDownOpenChanged(e));
+        ContentProperty.Changed.AddClassHandler<AvDropdown>((o, _) => o.SyncAutomationName());
+        IsDropDownOpenProperty.Changed.AddClassHandler<AvDropdown>((o, e) =>
+        {
+            o.OnIsDropDownOpenChanged(e);
+            o.SyncAutomationStatus();
+        });
         ItemsSourceProperty.Changed.AddClassHandler<AvDropdown>((o, _) => o.OnItemsSourceChanged());
         ItemTemplateProperty.Changed.AddClassHandler<AvDropdown>((o, _) => o.SyncItemsControl());
         TriggerProperty.Changed.AddClassHandler<AvDropdown>((o, _) => o.UpdatePseudoClasses());
@@ -45,6 +51,44 @@ public partial class AvDropdown : TemplatedControl, IMenuLevelHost
         // 打开阶段键盘：Enter/Space/↓/↑/Alt+↓/Alt+↑/Esc（焦点在触发器或控件自身时，§8.1）
         AddHandler(InputElement.KeyDownEvent, OnSelfKeyDown, RoutingStrategies.Bubble, handledEventsToo: true);
         UpdatePseudoClasses();
+        SyncAutomationName();
+        SyncAutomationStatus();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = BuildAutomationName();
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        var contentText = Content switch
+        {
+            string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+            TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+            _ => null
+        };
+        if (!string.IsNullOrEmpty(contentText)) return contentText;
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!.Trim();
+        return "下拉菜单";
+    }
+
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = IsDropDownOpen ? "已展开" : "已折叠";
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
     }
 
     #endregion

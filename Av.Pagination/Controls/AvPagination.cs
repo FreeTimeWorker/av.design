@@ -133,6 +133,9 @@ public partial class AvPagination : TemplatedControl
         SizeProperty.Changed.AddClassHandler<AvPagination>((o, _) => o.UpdatePseudoClasses());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvPagination"/> 实例，并为当前实例创建独立的每页条数选项列表。
+    /// </summary>
     public AvPagination()
     {
         // 默认 PageSizeOptions 是共享静态实例：实例级替换，避免多实例互相串扰（AvSteps.Steps 同款处理）

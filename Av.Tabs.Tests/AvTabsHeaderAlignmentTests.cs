@@ -13,6 +13,7 @@ using Av.Tabs.Enums;
 using Av.Tabs.Models;
 using Av.Theme.Runtime;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Tabs.Tests;
 
@@ -28,8 +29,6 @@ namespace Av.Tabs.Tests;
 [Collection("Avalonia")]
 public class AvTabsHeaderAlignmentTests
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     // 每个 [AvaloniaFact] 重建 Application：样式与令牌每次注入，Styles 实例不能复用；
     // ThemeDefinition 是纯数据，跨用例缓存。
     private static ThemeDefinition? _themeDef;

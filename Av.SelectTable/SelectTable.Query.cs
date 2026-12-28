@@ -95,6 +95,11 @@ public sealed class AvSelectTableResult
 /// <summary>LoadFailed 事件参数。</summary>
 public sealed class SelectTableLoadFailedEventArgs : EventArgs
 {
+    /// <summary>
+    /// 初始化 <see cref="SelectTableLoadFailedEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="message">失败原因文本。</param>
+    /// <param name="exception">引发失败的异常。</param>
     public SelectTableLoadFailedEventArgs(string message, Exception? exception = null)
     {
         Message = message;
@@ -112,6 +117,11 @@ public sealed class SelectTableLoadFailedEventArgs : EventArgs
 /// <summary>LoadCompleted 事件参数（服务端首屏/翻页成功）。</summary>
 public sealed class SelectTableLoadCompletedEventArgs : EventArgs
 {
+    /// <summary>
+    /// 初始化 <see cref="SelectTableLoadCompletedEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="totalCount">服务端总数。</param>
+    /// <param name="isAppend">是否为滚动触底追加页。</param>
     public SelectTableLoadCompletedEventArgs(int totalCount, bool isAppend)
     {
         TotalCount = totalCount;

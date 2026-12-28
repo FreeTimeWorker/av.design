@@ -115,6 +115,9 @@ public partial class AvNavMenuItem : TemplatedControl
         FallbackToTextIconProperty.Changed.AddClassHandler<AvNavMenuItem>((o, _) => o.UpdateIcon());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvNavMenuItem"/> 实例并刷新伪类。
+    /// </summary>
     public AvNavMenuItem()
     {
         UpdatePseudoClasses();
@@ -270,6 +273,7 @@ public partial class AvNavMenuItem : TemplatedControl
                 Owner?.NotifyStructureChanged();
                 break;
         }
+        SyncAutomationState();
     }
 
     private void OnChildrenCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -355,6 +359,7 @@ public partial class AvNavMenuItem : TemplatedControl
         PseudoClasses.Set(":collapsed", IsContainerCollapsed);
         PseudoClasses.Set(":mode-inline", Mode == NavMenuMode.Inline);
         PseudoClasses.Set(":mode-vertical", Mode == NavMenuMode.Vertical);
+        SyncAutomationState();
     }
 
     #endregion

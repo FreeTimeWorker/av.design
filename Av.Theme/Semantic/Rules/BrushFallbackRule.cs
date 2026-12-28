@@ -4,8 +4,8 @@ using Av.Theme.Contrast;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// Brush »ØÍË¹æÔò£ºÈôÎ´±»¸ü¾ßÌå¹æÔòÆ¥Åä£¬³¢ÊÔÍ¨¹ýÌæ»» Av.Brush Ç°×ºÓ³Éäµ½Í¬Ãû Color ÔÙÉú³É Brush¡£
-/// ÀýÈç Av.Brush.Primary.500 => color:Av.Color.Primary.500¡£
+/// Brush å›žé€€è§„åˆ™ï¼šè‹¥æœªè¢«æ›´å…·ä½“è§„åˆ™åŒ¹é…ï¼Œå°è¯•é€šè¿‡æ›¿æ¢ Av.Brush å‰ç¼€æ˜ å°„åˆ°åŒå Color å†ç”Ÿæˆ Brushã€‚
+/// ä¾‹å¦‚ Av.Brush.Primary.500 => color:Av.Color.Primary.500ã€‚
 /// </summary>
 internal sealed class BrushFallbackRule : ISemanticRule
 {

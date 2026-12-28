@@ -49,11 +49,11 @@ states = [
   "Background.Selected"
 ]
 
-# TimePicker 面板 Shortcut (3)
+# TimePicker 面板 Shortcut (4)
 [[tokens]]
 name = "TimePicker.Panel.Shortcut"
 scoped = true
-states = ["Foreground","Foreground.Hover","Background.Hover"]
+states = ["Foreground","Foreground.Hover","Background.Hover","Background.Pressed"]
 
 # TimePicker 触发按钮宽度
 [[tokens]]

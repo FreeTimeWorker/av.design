@@ -30,6 +30,9 @@ public sealed class DefaultEasingProvider : IEasingRegistry
 {
     private readonly Dictionary<string, EasingFunc> _map;
 
+    /// <summary>
+    /// 初始化 <see cref="DefaultEasingProvider"/> 实例并注册内置的 6 条缓动曲线。
+    /// </summary>
     public DefaultEasingProvider()
     {
         _map = new(StringComparer.OrdinalIgnoreCase)

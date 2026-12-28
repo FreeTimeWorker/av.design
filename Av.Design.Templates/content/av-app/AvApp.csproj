@@ -7,6 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>AvApp</RootNamespace>
     <AssemblyName>AvApp</AssemblyName>
+    <!-- 模板生成的项目独立于仓库的中央包管理（Directory.Packages.props），版本写在 PackageReference 上 -->
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
     <!-- 经典绑定：骨架面向快速上手，无需逐处写 x:DataType。需要编译期绑定校验可改为 true -->
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>

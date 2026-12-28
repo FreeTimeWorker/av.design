@@ -16,6 +16,9 @@ public partial class AvAlert
     public static readonly RoutedEvent<RoutedEventArgs> ClosedEvent =
         RoutedEvent.Register<AvAlert, RoutedEventArgs>(nameof(Closed), RoutingStrategies.Bubble);
 
+    /// <summary>
+    /// 关闭后触发的冒泡路由事件（点击关闭按钮或调用 <c>Close()</c>）；外部直接设置 <c>IsVisible = false</c> 不触发。
+    /// </summary>
     public event EventHandler<RoutedEventArgs>? Closed
     {
         add => AddHandler(ClosedEvent, value);

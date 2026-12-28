@@ -197,6 +197,13 @@ public partial class AvSelectTable
 /// <summary>选择提交事件参数（<see cref="AvSelectTable.SelectionSubmitted"/> / <c>SelectionSubmittedCommand</c>）。</summary>
 public sealed class SelectTableSelectionSubmittedEventArgs : EventArgs
 {
+    /// <summary>
+    /// 初始化 <see cref="SelectTableSelectionSubmittedEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="rows">本次提交的行对象集合。</param>
+    /// <param name="isMultiSelect">是否为多选提交。</param>
+    /// <param name="values">按外壳 ValueMember 提取的值集合。</param>
+    /// <param name="displayText">用于输入框回显的文本。</param>
     public SelectTableSelectionSubmittedEventArgs(
         IReadOnlyList<object> rows, bool isMultiSelect, IReadOnlyList<object?> values, string? displayText)
     {

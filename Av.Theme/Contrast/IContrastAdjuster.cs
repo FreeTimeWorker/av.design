@@ -4,16 +4,16 @@ namespace Av.Theme.Contrast;
 
 /// <summary>
 /// Phase 6: Provide mapping logic for Text.* semantic brushes based on background / theme mode.
-/// ÎÄ±¾¶Ô±È²ßÂÔ½Ó¿Ú£º¸ºÔğ¸ù¾İÖ÷ÌâÓë×´Ì¬Éú³É Av.Brush.Text.* µÄÓïÒåÑÕÉ«Ó³Éä¡£
+/// æ–‡æœ¬å¯¹æ¯”ç­–ç•¥æ¥å£ï¼šè´Ÿè´£æ ¹æ®ä¸»é¢˜ä¸çŠ¶æ€ç”Ÿæˆ Av.Brush.Text.* çš„è¯­ä¹‰é¢œè‰²æ˜ å°„ã€‚
 /// </summary>
 public interface IContrastAdjuster
 {
     /// <summary>
-    /// Éú³ÉÖ¸¶¨ÎÄ±¾×´Ì¬µÄÓïÒå×ÊÔ´£¨OKLCH »òÒıÓÃ±í´ïÊ½£©¡£
+    /// ç”ŸæˆæŒ‡å®šæ–‡æœ¬çŠ¶æ€çš„è¯­ä¹‰èµ„æºï¼ˆOKLCH æˆ–å¼•ç”¨è¡¨è¾¾å¼ï¼‰ã€‚
     /// </summary>
-    /// <param name="theme">µ±Ç°Ö÷Ìâ¡£</param>
-    /// <param name="fullKey">ÍêÕû×ÊÔ´¼ü£¨Av.Brush.Text.*£©¡£</param>
-    /// <param name="state">×´Ì¬£¨Primary / Secondary / Inverse / Disabled µÈ£©¡£</param>
-    /// <returns>ÓïÒå×ÊÔ´Ó³Éä¡£</returns>
+    /// <param name="theme">å½“å‰ä¸»é¢˜ã€‚</param>
+    /// <param name="fullKey">å®Œæ•´èµ„æºé”®ï¼ˆAv.Brush.Text.*ï¼‰ã€‚</param>
+    /// <param name="state">çŠ¶æ€ï¼ˆPrimary / Secondary / Inverse / Disabled ç­‰ï¼‰ã€‚</param>
+    /// <returns>è¯­ä¹‰èµ„æºæ˜ å°„ã€‚</returns>
     SemanticResource MapTextBrush(ThemeDefinition theme, string fullKey, string state);
 }

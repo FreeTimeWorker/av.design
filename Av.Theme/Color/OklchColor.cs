@@ -4,45 +4,45 @@ using Avalonia.Media;
 namespace Av.Theme.Coloring;
 
 /// <summary>
-/// OKLCH ÑÕÉ«½á¹¹£¨¸ĞÖª¾ùÔÈ£©£ºL=Ã÷¶È[0,1]¡¢C=É«¶È(>=0)¡¢H=É«Ïà(0-360)¡£
-/// Ìá¹©Óë sRGB (Avalonia Color) µÄ»¥×ª¸¨Öú·½·¨¡£
+/// OKLCH é¢œè‰²ç»“æ„ï¼ˆæ„ŸçŸ¥å‡åŒ€ï¼‰ï¼šL=æ˜åº¦[0,1]ã€C=è‰²åº¦(>=0)ã€H=è‰²ç›¸(0-360)ã€‚
+/// æä¾›ä¸ sRGB (Avalonia Color) çš„äº’è½¬è¾…åŠ©æ–¹æ³•ã€‚
 /// </summary>
 public readonly struct OklchColor : IEquatable<OklchColor>
 {
-    /// <summary>Ã÷¶È Lightness£¬·¶Î§ [0,1]¡£</summary>
+    /// <summary>æ˜åº¦ Lightnessï¼ŒèŒƒå›´ [0,1]ã€‚</summary>
     public double L { get; }
-    /// <summary>É«¶È Chroma£¬·Ç¸º¡£</summary>
+    /// <summary>è‰²åº¦ Chromaï¼Œéè´Ÿã€‚</summary>
     public double C { get; }
-    /// <summary>É«Ïà Hue£¬µ¥Î»¶È£¬¹æ·¶»¯µ½ [0,360)¡£</summary>
+    /// <summary>è‰²ç›¸ Hueï¼Œå•ä½åº¦ï¼Œè§„èŒƒåŒ–åˆ° [0,360)ã€‚</summary>
     public double H { get; } // degrees 0-360
 
     /// <summary>
-    /// ´´½¨ OKLCH ÑÕÉ«¡£
+    /// åˆ›å»º OKLCH é¢œè‰²ã€‚
     /// </summary>
-    /// <param name="l">Ã÷¶È [0,1]</param>
-    /// <param name="c">É«¶È >=0</param>
-    /// <param name="h">É«Ïà£¨¿É³¬³ö·¶Î§£¬»á±»¹éÒ»»¯£©</param>
-    /// <exception cref="ArgumentOutOfRangeException">²ÎÊı³¬³ö·¶Î§¡£</exception>
+    /// <param name="l">æ˜åº¦ [0,1]</param>
+    /// <param name="c">è‰²åº¦ >=0</param>
+    /// <param name="h">è‰²ç›¸ï¼ˆå¯è¶…å‡ºèŒƒå›´ï¼Œä¼šè¢«å½’ä¸€åŒ–ï¼‰</param>
+    /// <exception cref="ArgumentOutOfRangeException">å‚æ•°è¶…å‡ºèŒƒå›´ã€‚</exception>
     public OklchColor(double l, double c, double h)
     {
         if (l is < 0 or > 1) throw new ArgumentOutOfRangeException(nameof(l), "L must be in [0,1]");
         if (c < 0) throw new ArgumentOutOfRangeException(nameof(c), "C must be >= 0");
-        // Hue ÔÊĞíÒç³ö£¬¹éÒ»»¯´¦Àí
+        // Hue å…è®¸æº¢å‡ºï¼Œå½’ä¸€åŒ–å¤„ç†
         H = NormalizeHue(h);
         L = l;
         C = c;
     }
 
-    /// <summary>×ª»»Îª Avalonia Color (sRGB)¡£</summary>
+    /// <summary>è½¬æ¢ä¸º Avalonia Color (sRGB)ã€‚</summary>
     public Color ToRgb() => ColorConverter.OklchToRgb(this);
 
-    /// <summary>ÓÉ 8bit RGB ¹¹Ôì OKLCH¡£</summary>
+    /// <summary>ç”± 8bit RGB æ„é€  OKLCHã€‚</summary>
     public static OklchColor FromRgb(byte r, byte g, byte b) => ColorConverter.RgbToOklch(Color.FromRgb(r, g, b));
 
-    /// <summary>ÓÉ Avalonia Color ¹¹Ôì OKLCH¡£</summary>
+    /// <summary>ç”± Avalonia Color æ„é€  OKLCHã€‚</summary>
     public static OklchColor FromRgb(Color color) => ColorConverter.RgbToOklch(color);
 
-    /// <summary>É«Ïà¹éÒ»»¯µ½ [0,360)¡£</summary>
+    /// <summary>è‰²ç›¸å½’ä¸€åŒ–åˆ° [0,360)ã€‚</summary>
     private static double NormalizeHue(double h)
     {
         var v = h % 360.0;
@@ -50,12 +50,17 @@ public readonly struct OklchColor : IEquatable<OklchColor>
         return v;
     }
 
+    /// <summary>è¿”å›åŒ…å« Lã€Cã€H åˆ†é‡ï¼ˆä¿ç•™é€‚å½“å°æ•°ä½ï¼‰çš„å¯è¯»å­—ç¬¦ä¸²ã€‚</summary>
     public override string ToString() => $"Oklch(L={L:F4}, C={C:F4}, H={H:F1})";
 
-    /// <summary>ÖµÏàµÈÅĞ¶Ï£¨´øÎ¢Ğ¡¸¡µãÈİ²î£©¡£</summary>
+    /// <summary>å€¼ç›¸ç­‰åˆ¤æ–­ï¼ˆå¸¦å¾®å°æµ®ç‚¹å®¹å·®ï¼‰ã€‚</summary>
     public bool Equals(OklchColor other) => Math.Abs(L - other.L) < 1e-9 && Math.Abs(C - other.C) < 1e-9 && Math.Abs(H - other.H) < 1e-9;
+    /// <summary>åˆ¤æ–­æŒ‡å®šå¯¹è±¡æ˜¯å¦ä¸ºä¸ä¹‹åˆ†é‡ç›¸ç­‰çš„ <see cref="OklchColor"/>ã€‚</summary>
     public override bool Equals(object? obj) => obj is OklchColor o && Equals(o);
+    /// <summary>åŸºäº Lã€Cã€H ä¸‰ä¸ªåˆ†é‡è®¡ç®—å“ˆå¸Œç ã€‚</summary>
     public override int GetHashCode() => HashCode.Combine(L, C, H);
+    /// <summary>åˆ¤æ–­ä¸¤ä¸ª OKLCH é¢œè‰²æ˜¯å¦åˆ†é‡ç›¸ç­‰ã€‚</summary>
     public static bool operator ==(OklchColor a, OklchColor b) => a.Equals(b);
+    /// <summary>åˆ¤æ–­ä¸¤ä¸ª OKLCH é¢œè‰²æ˜¯å¦åˆ†é‡ä¸ç­‰ã€‚</summary>
     public static bool operator !=(OklchColor a, OklchColor b) => !a.Equals(b);
 }

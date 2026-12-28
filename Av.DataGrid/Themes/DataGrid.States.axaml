@@ -2,19 +2,19 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Av.DataGrid">
 
-	<!-- DataGrid ×´Ì¬ÑùÊ½ -->
+	<!-- DataGrid çŠ¶æ€æ ·å¼ -->
 	
-	<!-- ÐüÍ£×´Ì¬ -->
+	<!-- æ‚¬åœçŠ¶æ€ -->
 	<Style Selector="local|DataGrid:pointerover">
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Border.Hover}"/>
 	</Style>
 
-	<!-- ½¹µã×´Ì¬ -->
+	<!-- ç„¦ç‚¹çŠ¶æ€ -->
 	<Style Selector="local|DataGrid:focus">
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Border.Focus}"/>
 	</Style>
 
-	<!-- ½ûÓÃ×´Ì¬ -->
+	<!-- ç¦ç”¨çŠ¶æ€ -->
 	<Style Selector="local|DataGrid:disabled">
 		<Setter Property="Background" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Background}"/>
 		<Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Border}"/>
@@ -25,13 +25,13 @@
 		<Setter Property="BodyForeground" Value="{DynamicResource Av.Brush.DataGrid.Disabled.Foreground}"/>
 	</Style>
 
-	<!-- Ö»¶Á×´Ì¬µÄÌØÊâÑùÊ½ -->
+	<!-- åªè¯»çŠ¶æ€çš„ç‰¹æ®Šæ ·å¼ -->
 	<Style Selector="local|DataGrid[Editable=False]">
 		<Setter Property="BodyBackground" Value="{DynamicResource Av.Brush.DataGrid.Body.Background}"/>
 	</Style>
 
-	<!-- ¶àÑ¡Ä£Ê½µÄÑùÊ½µ÷Õû -->
+	<!-- å¤šé€‰æ¨¡å¼çš„æ ·å¼è°ƒæ•´ -->
 	<Style Selector="local|DataGrid[IsMultiple=True]">
-		<!-- ¿ÉÒÔÔÚÕâÀïÌí¼Ó¶àÑ¡Ä£Ê½ÌØÓÐµÄÑùÊ½ -->
+		<!-- å¯ä»¥åœ¨è¿™é‡Œæ·»åŠ å¤šé€‰æ¨¡å¼ç‰¹æœ‰çš„æ ·å¼ -->
 	</Style>
 </Styles>

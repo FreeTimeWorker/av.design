@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using static Av.Tests.Common.TestRepoPaths;
 using TreeControl = Av.Tree.Tree;
 
 namespace Av.SelectTree.Tests;
@@ -14,8 +15,6 @@ namespace Av.SelectTree.Tests;
 /// </summary>
 internal static class TestHost
 {
-    public const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     /// <summary>主题注入：面板依赖 Select/Tree 两组件主题（SelectTree 模板内部承载 Tree，
     /// Tree 模板/默认样式由 Av.Tree.Generic 提供）——三者全挂 + 真实 keys 主题。</summary>
     public static void EnsureThemeLoaded()

@@ -88,6 +88,9 @@ public partial class AvBadge : ContentControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvBadge"/> 实例，禁用焦点并刷新伪类。
+    /// </summary>
     public AvBadge()
     {
         // §14.2：纯展示，无键盘行为；OnHost 模式实例额外设 IsHitTestVisible = false（§11.3）
@@ -142,6 +145,9 @@ public partial class AvBadge : ContentControl
     private Border? _partBadge;
     private TextBlock? _partText;
 
+    /// <summary>
+    /// 应用控件模板：定位徽标与文本部件，并订阅徽标尺寸变化以重算定位。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -196,6 +202,7 @@ public partial class AvBadge : ContentControl
         UpdateBadgePadding();
         UpdateBadgePosition();
         UpdatePseudoClasses();
+        ApplyDisplayToTemplate();
     }
 
     private void OnColorChanged()
@@ -211,6 +218,8 @@ public partial class AvBadge : ContentControl
         UpdateBadgePosition();
     }
 
+    private string? _autoAutomationName;
+
     #endregion
 
     #region 显示联动（§5）
@@ -224,7 +233,13 @@ public partial class AvBadge : ContentControl
         }
 
         // §15.2 数值播报：AutomationProperties.Name 默认取 DisplayText；Dot 模式取「通知」
-        AutomationProperties.SetName(this, Dot ? "通知" : DisplayText);
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = Dot ? "通知" : DisplayText;
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
 
         // 内容增减影响徽标宽度 → 重算定位
         UpdateBadgePosition();

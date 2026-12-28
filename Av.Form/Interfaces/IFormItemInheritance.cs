@@ -4,26 +4,26 @@ using Av.FormItem.Controls;
 namespace Av.Form.Interfaces;
 
 /// <summary>
-/// FormItemÊôĞÔ¼Ì³Ğ½Ó¿Ú
-/// ÓÃÓÚÖ§³ÖNewFormÏò×ÓFormItem´«²¥ÊôĞÔ
+/// FormItemå±æ€§ç»§æ‰¿æ¥å£
+/// ç”¨äºæ”¯æŒNewFormå‘å­FormItemä¼ æ’­å±æ€§
 /// </summary>
 public interface IFormItemInheritance
 {
     /// <summary>
-    /// Í¨ÖªFormItem¸¸FormµÄÊôĞÔ·¢Éú±ä»¯
+    /// é€šçŸ¥FormItemçˆ¶Formçš„å±æ€§å‘ç”Ÿå˜åŒ–
     /// </summary>
-    /// <param name="property">±ä»¯µÄÊôĞÔ</param>
-    /// <param name="value">ĞÂµÄÊôĞÔÖµ</param>
+    /// <param name="property">å˜åŒ–çš„å±æ€§</param>
+    /// <param name="value">æ–°çš„å±æ€§å€¼</param>
     void NotifyFormPropertyChanged(AvaloniaProperty property, object? value);
 }
 
 /// <summary>
-/// FormItem¼Ì³ĞÀ©Õ¹·½·¨
+/// FormItemç»§æ‰¿æ‰©å±•æ–¹æ³•
 /// </summary>
 public static class FormItemInheritanceExtensions
 {
     /// <summary>
-    /// ¼ì²éFormItemÊÇ·ñÖ§³ÖÊôĞÔ¼Ì³Ğ
+    /// æ£€æŸ¥FormItemæ˜¯å¦æ”¯æŒå±æ€§ç»§æ‰¿
     /// </summary>
     public static bool SupportsInheritance(this Av.FormItem.Controls.FormItem formItem)
     {
@@ -31,7 +31,7 @@ public static class FormItemInheritanceExtensions
     }
 
     /// <summary>
-    /// ³¢ÊÔÓ¦ÓÃ¼Ì³ĞÊôĞÔ
+    /// å°è¯•åº”ç”¨ç»§æ‰¿å±æ€§
     /// </summary>
     public static bool TryApplyInheritedProperty(this Av.FormItem.Controls.FormItem formItem, AvaloniaProperty property, object? value)
     {

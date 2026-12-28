@@ -14,22 +14,22 @@ AvCard 折叠动画（文档 §8.3）：PART_Content 的 Height + Padding 双属
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Header` | `object` | get; set | 卡片头部内容。可为任意对象（字符串/控件/数据对象），非空时由 PART_HeaderPresenter 呈现。默认 null。影响 :has-header / :has-chrome 伪类。 |
-| `HeaderTemplate` | `IDataTemplate` | get; set | 头部数据模板。Header 为数据对象时用于呈现；null 时按默认规则呈现 Header。默认 null。 |
-| `Footer` | `object` | get; set | 卡片底部内容，位于上分隔线之下，可放操作按钮/说明文字。默认 null。影响 :has-footer 伪类。 |
-| `FooterTemplate` | `IDataTemplate` | get; set | 底部数据模板。默认 null。 |
-| `Extra` | `object` | get; set | 右上角操作区内容（如「编辑/更多」按钮组）。位于头部行最右侧，不属于折叠点击区（§8.1）。默认 null。影响 :has-extra / :has-chrome 伪类。 |
-| `ExtraTemplate` | `IDataTemplate` | get; set | 操作区数据模板。默认 null。 |
-| `IsCollapsible` | `bool` | get; set | 头部是否可折叠。true 时显示折叠箭头、头部可点击/可聚焦（键盘 Enter/Space 切换）；false 时头部不聚焦、点击无效。默认 false。影响 :collapsible / :has-chrome 伪类与头部焦点链（§9）。 |
-| `IsCollapsed` | `bool` | get; set | 受控折叠状态（TwoWay 可绑定）。仅在 IsCollapsible = true 时生效（§8.2 边界）；值变化（任何来源）同步触发 Collapsed / Expanded 事件与 :collapsed 伪类。默认 false。 |
-| `IsBordered` | `bool` | get; set | 是否显示 1px 描边（Av.Brush.Card.Border + Av.Thickness.Card.Border）。仅影响描边，不影响背景与阴影。默认 true。影响 :bordered / :borderless 伪类。 |
-| `Hoverable` | `bool` | get; set | 是否开启悬停阴影抬升。true 时 :pointerover 状态下切换 Av.BoxShadows.Card.Hover（更高层级阴影）。默认 false。影响 :hoverable 伪类。 |
-| `Size` | `CardSize` | get; set | 尺寸档位：XS / SM / MD / LG，联动内边距、头部字号与圆角（文档 §11 规格表）。默认 CardSize.MD。影响 :size-* 四档伪类。 |
+| `Header` | `object` | get; set | 卡片头部内容，可为任意对象；为 `null` 时不渲染头部。 |
+| `HeaderTemplate` | `IDataTemplate` | get; set | 头部数据模板；为 `null` 时按默认规则呈现 AvCard.Header。 |
+| `Footer` | `object` | get; set | 卡片底部内容，位于上分隔线之下；为 `null` 时不渲染底部区域。 |
+| `FooterTemplate` | `IDataTemplate` | get; set | 底部数据模板。 |
+| `Extra` | `object` | get; set | 右上角操作区内容（如按钮组），不属于头部折叠点击区。 |
+| `ExtraTemplate` | `IDataTemplate` | get; set | 操作区数据模板。 |
+| `IsCollapsible` | `bool` | get; set | 头部是否可折叠；为 `true` 时显示折叠箭头且头部可点击/可聚焦。 |
+| `IsCollapsed` | `bool` | get; set | 受控折叠状态（支持双向绑定），仅在 AvCard.IsCollapsible 为 `true` 时生效。 |
+| `IsBordered` | `bool` | get; set | 是否显示 1px 描边，默认 `true`。 |
+| `Hoverable` | `bool` | get; set | 是否开启悬停阴影抬升，默认 `false`。 |
+| `Size` | `CardSize` | get; set | 尺寸档位：XS/SM/MD/LG，联动内边距、头部字号与圆角。 |
 
 | 事件 | 类型 | 说明 |
 |---|---|---|
-| `Collapsed` | `EventHandler<RoutedEventArgs>` | 卡片进入折叠态后触发（IsCollapsed 由 false → true，且 IsCollapsible = true）。Bubble。 |
-| `Expanded` | `EventHandler<RoutedEventArgs>` | 卡片进入展开态后触发（IsCollapsed 由 true → false）。Bubble。 |
+| `Collapsed` | `EventHandler<RoutedEventArgs>` | 卡片进入折叠态后触发的冒泡路由事件。 |
+| `Expanded` | `EventHandler<RoutedEventArgs>` | 卡片进入展开态后触发的冒泡路由事件。 |
 
 **依赖属性字段**（11 个，均与同名属性一一对应）：`HeaderProperty`、`HeaderTemplateProperty`、`FooterProperty`、`FooterTemplateProperty`、`ExtraProperty`、`ExtraTemplateProperty`、`IsCollapsibleProperty`、`IsCollapsedProperty`、`IsBorderedProperty`、`HoverableProperty`、`SizeProperty`
 

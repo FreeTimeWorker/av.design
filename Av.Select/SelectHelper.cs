@@ -3,20 +3,20 @@ using Avalonia.Media;
 namespace Av.Select;
 
 /// <summary>
-/// Select ¿Ø¼şµÄÑùÊ½¸¨ÖúÀà
+/// Select æ§ä»¶çš„æ ·å¼è¾…åŠ©ç±»
 /// </summary>
 public static class SelectHelper
 {
     /// <summary>
-    /// Ó¦ÓÃÄ¬ÈÏÏîÑùÊ½
+    /// åº”ç”¨é»˜è®¤é¡¹æ ·å¼
     /// </summary>
-    /// <param name="select">Select¿Ø¼şÊµÀı</param>
+    /// <param name="select">Selectæ§ä»¶å®ä¾‹</param>
     public static void ApplyDefaultItemStyle(Select select)
     {
-        // Õâ¸ö·½·¨ÏÖÔÚÖ÷ÒªÓÃÓÚÈ·±£¿Ø¼şÊ¹ÓÃÄ¬ÈÏÑùÊ½
-        // Êµ¼ÊµÄÑùÊ½ÓÉ Generic.axaml ÖĞµÄ DynamicResource Ìá¹©
+        // è¿™ä¸ªæ–¹æ³•ç°åœ¨ä¸»è¦ç”¨äºç¡®ä¿æ§ä»¶ä½¿ç”¨é»˜è®¤æ ·å¼
+        // å®é™…çš„æ ·å¼ç”± Generic.axaml ä¸­çš„ DynamicResource æä¾›
         
-        // ¿ÉÒÔÔÚ´Ë´¦ÖØÖÃÈÎºÎ×Ô¶¨ÒåÑùÊ½µ½Ä¬ÈÏÖµ
+        // å¯ä»¥åœ¨æ­¤å¤„é‡ç½®ä»»ä½•è‡ªå®šä¹‰æ ·å¼åˆ°é»˜è®¤å€¼
         select.ItemHeight = 32.0;
         select.ItemFontSize = 14.0;
         select.ItemPadding = new Avalonia.Thickness(12, 6);
@@ -26,9 +26,9 @@ public static class SelectHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃ½ô´ÕÏîÑùÊ½
+    /// åº”ç”¨ç´§å‡‘é¡¹æ ·å¼
     /// </summary>
-    /// <param name="select">Select¿Ø¼şÊµÀı</param>
+    /// <param name="select">Selectæ§ä»¶å®ä¾‹</param>
     public static void ApplyCompactItemStyle(Select select)
     {
         select.ItemHeight = 24.0;
@@ -40,9 +40,9 @@ public static class SelectHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃ¿íËÉÏîÑùÊ½
+    /// åº”ç”¨å®½æ¾é¡¹æ ·å¼
     /// </summary>
-    /// <param name="select">Select¿Ø¼şÊµÀı</param>
+    /// <param name="select">Selectæ§ä»¶å®ä¾‹</param>
     public static void ApplySpacedItemStyle(Select select)
     {
         select.ItemHeight = 40.0;
@@ -54,9 +54,9 @@ public static class SelectHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃ´ó×ÖÌåÑùÊ½
+    /// åº”ç”¨å¤§å­—ä½“æ ·å¼
     /// </summary>
-    /// <param name="select">Select¿Ø¼şÊµÀı</param>
+    /// <param name="select">Selectæ§ä»¶å®ä¾‹</param>
     public static void ApplyLargeItemStyle(Select select)
     {
         select.ItemHeight = 48.0;
@@ -68,11 +68,11 @@ public static class SelectHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃ×Ô¶¨ÒåÑÕÉ«Ö÷Ìâ
+    /// åº”ç”¨è‡ªå®šä¹‰é¢œè‰²ä¸»é¢˜
     /// </summary>
-    /// <param name="select">Select¿Ø¼şÊµÀı</param>
-    /// <param name="hoverBrush">ĞüÍ£±³¾°É«</param>
-    /// <param name="foregroundBrush">Ç°¾°É«</param>
+    /// <param name="select">Selectæ§ä»¶å®ä¾‹</param>
+    /// <param name="hoverBrush">æ‚¬åœèƒŒæ™¯è‰²</param>
+    /// <param name="foregroundBrush">å‰æ™¯è‰²</param>
     public static void ApplyCustomColorTheme(Select select, IBrush? hoverBrush = null, IBrush? foregroundBrush = null)
     {
         if (hoverBrush != null)
@@ -87,12 +87,12 @@ public static class SelectHelper
     }
 
     /// <summary>
-    /// ÖØÖÃÑùÊ½µ½Ä¬ÈÏÖµ
+    /// é‡ç½®æ ·å¼åˆ°é»˜è®¤å€¼
     /// </summary>
-    /// <param name="select">Select¿Ø¼şÊµÀı</param>
+    /// <param name="select">Selectæ§ä»¶å®ä¾‹</param>
     public static void ResetToDefaultStyle(Select select)
     {
-        // Çå³ıËùÓĞ×Ô¶¨ÒåÑùÊ½ÉèÖÃ£¬ÈÃ¿Ø¼şÊ¹ÓÃÖ÷ÌâÑùÊ½
+        // æ¸…é™¤æ‰€æœ‰è‡ªå®šä¹‰æ ·å¼è®¾ç½®ï¼Œè®©æ§ä»¶ä½¿ç”¨ä¸»é¢˜æ ·å¼
         select.ClearValue(Select.ItemHeightProperty);
         select.ClearValue(Select.ItemFontSizeProperty);
         select.ClearValue(Select.ItemPaddingProperty);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -53,7 +54,7 @@ public partial class AvTimePicker : TemplatedControl
         DisabledTimesProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => o.SyncToTimePanel());
 
         // 面板配置属性变化
-        PlaceholderProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => o.SyncToTextBox());
+        PlaceholderProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => { o.SyncToTextBox(); o.SyncAutomationLabels(); });
         IsClearableProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => { o.SyncToTextBox(); o.UpdatePseudoClasses(); });
         IsDropDownOpenProperty.Changed.AddClassHandler<AvTimePicker>((o, e) => o.OnIsDropDownOpenChanged(e));
         ShortcutsProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => o.SyncToTimePanel());
@@ -62,7 +63,7 @@ public partial class AvTimePicker : TemplatedControl
         SizeProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => o.UpdatePseudoClasses());
         VariantProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => o.UpdatePseudoClasses());
         HasErrorProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => { o.SyncToTextBox(); o.UpdatePseudoClasses(); });
-        ErrorMessageProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => o.SyncToTextBox());
+        ErrorMessageProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => { o.SyncToTextBox(); o.SyncAutomationLabels(); });
 
         // 继承 IsEnabled 变化
         IsEnabledProperty.Changed.AddClassHandler<AvTimePicker>((o, _) => { o.UpdatePseudoClasses(); o.RefreshEffectiveIsEnabled(); });
@@ -115,6 +116,68 @@ public partial class AvTimePicker : TemplatedControl
         _effectiveIsEnabled = IsEnabled;
         RefreshDisplayText();
         RefreshBoundaryDerived();
+        SyncAutomationLabels();
+        SyncAutomationStatus();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+    private string? _autoHelpText;
+
+    private void SyncAutomationLabels()
+    {
+        var currentName = AutomationProperties.GetName(this);
+        var currentHelp = AutomationProperties.GetHelpText(this);
+
+        var placeholder = string.IsNullOrWhiteSpace(Placeholder) ? null : Placeholder!.Trim();
+        var display = string.IsNullOrWhiteSpace(DisplayText) ? null : DisplayText.Trim();
+        var error = string.IsNullOrWhiteSpace(ErrorMessage) ? null : ErrorMessage!.Trim();
+        string nextName;
+        string? nextHelp;
+        if (placeholder != null)
+        {
+            nextName = placeholder;
+            nextHelp = error ?? display;
+        }
+        else if (display != null)
+        {
+            nextName = display;
+            nextHelp = error;
+        }
+        else
+        {
+            nextName = !string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "时间选择框";
+            nextHelp = error;
+        }
+
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        if (string.IsNullOrEmpty(currentHelp) || currentHelp == _autoHelpText)
+        {
+            _autoHelpText = nextHelp;
+            if (nextHelp == null)
+            {
+                if (!string.IsNullOrEmpty(currentHelp)) AutomationProperties.SetHelpText(this, string.Empty);
+            }
+            else if (currentHelp != nextHelp)
+            {
+                AutomationProperties.SetHelpText(this, nextHelp);
+            }
+        }
+    }
+
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = IsDropDownOpen ? "已展开" : "已折叠";
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
     }
 
     #endregion
@@ -195,6 +258,7 @@ public partial class AvTimePicker : TemplatedControl
             Dispatcher.UIThread.Post(() => _partTextBox?.Focus(), DispatcherPriority.Input);
         }
         UpdatePseudoClasses();
+        SyncAutomationStatus();
     }
 
     /// <summary>将时间对齐到步长。</summary>
@@ -236,6 +300,7 @@ public partial class AvTimePicker : TemplatedControl
         var old = _displayText;
         _displayText = newText;
         RaisePropertyChanged(DisplayTextProperty, old, _displayText);
+        SyncAutomationLabels();
     }
 
     /// <summary>根据 Format 和 Use12Hours 格式化显示文本。</summary>

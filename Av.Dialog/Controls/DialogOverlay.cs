@@ -37,6 +37,9 @@ public class DialogOverlay : Panel
     public static readonly RoutedEvent<RoutedEventArgs> MaskClickEvent =
         RoutedEvent.Register<DialogOverlay, RoutedEventArgs>(nameof(MaskClick), RoutingStrategies.Bubble);
 
+    /// <summary>
+    /// 遮罩被点击时触发的冒泡路由事件。
+    /// </summary>
     public event EventHandler<RoutedEventArgs>? MaskClick
     {
         add => AddHandler(MaskClickEvent, value);
@@ -60,6 +63,9 @@ public class DialogOverlay : Panel
     private readonly Border _mask;
     private readonly Panel _dialogContainer;
 
+    /// <summary>
+    /// 初始化 <see cref="DialogOverlay"/> 实例，构建遮罩与对话框容器并刷新伪类。
+    /// </summary>
     public DialogOverlay()
     {
         Focusable = true;

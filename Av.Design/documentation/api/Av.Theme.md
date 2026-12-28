@@ -17,14 +17,14 @@ OKLCH 颜色结构（感知均匀）：L=明度[0,1]、C=色度(>=0)、H=色相(
 | `ToRgb()` | `Color` | 转换为 Avalonia Color (sRGB)。 |
 | `FromRgb(byte r, byte g, byte b)` | `OklchColor` | 由 8bit RGB 构造 OKLCH。 |
 | `FromRgb(Color color)` | `OklchColor` | 由 Avalonia Color 构造 OKLCH。 |
-| `Equals(OklchColor other)` | `bool` | 值相等判断（带微小浮点容差）。 |
+| `Equals(OklchColor other)` | `bool` | 判断指定对象是否为与之分量相等的 OklchColor。 |
 
 
 ## `Av.Theme.Contrast.DefaultContrastAdjuster`
 
 > 类
 
-Phase 6 默认文本对比策略实现。 策略说明： 1. 以 Neutral 调色板中 (Light=50 / Dark=700) 的 L 作为代表背景亮度 backgroundL。 2. 若 backgroundL > 0.55 视为“浅底”→ 采用深色文字基准 (Primary≈0.18 / Secondary≈0.32)。 否则视为“深底”→ 采用浅色文字基准 (Primary≈0.87 / Secondary≈0.74)。 3. Inverse 取与 Primary 相反的明度端；Disabled 在 Secondary 基础上附加 alpha=0.45 衰减。 4. Chroma 固定 0.02（近中性灰，保证可读），Hue 复用主题 PrimaryHue 保持协调。 5. 结果以 source 表达式 oklch:L:C:H + Alpha 输出，由 ThemeManager 解析生成颜色 / Brush。
+Phase 6 默认文本对比策略实现。 策略说明： 1. 以 Neutral 调色板中 (Light=50 / Dark=700) 的 L 作为代表背景亮度 backgroundL。 2. 若 backgroundL > 0.55 视为“浅底”→ 采用深色文字基准 (Primary≈0.18 / Secondary≈0.32)。 否则视为“深底”→ 采用浅色文字基准 (Primary≈0.87 / Secondary≈0.74)。 3. Inverse 取与 Primary 相反的明度端；Disabled 在 Secondary 基础上附加 alpha=0.7 衰减（仍保持 ≥3:1 可读）。 4. Chroma 固定 0.02（近中性灰，保证可读），Hue 复用主题 PrimaryHue 保持协调。 5. 结果以 source 表达式 oklch:L:C:H + Alpha 输出，由 ThemeManager 解析生成颜色 / Brush。
 
 | 方法 | 返回 | 说明 |
 |---|---|---|
@@ -338,6 +338,8 @@ Abstraction for providing keys.toml content (file, embedded resource, string etc
 ## `Av.Theme.Tokens.KeysTomlParser`
 
 > 类 · 静态类
+
+keys.toml 解析器：将 keys.toml 文本解析为 TokenGraph，并派生颜色/画刷及字面量令牌资源键。
 
 | 方法 | 返回 | 说明 |
 |---|---|---|

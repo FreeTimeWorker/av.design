@@ -20,6 +20,9 @@ namespace Av.Tree
         public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
             Avalonia.AvaloniaProperty.Register<Tree, IEnumerable?>(nameof(ItemsSource));
 
+        /// <summary>
+        /// 树形数据源，元素通常为带主键/父键字段的扁平数据对象。
+        /// </summary>
         public IEnumerable? ItemsSource
         {
             get => GetValue(ItemsSourceProperty);
@@ -31,6 +34,9 @@ namespace Av.Tree
         public static readonly StyledProperty<ObservableCollection<BaseColumn>?> ColumnsProperty =
     AvaloniaProperty.Register<Tree, ObservableCollection<BaseColumn>?>(nameof(Columns));
 
+        /// <summary>
+        /// 列集合，定义树形表格的列及其绑定、宽度等配置。
+        /// </summary>
         public ObservableCollection<BaseColumn>? Columns
         {
             get => GetValue(ColumnsProperty);
@@ -61,6 +67,9 @@ namespace Av.Tree
         public static readonly StyledProperty<ICommand?> RowClickCommandProperty =
             AvaloniaProperty.Register<Tree, ICommand?>(nameof(RowClickCommand));
 
+        /// <summary>
+        /// 行点击命令，参数为被点击行对应的原始数据对象。
+        /// </summary>
         public ICommand? RowClickCommand
         {
             get => GetValue(RowClickCommandProperty);
@@ -75,6 +84,9 @@ namespace Av.Tree
         public static readonly StyledProperty<string> IdFieldProperty =
             AvaloniaProperty.Register<Tree, string>(nameof(IdField), "Id");
 
+        /// <summary>
+        /// 主键字段名，默认 <c>Id</c>。
+        /// </summary>
         public string IdField
         {
             get => GetValue(IdFieldProperty);
@@ -87,6 +99,9 @@ namespace Av.Tree
         public static readonly StyledProperty<string> ParentIdFieldProperty =
             AvaloniaProperty.Register<Tree, string>(nameof(ParentIdField), "ParentId");
 
+        /// <summary>
+        /// 父节点 ID 字段名，默认 <c>ParentId</c>。
+        /// </summary>
         public string ParentIdField
         {
             get => GetValue(ParentIdFieldProperty);
@@ -99,6 +114,9 @@ namespace Av.Tree
         public static readonly StyledProperty<bool> ExpandAllProperty =
             AvaloniaProperty.Register<Tree, bool>(nameof(ExpandAll), true);
 
+        /// <summary>
+        /// 是否默认展开全部节点，默认 <c>true</c>。
+        /// </summary>
         public bool ExpandAll
         {
             get => GetValue(ExpandAllProperty);
@@ -111,6 +129,9 @@ namespace Av.Tree
         public static readonly StyledProperty<double> IndentWidthProperty =
             AvaloniaProperty.Register<Tree, double>(nameof(IndentWidth), 10);
 
+        /// <summary>
+        /// 每一层级的缩进像素宽度，默认 <c>10</c>。
+        /// </summary>
         public double IndentWidth
         {
             get => GetValue(IndentWidthProperty);
@@ -123,6 +144,9 @@ namespace Av.Tree
         public static readonly StyledProperty<string?> TreeCellBindingProperty =
             AvaloniaProperty.Register<Tree, string?>(nameof(TreeCellBinding), null);
 
+        /// <summary>
+        /// 显示树形结构的列绑定字段名；为空时自动选择第一个非选择列。
+        /// </summary>
         public string? TreeCellBinding
         {
             get => GetValue(TreeCellBindingProperty);
@@ -135,6 +159,9 @@ namespace Av.Tree
         public static readonly StyledProperty<double> TreeIconSizeProperty =
             AvaloniaProperty.Register<Tree, double>(nameof(TreeIconSize), 16.0);
 
+        /// <summary>
+        /// 树形展开/折叠图标大小，默认 <c>16</c>。
+        /// </summary>
         public double TreeIconSize
         {
             get => GetValue(TreeIconSizeProperty);
@@ -147,6 +174,9 @@ namespace Av.Tree
         public static readonly StyledProperty<double> TreeIconSpacingLeftProperty =
             AvaloniaProperty.Register<Tree, double>(nameof(TreeIconSpacingLeft), 4.0);
 
+        /// <summary>
+        /// 展开/折叠图标左间距，默认 <c>4</c>。
+        /// </summary>
         public double TreeIconSpacingLeft
         {
             get => GetValue(TreeIconSpacingLeftProperty);
@@ -159,6 +189,9 @@ namespace Av.Tree
         public static readonly StyledProperty<double> TreeIconSpacingRightProperty =
             AvaloniaProperty.Register<Tree, double>(nameof(TreeIconSpacingRight), 8.0);
 
+        /// <summary>
+        /// 展开/折叠图标右间距，默认 <c>8</c>。
+        /// </summary>
         public double TreeIconSpacingRight
         {
             get => GetValue(TreeIconSpacingRightProperty);
@@ -171,6 +204,9 @@ namespace Av.Tree
         public static readonly StyledProperty<IBrush?> TreeIconBrushProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(TreeIconBrush));
 
+        /// <summary>
+        /// 树形展开/折叠图标颜色。
+        /// </summary>
         public IBrush? TreeIconBrush
         {
             get => GetValue(TreeIconBrushProperty);
@@ -183,6 +219,9 @@ namespace Av.Tree
         public static readonly StyledProperty<IBrush?> TreeIconHoverBrushProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(TreeIconHoverBrush));
 
+        /// <summary>
+        /// 树形展开/折叠图标悬停颜色。
+        /// </summary>
         public IBrush? TreeIconHoverBrush
         {
             get => GetValue(TreeIconHoverBrushProperty);
@@ -199,6 +238,9 @@ namespace Av.Tree
         public static readonly StyledProperty<bool> RenderHeaderProperty =
             AvaloniaProperty.Register<Tree, bool>(nameof(RenderHeader), true);
 
+        /// <summary>
+        /// 是否渲染表头，默认 <c>true</c>。
+        /// </summary>
         public bool RenderHeader
         {
             get => GetValue(RenderHeaderProperty);
@@ -208,7 +250,9 @@ namespace Av.Tree
         #endregion
 
         #region 表头样式
-        // 表头字体大小
+        /// <summary>
+        /// 表头文字字号的样式属性。
+        /// </summary>
         public static readonly StyledProperty<double?> HeaderFontSizeProperty =
             AvaloniaProperty.Register<Tree, double?>(nameof(HeaderFontSize));
 
@@ -235,7 +279,9 @@ namespace Av.Tree
             return 14.0;
         }
 
-        // 表头字体
+        /// <summary>
+        /// 表头文字字体的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontFamily?> HeaderFontFamilyProperty =
             AvaloniaProperty.Register<Tree, FontFamily?>(nameof(HeaderFontFamily));
 
@@ -262,7 +308,9 @@ namespace Av.Tree
             return FontFamily.Default;
         }
 
-        // 表头字体粗细
+        /// <summary>
+        /// 表头文字字重的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontWeight?> HeaderFontWeightProperty =
             AvaloniaProperty.Register<Tree, FontWeight?>(nameof(HeaderFontWeight));
 
@@ -289,7 +337,9 @@ namespace Av.Tree
             return FontWeight.SemiBold;
         }
 
-        // 表头字体样式
+        /// <summary>
+        /// 表头文字字形的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontStyle?> HeaderFontStyleProperty =
             AvaloniaProperty.Register<Tree, FontStyle?>(nameof(HeaderFontStyle));
 
@@ -316,7 +366,9 @@ namespace Av.Tree
             return FontStyle.Normal;
         }
 
-        // 表头文字颜色
+        /// <summary>
+        /// 表头文字画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> HeaderForegroundProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(HeaderForeground));
 
@@ -344,7 +396,9 @@ namespace Av.Tree
             return null;
         }
 
-        // 表头背景色
+        /// <summary>
+        /// 表头背景画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> HeaderBackgroundProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(HeaderBackground));
 
@@ -368,7 +422,9 @@ namespace Av.Tree
             return null;
         }
 
-        // 表头边框颜色
+        /// <summary>
+        /// 表头边框画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> HeaderBorderBrushProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(HeaderBorderBrush));
         /// <summary>
@@ -395,7 +451,9 @@ namespace Av.Tree
             return null;
         }
 
-        // 表头水平对齐
+        /// <summary>
+        /// 表头内容水平对齐方式的样式属性。
+        /// </summary>
         public static readonly StyledProperty<HorizontalAlignment> HeaderHorizontalAlignmentProperty =
             AvaloniaProperty.Register<Tree, HorizontalAlignment>(nameof(HeaderHorizontalAlignment), HorizontalAlignment.Center);
 
@@ -406,7 +464,9 @@ namespace Av.Tree
             set => SetValue(HeaderHorizontalAlignmentProperty, value);
         }
 
-        // 表头垂直对齐
+        /// <summary>
+        /// 表头内容垂直对齐方式的样式属性。
+        /// </summary>
         public static readonly StyledProperty<VerticalAlignment> HeaderVerticalAlignmentProperty =
             AvaloniaProperty.Register<Tree, VerticalAlignment>(nameof(HeaderVerticalAlignment), VerticalAlignment.Center);
 
@@ -416,7 +476,9 @@ namespace Av.Tree
             get => GetValue(HeaderVerticalAlignmentProperty);
             set => SetValue(HeaderVerticalAlignmentProperty, value);
         }
-        // 表头行高
+        /// <summary>
+        /// 表头行高的样式属性。
+        /// </summary>
         public static readonly StyledProperty<GridLength> HeaderRowHeightProperty =
             AvaloniaProperty.Register<Tree, GridLength>(nameof(HeaderRowHeight), new GridLength(40, GridUnitType.Pixel));
 
@@ -432,7 +494,9 @@ namespace Av.Tree
 
         #region 内容区样式
 
-        // 内容区字体大小
+        /// <summary>
+        /// 表体区文字字号的样式属性。
+        /// </summary>
         public static readonly StyledProperty<double?> BodyFontSizeProperty =
             AvaloniaProperty.Register<Tree, double?>(nameof(BodyFontSize));
         /// <summary>
@@ -459,7 +523,9 @@ namespace Av.Tree
             return 14.0;
         }
 
-        // 内容区字体
+        /// <summary>
+        /// 表体区文字字体的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontFamily?> BodyFontFamilyProperty =
             AvaloniaProperty.Register<Tree, FontFamily?>(nameof(BodyFontFamily));
         /// <summary>
@@ -486,7 +552,9 @@ namespace Av.Tree
             return FontFamily.Default;
         }
 
-        // 内容区字体粗细
+        /// <summary>
+        /// 表体区文字字重的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontWeight?> BodyFontWeightProperty =
             AvaloniaProperty.Register<Tree, FontWeight?>(nameof(BodyFontWeight));
         /// <summary>
@@ -513,7 +581,9 @@ namespace Av.Tree
             return FontWeight.Normal;
         }
 
-        // 内容区字体样式
+        /// <summary>
+        /// 表体区文字字形的样式属性。
+        /// </summary>
         public static readonly StyledProperty<FontStyle?> BodyFontStyleProperty =
             AvaloniaProperty.Register<Tree, FontStyle?>(nameof(BodyFontStyle));
         /// <summary>
@@ -540,7 +610,9 @@ namespace Av.Tree
             return FontStyle.Normal;
         }
 
-        // 内容区文字颜色
+        /// <summary>
+        /// 表体区文字画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> BodyForegroundProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(BodyForeground));
         /// <summary>
@@ -584,7 +656,9 @@ namespace Av.Tree
             set => SetValue(NodeDisabledForegroundProperty, value);
         }
 
-        // 内容区背景色
+        /// <summary>
+        /// 表体区背景画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> BodyBackgroundProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(BodyBackground));
         /// <summary>
@@ -607,7 +681,9 @@ namespace Av.Tree
             return null;
         }
 
-        // 单元格边框颜色
+        /// <summary>
+        /// 树体单元格边框画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> CellBorderBrushProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(CellBorderBrush));
 
@@ -634,7 +710,9 @@ namespace Av.Tree
             return null;
         }
 
-        // 行高
+        /// <summary>
+        /// 表体区行高的样式属性，默认 <c>36</c> 像素。
+        /// </summary>
         public static readonly StyledProperty<GridLength> BodyRowHeightProperty =
             AvaloniaProperty.Register<Tree, GridLength>(nameof(BodyRowHeight), new GridLength(36, GridUnitType.Pixel));
         /// <summary>
@@ -746,6 +824,9 @@ namespace Av.Tree
         }
 
 
+        /// <summary>
+        /// 选中行背景画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> SelectedRowBackgroundProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(SelectedRowBackground));
         /// <summary>
@@ -757,6 +838,9 @@ namespace Av.Tree
             set => SetValue(SelectedRowBackgroundProperty, value);
         }
 
+        /// <summary>
+        /// 当前编辑行索引的样式属性，默认 <c>-1</c>（无编辑行）。
+        /// </summary>
         public static readonly StyledProperty<int> CurrentEditingRowProperty =
            AvaloniaProperty.Register<Tree, int>(nameof(CurrentEditingRow), -1);
         /// <summary>
@@ -770,6 +854,9 @@ namespace Av.Tree
         }
 
         // 多选支持
+        /// <summary>
+        /// 是否多选的样式属性，默认 <c>false</c>（单选）。
+        /// </summary>
         public static readonly StyledProperty<bool> IsMultipleProperty =
             AvaloniaProperty.Register<Tree, bool>(nameof(IsMultiple), false);
         /// <summary>
@@ -781,6 +868,9 @@ namespace Av.Tree
             set => SetValue(IsMultipleProperty, value);
         }
 
+        /// <summary>
+        /// 选中项集合的样式属性。
+        /// </summary>
         public static readonly StyledProperty<ObservableCollection<object>?> SelectedItemsProperty =
             AvaloniaProperty.Register<Tree, ObservableCollection<object>?>(nameof(SelectedItems));
         /// <summary>
@@ -793,6 +883,9 @@ namespace Av.Tree
         }
 
         // 命令和事件
+        /// <summary>
+        /// 单个节点勾选状态变化命令的样式属性。
+        /// </summary>
         public static readonly StyledProperty<ICommand?> ItemCheckStatusChangedCommandProperty =
             AvaloniaProperty.Register<Tree, ICommand?>(nameof(ItemCheckStatusChangedCommand));
         /// <summary>
@@ -809,12 +902,20 @@ namespace Av.Tree
         /// 被选择约束（<see cref="SelectionMode"/> / <see cref="ConstrainedSelectionType"/>）拦截的勾选不会触发本事件
         /// （勾选框路径会把勾选状态回滚为原值，不产生级联）。MVVM 中可用 <see cref="ItemCheckStatusChangedCommand"/> 代替。</summary>
         public event EventHandler<ItemCheckStatusChangedEventArgs>? ItemCheckStatusChanged;
+        /// <summary>
+        /// 触发 <see cref="ItemCheckStatusChanged"/> 事件。
+        /// </summary>
+        /// <param name="rowData">勾选状态变化的节点对应的原始数据对象。</param>
+        /// <param name="isChecked">本次变化后的勾选状态。</param>
         protected virtual void OnItemCheckStatusChanged(object rowData, bool isChecked)
         {
             ItemCheckStatusChanged?.Invoke(this, new ItemCheckStatusChangedEventArgs(rowData, isChecked));
         }
 
         // 多选列宽配置
+        /// <summary>
+        /// 多选列宽度的样式属性，默认 <c>32</c> 像素。
+        /// </summary>
         public static readonly StyledProperty<GridLength> SelectionColumnWidthProperty =
             AvaloniaProperty.Register<Tree, GridLength>(nameof(SelectionColumnWidth), new GridLength(32, GridUnitType.Pixel));
         /// <summary>
@@ -827,6 +928,9 @@ namespace Av.Tree
         }
 
         // 全选命令和事件
+        /// <summary>
+        /// 全选/取消全选命令的样式属性。
+        /// </summary>
         public static readonly StyledProperty<ICommand?> AllItemCheckStatusChangedCommandProperty =
             AvaloniaProperty.Register<Tree, ICommand?>(nameof(AllItemCheckStatusChangedCommand));
         /// <summary>
@@ -843,6 +947,10 @@ namespace Av.Tree
         /// （<c>ClearAllSelection</c>）；程序化改选择集合不会触发本事件。
         /// MVVM 中可用 <see cref="AllItemCheckStatusChangedCommand"/> 代替。</summary>
         public event EventHandler<AllItemCheckStatusChangedEventArgs>? AllItemCheckStatusChanged;
+        /// <summary>
+        /// 触发 <see cref="AllItemCheckStatusChanged"/> 事件。
+        /// </summary>
+        /// <param name="isChecked"><c>true</c> 表示已全选，<c>false</c> 表示已清空全部选择。</param>
         protected virtual void OnAllItemCheckStatusChanged(bool isChecked)
         {
             AllItemCheckStatusChanged?.Invoke(this, new AllItemCheckStatusChangedEventArgs(isChecked));
@@ -850,7 +958,9 @@ namespace Av.Tree
 
         #region 排序图标样式
 
-        // 排序图标颜色（未激活状态）
+        /// <summary>
+        /// 未激活状态排序图标画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> SortIconBrushProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(SortIconBrush));
         /// <summary>
@@ -862,7 +972,9 @@ namespace Av.Tree
             set => SetValue(SortIconBrushProperty, value);
         }
 
-        // 激活状态排序图标颜色
+        /// <summary>
+        /// 激活状态排序图标画刷的样式属性。
+        /// </summary>
         public static readonly StyledProperty<IBrush?> ActiveSortIconBrushProperty =
             AvaloniaProperty.Register<Tree, IBrush?>(nameof(ActiveSortIconBrush));
         /// <summary>
@@ -874,7 +986,9 @@ namespace Av.Tree
             set => SetValue(ActiveSortIconBrushProperty, value);
         }
 
-        // 排序图标大小
+        /// <summary>
+        /// 排序图标大小的样式属性，默认 <c>12</c>。
+        /// </summary>
         public static readonly StyledProperty<double> SortIconSizeProperty =
             AvaloniaProperty.Register<Tree, double>(nameof(SortIconSize), 12.0);
         /// <summary>
@@ -893,6 +1007,9 @@ namespace Av.Tree
         /// </summary>
         public static readonly StyledProperty<bool> CanUserReorderColumnsProperty =
             AvaloniaProperty.Register<Tree, bool>(nameof(CanUserReorderColumns), false);
+        /// <summary>
+        /// 是否允许用户拖拽重排列顺序，默认 <c>false</c>。
+        /// </summary>
         public bool CanUserReorderColumns
         {
             get => GetValue(CanUserReorderColumnsProperty);
@@ -955,6 +1072,11 @@ namespace Av.Tree
         /// <summary>该节点在本次变化后的勾选状态：<c>true</c> = 已选中、<c>false</c> = 已取消选中。
         /// 级联模式下该值为用户操作的目标状态（父/子节点会被同步联动，联动本身不再逐个发事件）。</summary>
         public bool IsChecked { get; }
+        /// <summary>
+        /// 初始化 <see cref="ItemCheckStatusChangedEventArgs"/> 实例。
+        /// </summary>
+        /// <param name="rowData">触发勾选变化的节点对应的原始数据对象。</param>
+        /// <param name="isChecked">该节点在本次变化后的勾选状态。</param>
         public ItemCheckStatusChangedEventArgs(object rowData, bool isChecked)
         {
             RowData = rowData;
@@ -970,6 +1092,10 @@ namespace Av.Tree
         /// <summary>本次全选操作后的整体状态：<c>true</c> = 已全选、<c>false</c> = 已清空全部选择。
         /// 该事件只表达"全选/取消全选"这一次操作，不携带具体节点数据。</summary>
         public bool IsChecked { get; }
+        /// <summary>
+        /// 初始化 <see cref="AllItemCheckStatusChangedEventArgs"/> 实例。
+        /// </summary>
+        /// <param name="isChecked">本次全选操作后的整体状态。</param>
         public AllItemCheckStatusChangedEventArgs(bool isChecked)
         {
             IsChecked = isChecked;

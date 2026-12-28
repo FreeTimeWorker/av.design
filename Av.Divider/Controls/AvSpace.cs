@@ -54,6 +54,9 @@ public class AvSpace : ItemsControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvSpace"/> 实例：订阅条目集合变化以刷新容器状态，并刷新伪类。
+    /// </summary>
     public AvSpace()
     {
         // 条目集合变化（声明式子元素 / ItemsSource 均汇总于此）→ 刷新各容器的 IsLastItem 与分隔符可见性（文档 §6.2）
@@ -66,24 +69,36 @@ public class AvSpace : ItemsControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 子元素间距档位，映射为 4/8/16/24 像素。
+    /// </summary>
     public SpaceSize Size
     {
         get => GetValue(SizeProperty);
         set => SetValue(SizeProperty, value);
     }
 
+    /// <summary>
+    /// 排列方向：水平或垂直。
+    /// </summary>
     public SpaceDirection Direction
     {
         get => GetValue(DirectionProperty);
         set => SetValue(DirectionProperty, value);
     }
 
+    /// <summary>
+    /// 是否允许子元素在主轴空间不足时换行。
+    /// </summary>
     public bool Wrap
     {
         get => GetValue(WrapProperty);
         set => SetValue(WrapProperty, value);
     }
 
+    /// <summary>
+    /// 元素之间的分隔符内容；为 <c>null</c> 时不显示分隔符。
+    /// </summary>
     public object? Split
     {
         get => GetValue(SplitProperty);

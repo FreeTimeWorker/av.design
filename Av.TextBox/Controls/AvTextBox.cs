@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -184,6 +185,8 @@ public partial class AvTextBox : Avalonia.Controls.TextBox
         Avalonia.Controls.TextBox.AcceptsReturnProperty.Changed.AddClassHandler<AvTextBox>((o, _) => o.UpdatePseudoClasses());
         // MaxLength 变化时重算 DisplayCountText / IsOverLimit
         Avalonia.Controls.TextBox.MaxLengthProperty.Changed.AddClassHandler<AvTextBox>((o, _) => o.UpdateDisplayCountAndLimit());
+        PlaceholderProperty.Changed.AddClassHandler<AvTextBox>((o, _) => o.SyncAutomationName());
+        Avalonia.Controls.TextBox.PlaceholderTextProperty.Changed.AddClassHandler<AvTextBox>((o, _) => o.SyncAutomationName());
     }
 
     #endregion
@@ -196,8 +199,31 @@ public partial class AvTextBox : Avalonia.Controls.TextBox
     /// <summary>创建 AvTextBox 实例。</summary>
     public AvTextBox()
     {
+        Focusable = true;
+        IsTabStop = true;
         UpdatePseudoClasses();
         RecalculateDerived(Text);
+        SyncAutomationName();
+    }
+
+    private string? _autoAutomationName;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = BuildAutomationName();
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        if (!string.IsNullOrWhiteSpace(Placeholder)) return Placeholder!.Trim();
+        if (!string.IsNullOrWhiteSpace(PlaceholderText)) return PlaceholderText!.Trim();
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!;
+        return "文本输入框";
     }
 
     #endregion

@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Input;
@@ -11,46 +12,130 @@ using Avalonia.VisualTree;
 namespace Av.Select;
 
 /// <summary>
-/// Select ¿Ø¼şµÄÎŞÕÏ°­ºÍ¼üÅÌµ¼º½Ö§³Ö
+/// Select æ§ä»¶çš„æ— éšœç¢å’Œé”®ç›˜å¯¼èˆªæ”¯æŒ
 /// </summary>
 public partial class Select
 {
     #region Private Fields for Accessibility
 
     /// <summary>
-    /// µ±Ç°¸ßÁÁµÄÏîÄ¿Ë÷Òı£¨ÓÃÓÚ¼üÅÌµ¼º½£©
+    /// å½“å‰é«˜äº®çš„é¡¹ç›®ç´¢å¼•ï¼ˆç”¨äºé”®ç›˜å¯¼èˆªï¼‰
     /// </summary>
     private int _highlightedIndex = -1;
 
     /// <summary>
-    /// µ±Ç°¸ßÁÁµÄÏîÄ¿ÈİÆ÷
+    /// å½“å‰é«˜äº®çš„é¡¹ç›®å®¹å™¨
     /// </summary>
     private SelectItemContainer? _highlightedWrapper = null;
 
     /// <summary>
-    /// ÊÇ·ñÕıÔÚÊ¹ÓÃ¼üÅÌµ¼º½
+    /// æ˜¯å¦æ­£åœ¨ä½¿ç”¨é”®ç›˜å¯¼èˆª
     /// </summary>
     private bool _isNavigatingWithKeyboard = false;
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+    private string? _autoHelpText;
+
+    /// <summary>åŒæ­¥é»˜è®¤æ— éšœç¢åç§°ä¸å¸®åŠ©æ–‡æœ¬ï¼ˆä¸è¦†ç›–è°ƒç”¨æ–¹æ˜¾å¼è®¾ç½®çš„å€¼ï¼‰ã€‚</summary>
+    private void SyncAutomationLabels()
+    {
+        var currentName = AutomationProperties.GetName(this);
+        var currentHelp = AutomationProperties.GetHelpText(this);
+
+        var placeholder = string.IsNullOrWhiteSpace(Placeholder) ? null : Placeholder!.Trim();
+        var selectedText = BuildSelectedText();
+        string nextName;
+        string? nextHelp;
+        if (placeholder != null)
+        {
+            nextName = placeholder;
+            nextHelp = selectedText;
+        }
+        else if (selectedText != null)
+        {
+            nextName = selectedText;
+            nextHelp = null;
+        }
+        else
+        {
+            nextName = !string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "é€‰æ‹©æ¡†";
+            nextHelp = null;
+        }
+
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        if (string.IsNullOrEmpty(currentHelp) || currentHelp == _autoHelpText)
+        {
+            _autoHelpText = nextHelp;
+            if (nextHelp == null)
+            {
+                if (!string.IsNullOrEmpty(currentHelp)) AutomationProperties.SetHelpText(this, string.Empty);
+            }
+            else if (currentHelp != nextHelp)
+            {
+                AutomationProperties.SetHelpText(this, nextHelp);
+            }
+        }
+    }
+
+    private string? BuildSelectedText()
+    {
+        if (IsMultiSelect)
+        {
+            if (SelectedItems is { Count: > 0 })
+            {
+                var parts = SelectedItems.Select(item => GetDisplayText(item))
+                    .Where(t => !string.IsNullOrWhiteSpace(t))
+                    .Select(t => t.Trim())
+                    .ToArray();
+                if (parts.Length > 0) return string.Join("ã€", parts);
+            }
+            return null;
+        }
+
+        if (SelectedItem != null)
+        {
+            var text = GetDisplayText(SelectedItem);
+            if (!string.IsNullOrWhiteSpace(text)) return text.Trim();
+        }
+        return null;
+    }
+
+    /// <summary>åŒæ­¥å¼¹å±‚å±•å¼€/æŠ˜å çŠ¶æ€åˆ°æ— éšœç¢çŠ¶æ€å­—æ®µï¼ˆä¸è¦†ç›–è°ƒç”¨æ–¹æ˜¾å¼è®¾ç½®çš„å€¼ï¼‰ã€‚</summary>
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = IsDropDownOpen ? "å·²å±•å¼€" : "å·²æŠ˜å ";
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
+    }
 
     #endregion
 
     #region Keyboard Navigation Methods
 
     /// <summary>
-    /// ÉèÖÃ¼üÅÌÊÂ¼ş´¦Àí
+    /// è®¾ç½®é”®ç›˜äº‹ä»¶å¤„ç†
     /// </summary>
     private void SetupKeyboardHandlers()
     {
-        // ÉèÖÃ¿Ø¼şÎª¿É¾Û½¹
+        // è®¾ç½®æ§ä»¶ä¸ºå¯èšç„¦
         Focusable = true;
         TabIndex = 0;
 
-        // Ìí¼Ó¼üÅÌÊÂ¼ş´¦Àí
+        // æ·»åŠ é”®ç›˜äº‹ä»¶å¤„ç†
         KeyDown += OnSelectKeyDown;
         GotFocus += OnSelectGotFocus;
         LostFocus += OnSelectLostFocus;
 
-        // ÎªÖ÷±ß¿òÌí¼Ó¼üÅÌÊÂ¼ş
+        // ä¸ºä¸»è¾¹æ¡†æ·»åŠ é”®ç›˜äº‹ä»¶
         if (_mainBorder != null)
         {
             _mainBorder.KeyDown += OnSelectKeyDown;
@@ -58,14 +143,14 @@ public partial class Select
     }
 
     /// <summary>
-    /// ´¦Àí¼üÅÌ°´ÏÂÊÂ¼ş
+    /// å¤„ç†é”®ç›˜æŒ‰ä¸‹äº‹ä»¶
     /// </summary>
     private void OnSelectKeyDown(object? sender, KeyEventArgs e)
     {
         if (!IsEnabled) return;
 
-        // ÈÃÎ»Ä£Ê½£¨DropDownContent ·Ç¿Õ£©£ºÍâ¿Ç¼üÅÌÖ»±£Áô¡¸´¥·¢¿ò + µ¯²ã¿ª¹Ø¡¹ÓïÒå¡ª¡ª
-        // ÁĞ±íµ¼º½/¸ßÁÁ/¿ìËÙ¶¨Î»²»ÊÊÓÃ£¨Êı¾İÔÚÃæ°åÄÚ£¬µ¼º½ÓÉÃæ°å×Ô¹Ü£©¡£
+        // è®©ä½æ¨¡å¼ï¼ˆDropDownContent éç©ºï¼‰ï¼šå¤–å£³é”®ç›˜åªä¿ç•™ã€Œè§¦å‘æ¡† + å¼¹å±‚å¼€å…³ã€è¯­ä¹‰â€”â€”
+        // åˆ—è¡¨å¯¼èˆª/é«˜äº®/å¿«é€Ÿå®šä½ä¸é€‚ç”¨ï¼ˆæ•°æ®åœ¨é¢æ¿å†…ï¼Œå¯¼èˆªç”±é¢æ¿è‡ªç®¡ï¼‰ã€‚
         if (IsDropDownContentMode)
         {
             switch (e.Key)
@@ -82,7 +167,7 @@ public partial class Select
                     if (IsDropDownOpen)
                     {
                         IsDropDownOpen = false;
-                        Focus(); // È·±£½¹µã»Øµ½Select¿Ø¼ş
+                        Focus(); // ç¡®ä¿ç„¦ç‚¹å›åˆ°Selectæ§ä»¶
                         e.Handled = true;
                     }
                     break;
@@ -90,7 +175,7 @@ public partial class Select
                     if (IsDropDownOpen)
                     {
                         IsDropDownOpen = false;
-                        // ²»´¦ÀíÊÂ¼ş£¬ÈÃTab¼ÌĞø´«µİ¸øÏÂÒ»¸ö¿Ø¼ş
+                        // ä¸å¤„ç†äº‹ä»¶ï¼Œè®©Tabç»§ç»­ä¼ é€’ç»™ä¸‹ä¸€ä¸ªæ§ä»¶
                     }
                     break;
             }
@@ -135,20 +220,20 @@ public partial class Select
     }
 
     /// <summary>
-    /// ´¦Àí»Ø³µ»ò¿Õ¸ñ¼ü
+    /// å¤„ç†å›è½¦æˆ–ç©ºæ ¼é”®
     /// </summary>
     private void HandleEnterOrSpace(KeyEventArgs e)
     {
         if (!IsDropDownOpen)
         {
-            // ÏÂÀ­¿òÎ´´ò¿ªÊ±£¬»Ø³µ»ò¿Õ¸ñ´ò¿ªÏÂÀ­¿ò
+            // ä¸‹æ‹‰æ¡†æœªæ‰“å¼€æ—¶ï¼Œå›è½¦æˆ–ç©ºæ ¼æ‰“å¼€ä¸‹æ‹‰æ¡†
             IsDropDownOpen = true;
             _isNavigatingWithKeyboard = true;
             e.Handled = true;
         }
         else
         {
-            // ÏÂÀ­¿òÒÑ´ò¿ªÊ±£¬Ñ¡Ôñµ±Ç°¸ßÁÁÏî
+            // ä¸‹æ‹‰æ¡†å·²æ‰“å¼€æ—¶ï¼Œé€‰æ‹©å½“å‰é«˜äº®é¡¹
             if (_highlightedIndex >= 0)
             {
                 var items = GetFilteredItems();
@@ -158,15 +243,15 @@ public partial class Select
                     
                     if (IsMultiSelect)
                     {
-                        // ¶àÑ¡Ä£Ê½£ºĞèÒªÌØÊâ´¦ÀíÒÔÈ·±£CheckBox×´Ì¬Í¬²½
+                        // å¤šé€‰æ¨¡å¼ï¼šéœ€è¦ç‰¹æ®Šå¤„ç†ä»¥ç¡®ä¿CheckBoxçŠ¶æ€åŒæ­¥
                         HandleKeyboardMultiSelection(selectedItem);
                     }
                     else
                     {
-                        // µ¥Ñ¡Ä£Ê½£ºÖ±½Ó´¦ÀíÑ¡Ôñ
+                        // å•é€‰æ¨¡å¼ï¼šç›´æ¥å¤„ç†é€‰æ‹©
                         HandleItemSelection(selectedItem);
                         IsDropDownOpen = false;
-                        Focus(); // ±£³Ö½¹µãÔÚSelect¿Ø¼şÉÏ
+                        Focus(); // ä¿æŒç„¦ç‚¹åœ¨Selectæ§ä»¶ä¸Š
                     }
                     
                     e.Handled = true;
@@ -176,16 +261,16 @@ public partial class Select
     }
 
     /// <summary>
-    /// ´¦Àí¼üÅÌ¶àÑ¡²Ù×÷£¬È·±£CheckBox×´Ì¬ÕıÈ·Í¬²½
+    /// å¤„ç†é”®ç›˜å¤šé€‰æ“ä½œï¼Œç¡®ä¿CheckBoxçŠ¶æ€æ­£ç¡®åŒæ­¥
     /// </summary>
     private void HandleKeyboardMultiSelection(object item)
     {
         if (item == null) return;
 
-        // Ö´ĞĞÑ¡ÔñÇĞ»»
+        // æ‰§è¡Œé€‰æ‹©åˆ‡æ¢
         ToggleItemSelection(item);
         
-        // ÑÓ³Ù¸üĞÂµ±Ç°¸ßÁÁÏîÄ¿µÄCheckBox×´Ì¬£¬È·±£Í¬²½
+        // å»¶è¿Ÿæ›´æ–°å½“å‰é«˜äº®é¡¹ç›®çš„CheckBoxçŠ¶æ€ï¼Œç¡®ä¿åŒæ­¥
         Dispatcher.UIThread.Post(() =>
         {
             if (_highlightedWrapper != null && _highlightedWrapper.DataContext == item)
@@ -193,13 +278,13 @@ public partial class Select
                 UpdateSpecificItemCheckBoxState(_highlightedWrapper, item);
             }
             
-            // Ç¿ÖÆË¢ĞÂËùÓĞÏà¹Ø×´Ì¬
+            // å¼ºåˆ¶åˆ·æ–°æ‰€æœ‰ç›¸å…³çŠ¶æ€
             RefreshDropDownItemsBackground();
         }, DispatcherPriority.Background);
     }
 
     /// <summary>
-    /// ¸üĞÂÖ¸¶¨ÏÂÀ­ÏîÈİÆ÷ÖĞ¸´Ñ¡¿òµÄ×´Ì¬
+    /// æ›´æ–°æŒ‡å®šä¸‹æ‹‰é¡¹å®¹å™¨ä¸­å¤é€‰æ¡†çš„çŠ¶æ€
     /// </summary>
     private void UpdateSpecificItemCheckBoxState(SelectItemContainer container, object item)
     {
@@ -210,32 +295,32 @@ public partial class Select
         {
             var isSelected = SelectedItems?.Contains(item) == true;
 
-            // Ö±½ÓÉèÖÃ×´Ì¬£¬ÒÀÀµ×´Ì¬¹ÜÀíÆ÷·ÀÖ¹Ñ­»·
+            // ç›´æ¥è®¾ç½®çŠ¶æ€ï¼Œä¾èµ–çŠ¶æ€ç®¡ç†å™¨é˜²æ­¢å¾ªç¯
             checkBox.IsChecked = isSelected;
         }
     }
 
     /// <summary>
-    /// ´¦ÀíEscape¼ü
+    /// å¤„ç†Escapeé”®
     /// </summary>
     private void HandleEscape(KeyEventArgs e)
     {
         if (IsDropDownOpen)
         {
             IsDropDownOpen = false;
-            Focus(); // È·±£½¹µã»Øµ½Select¿Ø¼ş
+            Focus(); // ç¡®ä¿ç„¦ç‚¹å›åˆ°Selectæ§ä»¶
             e.Handled = true;
         }
     }
 
     /// <summary>
-    /// ´¦ÀíÉÏ¼ıÍ·¼ü
+    /// å¤„ç†ä¸Šç®­å¤´é”®
     /// </summary>
     private void HandleUpArrow(KeyEventArgs e)
     {
         if (!IsDropDownOpen)
         {
-            // ÏÂÀ­¿òÎ´´ò¿ªÊ±£¬´ò¿ª²¢Ñ¡Ôñ×îºóÒ»Ïî
+            // ä¸‹æ‹‰æ¡†æœªæ‰“å¼€æ—¶ï¼Œæ‰“å¼€å¹¶é€‰æ‹©æœ€åä¸€é¡¹
             IsDropDownOpen = true;
             _isNavigatingWithKeyboard = true;
             Dispatcher.UIThread.Post(() =>
@@ -249,20 +334,20 @@ public partial class Select
         }
         else
         {
-            // ÏòÉÏµ¼º½
+            // å‘ä¸Šå¯¼èˆª
             NavigateUp();
         }
         e.Handled = true;
     }
 
     /// <summary>
-    /// ´¦ÀíÏÂ¼ıÍ·¼ü
+    /// å¤„ç†ä¸‹ç®­å¤´é”®
     /// </summary>
     private void HandleDownArrow(KeyEventArgs e)
     {
         if (!IsDropDownOpen)
         {
-            // ÏÂÀ­¿òÎ´´ò¿ªÊ±£¬´ò¿ª²¢Ñ¡ÔñµÚÒ»Ïî
+            // ä¸‹æ‹‰æ¡†æœªæ‰“å¼€æ—¶ï¼Œæ‰“å¼€å¹¶é€‰æ‹©ç¬¬ä¸€é¡¹
             IsDropDownOpen = true;
             _isNavigatingWithKeyboard = true;
             Dispatcher.UIThread.Post(() =>
@@ -276,14 +361,14 @@ public partial class Select
         }
         else
         {
-            // ÏòÏÂµ¼º½
+            // å‘ä¸‹å¯¼èˆª
             NavigateDown();
         }
         e.Handled = true;
     }
 
     /// <summary>
-    /// ´¦ÀíHome¼ü
+    /// å¤„ç†Homeé”®
     /// </summary>
     private void HandleHome(KeyEventArgs e)
     {
@@ -295,7 +380,7 @@ public partial class Select
     }
 
     /// <summary>
-    /// ´¦ÀíEnd¼ü
+    /// å¤„ç†Endé”®
     /// </summary>
     private void HandleEnd(KeyEventArgs e)
     {
@@ -311,26 +396,26 @@ public partial class Select
     }
 
     /// <summary>
-    /// ´¦ÀíTab¼ü
+    /// å¤„ç†Tabé”®
     /// </summary>
     private void HandleTab(KeyEventArgs e)
     {
         if (IsDropDownOpen)
         {
-            // ÏÂÀ­¿ò´ò¿ªÊ±Tab¼ü¹Ø±ÕÏÂÀ­¿ò
+            // ä¸‹æ‹‰æ¡†æ‰“å¼€æ—¶Tabé”®å…³é—­ä¸‹æ‹‰æ¡†
             IsDropDownOpen = false;
-            // ²»´¦ÀíÊÂ¼ş£¬ÈÃTab¼ÌĞø´«µİ¸øÏÂÒ»¸ö¿Ø¼ş
+            // ä¸å¤„ç†äº‹ä»¶ï¼Œè®©Tabç»§ç»­ä¼ é€’ç»™ä¸‹ä¸€ä¸ªæ§ä»¶
         }
     }
 
     /// <summary>
-    /// ´¦Àí×Ö·û¼ü£¨ÓÃÓÚ¿ìËÙ¶¨Î»£©
+    /// å¤„ç†å­—ç¬¦é”®ï¼ˆç”¨äºå¿«é€Ÿå®šä½ï¼‰
     /// </summary>
     private void HandleCharacterKey(KeyEventArgs e)
     {
         if (IsDropDownOpen && char.IsLetterOrDigit((char)e.Key))
         {
-            // ¿ìËÙ¶¨Î»µ½ÒÔ¸Ã×Ö·û¿ªÍ·µÄÏîÄ¿
+            // å¿«é€Ÿå®šä½åˆ°ä»¥è¯¥å­—ç¬¦å¼€å¤´çš„é¡¹ç›®
             var items = GetFilteredItems();
             var searchChar = char.ToLower((char)e.Key);
             
@@ -353,7 +438,7 @@ public partial class Select
     #region Navigation Helper Methods
 
     /// <summary>
-    /// ÏòÉÏµ¼º½
+    /// å‘ä¸Šå¯¼èˆª
     /// </summary>
     private void NavigateUp()
     {
@@ -363,14 +448,14 @@ public partial class Select
         int newIndex = _highlightedIndex - 1;
         if (newIndex < 0)
         {
-            newIndex = items.Count - 1; // Ñ­»·µ½×îºóÒ»Ïî
+            newIndex = items.Count - 1; // å¾ªç¯åˆ°æœ€åä¸€é¡¹
         }
 
         HighlightItem(newIndex);
     }
 
     /// <summary>
-    /// ÏòÏÂµ¼º½
+    /// å‘ä¸‹å¯¼èˆª
     /// </summary>
     private void NavigateDown()
     {
@@ -380,27 +465,27 @@ public partial class Select
         int newIndex = _highlightedIndex + 1;
         if (newIndex >= items.Count)
         {
-            newIndex = 0; // Ñ­»·µ½µÚÒ»Ïî
+            newIndex = 0; // å¾ªç¯åˆ°ç¬¬ä¸€é¡¹
         }
 
         HighlightItem(newIndex);
     }
 
     /// <summary>
-    /// ¸ßÁÁÖ¸¶¨Ë÷ÒıµÄÏîÄ¿
+    /// é«˜äº®æŒ‡å®šç´¢å¼•çš„é¡¹ç›®
     /// </summary>
     private void HighlightItem(int index)
     {
         var items = GetFilteredItems();
         if (index < 0 || index >= items.Count) return;
 
-        // Çå³ıÖ®Ç°µÄ¸ßÁÁ
+        // æ¸…é™¤ä¹‹å‰çš„é«˜äº®
         ClearHighlight();
 
         _highlightedIndex = index;
         _isNavigatingWithKeyboard = true;
 
-        // ²éÕÒ²¢¸ßÁÁĞÂÏîÄ¿
+        // æŸ¥æ‰¾å¹¶é«˜äº®æ–°é¡¹ç›®
         var targetItem = items[index];
         var container = FindItemContainer(targetItem);
 
@@ -413,7 +498,7 @@ public partial class Select
     }
 
     /// <summary>
-    /// Çå³ıµ±Ç°¸ßÁÁ
+    /// æ¸…é™¤å½“å‰é«˜äº®
     /// </summary>
     private void ClearHighlight()
     {
@@ -426,8 +511,8 @@ public partial class Select
     }
 
     /// <summary>
-    /// Ó¦ÓÃ¼üÅÌµ¼º½¸ßÁÁĞ§¹û£º´úÂëÖ±½ÓÍĞ¹Ü¸ßÁÁµ×É«£¨¼üÅÌÉ«Îª Select ÊµÀıÊôĞÔ£¬·ÇÖ÷Ìâ¼ü£©£¬
-    /// ²¢ÖÃ :highlighted Î±Àà¹©ÑùÊ½¹³×Ó£»ÒÆ³ıÊ± ClearValue °Ñ±³¾°½»»¹ÑùÊ½Çı¶¯¡£
+    /// åº”ç”¨é”®ç›˜å¯¼èˆªé«˜äº®æ•ˆæœï¼šä»£ç ç›´æ¥æ‰˜ç®¡é«˜äº®åº•è‰²ï¼ˆé”®ç›˜è‰²ä¸º Select å®ä¾‹å±æ€§ï¼Œéä¸»é¢˜é”®ï¼‰ï¼Œ
+    /// å¹¶ç½® :highlighted ä¼ªç±»ä¾›æ ·å¼é’©å­ï¼›ç§»é™¤æ—¶ ClearValue æŠŠèƒŒæ™¯äº¤è¿˜æ ·å¼é©±åŠ¨ã€‚
     /// </summary>
     private void ApplyKeyboardHighlight(SelectItemContainer container)
     {
@@ -439,7 +524,7 @@ public partial class Select
     }
 
     /// <summary>
-    /// ÒÆ³ı¼üÅÌµ¼º½¸ßÁÁĞ§¹û£ºClearValue ºó±³¾°ÓÉÑùÊ½×Ô¶¯»ØÍËµ½Ñ¡ÖĞ/hover/Ä¬ÈÏ×´Ì¬£¨ÎŞ´æÔ­É« hack£©¡£
+    /// ç§»é™¤é”®ç›˜å¯¼èˆªé«˜äº®æ•ˆæœï¼šClearValue åèƒŒæ™¯ç”±æ ·å¼è‡ªåŠ¨å›é€€åˆ°é€‰ä¸­/hover/é»˜è®¤çŠ¶æ€ï¼ˆæ— å­˜åŸè‰² hackï¼‰ã€‚
     /// </summary>
     private void RemoveKeyboardHighlight(SelectItemContainer container)
     {
@@ -450,13 +535,13 @@ public partial class Select
     }
 
     /// <summary>
-    /// È·±£ÏîÄ¿ÔÚÊÓÍ¼ÖĞ¿É¼û
+    /// ç¡®ä¿é¡¹ç›®åœ¨è§†å›¾ä¸­å¯è§
     /// </summary>
     private void EnsureItemVisible(SelectItemContainer container)
     {
         if (container == null || _itemsControl == null) return;
 
-        // ²éÕÒScrollViewer
+        // æŸ¥æ‰¾ScrollViewer
         var scrollViewer = _itemsControl.FindAncestorOfType<ScrollViewer>();
         if (scrollViewer == null) return;
 
@@ -464,26 +549,26 @@ public partial class Select
         {
             try
             {
-                // »ñÈ¡ÏîÄ¿ÔÚScrollViewerÖĞµÄÎ»ÖÃ
+                // è·å–é¡¹ç›®åœ¨ScrollViewerä¸­çš„ä½ç½®
                 var itemPosition = container.TranslatePoint(new Point(0, 0), scrollViewer);
                 if (!itemPosition.HasValue) return;
 
                 var itemBounds = new Rect(itemPosition.Value, container.Bounds.Size);
                 var viewportBounds = new Rect(0, 0, scrollViewer.Viewport.Width, scrollViewer.Viewport.Height);
 
-                // Èç¹ûÏîÄ¿²»ÔÚÊÓÍ¼ÖĞ£¬¹ö¶¯µ½ÏîÄ¿Î»ÖÃ
+                // å¦‚æœé¡¹ç›®ä¸åœ¨è§†å›¾ä¸­ï¼Œæ»šåŠ¨åˆ°é¡¹ç›®ä½ç½®
                 if (!viewportBounds.Contains(itemBounds))
                 {
                     var targetOffset = scrollViewer.Offset;
 
                     if (itemBounds.Y < 0)
                     {
-                        // ÏîÄ¿ÔÚÊÓÍ¼ÉÏ·½£¬ÏòÉÏ¹ö¶¯
+                        // é¡¹ç›®åœ¨è§†å›¾ä¸Šæ–¹ï¼Œå‘ä¸Šæ»šåŠ¨
                         targetOffset = targetOffset.WithY(scrollViewer.Offset.Y + itemBounds.Y);
                     }
                     else if (itemBounds.Bottom > viewportBounds.Height)
                     {
-                        // ÏîÄ¿ÔÚÊÓÍ¼ÏÂ·½£¬ÏòÏÂ¹ö¶¯
+                        // é¡¹ç›®åœ¨è§†å›¾ä¸‹æ–¹ï¼Œå‘ä¸‹æ»šåŠ¨
                         targetOffset = targetOffset.WithY(scrollViewer.Offset.Y + itemBounds.Bottom - viewportBounds.Height);
                     }
 
@@ -492,13 +577,13 @@ public partial class Select
             }
             catch
             {
-                // ºöÂÔ¹ö¶¯¹ı³ÌÖĞµÄÒì³£
+                // å¿½ç•¥æ»šåŠ¨è¿‡ç¨‹ä¸­çš„å¼‚å¸¸
             }
         }, DispatcherPriority.Background);
     }
 
     /// <summary>
-    /// ²éÕÒÖ¸¶¨Êı¾İÏî¶ÔÓ¦µÄÏÂÀ­ÏîÈİÆ÷
+    /// æŸ¥æ‰¾æŒ‡å®šæ•°æ®é¡¹å¯¹åº”çš„ä¸‹æ‹‰é¡¹å®¹å™¨
     /// </summary>
     private SelectItemContainer? FindItemContainer(object item)
     {
@@ -520,7 +605,7 @@ public partial class Select
     }
 
     /// <summary>
-    /// »ñÈ¡¹ıÂËºóµÄÏîÄ¿ÁĞ±í
+    /// è·å–è¿‡æ»¤åçš„é¡¹ç›®åˆ—è¡¨
     /// </summary>
     private System.Collections.Generic.List<object> GetFilteredItems()
     {
@@ -543,11 +628,11 @@ public partial class Select
     #region Focus Event Handlers
 
     /// <summary>
-    /// »ñµÃ½¹µãÊ±µÄ´¦Àí
+    /// è·å¾—ç„¦ç‚¹æ—¶çš„å¤„ç†
     /// </summary>
     private void OnSelectGotFocus(object? sender, FocusChangedEventArgs e)
     {
-        // µ±¿Ø¼ş»ñµÃ½¹µãÊ±£¬Ìí¼Ó½¹µãÊÓ¾õĞ§¹û
+        // å½“æ§ä»¶è·å¾—ç„¦ç‚¹æ—¶ï¼Œæ·»åŠ ç„¦ç‚¹è§†è§‰æ•ˆæœ
         if (_mainBorder != null)
         {
             _mainBorder.Classes.Add("focused");
@@ -555,17 +640,17 @@ public partial class Select
     }
 
     /// <summary>
-    /// Ê§È¥½¹µãÊ±µÄ´¦Àí
+    /// å¤±å»ç„¦ç‚¹æ—¶çš„å¤„ç†
     /// </summary>
     private void OnSelectLostFocus(object? sender, RoutedEventArgs e)
     {
-        // µ±¿Ø¼şÊ§È¥½¹µãÊ±£¬ÒÆ³ı½¹µãÊÓ¾õĞ§¹û²¢¹Ø±ÕÏÂÀ­¿ò
+        // å½“æ§ä»¶å¤±å»ç„¦ç‚¹æ—¶ï¼Œç§»é™¤ç„¦ç‚¹è§†è§‰æ•ˆæœå¹¶å…³é—­ä¸‹æ‹‰æ¡†
         if (_mainBorder != null)
         {
             _mainBorder.Classes.Remove("focused");
         }
 
-        // ÑÓ³Ù¹Ø±ÕÏÂÀ­¿ò£¬ÔÊĞíÓÃ»§ÔÚÏÂÀ­ÏîÄ¿¼äµ¼º½
+        // å»¶è¿Ÿå…³é—­ä¸‹æ‹‰æ¡†ï¼Œå…è®¸ç”¨æˆ·åœ¨ä¸‹æ‹‰é¡¹ç›®é—´å¯¼èˆª
         Dispatcher.UIThread.Post(() =>
         {
             if (!IsKeyboardFocusWithin && IsDropDownOpen && !IsFocusInDropDownContent())
@@ -577,10 +662,10 @@ public partial class Select
         }, DispatcherPriority.Background);
     }
 
-    /// <summary>¼üÅÌ½¹µãÊÇ·ñÂäÔÚ±¾µ¯²ãÄÚÈİ£¨Popup.Child£©ÄÚ¡ª¡ªº¬ÄÚÈİÀïÔÙ¹Ò³öÀ´µÄÇ¶Ì×µ¯²ã£¨¶¥²¿²å²ÛµÄÉ¸Ñ¡
-    /// ÏÂÀ­µÈ£©¡£µ¯²ãÄÚÈİ¹Ò overlay£¬²»ÊôÓÚ Select ¿ÉÊÓ×ÓÊ÷£¬¹´Ñ¡¿òµÈ¿É¾Û½¹¿Ø¼ş»ñµÃ½¹µãÊ±
-    /// <c>IsKeyboardFocusWithin</c> ºãÎª false¡ª¡ªÈô²»×÷»íÃâ£¬Ãæ°åÄÚµãÑ¡»á°Ñµ¯²ãÎóÅĞÎª"Íâ²¿Ê§½¹"¶ø¹Ø±Õ
-    /// £¨¾É·´À¡£º¶àÑ¡¹´µÚ¶şÏîµ¯²ã¼´¹Ø£©¡£ÅĞ¶¨¿Ú¾¶¼û <see cref="IsInDropDownContent"/>¡£
+    /// <summary>é”®ç›˜ç„¦ç‚¹æ˜¯å¦è½åœ¨æœ¬å¼¹å±‚å†…å®¹ï¼ˆPopup.Childï¼‰å†…â€”â€”å«å†…å®¹é‡Œå†æŒ‚å‡ºæ¥çš„åµŒå¥—å¼¹å±‚ï¼ˆé¡¶éƒ¨æ’æ§½çš„ç­›é€‰
+    /// ä¸‹æ‹‰ç­‰ï¼‰ã€‚å¼¹å±‚å†…å®¹æŒ‚ overlayï¼Œä¸å±äº Select å¯è§†å­æ ‘ï¼Œå‹¾é€‰æ¡†ç­‰å¯èšç„¦æ§ä»¶è·å¾—ç„¦ç‚¹æ—¶
+    /// <c>IsKeyboardFocusWithin</c> æ’ä¸º falseâ€”â€”è‹¥ä¸ä½œè±å…ï¼Œé¢æ¿å†…ç‚¹é€‰ä¼šæŠŠå¼¹å±‚è¯¯åˆ¤ä¸º"å¤–éƒ¨å¤±ç„¦"è€Œå…³é—­
+    /// ï¼ˆæ—§åé¦ˆï¼šå¤šé€‰å‹¾ç¬¬äºŒé¡¹å¼¹å±‚å³å…³ï¼‰ã€‚åˆ¤å®šå£å¾„è§ <see cref="IsInDropDownContent"/>ã€‚
     /// </summary>
     private bool IsFocusInDropDownContent()
     {
@@ -594,13 +679,13 @@ public partial class Select
     #region Public Accessibility Methods
 
     /// <summary>
-    /// ³ÌĞò»¯ÉèÖÃ½¹µãµ½¿Ø¼ş
+    /// ç¨‹åºåŒ–è®¾ç½®ç„¦ç‚¹åˆ°æ§ä»¶
     /// </summary>
     public bool Focus()
     {
         var result = base.Focus();
         
-        // È·±£Ö÷±ß¿òÒ²»ñµÃ½¹µãÑùÊ½
+        // ç¡®ä¿ä¸»è¾¹æ¡†ä¹Ÿè·å¾—ç„¦ç‚¹æ ·å¼
         if (result && _mainBorder != null)
         {
             _mainBorder.Classes.Add("focused");
@@ -610,7 +695,7 @@ public partial class Select
     }
 
     /// <summary>
-    /// ÖØÖÃ¼üÅÌµ¼º½×´Ì¬
+    /// é‡ç½®é”®ç›˜å¯¼èˆªçŠ¶æ€
     /// </summary>
     public void ResetKeyboardNavigation()
     {

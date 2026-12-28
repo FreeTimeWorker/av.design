@@ -1,5 +1,7 @@
 using System;
+using System.Globalization;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -68,6 +70,11 @@ public partial class AvRangeSlider : TemplatedControl
         IsReadOnlyProperty.Changed.AddClassHandler<AvRangeSlider>((o, _) => o.UpdatePseudoClasses());
         IsEnabledProperty.Changed.AddClassHandler<AvRangeSlider>((o, _) => o.UpdatePseudoClasses());
         IsTooltipVisibleProperty.Changed.AddClassHandler<AvRangeSlider>((o, _) => o.UpdatePseudoClasses());
+
+        // 无障碍默认名称与状态随标题/范围同步
+        HeaderProperty.Changed.AddClassHandler<AvRangeSlider>((o, _) => o.SyncAutomationName());
+        LowerValueProperty.Changed.AddClassHandler<AvRangeSlider>((o, _) => { o.SyncAutomationName(); o.SyncAutomationStatus(); });
+        UpperValueProperty.Changed.AddClassHandler<AvRangeSlider>((o, _) => { o.SyncAutomationName(); o.SyncAutomationStatus(); });
     }
 
     #endregion
@@ -110,13 +117,49 @@ public partial class AvRangeSlider : TemplatedControl
     /// <summary>创建 AvRangeSlider 实例。</summary>
     public AvRangeSlider()
     {
+        Focusable = true;
+        IsTabStop = true;
         _committedLower = LowerValue;
         _committedUpper = UpperValue;
         _committedLowerCache = LowerValue;
         _committedUpperCache = UpperValue;
         _effectiveRangeCache = Math.Abs(UpperValue - LowerValue);
         UpdatePseudoClasses();
+        SyncAutomationName();
+        SyncAutomationStatus();
     }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = BuildAutomationName();
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        if (!string.IsNullOrWhiteSpace(Header)) return Header!.Trim();
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!;
+        return $"范围滑块 {FormatValue(LowerValue)}-{FormatValue(UpperValue)}";
+    }
+
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = $"当前范围 {FormatValue(LowerValue)} - {FormatValue(UpperValue)}";
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
+    }
+
+    private static string FormatValue(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
 
     #endregion
 

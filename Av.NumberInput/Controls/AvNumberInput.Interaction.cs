@@ -107,6 +107,7 @@ public partial class AvNumberInput
 
         // 初始焦点刷新
         RefreshIsFocused();
+        SyncAutomationName();
     }
 
     private void SyncTemplateState()

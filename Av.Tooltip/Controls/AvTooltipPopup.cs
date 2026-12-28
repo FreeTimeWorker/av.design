@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -122,6 +124,7 @@ public partial class AvTooltipPopup : ContentControl
         ShowArrowProperty.Changed.AddClassHandler<AvTooltipPopup>((o, _) => o.UpdatePseudoClasses());
         SizeProperty.Changed.AddClassHandler<AvTooltipPopup>((o, _) => o.UpdatePseudoClasses());
         IsOpenProperty.Changed.AddClassHandler<AvTooltipPopup>(OnIsOpenChanged);
+        ContentProperty.Changed.AddClassHandler<AvTooltipPopup>((o, _) => o.SyncAutomationLabels());
     }
 
     #endregion
@@ -134,6 +137,40 @@ public partial class AvTooltipPopup : ContentControl
         Focusable = false;
         IsTabStop = false;
         UpdatePseudoClasses();
+        SyncAutomationLabels();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private void SyncAutomationLabels()
+    {
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.ToolTip);
+        }
+
+        var contentText = Content switch
+        {
+            string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+            TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+            _ => null
+        };
+        var nextName = contentText ?? (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "提示");
+        var currentName = AutomationProperties.GetName(this);
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        var nextStatus = IsOpen ? "已显示" : "已隐藏";
+        var currentStatus = AutomationProperties.GetItemStatus(this);
+        if (string.IsNullOrEmpty(currentStatus) || currentStatus == _autoItemStatus)
+        {
+            _autoItemStatus = nextStatus;
+            if (currentStatus != nextStatus) AutomationProperties.SetItemStatus(this, nextStatus);
+        }
     }
 
     #endregion
@@ -216,6 +253,7 @@ public partial class AvTooltipPopup : ContentControl
         {
             popup.RaiseEvent(new RoutedEventArgs(ClosedEvent, popup));
         }
+        popup.SyncAutomationLabels();
     }
 
     #endregion

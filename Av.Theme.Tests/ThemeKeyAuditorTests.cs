@@ -1,5 +1,6 @@
 using Av.Theme.Runtime;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Theme.Tests;
 
@@ -9,9 +10,6 @@ namespace Av.Theme.Tests;
 /// </summary>
 public class ThemeKeyAuditorTests
 {
-    private const string RepoRoot = @"D:\Avalonia_Project\Design\Design";
-    private const string KeysTomlPath = RepoRoot + @"\Themes\keys.toml";
-
     private static ThemeDefinition BuildAuditTheme()
         => ThemeBuilder.Build(new ThemeBuilder.Options
         {

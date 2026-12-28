@@ -8,6 +8,12 @@ namespace Av.Dropdown.Events;
 /// </summary>
 public class ItemClickedEventArgs : RoutedEventArgs
 {
+    /// <summary>
+    /// 初始化 <see cref="ItemClickedEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源。</param>
+    /// <param name="item">被激活的菜单项数据。</param>
     public ItemClickedEventArgs(RoutedEvent routedEvent, object? source, IMenuItem? item)
         : base(routedEvent, source) => Item = item;
 

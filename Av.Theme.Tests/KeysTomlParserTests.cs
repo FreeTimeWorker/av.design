@@ -1,6 +1,7 @@
 using Av.Theme.Runtime;
 using Av.Theme.Tokens;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Theme.Tests;
 
@@ -10,9 +11,6 @@ namespace Av.Theme.Tests;
 /// </summary>
 public class KeysTomlParserTests
 {
-    /// <summary>仓库真实 keys.toml 绝对路径。</summary>
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     private static string ReadRealKeysToml() => File.ReadAllText(KeysTomlPath);
 
     [Fact]

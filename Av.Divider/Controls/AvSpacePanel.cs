@@ -32,18 +32,27 @@ public class AvSpacePanel : Panel
         WrapProperty.Changed.AddClassHandler<AvSpacePanel>((o, _) => o.InvalidateMeasure());
     }
 
+    /// <summary>
+    /// 排列方向：水平或垂直。
+    /// </summary>
     public SpaceDirection Direction
     {
         get => GetValue(DirectionProperty);
         set => SetValue(DirectionProperty, value);
     }
 
+    /// <summary>
+    /// 元素间距（行内及换行后的行间距）。
+    /// </summary>
     public double Spacing
     {
         get => GetValue(SpacingProperty);
         set => SetValue(SpacingProperty, value);
     }
 
+    /// <summary>
+    /// 是否换行：为 <c>true</c> 时主轴空间不足自动换行，行间距与行内间距相同。
+    /// </summary>
     public bool Wrap
     {
         get => GetValue(WrapProperty);
@@ -54,6 +63,9 @@ public class AvSpacePanel : Panel
     private double MainLimit(Size availableSize)
         => Direction == SpaceDirection.Vertical ? availableSize.Height : availableSize.Width;
 
+    /// <summary>
+    /// 测量子元素并按排列方向与换行设置计算面板期望尺寸。
+    /// </summary>
     protected override Size MeasureOverride(Size availableSize)
     {
         bool vertical = Direction == SpaceDirection.Vertical;
@@ -96,6 +108,9 @@ public class AvSpacePanel : Panel
         return vertical ? new Size(totalCross, totalMain) : new Size(totalMain, totalCross);
     }
 
+    /// <summary>
+    /// 按排列方向与换行结果，以 <see cref="Spacing"/> 为间距定位各子元素。
+    /// </summary>
     protected override Size ArrangeOverride(Size finalSize)
     {
         bool vertical = Direction == SpaceDirection.Vertical;

@@ -30,10 +30,10 @@ AvDivider.Variant
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Orientation` | `DividerOrientation` | get; set | 分割线方向：Horizontal（横向，默认）/ Vertical（纵向）。影响模板行列定义、线段走向与 ContentPosition 的语义映射（Vertical 时 Left↔Top、Right↔Bottom）。 |
-| `Content` | `object` | get; set | 中间内容（文字或任意自定义内容）。null → 无内容模式，渲染单条贯穿线；非 null（含空串 ""）→ 有内容模式。 |
-| `ContentPosition` | `DividerContentPosition` | get; set | 内容在分割线中的位置：Left / Center / Right。Horizontal 时决定短线段在左/两侧均衡/在右；Vertical 时 Left 映射为 Top、Right 映射为 Bottom。 |
-| `Variant` | `DividerVariant` | get; set | 线型：Solid（实线）/ Dashed（虚线）/ Dotted（点线）。仅影响线段的 StrokeDashArray 呈现，不影响布局。 |
+| `Orientation` | `DividerOrientation` | get; set | 分割线方向：水平或垂直。 |
+| `Content` | `object` | get; set | 中间内容（文字或任意自定义内容）；为 `null` 时渲染单条贯穿线。 |
+| `ContentPosition` | `DividerContentPosition` | get; set | 内容在分割线中的位置：左、居中或右（垂直方向映射为顶、居中或底）。 |
+| `Variant` | `DividerVariant` | get; set | 线型：实线、虚线或点线。 |
 
 **依赖属性字段**（4 个，均与同名属性一一对应）：`OrientationProperty`、`ContentProperty`、`ContentPositionProperty`、`VariantProperty`
 
@@ -128,10 +128,10 @@ AvSpacePanel
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Size` | `SpaceSize` | get; set | 子元素间距档位：XS / SM / MD / LG，映射间距 4 / 8 / 16 / 24。驱动 :size-* 伪类；面板 Spacing 由 States.axaml 按伪类绑定对应令牌。 |
-| `Direction` | `SpaceDirection` | get; set | 排列方向：Horizontal（水平，默认）/ Vertical（垂直）。驱动 :direction-* 伪类，同时由代码注入面板与各容器方向。 |
-| `Wrap` | `bool` | get; set | 是否换行。true → 面板 Wrap = true，容器宽度不足时子元素自动换行；false → 单行/单列排列。驱动 :wrap 伪类。 |
-| `Split` | `object` | get; set | 元素之间的分隔符内容（如 "\|"、图标、任意对象）。null → 不用分隔符；非 null 时每个非最后容器的 PART_Split 可见。 |
+| `Size` | `SpaceSize` | get; set | 子元素间距档位，映射为 4/8/16/24 像素。 |
+| `Direction` | `SpaceDirection` | get; set | 排列方向：水平或垂直。 |
+| `Wrap` | `bool` | get; set | 是否允许子元素在主轴空间不足时换行。 |
+| `Split` | `object` | get; set | 元素之间的分隔符内容；为 `null` 时不显示分隔符。 |
 
 **依赖属性字段**（4 个，均与同名属性一一对应）：`SizeProperty`、`DirectionProperty`、`WrapProperty`、`SplitProperty`
 
@@ -158,9 +158,9 @@ AvSpacePanel.Wrap
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Direction` | `SpaceDirection` | get; set | 排列方向（Horizontal/Vertical），变化时重排。 |
-| `Spacing` | `double` | get; set | 元素间距（行内），由 AvSpace 的 :size-* 选择器 Setter 绑定令牌（文档 §6.3，不经代码注入）。 |
-| `Wrap` | `bool` | get; set | 是否换行：true → 主轴超宽/超高自动换行，行间距与行内间距同值。 |
+| `Direction` | `SpaceDirection` | get; set | 排列方向：水平或垂直。 |
+| `Spacing` | `double` | get; set | 元素间距（行内及换行后的行间距）。 |
+| `Wrap` | `bool` | get; set | 是否换行：为 `true` 时主轴空间不足自动换行，行间距与行内间距相同。 |
 
 **依赖属性字段**（3 个，均与同名属性一一对应）：`DirectionProperty`、`SpacingProperty`、`WrapProperty`
 

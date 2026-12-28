@@ -24,6 +24,9 @@ public partial class AvDivider
 
     #region OnApplyTemplate
 
+    /// <summary>
+    /// 应用控件模板：定位根网格、两条线段与内容承载部件，应用线厚并重建布局结构与线段坐标。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);

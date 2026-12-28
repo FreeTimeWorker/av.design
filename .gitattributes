@@ -61,3 +61,9 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+###############################################################################
+# Encoding protection: all source files must be UTF-8 (see .editorconfig).
+# Do not save *.cs / *.axaml / *.toml / *.csproj as GBK or GB2312.
+# Line endings are normalized to LF in the repository by `* text=auto` above.
+# Verify with: file --mime-encoding <file>
+###############################################################################

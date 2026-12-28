@@ -1,5 +1,7 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 
@@ -24,15 +26,27 @@ public class AvSkeleton : TemplatedControl
 {
     #region Styled Properties
 
+    /// <summary>
+    /// 是否处于加载中（骨架可见）的样式属性，默认 <c>true</c>。
+    /// </summary>
     public static readonly StyledProperty<bool> IsLoadingProperty =
         AvaloniaProperty.Register<AvSkeleton, bool>(nameof(IsLoading), true);
 
+    /// <summary>
+    /// 是否使用圆形占位的样式属性，默认 <c>false</c>。
+    /// </summary>
     public static readonly StyledProperty<bool> IsCircleProperty =
         AvaloniaProperty.Register<AvSkeleton, bool>(nameof(IsCircle));
 
+    /// <summary>
+    /// 是否启用流光/闪烁动画的样式属性，默认 <c>true</c>。
+    /// </summary>
     public static readonly StyledProperty<bool> IsAnimatedProperty =
         AvaloniaProperty.Register<AvSkeleton, bool>(nameof(IsAnimated), true);
 
+    /// <summary>
+    /// 占位行数的样式属性，默认 <c>1</c>。
+    /// </summary>
     public static readonly StyledProperty<int> RowsProperty =
         AvaloniaProperty.Register<AvSkeleton, int>(nameof(Rows), 1);
 
@@ -45,6 +59,9 @@ public class AvSkeleton : TemplatedControl
         IsAnimatedProperty.Changed.AddClassHandler<AvSkeleton>((o, _) => o.UpdatePseudoClasses());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvSkeleton"/> 实例并刷新伪类。
+    /// </summary>
     public AvSkeleton()
     {
         UpdatePseudoClasses();
@@ -78,10 +95,35 @@ public class AvSkeleton : TemplatedControl
         set => SetValue(RowsProperty, value);
     }
 
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
     private void UpdatePseudoClasses()
     {
         PseudoClasses.Set(":loading", IsLoading);
         PseudoClasses.Set(":circle", IsCircle);
         PseudoClasses.Set(":animated", IsAnimated);
+
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Pane);
+        }
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = !string.IsNullOrWhiteSpace(Name)
+            ? Name!.Trim()
+            : (IsLoading ? "内容加载中" : "内容加载完成");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        var nextStatus = IsLoading ? "加载中" : "已加载完成";
+        var currentStatus = AutomationProperties.GetItemStatus(this);
+        if (string.IsNullOrEmpty(currentStatus) || currentStatus == _autoItemStatus)
+        {
+            _autoItemStatus = nextStatus;
+            if (currentStatus != nextStatus) AutomationProperties.SetItemStatus(this, nextStatus);
+        }
     }
 }

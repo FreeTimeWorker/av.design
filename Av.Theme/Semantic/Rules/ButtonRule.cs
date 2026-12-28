@@ -5,8 +5,8 @@ using Av.Theme.Runtime;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// Button ×é¼şÓïÒå¹æÔò£ºÓ³Éä Av.Brush.Button.* µ½Ö÷É«/´íÎóÉ«/ÖĞĞÔÉ«µ÷²¢¸½¼Ó×´Ì¬ Alpha¡£
-/// Ö§³Ö Background / Border / Foreground ¼° Hover / Pressed / Disabled / Danger / Text ³¡¾°¡£
+/// Button ç»„ä»¶è¯­ä¹‰è§„åˆ™ï¼šæ˜ å°„ Av.Brush.Button.* åˆ°ä¸»è‰²/é”™è¯¯è‰²/ä¸­æ€§è‰²è°ƒå¹¶é™„åŠ çŠ¶æ€ Alphaã€‚
+/// æ”¯æŒ Background / Border / Foreground åŠ Hover / Pressed / Disabled / Danger / Text åœºæ™¯ã€‚
 /// </summary>
 internal sealed class ButtonRule : ISemanticRule
 {
@@ -18,11 +18,11 @@ internal sealed class ButtonRule : ISemanticRule
             bool dark = theme.IsDark;
             mapped = path switch
             {
-                // ±³¾°
+                // èƒŒæ™¯
                 "Background" => new SemanticResource(key, "palette:Primary:500"),
                 "Background.Hover" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:600"),
                 "Background.Pressed" => new SemanticResource(key, dark ? "palette:Primary:500" : "palette:Primary:700"),
-                // ½ûÓÃÌ¬£ºÊµÉ«»­Ë¢±í´ï£¨Ä£°å²ã²»µşÕûÌå Opacity£¬È¡Öµ¿Ú¾¶¼û DisabledTone£©
+                // ç¦ç”¨æ€ï¼šå®è‰²ç”»åˆ·è¡¨è¾¾ï¼ˆæ¨¡æ¿å±‚ä¸å æ•´ä½“ Opacityï¼Œå–å€¼å£å¾„è§ DisabledToneï¼‰
                 "Background.Disabled" => DisabledTone.Fill(key, dark),
                 "Background.Secondary" => new SemanticResource(key, "palette:Secondary:500"),
                 "Background.Secondary.Hover" => new SemanticResource(key, dark ? "palette:Secondary:400" : "palette:Secondary:600"),
@@ -32,7 +32,7 @@ internal sealed class ButtonRule : ISemanticRule
                 "Background.Danger" => new SemanticResource(key, "palette:Error:500"),
                 "Background.Danger.Hover" => new SemanticResource(key, dark ? "palette:Error:400" : "palette:Error:600"),
 
-                // ±ß¿ò
+                // è¾¹æ¡†
                 "Border" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
                 "Border.Hover" => new SemanticResource(key, dark ? "palette:Primary:300" : "palette:Primary:600"),
                 "Border.Pressed" => new SemanticResource(key, dark ? "palette:Primary:500" : "palette:Primary:700"),
@@ -41,7 +41,7 @@ internal sealed class ButtonRule : ISemanticRule
                 "Border.Secondary" => new SemanticResource(key, dark ? "palette:Secondary:400" : "palette:Secondary:500"),
                 "Border.Secondary.Hover" => new SemanticResource(key, dark ? "palette:Secondary:300" : "palette:Secondary:600"),
 
-                // Ç°¾°
+                // å‰æ™¯
                 "Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
                 "Foreground.Hover" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),
                 "Foreground.Disabled" => DisabledTone.Foreground(key, dark),

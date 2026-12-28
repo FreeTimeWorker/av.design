@@ -7,16 +7,16 @@ using Av.Form.Models;
 namespace Av.Form.Services;
 
 /// <summary>
-/// ±íµ¥ÑéÖ¤·şÎñ
-/// Ìá¹©Í³Ò»µÄ±íµ¥ÑéÖ¤API£¬²»Éæ¼°UIÕ¹Ê¾
+/// è¡¨å•éªŒè¯æœåŠ¡
+/// æä¾›ç»Ÿä¸€çš„è¡¨å•éªŒè¯APIï¼Œä¸æ¶‰åŠUIå±•ç¤º
 /// </summary>
 public class FormValidationService
 {
 
-    #region ÑéÖ¤·½·¨
+    #region éªŒè¯æ–¹æ³•
 
     /// <summary>
-    /// Òì²½ÑéÖ¤FormItem¼¯ºÏ
+    /// å¼‚æ­¥éªŒè¯FormItemé›†åˆ
     /// </summary>
     public async Task<ValidationResult> ValidateAsync(IEnumerable<Av.FormItem.Controls.FormItem> formItems)
     {
@@ -32,7 +32,7 @@ public class FormValidationService
         var itemsToValidate = formItems.ToList();
         result.ValidatedItemsCount = itemsToValidate.Count;
 
-        // Èç¹ûÃ»ÓĞFormItem£¬Ö±½Ó·µ»Ø³É¹¦½á¹û
+        // å¦‚æœæ²¡æœ‰FormItemï¼Œç›´æ¥è¿”å›æˆåŠŸç»“æœ
         if (itemsToValidate.Count == 0)
         {
             result.ElapsedMilliseconds = (DateTime.Now - startTime).TotalMilliseconds;
@@ -41,11 +41,11 @@ public class FormValidationService
 
         try
         {
-            // ²¢ĞĞÑéÖ¤ËùÓĞFormItem£¨Èç¹ûÖ§³ÖÒì²½ÑéÖ¤£©
+            // å¹¶è¡ŒéªŒè¯æ‰€æœ‰FormItemï¼ˆå¦‚æœæ”¯æŒå¼‚æ­¥éªŒè¯ï¼‰
             var validationTasks = itemsToValidate.Select(ValidateFormItemAsync).ToArray();
             var validationResults = await Task.WhenAll(validationTasks);
 
-            // ÊÕ¼¯ÑéÖ¤½á¹û
+            // æ”¶é›†éªŒè¯ç»“æœ
             foreach (var itemResult in validationResults)
             {
                 if (itemResult != null)
@@ -57,12 +57,12 @@ public class FormValidationService
         }
         catch (Exception ex)
         {
-            // ÑéÖ¤¹ı³ÌÖĞ·¢ÉúÒì³£
+            // éªŒè¯è¿‡ç¨‹ä¸­å‘ç”Ÿå¼‚å¸¸
             result.IsValid = false;
             result.Errors.Add(new ValidationError
             {
                 FieldName = "System",
-                ErrorMessage = $"ÑéÖ¤¹ı³ÌÖĞ·¢Éú´íÎó: {ex.Message}",
+                ErrorMessage = $"éªŒè¯è¿‡ç¨‹ä¸­å‘ç”Ÿé”™è¯¯: {ex.Message}",
                 ErrorCode = "VALIDATION_EXCEPTION",
                 FieldValue = null
             });
@@ -73,7 +73,7 @@ public class FormValidationService
     }
 
     /// <summary>
-    /// Í¬²½ÑéÖ¤FormItem¼¯ºÏ£¨¼æÈİĞÔ·½·¨£©
+    /// åŒæ­¥éªŒè¯FormItemé›†åˆï¼ˆå…¼å®¹æ€§æ–¹æ³•ï¼‰
     /// </summary>
     public ValidationResult Validate(IEnumerable<Av.FormItem.Controls.FormItem> formItems)
     {
@@ -83,13 +83,13 @@ public class FormValidationService
         }
         catch (AggregateException ex) when (ex.InnerException != null)
         {
-            // Õ¹¿ªAggregateException
+            // å±•å¼€AggregateException
             throw ex.InnerException;
         }
     }
 
     /// <summary>
-    /// ÑéÖ¤µ¥¸öFormItem
+    /// éªŒè¯å•ä¸ªFormItem
     /// </summary>
     public ValidationError? ValidateSingleItem(Av.FormItem.Controls.FormItem formItem)
     {
@@ -118,7 +118,7 @@ public class FormValidationService
             return new ValidationError
             {
                 FieldName = GetFieldName(formItem),
-                ErrorMessage = $"ÑéÖ¤Ê±·¢ÉúÒì³£: {ex.Message}",
+                ErrorMessage = $"éªŒè¯æ—¶å‘ç”Ÿå¼‚å¸¸: {ex.Message}",
                 FieldValue = GetFormItemValue(formItem),
                 ErrorCode = "VALIDATION_EXCEPTION"
             };
@@ -126,43 +126,43 @@ public class FormValidationService
     }
 
     /// <summary>
-    /// Òì²½ÑéÖ¤µ¥¸öFormItem
+    /// å¼‚æ­¥éªŒè¯å•ä¸ªFormItem
     /// </summary>
     private async Task<ValidationError?> ValidateFormItemAsync(Av.FormItem.Controls.FormItem formItem)
     {
-        // ÔÚUIÏß³ÌÉÏÖ´ĞĞÑéÖ¤
+        // åœ¨UIçº¿ç¨‹ä¸Šæ‰§è¡ŒéªŒè¯
         return await Task.Run(() => ValidateSingleItem(formItem));
     }
 
     #endregion
 
-    #region ÊµÓÃ·½·¨
+    #region å®ç”¨æ–¹æ³•
 
     /// <summary>
-    /// »ñÈ¡FormItemµÄ×Ö¶ÎÃû³Æ
+    /// è·å–FormItemçš„å­—æ®µåç§°
     /// </summary>
     private string GetFieldName(Av.FormItem.Controls.FormItem formItem)
     {
-        // ÓÅÏÈÊ¹ÓÃNameÊôĞÔ
+        // ä¼˜å…ˆä½¿ç”¨Nameå±æ€§
         if (!string.IsNullOrWhiteSpace(formItem.Name))
             return formItem.Name;
 
-        // Æä´ÎÊ¹ÓÃLabelÊôĞÔ
+        // å…¶æ¬¡ä½¿ç”¨Labelå±æ€§
         if (!string.IsNullOrWhiteSpace(formItem.Label))
             return formItem.Label;
 
-        // ×îºóÊ¹ÓÃÀàĞÍÃû³Æ¼ÓË÷Òı
+        // æœ€åä½¿ç”¨ç±»å‹åç§°åŠ ç´¢å¼•
         return $"FormItem_{formItem.GetHashCode()}";
     }
 
     /// <summary>
-    /// »ñÈ¡FormItemµÄµ±Ç°Öµ
+    /// è·å–FormItemçš„å½“å‰å€¼
     /// </summary>
     private object? GetFormItemValue(Av.FormItem.Controls.FormItem formItem)
     {
         try
         {
-            // ³¢ÊÔ´ÓDataContextºÍ°ó¶¨Â·¾¶»ñÈ¡Öµ
+            // å°è¯•ä»DataContextå’Œç»‘å®šè·¯å¾„è·å–å€¼
             if (formItem.DataContext != null && formItem.ActualBinding is Avalonia.Data.Binding binding)
             {
                 var propertyPath = binding.Path;
@@ -174,7 +174,7 @@ public class FormValidationService
                 }
             }
 
-            // ³¢ÊÔ´ÓContent¿Ø¼ş»ñÈ¡Öµ
+            // å°è¯•ä»Contentæ§ä»¶è·å–å€¼
             return GetValueFromContent(formItem.Content);
         }
         catch
@@ -184,7 +184,7 @@ public class FormValidationService
     }
 
     /// <summary>
-    /// ´ÓContent¿Ø¼ş»ñÈ¡Öµ
+    /// ä»Contentæ§ä»¶è·å–å€¼
     /// </summary>
     private object? GetValueFromContent(object? content)
     {
@@ -202,10 +202,10 @@ public class FormValidationService
 
     #endregion
 
-    #region ÑéÖ¤½á¹û·ÖÎö
+    #region éªŒè¯ç»“æœåˆ†æ
 
     /// <summary>
-    /// °´×Ö¶Î·Ö×éÑéÖ¤´íÎó
+    /// æŒ‰å­—æ®µåˆ†ç»„éªŒè¯é”™è¯¯
     /// </summary>
     public Dictionary<string, List<ValidationError>> GroupErrorsByField(ValidationResult result)
     {
@@ -215,7 +215,7 @@ public class FormValidationService
     }
 
     /// <summary>
-    /// »ñÈ¡ÑéÖ¤ÕªÒªĞÅÏ¢
+    /// è·å–éªŒè¯æ‘˜è¦ä¿¡æ¯
     /// </summary>
     public ValidationSummary GetValidationSummary(ValidationResult result)
     {
@@ -234,7 +234,7 @@ public class FormValidationService
 }
 
 /// <summary>
-/// ÑéÖ¤ÕªÒªĞÅÏ¢
+/// éªŒè¯æ‘˜è¦ä¿¡æ¯
 /// </summary>
 public class ValidationSummary
 {
@@ -257,6 +257,6 @@ public class ValidationSummary
     /// <inheritdoc/>
     public override string ToString()
     {
-        return $"ÑéÖ¤½á¹û: {ValidFields}/{TotalFields} Í¨¹ı£¬ºÄÊ± {ElapsedMilliseconds:F2}ms";
+        return $"éªŒè¯ç»“æœ: {ValidFields}/{TotalFields} é€šè¿‡ï¼Œè€—æ—¶ {ElapsedMilliseconds:F2}ms";
     }
 }

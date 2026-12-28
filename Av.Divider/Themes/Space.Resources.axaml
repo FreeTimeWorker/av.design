@@ -11,7 +11,7 @@
 
     <ResourceDictionary x:Key="Default">
       <!-- 画刷（1 个） -->
-      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#7A7A7A"/>
 
       <!-- 尺寸（5 个 double） -->
       <x:Double x:Key="Av.Double.Space.SizeXS">4</x:Double>
@@ -23,12 +23,12 @@
 
     <ResourceDictionary x:Key="Light">
       <!-- 分隔符文字颜色：Neutral:600（次要文字） -->
-      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#475569"/>
+      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#7A7A7A"/>
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
       <!-- 分隔符文字颜色：Neutral:300（次要文字） -->
-      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#CBD5E1"/>
+      <SolidColorBrush x:Key="Av.Brush.Space.Split.TextFg" Color="#7A7A7A"/>
     </ResourceDictionary>
 
   </ResourceDictionary.ThemeDictionaries>

@@ -11,13 +11,13 @@
     <!-- 单包分发中心：仓库内唯一产 nupkg 的项目（Directory.Build.props 已全局 IsPackable=false） -->
     <IsPackable>true</IsPackable>
     <PackageId>Av.Design</PackageId>
-    <Version>0.5.1</Version>
+    <Version>0.5.2</Version>
     <Authors>Av.Design</Authors>
     <Title>Av.Design —— Avalonia 企业应用组件库（单包）</Title>
     <Description>Av Avalonia 组件库单包分发：39 个组件程序集 + 内置默认主题，一行 AvDesignHost.Configure() 全库可用。目标框架 net10.0（消费方项目也须为 net10.0）。XAML 用 xmlns:av="https://av.design/ui"。安装步骤与常见问题见包内 README。</Description>
     <PackageTags>avalonia;ui;controls;desktop;design-system;theme</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>0.5.1：禁用态可读性修复——全库禁用态不再叠加整体 Opacity，改由实色禁用画刷表达（禁用文字对禁用底色约 3.5:1，此前浅色主题下三层透明度相乘只剩 1.2:1，肉眼无法分辨）；统一取值口径见 Theme/Semantic/Rules/DisabledTone。新增禁用画刷：NumberInput.Background.Disabled、Select.Background.Disabled/Border.Disabled/Foreground.Disabled、DatePicker/TimePicker/DateRangePicker.Background.Disabled、Steps.Circle.Disabled.Background/Border/Foreground、Dropdown.Foreground.Disabled。移除已失效的 Av.Double.Opacity.TextBox.Disabled、Button/CheckBox/RadioButton/Switch 的 Disabled 透明度令牌与 FormItemDisabledOpacity——自定义主题若引用过这些键，请改用对应的 *Disabled 画刷。以下为 0.5.0 及更早的变更记录。0.5.0：源码、模板与 AI skill 托管到 https://gitee.com/zzf_1/av.-design；随包文档中的内网包源地址脱敏为占位符 `http://&lt;内网BaGet主机&gt;:9999/v3/index.json`，公开环境请按团队实际地址替换。以下为 0.4.1 及更早的变更记录。0.4.1：修复 AvTextBox 多行输入的模板缺陷——模板里补上 ScrollViewer（PART_ScrollViewer，基类 TextBox 的模板契约）：多行框现在能内部滚动，且高度受限（Height/MaxHeight/固定行高）时粘贴大段多行文本不再栈溢出崩溃（此前进程直接以 0xc00000fd 退出，清空后 Ctrl+V 粘贴私钥一类长文本必现）。单行居中与既有交互不变。0.4.0：主题落地补最后一段——新增 AvDesignHost.UseUserTheme(path) / ClearUserTheme() / UserThemePath / HasUserTheme：把主题编辑器导出的 *.user.toml 交给宿主后，SetThemeVariant() 切明暗会自动带上用户覆盖重建（此前手工 ThemeBuilder.Build 的写法会被切明暗悄悄打回默认主题）。包内新增 documentation/guides/user-theme.md（导出 → 放项目 Themes/ → 复制到输出目录 → 启动一行接入）。同时含 0.3.0 以来的组件变更：SelectTable 单选单击即选 / 多选确定提交与整行数据出口、Av.Select 嵌套弹层失焦判定、Av.DataGrid 三处缺陷、Av.Tree/Av.SelectTree 节点可选性。0.3.0：新增公开 API AvDesignHost.ThemeKeysPath / ThemesDirectory——消费方由此拿到内置主题的 keys.toml 路径，可基于它构建自定义主题（换主色 / 主题编辑器）。随包附带 documentation/（全量 API 参考 + 使用文档）。0.2.2：补齐 7 个组件的 XML 文档注释。0.2.1：修正 README 的包源说明。0.2.0：补全包元数据与 README；首次随包分发组件 XML 文档注释。</PackageReleaseNotes>
+    <PackageReleaseNotes>0.5.2：无障碍与键盘补全——Dialog/Drawer/Toast/Notification/Tooltip/Alert/Result/Loading/Progress/Empty/Skeleton/Marker 及导航/选择/日期控件补充默认 Automation Name/HelpText/ItemStatus/角色与关闭按钮命名，关闭弹层支持 Esc，列表/树支持方向键导航，SelectTable/SelectTree 弹层内 Tab 循环与 Esc 关闭。DataGrid.cs 与 Tree.cs 按职责拆分为 partial 文件（不改公开 API 与行为）。新增并补充 Button/Empty/Skeleton/Loading 行为测试与主题兜底回归测试；修复 AvButton 缺少 Av.Double.ButtonIconGap.MD 资源时 InvalidCastException 兜底失效。主题兜底：组件资源画刷与默认主题令牌 Light/Dark 值同步，补全 TimePicker Shortcut Background.Pressed 令牌与 27 个暗色兜底键（自定义主题若引用旧静态兜底色请以主题生成值为准）。以下为 0.5.1 及更早的变更记录。0.5.1：禁用态可读性修复——全库禁用态不再叠加整体 Opacity，改由实色禁用画刷表达（禁用文字对禁用底色约 3.5:1，此前浅色主题下三层透明度相乘只剩 1.2:1，肉眼无法分辨）；统一取值口径见 Theme/Semantic/Rules/DisabledTone。新增禁用画刷：NumberInput.Background.Disabled、Select.Background.Disabled/Border.Disabled/Foreground.Disabled、DatePicker/TimePicker/DateRangePicker.Background.Disabled、Steps.Circle.Disabled.Background/Border/Foreground、Dropdown.Foreground.Disabled。移除已失效的 Av.Double.Opacity.TextBox.Disabled、Button/CheckBox/RadioButton/Switch 的 Disabled 透明度令牌与 FormItemDisabledOpacity——自定义主题若引用过这些键，请改用对应的 *Disabled 画刷。以下为 0.5.0 及更早的变更记录。0.5.0：源码、模板与 AI skill 托管到 https://gitee.com/zzf_1/av.-design；随包文档中的内网包源地址脱敏为占位符 `http://&lt;内网BaGet主机&gt;:9999/v3/index.json`，公开环境请按团队实际地址替换。以下为 0.4.1 及更早的变更记录。0.4.1：修复 AvTextBox 多行输入的模板缺陷——模板里补上 ScrollViewer（PART_ScrollViewer，基类 TextBox 的模板契约）：多行框现在能内部滚动，且高度受限（Height/MaxHeight/固定行高）时粘贴大段多行文本不再栈溢出崩溃（此前进程直接以 0xc00000fd 退出，清空后 Ctrl+V 粘贴私钥一类长文本必现）。单行居中与既有交互不变。0.4.0：主题落地补最后一段——新增 AvDesignHost.UseUserTheme(path) / ClearUserTheme() / UserThemePath / HasUserTheme：把主题编辑器导出的 *.user.toml 交给宿主后，SetThemeVariant() 切明暗会自动带上用户覆盖重建（此前手工 ThemeBuilder.Build 的写法会被切明暗悄悄打回默认主题）。包内新增 documentation/guides/user-theme.md（导出 → 放项目 Themes/ → 复制到输出目录 → 启动一行接入）。同时含 0.3.0 以来的组件变更：SelectTable 单选单击即选 / 多选确定提交与整行数据出口、Av.Select 嵌套弹层失焦判定、Av.DataGrid 三处缺陷、Av.Tree/Av.SelectTree 节点可选性。0.3.0：新增公开 API AvDesignHost.ThemeKeysPath / ThemesDirectory——消费方由此拿到内置主题的 keys.toml 路径，可基于它构建自定义主题（换主色 / 主题编辑器）。随包附带 documentation/（全量 API 参考 + 使用文档）。0.2.2：补齐 7 个组件的 XML 文档注释。0.2.1：修正 README 的包源说明。0.2.0：补全包元数据与 README；首次随包分发组件 XML 文档注释。</PackageReleaseNotes>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
@@ -28,12 +28,12 @@
 
   <ItemGroup>
     <!-- 组件程序集的运行时依赖闭包（与各组件 csproj 引用一致；组件作为项目引用不产包，故在 hub 显式声明） -->
-    <PackageReference Include="Avalonia" Version="12.0.5" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.5" />
-    <PackageReference Include="ReactiveUI" Version="23.2.28" />
-    <PackageReference Include="Tomlyn" Version="2.9.0" />
-    <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
-    <PackageReference Include="TinyPinyin" Version="1.1.0" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="ReactiveUI" />
+    <PackageReference Include="Tomlyn" />
+    <PackageReference Include="System.ComponentModel.Annotations" />
+    <PackageReference Include="TinyPinyin" />
   </ItemGroup>
 
   <ItemGroup>
@@ -75,8 +75,8 @@
        注：文档项由评估期 glob 收集，因此**新增组件**的文档文件在它第一次发布的那个包里不会被收进去
        （需再打一次包）；已有文件的**内容**更新不受影响。 -->
   <Target Name="GenerateApiDocumentation" AfterTargets="Build" Condition="'$(GenerateDocs)' == 'true'">
-    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\tools\ApiDocGen\ApiDocGen.csproj&quot; -c $(Configuration) -v:q --nologo" />
-    <Exec Command="dotnet &quot;$(MSBuildThisFileDirectory)..\tools\ApiDocGen\bin\$(Configuration)\net10.0\ApiDocGen.dll&quot; &quot;$(MSBuildThisFileDirectory)bin\$(Configuration)\$(TargetFramework)&quot; &quot;$(MSBuildThisFileDirectory)documentation\api&quot;" />
+    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)../tools/ApiDocGen/ApiDocGen.csproj&quot; -c $(Configuration) -v:q --nologo" />
+    <Exec Command="dotnet &quot;$(MSBuildThisFileDirectory)../tools/ApiDocGen/bin/$(Configuration)/net10.0/ApiDocGen.dll&quot; &quot;$(MSBuildThisFileDirectory)bin/$(Configuration)/$(TargetFramework)&quot; &quot;$(MSBuildThisFileDirectory)documentation/api&quot;" />
   </Target>
 
   <!-- 默认主题随包嵌入：keys.toml + tokens/*.toml 构建期链接进程序集（与仓库 Themes/ 永同步） -->

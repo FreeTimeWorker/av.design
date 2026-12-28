@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Av.Tree">
 
-	<!-- Tree ¿Ø¼þÄ£°å -->
+	<!-- Tree æŽ§ä»¶æ¨¡æ¿ -->
 	<Style Selector="local|Tree">
 		<Setter Property="Template">
 			<ControlTemplate>
@@ -16,19 +16,19 @@
 							<RowDefinition Height="*"/>
 						</Grid.RowDefinitions>
 						
-						<!-- ±íÍ·ÇøÓò -->
+						<!-- è¡¨å¤´åŒºåŸŸ -->
 						<Border x:Name="HeaderBorder"
 						        Grid.Row="0"
 						        IsVisible="{TemplateBinding RenderHeader}"
 						        Background="{TemplateBinding HeaderBackground}"
 						        BorderBrush="{TemplateBinding HeaderBorderBrush}"
 						        BorderThickness="0,0,0,1">
-							<!-- HeaderGrid ¸ß¶ÈÓÉ RenderHeaderContent Ð´ÈëµÄ RowDefinition(Height=HeaderRowHeight) ³ÐÔØ£¬
-							     ÊôÐÔ±ä»¯¾­ ScheduleHeaderRowHeightUpdate ÇáÁ¿¸ÄÐ´ÐÐ¶¨Òå¼´¿ÉÊµÊ±ÉúÐ§£¨²»Ëø¹Ì¶¨ Height£©¡£ -->
+							<!-- HeaderGrid é«˜åº¦ç”± RenderHeaderContent å†™å…¥çš„ RowDefinition(Height=HeaderRowHeight) æ‰¿è½½ï¼Œ
+							     å±žæ€§å˜åŒ–ç» ScheduleHeaderRowHeightUpdate è½»é‡æ”¹å†™è¡Œå®šä¹‰å³å¯å®žæ—¶ç”Ÿæ•ˆï¼ˆä¸é”å›ºå®š Heightï¼‰ã€‚ -->
 							<Grid x:Name="HeaderGrid"/>
 						</Border>
 						
-						<!-- ±íÌåÇøÓò -->
+						<!-- è¡¨ä½“åŒºåŸŸ -->
 						<Border x:Name="BodyBorder"
 						        Grid.Row="1"
 						        Background="{TemplateBinding BodyBackground}"

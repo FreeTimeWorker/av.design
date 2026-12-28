@@ -22,12 +22,18 @@ public partial class AvSteps
     public static readonly RoutedEvent<CurrentChangedEventArgs> CurrentChangedEvent =
         RoutedEvent.Register<AvSteps, CurrentChangedEventArgs>(nameof(CurrentChanged), RoutingStrategies.Bubble);
 
+    /// <summary>
+    /// 用户点击某一步（仅 <see cref="IsClickable"/> 为 <c>true</c> 且该步未禁用时触发）的冒泡路由事件。
+    /// </summary>
     public event EventHandler<StepClickedEventArgs>? StepClicked
     {
         add => AddHandler(StepClickedEvent, value);
         remove => RemoveHandler(StepClickedEvent, value);
     }
 
+    /// <summary>
+    /// <see cref="Current"/> 变化后触发的冒泡路由事件（来源：用户点击跳转或代码赋值）。
+    /// </summary>
     public event EventHandler<CurrentChangedEventArgs>? CurrentChanged
     {
         add => AddHandler(CurrentChangedEvent, value);

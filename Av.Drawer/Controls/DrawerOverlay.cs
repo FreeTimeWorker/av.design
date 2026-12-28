@@ -46,6 +46,9 @@ public class DrawerOverlay : Panel
     private readonly Border _mask;
     private readonly Panel _drawerContainer;
 
+    /// <summary>
+    /// 初始化 <see cref="DrawerOverlay"/> 实例，构建遮罩与抽屉容器并刷新伪类。
+    /// </summary>
     public DrawerOverlay()
     {
         Focusable = true;
@@ -84,18 +87,27 @@ public class DrawerOverlay : Panel
 
     #region 属性访问器
 
+    /// <summary>
+    /// 遮罩画刷。
+    /// </summary>
     public IBrush? MaskBrush
     {
         get => GetValue(MaskBrushProperty);
         set => SetValue(MaskBrushProperty, value);
     }
 
+    /// <summary>
+    /// 点击遮罩是否关闭抽屉，默认 <c>true</c>。
+    /// </summary>
     public bool MaskClosable
     {
         get => GetValue(MaskClosableProperty);
         set => SetValue(MaskClosableProperty, value);
     }
 
+    /// <summary>
+    /// 当前显示的抽屉。
+    /// </summary>
     public AvDrawer? CurrentDrawer
     {
         get => GetValue(CurrentDrawerProperty);
@@ -152,6 +164,9 @@ public class DrawerOverlay : Panel
 
     #region 焦点陷阱
 
+    /// <summary>
+    /// 处理键盘输入：Tab 在抽屉内循环焦点形成焦点陷阱，ESC 按配置关闭当前抽屉。
+    /// </summary>
     protected override void OnKeyDown(KeyEventArgs e)
     {
         if (e.Key == Key.Tab)

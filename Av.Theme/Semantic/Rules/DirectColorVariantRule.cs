@@ -5,8 +5,8 @@ using Av.Theme.Contrast;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// Ö±½ÓÉ«½× Color ¹æÔò£ºÆ¥Åä Av.Color.{Palette}.{Step} ĞÎÊ½£¬ÇÒ Step ÎªÊıÖµ¡£
-/// Ö±½Ó½«ÆäÓ³ÉäÎª palette:{Palette}:{Step} ÒÔ±ã ThemeManager ºóĞøÉú³É¾ßÌåÑÕÉ«Óë»­Ë¢ÒıÓÃ¡£
+/// ç›´æ¥è‰²é˜¶ Color è§„åˆ™ï¼šåŒ¹é… Av.Color.{Palette}.{Step} å½¢å¼ï¼Œä¸” Step ä¸ºæ•°å€¼ã€‚
+/// ç›´æ¥å°†å…¶æ˜ å°„ä¸º palette:{Palette}:{Step} ä»¥ä¾¿ ThemeManager åç»­ç”Ÿæˆå…·ä½“é¢œè‰²ä¸ç”»åˆ·å¼•ç”¨ã€‚
 /// </summary>
 internal sealed class DirectColorVariantRule : ISemanticRule
 {

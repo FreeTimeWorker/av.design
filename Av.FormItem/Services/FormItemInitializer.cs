@@ -7,7 +7,7 @@ using System.Globalization;
 namespace Av.FormItem.Services
 {
     /// <summary>
-    /// FormItem ×é¼ş³õÊ¼»¯·şÎñ
+    /// FormItem ç»„ä»¶åˆå§‹åŒ–æœåŠ¡
     /// </summary>
     public static class FormItemInitializer
     {
@@ -15,26 +15,26 @@ namespace Av.FormItem.Services
         private static readonly object _lockObject = new();
 
         /// <summary>
-        /// ³õÊ¼»¯ FormItem ×é¼ş
+        /// åˆå§‹åŒ– FormItem ç»„ä»¶
         /// </summary>
-        /// <param name="application">Ó¦ÓÃ³ÌĞòÊµÀı</param>
-        /// <param name="localizationOptions">±¾µØ»¯ÅäÖÃ</param>
+        /// <param name="application">åº”ç”¨ç¨‹åºå®ä¾‹</param>
+        /// <param name="localizationOptions">æœ¬åœ°åŒ–é…ç½®</param>
         public static void Initialize(Application application, LocalizationOptions? localizationOptions = null)
         {
             lock (_lockObject)
             {
                 if (_isInitialized) return;
 
-                // ³õÊ¼»¯Ö÷Ìâ·şÎñ
+                // åˆå§‹åŒ–ä¸»é¢˜æœåŠ¡
                 ThemeService.Initialize(application);
 
-                // ³õÊ¼»¯±¾µØ»¯·şÎñ
+                // åˆå§‹åŒ–æœ¬åœ°åŒ–æœåŠ¡
                 if (localizationOptions != null)
                 {
                     LocalizationService.Configure(localizationOptions);
                 }
 
-                // ¼ÓÔØÖ÷Ìâ×ÊÔ´
+                // åŠ è½½ä¸»é¢˜èµ„æº
                 LoadThemeResources(application);
 
                 _isInitialized = true;
@@ -42,9 +42,9 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// ¿ìËÙ³õÊ¼»¯£¨Ê¹ÓÃÄ¬ÈÏÅäÖÃ£©
+        /// å¿«é€Ÿåˆå§‹åŒ–ï¼ˆä½¿ç”¨é»˜è®¤é…ç½®ï¼‰
         /// </summary>
-        /// <param name="application">Ó¦ÓÃ³ÌĞòÊµÀı</param>
+        /// <param name="application">åº”ç”¨ç¨‹åºå®ä¾‹</param>
         public static void QuickInitialize(Application application)
         {
             Initialize(application, new LocalizationOptions
@@ -60,9 +60,9 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// ÅäÖÃÖĞÎÄ»·¾³
+        /// é…ç½®ä¸­æ–‡ç¯å¢ƒ
         /// </summary>
-        /// <param name="application">Ó¦ÓÃ³ÌĞòÊµÀı</param>
+        /// <param name="application">åº”ç”¨ç¨‹åºå®ä¾‹</param>
         public static void InitializeForChinese(Application application)
         {
             Initialize(application, new LocalizationOptions
@@ -78,31 +78,31 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// ¼ÓÔØÖ÷Ìâ×ÊÔ´
+        /// åŠ è½½ä¸»é¢˜èµ„æº
         /// </summary>
         private static void LoadThemeResources(Application application)
         {
             try
             {
-                // ¼ò»¯µÄ×ÊÔ´¼ÓÔØ·½Ê½
-                // ÔÚÊµ¼ÊÊ¹ÓÃÖĞ£¬Ö÷Ìâ×ÊÔ´Í¨³£Í¨¹ı App.axaml »òÕßÊÖ¶¯ÔÚÓ¦ÓÃÖĞ¼ÓÔØ
-                // ÕâÀïÎÒÃÇÖ»ÊÇÈ·±£×é¼ş¿ÉÒÔÕı³£¹¤×÷£¬×ÊÔ´¼ÓÔØÁô¸øÊ¹ÓÃÕß´¦Àí
+                // ç®€åŒ–çš„èµ„æºåŠ è½½æ–¹å¼
+                // åœ¨å®é™…ä½¿ç”¨ä¸­ï¼Œä¸»é¢˜èµ„æºé€šå¸¸é€šè¿‡ App.axaml æˆ–è€…æ‰‹åŠ¨åœ¨åº”ç”¨ä¸­åŠ è½½
+                // è¿™é‡Œæˆ‘ä»¬åªæ˜¯ç¡®ä¿ç»„ä»¶å¯ä»¥æ­£å¸¸å·¥ä½œï¼Œèµ„æºåŠ è½½ç•™ç»™ä½¿ç”¨è€…å¤„ç†
                 System.Diagnostics.Debug.WriteLine("FormItem theme resources should be loaded in App.axaml");
             }
             catch (Exception ex)
             {
-                // ¼ÇÂ¼µ«²»Å×³öÒì³££¬ÔÊĞíÓ¦ÓÃ¼ÌĞøÔËĞĞ
+                // è®°å½•ä½†ä¸æŠ›å‡ºå¼‚å¸¸ï¼Œå…è®¸åº”ç”¨ç»§ç»­è¿è¡Œ
                 System.Diagnostics.Debug.WriteLine($"Note: FormItem theme resources loading: {ex.Message}");
             }
         }
 
         /// <summary>
-        /// ¼ì²éÊÇ·ñÒÑ³õÊ¼»¯
+        /// æ£€æŸ¥æ˜¯å¦å·²åˆå§‹åŒ–
         /// </summary>
         public static bool IsInitialized => _isInitialized;
 
         /// <summary>
-        /// ÖØÖÃ³õÊ¼»¯×´Ì¬£¨Ö÷ÒªÓÃÓÚ²âÊÔ£©
+        /// é‡ç½®åˆå§‹åŒ–çŠ¶æ€ï¼ˆä¸»è¦ç”¨äºæµ‹è¯•ï¼‰
         /// </summary>
         public static void Reset()
         {

@@ -5,9 +5,9 @@ using Av.Theme.Contrast;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// DataGrid ×é¼şÓïÒå¹æÔò£º
-/// Æ¥Åä Av.Brush.DataGrid.* ¼ü£¬°´°µ/ÁÁÄ£Ê½ÅÉÉú±íÍ·¡¢ĞĞ¡¢ÅÅĞò¡¢½ûÓÃµÈ×´Ì¬ËùĞèµÄÑÕÉ«¡£
-/// ÈôÎ´Æ¥ÅäµÄ¾ßÌå×Ó¼üÔò»ØÍËµ½Ò»¸öÖĞĞÔÉ«½× (Neutral:300)¡£
+/// DataGrid ç»„ä»¶è¯­ä¹‰è§„åˆ™ï¼š
+/// åŒ¹é… Av.Brush.DataGrid.* é”®ï¼ŒæŒ‰æš—/äº®æ¨¡å¼æ´¾ç”Ÿè¡¨å¤´ã€è¡Œã€æ’åºã€ç¦ç”¨ç­‰çŠ¶æ€æ‰€éœ€çš„é¢œè‰²ã€‚
+/// è‹¥æœªåŒ¹é…çš„å…·ä½“å­é”®åˆ™å›é€€åˆ°ä¸€ä¸ªä¸­æ€§è‰²é˜¶ (Neutral:300)ã€‚
 /// </summary>
 internal sealed class DataGridRule : ISemanticRule
 {
@@ -19,7 +19,7 @@ internal sealed class DataGridRule : ISemanticRule
             bool dark = theme.IsDark;
             mapped = path switch
             {
-                // ÈİÆ÷Óë±íÌå=Ö½Ãæ´¿É«£¨ÁÁ=´¿°× / °µ=´¿Éî»Ò£¬¶ÔÆë Dialog/Alert ÈİÆ÷¹ßÀı£©£»±íÍ·µÍÒ»µµ×ö·Ö²ã
+                // å®¹å™¨ä¸è¡¨ä½“=çº¸é¢çº¯è‰²ï¼ˆäº®=çº¯ç™½ / æš—=çº¯æ·±ç°ï¼Œå¯¹é½ Dialog/Alert å®¹å™¨æƒ¯ä¾‹ï¼‰ï¼›è¡¨å¤´ä½ä¸€æ¡£åšåˆ†å±‚
                 "Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
                 "Border" => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:300"),
                 "Border.Hover" => new SemanticResource(key, dark ? "palette:Primary:500" : "palette:Primary:500"),
@@ -31,7 +31,7 @@ internal sealed class DataGridRule : ISemanticRule
                 "Body.Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
                 "Body.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:800"),
                 "Cell.Border" => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:300"),
-                // ĞĞ×´Ì¬£ºĞüÍ£=ÖĞĞÔµş¼Ó£¬Ñ¡ÖĞ£¨µ±Ç°±à¼­ĞĞ£©=Ö÷É«Ç³µş¼Ó£¨µ­É«ĞÍ£©
+                // è¡ŒçŠ¶æ€ï¼šæ‚¬åœ=ä¸­æ€§å åŠ ï¼Œé€‰ä¸­ï¼ˆå½“å‰ç¼–è¾‘è¡Œï¼‰=ä¸»è‰²æµ…å åŠ ï¼ˆæ·¡è‰²å‹ï¼‰
                 "Row.Hover" => new SemanticResource(key, dark ? "#FFFFFF" : "#000000", dark ? 0.12 : 0.08),
                 "Row.Selected" => new SemanticResource(key, "palette:Primary:400", dark ? 0.32 : 0.18),
                 "Sort.Icon" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:700"),

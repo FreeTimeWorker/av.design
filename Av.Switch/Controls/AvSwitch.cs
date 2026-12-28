@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -149,6 +150,10 @@ public partial class AvSwitch : ToggleButton
 
     static AvSwitch()
     {
+        // 无障碍默认名称随标签/内容同步
+        LabelProperty.Changed.AddClassHandler<AvSwitch>((o, _) => o.SyncAutomationName());
+        ContentControl.ContentProperty.Changed.AddClassHandler<AvSwitch>((o, _) => o.SyncAutomationName());
+
         // 基类 IsChecked 变化 → 推送 IsOnDirect（仅当值真变化时刷新 RaisePropertyChanged） + 触发 IsCheckedChanged
         IsCheckedProperty.Changed.AddClassHandler<AvSwitch>((o, e) => o.OnIsCheckedChangedInternal(e));
 
@@ -178,6 +183,45 @@ public partial class AvSwitch : ToggleButton
         // 默认值：MD 尺寸 + ThreeState 关闭 + 标签右对齐 + IsEnabled=true + 焦点环不可见
         IsThreeState = false;
         UpdatePseudoClasses();
+        SyncAutomationName();
+        SyncAutomationStatus();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = BuildAutomationName();
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        if (!string.IsNullOrWhiteSpace(Label)) return Label!.Trim();
+        var contentText = Content switch
+        {
+            string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+            TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+            _ => null
+        };
+        if (!string.IsNullOrEmpty(contentText)) return contentText;
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!;
+        return "开关";
+    }
+
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = IsChecked == true ? "开" : (IsChecked is null ? "部分选中" : "关");
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
     }
 
     #endregion
@@ -312,6 +356,7 @@ public partial class AvSwitch : ToggleButton
             isUserInitiated: false)); // 由基类 Click 触发的真用户态会在 OnPropertyChanged 之前先派发，本骨架暂不区分
 
         UpdatePseudoClasses();
+        SyncAutomationStatus();
 
         // 触发 ToggleCommand（仅在非由命令自身循环回来的情况下；当前骨架未实现 IsChecked 绑定裁决，按 IsCheckedChanged 模式：点击 → 切换 → IsCheckedChanged → 业务更新数据源 → ToggleCommand 不重复执行
         // 此处保留：若 ToggleCommand 存在但 IsChecked 无外部数据源（DataContext 不可达），则执行命令交给业务异步完成 IsChecked

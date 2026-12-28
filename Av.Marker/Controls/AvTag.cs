@@ -1,5 +1,6 @@
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -62,6 +63,7 @@ public partial class AvTag : TemplatedControl
     {
         // §12.4 重算触发：Color / Variant → 彩色外观 + 伪类；Size / IsClosable → 仅伪类 + 尺寸度量
         ColorProperty.Changed.AddClassHandler<AvTag>((o, _) => o.OnColorChanged());
+        ContentProperty.Changed.AddClassHandler<AvTag>((o, _) => o.SyncAutomationLabels());
         VariantProperty.Changed.AddClassHandler<AvTag>((o, _) => o.OnVariantChanged());
         SizeProperty.Changed.AddClassHandler<AvTag>((o, _) => o.OnSizeChanged());
         IsClosableProperty.Changed.AddClassHandler<AvTag>((o, _) => o.OnIsClosableChanged());
@@ -71,6 +73,9 @@ public partial class AvTag : TemplatedControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvTag"/> 实例，禁用标签主体的焦点并刷新伪类。
+    /// </summary>
     public AvTag()
     {
         // §14.1：标签主体纯展示，不参与焦点链（关闭按钮才可聚焦）
@@ -157,6 +162,9 @@ public partial class AvTag : TemplatedControl
     private ContentPresenter? _partContent;
     private Button? _partCloseButton;
 
+    /// <summary>
+    /// 应用控件模板：定位根容器、内容与关闭按钮部件，并重新订阅关闭按钮点击。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -173,12 +181,43 @@ public partial class AvTag : TemplatedControl
         if (_partCloseButton is not null)
         {
             _partCloseButton.Click += OnCloseButtonClick;
+            _partCloseButton.Focusable = true;
+            _partCloseButton.IsTabStop = true;
         }
 
         // 模板应用后统一重算（构造期可能已变化的值在此收敛）
         UpdateRootMetrics();
         UpdateColoredAppearance();
         UpdatePseudoClasses();
+        SyncAutomationLabels();
+    }
+
+    private string? _autoAutomationName;
+
+    private string? ResolveContentText() => Content switch
+    {
+        string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+        TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+        _ => null
+    };
+
+    private void SyncAutomationLabels()
+    {
+        var contentText = ResolveContentText();
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = contentText ?? (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "标签");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        if (_partCloseButton is not null)
+        {
+            AutomationProperties.SetName(_partCloseButton,
+                string.IsNullOrEmpty(contentText) ? "关闭标签" : $"移除标签 {contentText}");
+            AutomationProperties.SetHelpText(_partCloseButton, "移除当前标签");
+        }
     }
 
     #endregion

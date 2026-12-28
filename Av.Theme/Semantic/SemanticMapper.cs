@@ -9,70 +9,70 @@ namespace Av.Theme.Semantic;
 
 /// <summary>
 /// Semantic resource mapping entry point using a composable rule pipeline.
-/// ÓïÒå×ÊÔ´Ó³ÉäÈë¿Ú£ºÍ¨¹ıÒ»×é¿É×éºÏµÄ¹æÔò£¨°´Ë³Ğò£©½« Av.* ×ÊÔ´¼üÓ³Éäµ½¾ßÌåµÄÓïÒåÀ´Ô´±í´ïÊ½¡£
-/// ¹æÔòË³ĞòºÜ¹Ø¼ü£ºÔ½¾ßÌåµÄ¹æÔòÓ¦·ÅÔÚÇ°Ãæ£¬×îºóÓÉÈ«¾Ö»ØÍË¹æÔò±£Ö¤²»»á³öÏÖÎ´½âÎö¼ü¡£
+/// è¯­ä¹‰èµ„æºæ˜ å°„å…¥å£ï¼šé€šè¿‡ä¸€ç»„å¯ç»„åˆçš„è§„åˆ™ï¼ˆæŒ‰é¡ºåºï¼‰å°† Av.* èµ„æºé”®æ˜ å°„åˆ°å…·ä½“çš„è¯­ä¹‰æ¥æºè¡¨è¾¾å¼ã€‚
+/// è§„åˆ™é¡ºåºå¾ˆå…³é”®ï¼šè¶Šå…·ä½“çš„è§„åˆ™åº”æ”¾åœ¨å‰é¢ï¼Œæœ€åç”±å…¨å±€å›é€€è§„åˆ™ä¿è¯ä¸ä¼šå‡ºç°æœªè§£æé”®ã€‚
 /// </summary>
 public static class SemanticMapper
 {
-    // ¹æÔòÁ´£¨Ë³Ğò£º¾ßÌå -> Í¨ÓÃ -> »ØÍË£©¡£ÈçĞèĞÂÔö×é¼ş¼¶¹æÔò£¬²åÈëµ½¸üÍ¨ÓÃ¹æÔòÖ®Ç°¡£
+    // è§„åˆ™é“¾ï¼ˆé¡ºåºï¼šå…·ä½“ -> é€šç”¨ -> å›é€€ï¼‰ã€‚å¦‚éœ€æ–°å¢ç»„ä»¶çº§è§„åˆ™ï¼Œæ’å…¥åˆ°æ›´é€šç”¨è§„åˆ™ä¹‹å‰ã€‚
     private static readonly List<ISemanticRule> Rules = new()
     {
         // Order matters: specific -> generic -> fallbacks
-        new DirectColorVariantRule(),      // Ö±½ÓÉ«½×ÑÕÉ« Av.Color.Palette.Step
-        new DirectBrushVariantRule(),      // Ö±½ÓÉ«½×»­Ë¢ Av.Brush.Palette.Step £¨ÒıÓÃ¶ÔÓ¦ Color£©
-        new SurfaceRule(),                 // ±³¾°²ã¼¶ Surface.*
-        new TextBrushRule(),               // ÎÄ±¾ÓïÒå Av.Brush.Text.* (Primary/Secondary/Inverse/Disabled)
-        new SelectRule(),                  // Select ×é¼şÓïÒå
-        new TreeRule(),                    // Tree ×é¼şÓïÒå
-        new FormRule(),                    // Form ×é¼şÓïÒå
-        new FormItemRule(),                // FormItem ×é¼şÓïÒå
-        new DataGridRule(),                // DataGrid ×é¼şÓïÒå
-        new ButtonRule(),                  // Button ×é¼şÓïÒå£¨·ÅÔÚ DataGrid ÓëÍ¨ÓÃÇ°¾°±³¾°Ö®¼ä£©
-        new TextBoxRule(),                 // TextBox ×é¼şÓïÒå£¨Outline/Filled/Underline + ×´Ì¬»­Ë¢£©
-        new NumberInputRule(),             // NumberInput ×é¼şÓïÒå£¨Background/Border/Stepper ÇøÓò + ×´Ì¬»­Ë¢£©
-        new SliderRule(),                  // Slider ×é¼şÓïÒå£¨Track/Thumb/Tick/Tooltip + ×´Ì¬»­Ë¢£©
-        new DatePickerRule(),              // DatePicker ×é¼şÓïÒå£¨Trigger/Panel + ×´Ì¬»­Ë¢£©
-        new DateRangePickerRule(),         // DateRangePicker ×é¼şÓïÒå£¨Ë«ÔÂÀúÃæ°å + ·¶Î§Ñ¡Ôñ»­Ë¢£©
-        new TimePickerRule(),              // TimePicker ×é¼şÓïÒå£¨Trigger/Panel + ×´Ì¬»­Ë¢£©
-        new CheckBoxRule(),                // CheckBox ×é¼şÓïÒå£¨Background/Border/Check/Foreground/Focus + ×´Ì¬»­Ë¢£©
-        new RadioButtonRule(),             // RadioButton ×é¼şÓïÒå£¨Background/Border/Dot/Foreground/Focus + ×´Ì¬»­Ë¢ + Button ±äÌå£©
-        new SwitchRule(),                  // Switch ×é¼şÓïÒå£¨Track/Border/Thumb/Foreground/Focus/LoadingRing/StatusIcon + ×´Ì¬»­Ë¢£©
-        new TooltipRule(),                 // Tooltip ×é¼şÓïÒå£¨Background/Foreground/Border/Arrow/Shadow£©
-        new ToastRule(),                   // Toast ×é¼şÓïÒå£¨Background/Foreground/Border/Icon/CloseButton/ProgressBar/Type£©
-        new DialogRule(),                   // Dialog ×é¼şÓïÒå£¨Background/Foreground/Border/Mask/Shadow/Title/CloseButton/Button/MessageBox.Icon£©
-        new DrawerRule(),                    // Drawer ×é¼şÓïÒå£¨Background/Foreground/Border/Mask/Shadow/Title/CloseButton£©
-        new ProgressRule(),                  // Progress ×é¼şÓïÒå£¨Track/Circle/Text + ×´Ì¬»­Ë¢£©
-        new NotificationRule(),              // Notification ×é¼şÓïÒå£¨Bg/Border/Title/Message/Icon£©
-        new AlertRule(),                     // Alert ×é¼şÓïÒå£¨ÀàĞÍ»¯Ç³É«µ×/±ß¿ò/ÎÄ×Ö/Í¼±ê£¬Light/Dark ·ÖÖ§£©
-        new ResultRule(),                    // Result ×é¼şÓïÒå£¨×´Ì¬»¯´óÍ¼±ê/ÎÄ×ÖÅäÉ«£©
-        new TopMenuRule(),                   // TopMenu ×é¼şÓïÒå£¨Ç³»Ò½»»¥ + Ç³Ö÷É«ÇáÑ¡ÖĞ£¬¸²¸ÇÍ¨ÓÃÍÆµ¼µÄÊµÉ«¿é£©
-        new NavMenuRule(),                   // NavMenu ×é¼şÓïÒå£¨²à±ßÀ¸ÇáÑ¡ÖĞ£ºÇ³Ö÷É«µ× + Ö÷É«ÎÄ×Ö£©
-        new PaginationRule(),                // Pagination ×é¼şÓïÒå£¨ÇáÑ¡ÖĞ + ÖĞĞÔ»Ò½»»¥£¬¸²¸ÇÍ¨ÓÃÍÆµ¼£©
-        new GenericComponentBrushRule(),     // Í¨ÓÃ×é¼şÓïÒå£¨°´ÃüÃûÔ¼¶¨×Ô¶¯ÍÆµ¼£»ÊÔµã½Ó¹Ü Skeleton/Empty/Loading£©
-        new GenericBackgroundForegroundRule(), // Í¨ÓÃ Background / Foreground »ØÍË
-        new ColorFallbackRule(),           // Color Í¨ÓÃ»ØÍË£¨palette:Name:500£©
-        new BrushFallbackRule(),           // Brush Í¨ÓÃ»ØÍË£¨Ó³Éäµ½Í¬Ãû Color£©
-        new GlobalFallbackRule()           // È«¾Ö¶µµ×£¨Primary:500£©
+        new DirectColorVariantRule(),      // ç›´æ¥è‰²é˜¶é¢œè‰² Av.Color.Palette.Step
+        new DirectBrushVariantRule(),      // ç›´æ¥è‰²é˜¶ç”»åˆ· Av.Brush.Palette.Step ï¼ˆå¼•ç”¨å¯¹åº” Colorï¼‰
+        new SurfaceRule(),                 // èƒŒæ™¯å±‚çº§ Surface.*
+        new TextBrushRule(),               // æ–‡æœ¬è¯­ä¹‰ Av.Brush.Text.* (Primary/Secondary/Inverse/Disabled)
+        new SelectRule(),                  // Select ç»„ä»¶è¯­ä¹‰
+        new TreeRule(),                    // Tree ç»„ä»¶è¯­ä¹‰
+        new FormRule(),                    // Form ç»„ä»¶è¯­ä¹‰
+        new FormItemRule(),                // FormItem ç»„ä»¶è¯­ä¹‰
+        new DataGridRule(),                // DataGrid ç»„ä»¶è¯­ä¹‰
+        new ButtonRule(),                  // Button ç»„ä»¶è¯­ä¹‰ï¼ˆæ”¾åœ¨ DataGrid ä¸é€šç”¨å‰æ™¯èƒŒæ™¯ä¹‹é—´ï¼‰
+        new TextBoxRule(),                 // TextBox ç»„ä»¶è¯­ä¹‰ï¼ˆOutline/Filled/Underline + çŠ¶æ€ç”»åˆ·ï¼‰
+        new NumberInputRule(),             // NumberInput ç»„ä»¶è¯­ä¹‰ï¼ˆBackground/Border/Stepper åŒºåŸŸ + çŠ¶æ€ç”»åˆ·ï¼‰
+        new SliderRule(),                  // Slider ç»„ä»¶è¯­ä¹‰ï¼ˆTrack/Thumb/Tick/Tooltip + çŠ¶æ€ç”»åˆ·ï¼‰
+        new DatePickerRule(),              // DatePicker ç»„ä»¶è¯­ä¹‰ï¼ˆTrigger/Panel + çŠ¶æ€ç”»åˆ·ï¼‰
+        new DateRangePickerRule(),         // DateRangePicker ç»„ä»¶è¯­ä¹‰ï¼ˆåŒæœˆå†é¢æ¿ + èŒƒå›´é€‰æ‹©ç”»åˆ·ï¼‰
+        new TimePickerRule(),              // TimePicker ç»„ä»¶è¯­ä¹‰ï¼ˆTrigger/Panel + çŠ¶æ€ç”»åˆ·ï¼‰
+        new CheckBoxRule(),                // CheckBox ç»„ä»¶è¯­ä¹‰ï¼ˆBackground/Border/Check/Foreground/Focus + çŠ¶æ€ç”»åˆ·ï¼‰
+        new RadioButtonRule(),             // RadioButton ç»„ä»¶è¯­ä¹‰ï¼ˆBackground/Border/Dot/Foreground/Focus + çŠ¶æ€ç”»åˆ· + Button å˜ä½“ï¼‰
+        new SwitchRule(),                  // Switch ç»„ä»¶è¯­ä¹‰ï¼ˆTrack/Border/Thumb/Foreground/Focus/LoadingRing/StatusIcon + çŠ¶æ€ç”»åˆ·ï¼‰
+        new TooltipRule(),                 // Tooltip ç»„ä»¶è¯­ä¹‰ï¼ˆBackground/Foreground/Border/Arrow/Shadowï¼‰
+        new ToastRule(),                   // Toast ç»„ä»¶è¯­ä¹‰ï¼ˆBackground/Foreground/Border/Icon/CloseButton/ProgressBar/Typeï¼‰
+        new DialogRule(),                   // Dialog ç»„ä»¶è¯­ä¹‰ï¼ˆBackground/Foreground/Border/Mask/Shadow/Title/CloseButton/Button/MessageBox.Iconï¼‰
+        new DrawerRule(),                    // Drawer ç»„ä»¶è¯­ä¹‰ï¼ˆBackground/Foreground/Border/Mask/Shadow/Title/CloseButtonï¼‰
+        new ProgressRule(),                  // Progress ç»„ä»¶è¯­ä¹‰ï¼ˆTrack/Circle/Text + çŠ¶æ€ç”»åˆ·ï¼‰
+        new NotificationRule(),              // Notification ç»„ä»¶è¯­ä¹‰ï¼ˆBg/Border/Title/Message/Iconï¼‰
+        new AlertRule(),                     // Alert ç»„ä»¶è¯­ä¹‰ï¼ˆç±»å‹åŒ–æµ…è‰²åº•/è¾¹æ¡†/æ–‡å­—/å›¾æ ‡ï¼ŒLight/Dark åˆ†æ”¯ï¼‰
+        new ResultRule(),                    // Result ç»„ä»¶è¯­ä¹‰ï¼ˆçŠ¶æ€åŒ–å¤§å›¾æ ‡/æ–‡å­—é…è‰²ï¼‰
+        new TopMenuRule(),                   // TopMenu ç»„ä»¶è¯­ä¹‰ï¼ˆæµ…ç°äº¤äº’ + æµ…ä¸»è‰²è½»é€‰ä¸­ï¼Œè¦†ç›–é€šç”¨æ¨å¯¼çš„å®è‰²å—ï¼‰
+        new NavMenuRule(),                   // NavMenu ç»„ä»¶è¯­ä¹‰ï¼ˆä¾§è¾¹æ è½»é€‰ä¸­ï¼šæµ…ä¸»è‰²åº• + ä¸»è‰²æ–‡å­—ï¼‰
+        new PaginationRule(),                // Pagination ç»„ä»¶è¯­ä¹‰ï¼ˆè½»é€‰ä¸­ + ä¸­æ€§ç°äº¤äº’ï¼Œè¦†ç›–é€šç”¨æ¨å¯¼ï¼‰
+        new GenericComponentBrushRule(),     // é€šç”¨ç»„ä»¶è¯­ä¹‰ï¼ˆæŒ‰å‘½åçº¦å®šè‡ªåŠ¨æ¨å¯¼ï¼›è¯•ç‚¹æ¥ç®¡ Skeleton/Empty/Loadingï¼‰
+        new GenericBackgroundForegroundRule(), // é€šç”¨ Background / Foreground å›é€€
+        new ColorFallbackRule(),           // Color é€šç”¨å›é€€ï¼ˆpalette:Name:500ï¼‰
+        new BrushFallbackRule(),           // Brush é€šç”¨å›é€€ï¼ˆæ˜ å°„åˆ°åŒå Colorï¼‰
+        new GlobalFallbackRule()           // å…¨å±€å…œåº•ï¼ˆPrimary:500ï¼‰
     };
 
     /// <summary>
-    /// ¹¹½¨ËùÓĞ×ÊÔ´¼üµÄÓïÒåÓ³Éä¡£
+    /// æ„å»ºæ‰€æœ‰èµ„æºé”®çš„è¯­ä¹‰æ˜ å°„ã€‚
     /// </summary>
-    /// <param name="theme">µ±Ç°Ö÷Ìâ£¨ÓÃÓÚ°µ/ÁÁÄ£Ê½Óëµ÷É«°åÊı¾İ£©¡£</param>
-    /// <param name="graph">ÓÉ keys.toml ½âÎöµÃµ½µÄ TokenGraph£¨°üº¬×ÊÔ´¼ü¼¯ºÏÓë literal Öµ£©¡£</param>
-    /// <param name="contrast">¿ÉÑ¡ÎÄ±¾¶Ô±È¶Èµ÷ÕûÆ÷£»Îª¿ÕÊ±Ê¹ÓÃÄ¬ÈÏÊµÏÖ¡£</param>
-    /// <returns>key -> SemanticResource Ó³Éä×Öµä¡£</returns>
+    /// <param name="theme">å½“å‰ä¸»é¢˜ï¼ˆç”¨äºæš—/äº®æ¨¡å¼ä¸è°ƒè‰²æ¿æ•°æ®ï¼‰ã€‚</param>
+    /// <param name="graph">ç”± keys.toml è§£æå¾—åˆ°çš„ TokenGraphï¼ˆåŒ…å«èµ„æºé”®é›†åˆä¸ literal å€¼ï¼‰ã€‚</param>
+    /// <param name="contrast">å¯é€‰æ–‡æœ¬å¯¹æ¯”åº¦è°ƒæ•´å™¨ï¼›ä¸ºç©ºæ—¶ä½¿ç”¨é»˜è®¤å®ç°ã€‚</param>
+    /// <returns>key -> SemanticResource æ˜ å°„å­—å…¸ã€‚</returns>
     public static Dictionary<string, SemanticResource> Map(ThemeDefinition theme, TokenGraph graph, IContrastAdjuster? contrast = null)
     {
         contrast ??= new DefaultContrastAdjuster();
         var result = new Dictionary<string, SemanticResource>(StringComparer.OrdinalIgnoreCase);
         foreach (var key in graph.ResourceKeys)
         {
-            // ¶ÔÃ¿¸ö Av.* ×ÊÔ´¼ü½øĞĞ¹æÔòÆ¥Åä¡£
+            // å¯¹æ¯ä¸ª Av.* èµ„æºé”®è¿›è¡Œè§„åˆ™åŒ¹é…ã€‚
             result[key] = MapSingle(theme, key, contrast);
         }
 
-        // ¸²¸Ç/×·¼Ó·ÇÑÕÉ«Àà literal ×ÊÔ´£¨×ÖÌå¡¢³ß´ç¡¢ºñ¶È¡¢Ô²½Ç¡¢Êı×ÖµÈ£©£¬¸ñÊ½Í³Ò»Îª literal:rawValue¡£
+        // è¦†ç›–/è¿½åŠ éé¢œè‰²ç±» literal èµ„æºï¼ˆå­—ä½“ã€å°ºå¯¸ã€åšåº¦ã€åœ†è§’ã€æ•°å­—ç­‰ï¼‰ï¼Œæ ¼å¼ç»Ÿä¸€ä¸º literal:rawValueã€‚
         foreach (var kv in graph.LiteralValues)
         {
             result[kv.Key] = new SemanticResource(kv.Key, $"literal:{kv.Value}");
@@ -81,21 +81,21 @@ public static class SemanticMapper
     }
 
     /// <summary>
-    /// ¶Ôµ¥¸ö×ÊÔ´¼üÖ´ĞĞ¹æÔòÁ´Æ¥Åä¡£
+    /// å¯¹å•ä¸ªèµ„æºé”®æ‰§è¡Œè§„åˆ™é“¾åŒ¹é…ã€‚
     /// </summary>
     private static SemanticResource MapSingle(ThemeDefinition theme, string key, IContrastAdjuster contrast)
     {
         var segments = key.Split('.', StringSplitOptions.RemoveEmptyEntries);
         if (segments.Length < 3 || segments[0] != "Av")
-            return new SemanticResource(key, "palette:Primary:500"); // ·Ç¹æ·¶¼ü£ºÖ±½Ó»ØÍË
+            return new SemanticResource(key, "palette:Primary:500"); // éè§„èŒƒé”®ï¼šç›´æ¥å›é€€
 
         foreach (var rule in Rules)
         {
             if (rule.TryMap(theme, contrast, key, segments, out var mapped))
-                return mapped; // ÃüÖĞÊ×¸öÊÊÓÃ¹æÔòÁ¢¼´·µ»Ø
+                return mapped; // å‘½ä¸­é¦–ä¸ªé€‚ç”¨è§„åˆ™ç«‹å³è¿”å›
         }
 
-        // ÀíÂÛÉÏ²»»á´ïµ½£¨GlobalFallbackRule ÓÀÔ¶·µ»Ø true£©£¬´Ë´¦ÔÙ´Î¶µµ×¡£
+        // ç†è®ºä¸Šä¸ä¼šè¾¾åˆ°ï¼ˆGlobalFallbackRule æ°¸è¿œè¿”å› trueï¼‰ï¼Œæ­¤å¤„å†æ¬¡å…œåº•ã€‚
         return new SemanticResource(key, "palette:Primary:500");
     }
 }

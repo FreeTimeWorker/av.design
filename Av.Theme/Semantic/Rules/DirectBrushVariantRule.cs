@@ -5,9 +5,9 @@ using Av.Theme.Contrast;
 namespace Av.Theme.Semantic.Rules;
 
 /// <summary>
-/// Ö±½ÓÉ«½× Brush ¹æÔò£ºÆ¥ÅäĞÎÈç Av.Brush.{Palette}.{Step} ÇÒ Step ÎªÊıÖµ(50/100/..900)¡£
-/// Í¨¹ıÒıÓÃ¶ÔÓ¦ÑÕÉ«¼ü (color:Av.Color.{Palette}.{Step}) À´Éú³É»­Ë¢£¬½»ÓÉ ThemeManager ÔÚ½âÎö½×¶Î×ªÎª Brush¡£
-/// ÓÅÏÈ¼¶½Ï¸ß£¬È·±£ÏÔÊ½µ÷É«°å²ã¼¶µÄÖ±½ÓÒıÓÃ²»±»ºóĞøÍ¨ÓÃ¹æÔò¸²¸Ç¡£
+/// ç›´æ¥è‰²é˜¶ Brush è§„åˆ™ï¼šåŒ¹é…å½¢å¦‚ Av.Brush.{Palette}.{Step} ä¸” Step ä¸ºæ•°å€¼(50/100/..900)ã€‚
+/// é€šè¿‡å¼•ç”¨å¯¹åº”é¢œè‰²é”® (color:Av.Color.{Palette}.{Step}) æ¥ç”Ÿæˆç”»åˆ·ï¼Œäº¤ç”± ThemeManager åœ¨è§£æé˜¶æ®µè½¬ä¸º Brushã€‚
+/// ä¼˜å…ˆçº§è¾ƒé«˜ï¼Œç¡®ä¿æ˜¾å¼è°ƒè‰²æ¿å±‚çº§çš„ç›´æ¥å¼•ç”¨ä¸è¢«åç»­é€šç”¨è§„åˆ™è¦†ç›–ã€‚
 /// </summary>
 internal sealed class DirectBrushVariantRule : ISemanticRule
 {

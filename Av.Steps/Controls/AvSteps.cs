@@ -110,10 +110,14 @@ public partial class AvSteps : TemplatedControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvSteps"/> 实例：创建独立的步骤集合、订阅条目点击与集合变更，并完成首次状态推导。
+    /// </summary>
     public AvSteps()
     {
         // §12 无障碍：容器语义
         AutomationProperties.SetAutomationId(this, "Steps");
+        AutomationProperties.SetName(this, "步骤条");
 
         // 避免共享默认列表：XAML 集合语法通过 getter 取 Steps 并追加条目，
         // 实例化时若仍指向共享占位则替换为独立列表（§2.1 默认 = 空列表）。
@@ -159,12 +163,19 @@ public partial class AvSteps : TemplatedControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 业务对象集合数据源；非空时优先于 <see cref="Steps"/>，配合 <see cref="TitlePath"/> 与
+    /// <see cref="DescriptionPath"/> 映射标题和描述。
+    /// </summary>
     public IEnumerable<object>? ItemsSource
     {
         get => GetValue(ItemsSourceProperty);
         set => SetValue(ItemsSourceProperty, value);
     }
 
+    /// <summary>
+    /// 直接承载步骤定义的集合，支持 XAML 集合语法；赋 <c>null</c> 视为清空。
+    /// </summary>
     public IList<StepItem>? Steps
     {
         get => GetValue(StepsProperty);
@@ -172,60 +183,90 @@ public partial class AvSteps : TemplatedControl
         set => SetValue(StepsProperty, value ?? new List<StepItem>());
     }
 
+    /// <summary>
+    /// 当前步索引（0 基）；推导时钳制到有效范围，无步骤时为 <c>-1</c>。
+    /// </summary>
     public int Current
     {
         get => GetValue(CurrentProperty);
         set => SetValue(CurrentProperty, value);
     }
 
+    /// <summary>
+    /// 布局方向：水平或垂直。
+    /// </summary>
     public StepsDirection Direction
     {
         get => GetValue(DirectionProperty);
         set => SetValue(DirectionProperty, value);
     }
 
+    /// <summary>
+    /// 全局状态，仅作用于当前步。
+    /// </summary>
     public StepsStatus Status
     {
         get => GetValue(StatusProperty);
         set => SetValue(StatusProperty, value);
     }
 
+    /// <summary>
+    /// 视觉变体：默认、导航或圆点。
+    /// </summary>
     public StepsVariant Variant
     {
         get => GetValue(VariantProperty);
         set => SetValue(VariantProperty, value);
     }
 
+    /// <summary>
+    /// 尺寸档位，联动圆圈直径与字号。
+    /// </summary>
     public StepsSize Size
     {
         get => GetValue(SizeProperty);
         set => SetValue(SizeProperty, value);
     }
 
+    /// <summary>
+    /// 标签位置：水平（圆圈右侧）或垂直（圆圈下方）。
+    /// </summary>
     public StepsLabelPlacement LabelPlacement
     {
         get => GetValue(LabelPlacementProperty);
         set => SetValue(LabelPlacementProperty, value);
     }
 
+    /// <summary>
+    /// 步骤是否可点击跳转；为 <c>true</c> 时条目可聚焦，点击会更新 <see cref="Current"/> 并触发事件与命令。
+    /// </summary>
     public bool IsClickable
     {
         get => GetValue(IsClickableProperty);
         set => SetValue(IsClickableProperty, value);
     }
 
+    /// <summary>
+    /// 点击命令，参数为被点击步骤的 <see cref="StepItem"/>。
+    /// </summary>
     public ICommand? StepCommand
     {
         get => GetValue(StepCommandProperty);
         set => SetValue(StepCommandProperty, value);
     }
 
+    /// <summary>
+    /// <see cref="ItemsSource"/> 模式下取标题的属性名；属性缺失或取空时显示空字符串。
+    /// </summary>
     public string? TitlePath
     {
         get => GetValue(TitlePathProperty);
         set => SetValue(TitlePathProperty, value);
     }
 
+    /// <summary>
+    /// <see cref="ItemsSource"/> 模式下取描述的属性名；属性缺失或取空时显示空字符串。
+    /// </summary>
     public string? DescriptionPath
     {
         get => GetValue(DescriptionPathProperty);
@@ -238,6 +279,9 @@ public partial class AvSteps : TemplatedControl
 
     private ItemsControl? _partItemsHost;
 
+    /// <summary>
+    /// 应用控件模板：定位条目承载部件，同步面板方向并重建步骤条目。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);

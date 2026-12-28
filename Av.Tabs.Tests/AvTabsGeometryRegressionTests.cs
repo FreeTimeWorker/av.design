@@ -15,6 +15,7 @@ using Av.Tabs.Enums;
 using Av.Tabs.Models;
 using Av.Theme.Runtime;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Tabs.Tests;
 
@@ -32,8 +33,6 @@ namespace Av.Tabs.Tests;
 [Collection("Avalonia")]
 public class AvTabsGeometryRegressionTests
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     private static ThemeDefinition? _themeDef;
 
     private static void EnsureThemeLoaded()

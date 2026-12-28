@@ -5,7 +5,7 @@ using Av.FormItem.Resources;
 namespace Av.FormItem.Services
 {
     /// <summary>
-    /// ±¾µØ»¯·şÎñ£¬Ìá¹©¶àÓïÑÔÖ§³ÖµÄ¾²Ì¬ÃÅÃæ
+    /// æœ¬åœ°åŒ–æœåŠ¡ï¼Œæä¾›å¤šè¯­è¨€æ”¯æŒçš„é™æ€é—¨é¢
     /// </summary>
     public static class LocalizationService
     {
@@ -13,7 +13,7 @@ namespace Av.FormItem.Services
         private static readonly object _lockObject = new();
 
         /// <summary>
-        /// µ±Ç°±¾µØ»¯·şÎñÊµÀı
+        /// å½“å‰æœ¬åœ°åŒ–æœåŠ¡å®ä¾‹
         /// </summary>
         public static ILocalizationService Instance
         {
@@ -34,7 +34,7 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// »ñÈ¡»òÉèÖÃµ±Ç°ÎÄ»¯ĞÅÏ¢
+        /// è·å–æˆ–è®¾ç½®å½“å‰æ–‡åŒ–ä¿¡æ¯
         /// </summary>
         public static CultureInfo CurrentCulture
         {
@@ -43,12 +43,12 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// Ö§³ÖµÄÎÄ»¯ÁĞ±í
+        /// æ”¯æŒçš„æ–‡åŒ–åˆ—è¡¨
         /// </summary>
         public static CultureInfo[] SupportedCultures => Instance.SupportedCultures;
 
         /// <summary>
-        /// ÎÄ»¯±ä¸üÊÂ¼ş
+        /// æ–‡åŒ–å˜æ›´äº‹ä»¶
         /// </summary>
         public static event EventHandler<CultureChangedEventArgs> CultureChanged
         {
@@ -57,161 +57,161 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// »ñÈ¡±¾µØ»¯×Ö·û´®
+        /// è·å–æœ¬åœ°åŒ–å­—ç¬¦ä¸²
         /// </summary>
-        /// <param name="key">×ÊÔ´¼ü</param>
-        /// <returns>±¾µØ»¯ºóµÄ×Ö·û´®</returns>
+        /// <param name="key">èµ„æºé”®</param>
+        /// <returns>æœ¬åœ°åŒ–åçš„å­—ç¬¦ä¸²</returns>
         public static string GetString(string key)
         {
             return Instance.GetString(key);
         }
 
         /// <summary>
-        /// »ñÈ¡¸ñÊ½»¯µÄ±¾µØ»¯×Ö·û´®
+        /// è·å–æ ¼å¼åŒ–çš„æœ¬åœ°åŒ–å­—ç¬¦ä¸²
         /// </summary>
-        /// <param name="key">×ÊÔ´¼ü</param>
-        /// <param name="args">¸ñÊ½»¯²ÎÊı</param>
-        /// <returns>¸ñÊ½»¯ºóµÄ±¾µØ»¯×Ö·û´®</returns>
+        /// <param name="key">èµ„æºé”®</param>
+        /// <param name="args">æ ¼å¼åŒ–å‚æ•°</param>
+        /// <returns>æ ¼å¼åŒ–åçš„æœ¬åœ°åŒ–å­—ç¬¦ä¸²</returns>
         public static string GetString(string key, params object[] args)
         {
             return Instance.GetString(key, args);
         }
 
         /// <summary>
-        /// ÉèÖÃ×Ô¶¨Òå±¾µØ»¯·şÎñ
+        /// è®¾ç½®è‡ªå®šä¹‰æœ¬åœ°åŒ–æœåŠ¡
         /// </summary>
-        /// <param name="service">±¾µØ»¯·şÎñÊµÀı</param>
+        /// <param name="service">æœ¬åœ°åŒ–æœåŠ¡å®ä¾‹</param>
         public static void SetService(ILocalizationService service)
         {
             Instance = service;
         }
 
         /// <summary>
-        /// ÅäÖÃ±¾µØ»¯·şÎñ
+        /// é…ç½®æœ¬åœ°åŒ–æœåŠ¡
         /// </summary>
-        /// <param name="options">ÅäÖÃÑ¡Ïî</param>
+        /// <param name="options">é…ç½®é€‰é¡¹</param>
         public static void Configure(LocalizationOptions options)
         {
             Instance = new AdvancedLocalizationService(options);
         }
 
         /// <summary>
-        /// ¼ì²éÊÇ·ñÖ§³ÖÖ¸¶¨ÎÄ»¯
+        /// æ£€æŸ¥æ˜¯å¦æ”¯æŒæŒ‡å®šæ–‡åŒ–
         /// </summary>
-        /// <param name="culture">ÎÄ»¯ĞÅÏ¢</param>
-        /// <returns>ÊÇ·ñÖ§³Ö</returns>
+        /// <param name="culture">æ–‡åŒ–ä¿¡æ¯</param>
+        /// <returns>æ˜¯å¦æ”¯æŒ</returns>
         public static bool IsCultureSupported(CultureInfo culture)
         {
             return Instance.IsCultureSupported(culture);
         }
 
         /// <summary>
-        /// ÉèÖÃÎÄ»¯
+        /// è®¾ç½®æ–‡åŒ–
         /// </summary>
-        /// <param name="culture">ÎÄ»¯ĞÅÏ¢</param>
+        /// <param name="culture">æ–‡åŒ–ä¿¡æ¯</param>
         public static void SetCulture(CultureInfo culture)
         {
             Instance.SetCulture(culture);
         }
 
-        #region ³£ÓÃÑéÖ¤ÏûÏ¢
+        #region å¸¸ç”¨éªŒè¯æ¶ˆæ¯
 
         /// <summary>
-        /// ±ØÌîÏîÑéÖ¤ÏûÏ¢
+        /// å¿…å¡«é¡¹éªŒè¯æ¶ˆæ¯
         /// </summary>
         public static string Required => GetString("Validation.Required");
 
         /// <summary>
-        /// ×Ö·û´®³¤¶ÈÑéÖ¤ÏûÏ¢
+        /// å­—ç¬¦ä¸²é•¿åº¦éªŒè¯æ¶ˆæ¯
         /// </summary>
-        /// <param name="minLength">×îĞ¡³¤¶È</param>
-        /// <param name="maxLength">×î´ó³¤¶È</param>
-        /// <returns>ÑéÖ¤ÏûÏ¢</returns>
+        /// <param name="minLength">æœ€å°é•¿åº¦</param>
+        /// <param name="maxLength">æœ€å¤§é•¿åº¦</param>
+        /// <returns>éªŒè¯æ¶ˆæ¯</returns>
         public static string StringLength(int minLength, int maxLength)
         {
             return GetString("Validation.StringLength", minLength, maxLength);
         }
 
         /// <summary>
-        /// ·¶Î§ÑéÖ¤ÏûÏ¢
+        /// èŒƒå›´éªŒè¯æ¶ˆæ¯
         /// </summary>
-        /// <param name="minimum">×îĞ¡Öµ</param>
-        /// <param name="maximum">×î´óÖµ</param>
-        /// <returns>ÑéÖ¤ÏûÏ¢</returns>
+        /// <param name="minimum">æœ€å°å€¼</param>
+        /// <param name="maximum">æœ€å¤§å€¼</param>
+        /// <returns>éªŒè¯æ¶ˆæ¯</returns>
         public static string Range(object minimum, object maximum)
         {
             return GetString("Validation.Range", minimum, maximum);
         }
 
         /// <summary>
-        /// ÕıÔò±í´ïÊ½ÑéÖ¤ÏûÏ¢
+        /// æ­£åˆ™è¡¨è¾¾å¼éªŒè¯æ¶ˆæ¯
         /// </summary>
         public static string RegularExpression => GetString("Validation.InvalidFormat");
 
         /// <summary>
-        /// ÓÊÏäÑéÖ¤ÏûÏ¢
+        /// é‚®ç®±éªŒè¯æ¶ˆæ¯
         /// </summary>
         public static string Email => GetString("Validation.Email");
 
         /// <summary>
-        /// ÊÖ»úºÅÑéÖ¤ÏûÏ¢
+        /// æ‰‹æœºå·éªŒè¯æ¶ˆæ¯
         /// </summary>
         public static string Phone => GetString("Validation.Phone");
 
         /// <summary>
-        /// URLÑéÖ¤ÏûÏ¢
+        /// URLéªŒè¯æ¶ˆæ¯
         /// </summary>
         public static string Url => GetString("Validation.Url");
 
         /// <summary>
-        /// ÎŞĞ§×Ö¶ÎÑéÖ¤ÏûÏ¢
+        /// æ— æ•ˆå­—æ®µéªŒè¯æ¶ˆæ¯
         /// </summary>
         public static string InvalidField => GetString("Validation.InvalidFormat");
 
         #endregion
 
-        #region ±íµ¥Ïà¹ØÏûÏ¢
+        #region è¡¨å•ç›¸å…³æ¶ˆæ¯
 
         /// <summary>
-        /// Ìá½»°´Å¥ÎÄ±¾
+        /// æäº¤æŒ‰é’®æ–‡æœ¬
         /// </summary>
         public static string Submit => GetString("Form.Submit");
 
         /// <summary>
-        /// ÖØÖÃ°´Å¥ÎÄ±¾
+        /// é‡ç½®æŒ‰é’®æ–‡æœ¬
         /// </summary>
         public static string Reset => GetString("Form.Reset");
 
         /// <summary>
-        /// È¡Ïû°´Å¥ÎÄ±¾
+        /// å–æ¶ˆæŒ‰é’®æ–‡æœ¬
         /// </summary>
         public static string Cancel => GetString("Form.Cancel");
 
         /// <summary>
-        /// ¼ÓÔØÖĞÎÄ±¾
+        /// åŠ è½½ä¸­æ–‡æœ¬
         /// </summary>
         public static string Loading => GetString("Form.Loading");
 
         /// <summary>
-        /// Ğ£ÑéÖĞÎÄ±¾
+        /// æ ¡éªŒä¸­æ–‡æœ¬
         /// </summary>
         public static string Validating => GetString("Form.Validating");
 
         /// <summary>
-        /// Ìá½»ÖĞÎÄ±¾
+        /// æäº¤ä¸­æ–‡æœ¬
         /// </summary>
         public static string Submitting => GetString("Form.Submitting");
 
         /// <summary>
-        /// Ìá½»³É¹¦ÎÄ±¾
+        /// æäº¤æˆåŠŸæ–‡æœ¬
         /// </summary>
         public static string SubmitSuccess => GetString("Form.SubmitSuccess");
 
         /// <summary>
-        /// ´íÎóÕªÒªÎÄ±¾
+        /// é”™è¯¯æ‘˜è¦æ–‡æœ¬
         /// </summary>
-        /// <param name="errorCount">´íÎóÊıÁ¿</param>
-        /// <returns>´íÎóÕªÒªÏûÏ¢</returns>
+        /// <param name="errorCount">é”™è¯¯æ•°é‡</param>
+        /// <returns>é”™è¯¯æ‘˜è¦æ¶ˆæ¯</returns>
         public static string ErrorSummary(int errorCount)
         {
             return GetString("Form.ErrorSummary", errorCount);
@@ -219,73 +219,73 @@ namespace Av.FormItem.Services
 
         #endregion
 
-        #region ÊäÈëÖúÊÖÏûÏ¢
+        #region è¾“å…¥åŠ©æ‰‹æ¶ˆæ¯
 
         /// <summary>
-        /// ÓÊÏäÊäÈëÕ¼Î»·û
+        /// é‚®ç®±è¾“å…¥å ä½ç¬¦
         /// </summary>
         public static string EmailPlaceholder => GetString("Input.Placeholder.Email");
 
         /// <summary>
-        /// ÃÜÂëÊäÈëÕ¼Î»·û
+        /// å¯†ç è¾“å…¥å ä½ç¬¦
         /// </summary>
         public static string PasswordPlaceholder => GetString("Input.Placeholder.Password");
 
         /// <summary>
-        /// ÊÖ»úºÅÊäÈëÕ¼Î»·û
+        /// æ‰‹æœºå·è¾“å…¥å ä½ç¬¦
         /// </summary>
         public static string PhonePlaceholder => GetString("Input.Placeholder.Phone");
 
         /// <summary>
-        /// Çå¿Õ°´Å¥ÎÄ±¾
+        /// æ¸…ç©ºæŒ‰é’®æ–‡æœ¬
         /// </summary>
         public static string Clear => GetString("Input.Clear");
 
         /// <summary>
-        /// ÏÔÊ¾ÃÜÂë°´Å¥ÎÄ±¾
+        /// æ˜¾ç¤ºå¯†ç æŒ‰é’®æ–‡æœ¬
         /// </summary>
         public static string ShowPassword => GetString("Input.ShowPassword");
 
         /// <summary>
-        /// Òş²ØÃÜÂë°´Å¥ÎÄ±¾
+        /// éšè—å¯†ç æŒ‰é’®æ–‡æœ¬
         /// </summary>
         public static string HidePassword => GetString("Input.HidePassword");
 
         #endregion
 
-        #region ×´Ì¬ÏûÏ¢
+        #region çŠ¶æ€æ¶ˆæ¯
 
         /// <summary>
-        /// ×Ô¶¯±£´æ×´Ì¬ÏûÏ¢
+        /// è‡ªåŠ¨ä¿å­˜çŠ¶æ€æ¶ˆæ¯
         /// </summary>
         public static string AutoSaved => GetString("Status.AutoSaved");
 
         /// <summary>
-        /// ²İ¸å»Ö¸´×´Ì¬ÏûÏ¢
+        /// è‰ç¨¿æ¢å¤çŠ¶æ€æ¶ˆæ¯
         /// </summary>
         public static string DraftRestored => GetString("Status.DraftRestored");
 
         /// <summary>
-        /// ÎŞÊı¾İ×´Ì¬ÏûÏ¢
+        /// æ— æ•°æ®çŠ¶æ€æ¶ˆæ¯
         /// </summary>
         public static string NoData => GetString("Status.NoData");
 
         #endregion
 
-        #region ¼üÅÌ¿ì½İ¼ü
+        #region é”®ç›˜å¿«æ·é”®
 
         /// <summary>
-        /// Ìá½»¿ì½İ¼üÌáÊ¾
+        /// æäº¤å¿«æ·é”®æç¤º
         /// </summary>
         public static string SubmitShortcut => GetString("Shortcut.Submit");
 
         /// <summary>
-        /// ÖØÖÃ¿ì½İ¼üÌáÊ¾
+        /// é‡ç½®å¿«æ·é”®æç¤º
         /// </summary>
         public static string ResetShortcut => GetString("Shortcut.Reset");
 
         /// <summary>
-        /// ÏÂÒ»¸ö´íÎó¿ì½İ¼üÌáÊ¾
+        /// ä¸‹ä¸€ä¸ªé”™è¯¯å¿«æ·é”®æç¤º
         /// </summary>
         public static string NextErrorShortcut => GetString("Shortcut.NextError");
 

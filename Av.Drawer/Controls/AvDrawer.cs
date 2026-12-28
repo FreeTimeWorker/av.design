@@ -1,5 +1,7 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -84,18 +86,27 @@ public partial class AvDrawer : ContentControl
     public static readonly RoutedEvent<global::Av.Drawer.Events.DrawerClosingEventArgs> ClosingEvent =
         RoutedEvent.Register<AvDrawer, global::Av.Drawer.Events.DrawerClosingEventArgs>(nameof(Closing), RoutingStrategies.Bubble);
 
+    /// <summary>
+    /// 抽屉打开后触发的冒泡路由事件。
+    /// </summary>
     public event EventHandler<RoutedEventArgs>? Opened
     {
         add => AddHandler(OpenedEvent, value);
         remove => RemoveHandler(OpenedEvent, value);
     }
 
+    /// <summary>
+    /// 抽屉关闭后触发的冒泡路由事件。
+    /// </summary>
     public event EventHandler<DrawerClosedEventArgs>? Closed
     {
         add => AddHandler(ClosedEvent, value);
         remove => RemoveHandler(ClosedEvent, value);
     }
 
+    /// <summary>
+    /// 抽屉即将关闭时触发的冒泡路由事件（可通过事件参数取消关闭）。
+    /// </summary>
     public event EventHandler<global::Av.Drawer.Events.DrawerClosingEventArgs>? Closing
     {
         add => AddHandler(ClosingEvent, value);
@@ -125,6 +136,9 @@ public partial class AvDrawer : ContentControl
 
     #region Ctor
 
+    /// <summary>
+    /// 初始化 <see cref="AvDrawer"/> 实例，设置焦点属性并刷新伪类。
+    /// </summary>
     public AvDrawer()
     {
         Focusable = true;
@@ -136,66 +150,99 @@ public partial class AvDrawer : ContentControl
 
     #region 属性访问器
 
+    /// <summary>
+    /// 抽屉标题。
+    /// </summary>
     public string? Title
     {
         get => GetValue(TitleProperty);
         set => SetValue(TitleProperty, value);
     }
 
+    /// <summary>
+    /// 弹出方位，默认右侧。
+    /// </summary>
     public global::Av.Drawer.Enums.DrawerPlacement Placement
     {
         get => GetValue(PlacementProperty);
         set => SetValue(PlacementProperty, value);
     }
 
+    /// <summary>
+    /// 抽屉宽度（左右方位）或高度（上下方位），默认 <c>378</c>。
+    /// </summary>
     public double Size
     {
         get => GetValue(SizeProperty);
         set => SetValue(SizeProperty, value);
     }
 
+    /// <summary>
+    /// 是否打开。
+    /// </summary>
     public bool IsOpen
     {
         get => GetValue(IsOpenProperty);
         set => SetValue(IsOpenProperty, value);
     }
 
+    /// <summary>
+    /// 是否显示关闭按钮，默认 <c>true</c>。
+    /// </summary>
     public bool ShowCloseButton
     {
         get => GetValue(ShowCloseButtonProperty);
         set => SetValue(ShowCloseButtonProperty, value);
     }
 
+    /// <summary>
+    /// 点击遮罩是否关闭，默认 <c>true</c>。
+    /// </summary>
     public bool CloseOnMask
     {
         get => GetValue(CloseOnMaskProperty);
         set => SetValue(CloseOnMaskProperty, value);
     }
 
+    /// <summary>
+    /// 按 ESC 是否关闭，默认 <c>true</c>。
+    /// </summary>
     public bool CloseOnEscape
     {
         get => GetValue(CloseOnEscapeProperty);
         set => SetValue(CloseOnEscapeProperty, value);
     }
 
+    /// <summary>
+    /// 是否显示遮罩，默认 <c>true</c>。
+    /// </summary>
     public bool HasMask
     {
         get => GetValue(HasMaskProperty);
         set => SetValue(HasMaskProperty, value);
     }
 
+    /// <summary>
+    /// 是否推挤主内容，默认 <c>false</c>。
+    /// </summary>
     public bool IsPush
     {
         get => GetValue(IsPushProperty);
         set => SetValue(IsPushProperty, value);
     }
 
+    /// <summary>
+    /// 抽屉唯一标识。
+    /// </summary>
     public string? DrawerId
     {
         get => GetValue(DrawerIdProperty);
         set => SetValue(DrawerIdProperty, value);
     }
 
+    /// <summary>
+    /// 是否有标题（只读）。
+    /// </summary>
     public bool HasTitle => _hasTitle;
 
     #endregion
@@ -207,6 +254,9 @@ public partial class AvDrawer : ContentControl
     private Button? _partCloseButton;
     private ContentPresenter? _partContentPresenter;
 
+    /// <summary>
+    /// 应用控件模板：定位根容器、标题、关闭按钮与内容承载部件，并订阅关闭按钮点击。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -219,7 +269,12 @@ public partial class AvDrawer : ContentControl
         if (_partCloseButton is not null)
         {
             _partCloseButton.Click += OnCloseButtonClick;
+            AutomationProperties.SetName(_partCloseButton, "关闭抽屉");
+            AutomationProperties.SetHelpText(_partCloseButton, "关闭当前抽屉");
+            _partCloseButton.Focusable = true;
+            _partCloseButton.IsTabStop = true;
         }
+        SyncAutomationLabels();
     }
 
     #endregion
@@ -257,6 +312,9 @@ public partial class AvDrawer : ContentControl
 
     #region 键盘
 
+    /// <summary>
+    /// 处理键盘输入：按 ESC 且允许时关闭抽屉。
+    /// </summary>
     protected override void OnKeyDown(KeyEventArgs e)
     {
         if (e.Key == Key.Escape && CloseOnEscape)
@@ -328,6 +386,31 @@ public partial class AvDrawer : ContentControl
         PseudoClasses.Set(":not-closable", !ShowCloseButton);
         PseudoClasses.Set(":has-mask", HasMask);
         PseudoClasses.Set(":push", IsPush);
+        SyncAutomationLabels();
+    }
+
+    #endregion
+
+    #region 无障碍
+
+    private string? _autoAutomationName;
+
+    private void SyncAutomationLabels()
+    {
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = !string.IsNullOrWhiteSpace(Title)
+            ? Title!.Trim()
+            : (!string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "抽屉");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.Pane);
+        }
     }
 
     #endregion

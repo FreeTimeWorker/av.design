@@ -16,9 +16,9 @@ using Design.ViewModels;
 namespace Design.Views.NewFormDemo
 {
     /// <summary>
-    /// NewForm ÑİÊ¾Ò³Ãæ ViewModel ¡ª 100% ÊôĞÔ¸²¸Ç
-    /// ¸²¸Ç£ºColumns / ResponsiveColumns / LayoutMode / LabelWidth /
-    ///       ValidationTiming / ¶ÔÆë / Items / ÏìÓ¦Ê½¶Ïµã / CurrentBreakpoint / CurrentColumns
+    /// NewForm æ¼”ç¤ºé¡µé¢ ViewModel â€” 100% å±æ€§è¦†ç›–
+    /// è¦†ç›–ï¼šColumns / ResponsiveColumns / LayoutMode / LabelWidth /
+    ///       ValidationTiming / å¯¹é½ / Items / å“åº”å¼æ–­ç‚¹ / CurrentBreakpoint / CurrentColumns
     /// </summary>
     public partial class NewFormDemoViewModel : ViewModelBase
     {
@@ -33,11 +33,11 @@ namespace Design.Views.NewFormDemo
         [ObservableProperty]
         private ProductModel _productModel = new();
 
-        // Õ¤¸ñ±íµ¥Çø
+        // æ …æ ¼è¡¨å•åŒº
         [ObservableProperty]
         private int _gridColumns = 3;
 
-        // ÏìÓ¦Ê½±íµ¥Çø
+        // å“åº”å¼è¡¨å•åŒº
         [ObservableProperty]
         private string _responsiveColumnsText = "XS=1,SM=2,MD=3,LG=4,XL=6";
 
@@ -47,11 +47,11 @@ namespace Design.Views.NewFormDemo
         [ObservableProperty]
         private int _currentColumnsDisplay = 0;
 
-        // ²¼¾ÖÇĞ»»Çø
+        // å¸ƒå±€åˆ‡æ¢åŒº
         [ObservableProperty]
         private FormItemLayoutMode _layoutMode = FormItemLayoutMode.Horizontal;
 
-        // Form.LabelWidth ÀàĞÍÎª GridLength£¨double¡úGridLength ÎŞÔËĞĞÆÚ°ó¶¨×ª»»£¬VM ĞëÒÔ GridLength ±í´ï£©
+        // Form.LabelWidth ç±»å‹ä¸º GridLengthï¼ˆdoubleâ†’GridLength æ— è¿è¡ŒæœŸç»‘å®šè½¬æ¢ï¼ŒVM é¡»ä»¥ GridLength è¡¨è¾¾ï¼‰
         [ObservableProperty]
         private GridLength _labelWidth = new(100);
 
@@ -70,34 +70,34 @@ namespace Design.Views.NewFormDemo
         [ObservableProperty]
         private VerticalAlignment _contentVerticalAlignment = VerticalAlignment.Center;
 
-        // ½á¹û & ×´Ì¬
+        // ç»“æœ & çŠ¶æ€
         [ObservableProperty]
         private bool _isSubmitting;
 
         [ObservableProperty]
-        private string _submitResult = "ÉĞÎ´Ìá½»ÈÎºÎ±íµ¥";
+        private string _submitResult = "å°šæœªæäº¤ä»»ä½•è¡¨å•";
 
-        // Ñ¡ÏîÊı¾İ
+        // é€‰é¡¹æ•°æ®
         [ObservableProperty]
         private List<string> _countryList = new()
         {
-            "ÖĞ¹ú", "ÃÀ¹ú", "Ó¢¹ú", "ÈÕ±¾", "µÂ¹ú", "·¨¹ú", "º«¹ú", "¼ÓÄÃ´ó", "°Ä´óÀûÑÇ", "ĞÂÎ÷À¼"
+            "ä¸­å›½", "ç¾å›½", "è‹±å›½", "æ—¥æœ¬", "å¾·å›½", "æ³•å›½", "éŸ©å›½", "åŠ æ‹¿å¤§", "æ¾³å¤§åˆ©äºš", "æ–°è¥¿å…°"
         };
 
         [ObservableProperty]
         private List<string> _categoryList = new()
         {
-            "µç×Ó²úÆ·", "·ş×°ÅäÊÎ", "¼Ò¾ÓÓÃÆ·", "Í¼ÊéÒôÏñ", "ÔË¶¯»§Íâ", "ÃÀ×±»¤·ô", "Ê³Æ·ÒûÁÏ", "Ä¸Ó¤ÓÃÆ·"
+            "ç”µå­äº§å“", "æœè£…é…é¥°", "å®¶å±…ç”¨å“", "å›¾ä¹¦éŸ³åƒ", "è¿åŠ¨æˆ·å¤–", "ç¾å¦†æŠ¤è‚¤", "é£Ÿå“é¥®æ–™", "æ¯å©´ç”¨å“"
         };
 
-        // ±íµ¥ÄÚ Select ¾²Ì¬Ñ¡Ïî£¨Ìæ»»ÄÚÁª ComboBox Ïî£©
+        // è¡¨å•å†… Select é™æ€é€‰é¡¹ï¼ˆæ›¿æ¢å†…è” ComboBox é¡¹ï¼‰
         [ObservableProperty]
-        private List<string> _genderOptions = new() { "ÄĞ", "Å®", "ÆäËû" };
+        private List<string> _genderOptions = new() { "ç”·", "å¥³", "å…¶ä»–" };
 
         [ObservableProperty]
-        private List<string> _priorityOptions = new() { "¸ß", "ÖĞ", "µÍ" };
+        private List<string> _priorityOptions = new() { "é«˜", "ä¸­", "ä½" };
 
-        // ¹© ComboBox Ê¹ÓÃµÄÑ¡Ïî¼¯ºÏ
+        // ä¾› ComboBox ä½¿ç”¨çš„é€‰é¡¹é›†åˆ
         public IReadOnlyList<FormItemLayoutMode> LayoutModeOptions { get; } =
             new[] { FormItemLayoutMode.Horizontal, FormItemLayoutMode.Vertical };
 
@@ -144,8 +144,8 @@ namespace Design.Views.NewFormDemo
         private void InitializeData()
         {
             UserModel = new UserModel { Username = "", Email = "", Age = 25, Country = "" };
-            ContactModel = new ContactModel { Name = "", Email = "", Subject = "", Priority = "ÖĞ" };
-            ProductModel = new ProductModel { Name = "", Category = "µç×Ó²úÆ·", Price = 0, InStock = true };
+            ContactModel = new ContactModel { Name = "", Email = "", Subject = "", Priority = "ä¸­" };
+            ProductModel = new ProductModel { Name = "", Category = "ç”µå­äº§å“", Price = 0, InStock = true };
         }
 
         [RelayCommand]
@@ -158,16 +158,16 @@ namespace Design.Views.NewFormDemo
             try
             {
                 await Task.Delay(600);
-                SubmitResult = $"? ÓÃ»§×¢²á³É¹¦£¡\n" +
-                               $"ÓÃ»§Ãû: {UserModel.Username}\n" +
-                               $"ÓÊÏä:   {UserModel.Email}\n" +
-                               $"ÄêÁä:   {UserModel.Age}\n" +
-                               $"¹ú¼Ò:   {UserModel.Country}\n" +
-                               $"Ìá½»Ê±¼ä: {DateTime.Now:yyyy-MM-dd HH:mm:ss}";
+                SubmitResult = $"? ç”¨æˆ·æ³¨å†ŒæˆåŠŸï¼\n" +
+                               $"ç”¨æˆ·å: {UserModel.Username}\n" +
+                               $"é‚®ç®±:   {UserModel.Email}\n" +
+                               $"å¹´é¾„:   {UserModel.Age}\n" +
+                               $"å›½å®¶:   {UserModel.Country}\n" +
+                               $"æäº¤æ—¶é—´: {DateTime.Now:yyyy-MM-dd HH:mm:ss}";
             }
             catch (Exception ex)
             {
-                SubmitResult = $"? Ìá½»Ê§°Ü: {ex.Message}";
+                SubmitResult = $"? æäº¤å¤±è´¥: {ex.Message}";
             }
             finally
             {
@@ -179,7 +179,7 @@ namespace Design.Views.NewFormDemo
         private void ResetForms()
         {
             InitializeData();
-            SubmitResult = "ËùÓĞ±íµ¥ÒÑÖØÖÃ";
+            SubmitResult = "æ‰€æœ‰è¡¨å•å·²é‡ç½®";
         }
 
         [RelayCommand]
@@ -195,7 +195,7 @@ namespace Design.Views.NewFormDemo
         [RelayCommand]
         private void SetLayoutVertical() => LayoutMode = FormItemLayoutMode.Vertical;
 
-        /// <summary>ÓÉ View ÔÚ LayoutChanged Ê±»ØĞ´</summary>
+        /// <summary>ç”± View åœ¨ LayoutChanged æ—¶å›å†™</summary>
         public void UpdateBreakpointInfo(string display, int columns)
         {
             CurrentBreakpointDisplay = display;
@@ -204,18 +204,18 @@ namespace Design.Views.NewFormDemo
     }
 
     /// <summary>
-    /// ÓÃ»§Ä£ĞÍ
+    /// ç”¨æˆ·æ¨¡å‹
     /// </summary>
     public partial class UserModel : ObservableValidator
     {
         [ObservableProperty]
-        [Required(ErrorMessage = "ÓÃ»§Ãû²»ÄÜÎª¿Õ")]
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "ÓÃ»§Ãû³¤¶È±ØĞëÔÚ3-50¸ö×Ö·ûÖ®¼ä")]
+        [Required(ErrorMessage = "ç”¨æˆ·åä¸èƒ½ä¸ºç©º")]
+        [StringLength(50, MinimumLength = 3, ErrorMessage = "ç”¨æˆ·åé•¿åº¦å¿…é¡»åœ¨3-50ä¸ªå­—ç¬¦ä¹‹é—´")]
         private string _username = "";
 
         [ObservableProperty]
-        [Required(ErrorMessage = "ÓÊÏä²»ÄÜÎª¿Õ")]
-        [EmailAddress(ErrorMessage = "ÓÊÏä¸ñÊ½²»ÕıÈ·")]
+        [Required(ErrorMessage = "é‚®ç®±ä¸èƒ½ä¸ºç©º")]
+        [EmailAddress(ErrorMessage = "é‚®ç®±æ ¼å¼ä¸æ­£ç¡®")]
         private string _email = "";
 
         [ObservableProperty]
@@ -225,7 +225,7 @@ namespace Design.Views.NewFormDemo
         private string _confirmPassword = "";
 
         [ObservableProperty]
-        [Range(18, 100, ErrorMessage = "ÄêÁä±ØĞëÔÚ18-100Ö®¼ä")]
+        [Range(18, 100, ErrorMessage = "å¹´é¾„å¿…é¡»åœ¨18-100ä¹‹é—´")]
         private int _age = 25;
 
         [ObservableProperty]
@@ -239,70 +239,70 @@ namespace Design.Views.NewFormDemo
     }
 
     /// <summary>
-    /// ÁªÏµÄ£ĞÍ
+    /// è”ç³»æ¨¡å‹
     /// </summary>
     public partial class ContactModel : ObservableValidator
     {
         [ObservableProperty]
-        [Required(ErrorMessage = "ĞÕÃû²»ÄÜÎª¿Õ")]
+        [Required(ErrorMessage = "å§“åä¸èƒ½ä¸ºç©º")]
         private string _name = "";
 
         [ObservableProperty]
-        [Required(ErrorMessage = "ÓÊÏä²»ÄÜÎª¿Õ")]
-        [EmailAddress(ErrorMessage = "ÓÊÏä¸ñÊ½²»ÕıÈ·")]
+        [Required(ErrorMessage = "é‚®ç®±ä¸èƒ½ä¸ºç©º")]
+        [EmailAddress(ErrorMessage = "é‚®ç®±æ ¼å¼ä¸æ­£ç¡®")]
         private string _email = "";
 
         [ObservableProperty]
         private string _phone = "";
 
         [ObservableProperty]
-        [Required(ErrorMessage = "Ö÷Ìâ²»ÄÜÎª¿Õ")]
+        [Required(ErrorMessage = "ä¸»é¢˜ä¸èƒ½ä¸ºç©º")]
         private string _subject = "";
 
         [ObservableProperty]
         private string _company = "";
 
         [ObservableProperty]
-        [Required(ErrorMessage = "ÏûÏ¢ÄÚÈİ²»ÄÜÎª¿Õ")]
+        [Required(ErrorMessage = "æ¶ˆæ¯å†…å®¹ä¸èƒ½ä¸ºç©º")]
         private string _message = "";
 
         [ObservableProperty]
-        private string _priority = "ÖĞ";
+        private string _priority = "ä¸­";
 
         [ObservableProperty]
         private bool _allowMarketing = false;
     }
 
     /// <summary>
-    /// ²úÆ·Ä£ĞÍ
+    /// äº§å“æ¨¡å‹
     /// </summary>
     public partial class ProductModel : ObservableValidator
     {
         [ObservableProperty]
-        [Required(ErrorMessage = "²úÆ·Ãû³Æ²»ÄÜÎª¿Õ")]
-        [StringLength(100, ErrorMessage = "²úÆ·Ãû³Æ²»ÄÜ³¬¹ı100¸ö×Ö·û")]
+        [Required(ErrorMessage = "äº§å“åç§°ä¸èƒ½ä¸ºç©º")]
+        [StringLength(100, ErrorMessage = "äº§å“åç§°ä¸èƒ½è¶…è¿‡100ä¸ªå­—ç¬¦")]
         private string _name = "";
 
         [ObservableProperty]
-        [Required(ErrorMessage = "ÇëÑ¡Ôñ²úÆ··ÖÀà")]
+        [Required(ErrorMessage = "è¯·é€‰æ‹©äº§å“åˆ†ç±»")]
         private string _category = "";
 
         [ObservableProperty]
-        [Range(0.01, 999999.99, ErrorMessage = "¼Û¸ñ±ØĞë´óÓÚ0")]
+        [Range(0.01, 999999.99, ErrorMessage = "ä»·æ ¼å¿…é¡»å¤§äº0")]
         private decimal _price = 0;
 
         [ObservableProperty]
         private bool _inStock = true;
 
         [ObservableProperty]
-        [StringLength(500, ErrorMessage = "ÃèÊö²»ÄÜ³¬¹ı500¸ö×Ö·û")]
+        [StringLength(500, ErrorMessage = "æè¿°ä¸èƒ½è¶…è¿‡500ä¸ªå­—ç¬¦")]
         private string _description = "";
 
         [ObservableProperty]
         private DateTime _releaseDate = DateTime.Now.Date;
 
         [ObservableProperty]
-        [Range(0, 10000, ErrorMessage = "¿â´æÊıÁ¿²»ÄÜÎª¸ºÊı")]
+        [Range(0, 10000, ErrorMessage = "åº“å­˜æ•°é‡ä¸èƒ½ä¸ºè´Ÿæ•°")]
         private int _stockQuantity = 0;
     }
 }

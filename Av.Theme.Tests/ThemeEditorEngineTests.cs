@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Av.Theme.Runtime;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Theme.Tests;
 
@@ -13,8 +14,6 @@ namespace Av.Theme.Tests;
 /// </summary>
 public class ThemeEditorEngineTests
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     private static ThemeBuilder.Result BuildReal(bool isDark, ThemeOverrides? overrides = null)
         => ThemeBuilder.Build(new ThemeBuilder.Options
         {

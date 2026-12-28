@@ -1,5 +1,7 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
@@ -32,15 +34,27 @@ public partial class AvLoading : TemplatedControl
 {
     #region Styled Properties
 
+    /// <summary>
+    /// 转圈直径（像素）的样式属性，默认 <c>32</c>。
+    /// </summary>
     public static readonly StyledProperty<double> SizeProperty =
         AvaloniaProperty.Register<AvLoading, double>(nameof(Size), 32);
 
+    /// <summary>
+    /// 圆环线宽的样式属性，默认 <c>3</c>。
+    /// </summary>
     public static readonly StyledProperty<double> StrokeWidthProperty =
         AvaloniaProperty.Register<AvLoading, double>(nameof(StrokeWidth), 3);
 
+    /// <summary>
+    /// 圆环画刷的样式属性；为 <c>null</c> 时使用主题默认色。
+    /// </summary>
     public static readonly StyledProperty<IBrush?> StrokeBrushProperty =
         AvaloniaProperty.Register<AvLoading, IBrush?>(nameof(StrokeBrush));
 
+    /// <summary>
+    /// 是否旋转的样式属性，默认 <c>true</c>。
+    /// </summary>
     public static readonly StyledProperty<bool> IsSpinningProperty =
         AvaloniaProperty.Register<AvLoading, bool>(nameof(IsSpinning), true);
 
@@ -64,6 +78,9 @@ public partial class AvLoading : TemplatedControl
         TipProperty.Changed.AddClassHandler<Control>((o, e) => OnTipPropertyChanged(o, e));
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvLoading"/> 实例，刷新伪类并在需要时启动旋转动画。
+    /// </summary>
     public AvLoading()
     {
         UpdatePseudoClasses();
@@ -99,6 +116,9 @@ public partial class AvLoading : TemplatedControl
         set => SetValue(IsSpinningProperty, value);
     }
 
+    /// <summary>
+    /// 应用控件模板：定位旋转圆弧部件并应用旋转变换。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -123,6 +143,37 @@ public partial class AvLoading : TemplatedControl
         PseudoClasses.Set(":size-md", Size > 24 && Size <= 32);
         PseudoClasses.Set(":size-lg", Size > 32);
         PseudoClasses.Set(":active", IsSpinning);
+        SyncAutomationLabels();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private void SyncAutomationLabels()
+    {
+        if (AutomationProperties.GetControlTypeOverride(this) is null)
+        {
+            AutomationProperties.SetControlTypeOverride(this, AutomationControlType.ProgressBar);
+        }
+        AutomationProperties.SetLiveSetting(this, AutomationLiveSetting.Polite);
+
+        var currentName = AutomationProperties.GetName(this);
+        var nextName = !string.IsNullOrWhiteSpace(Name)
+            ? Name!.Trim()
+            : (IsSpinning ? "加载中" : "加载已停止");
+        if (string.IsNullOrEmpty(currentName) || currentName == _autoAutomationName)
+        {
+            _autoAutomationName = nextName;
+            if (currentName != nextName) AutomationProperties.SetName(this, nextName);
+        }
+
+        var nextStatus = IsSpinning ? "加载中" : "已停止";
+        var currentStatus = AutomationProperties.GetItemStatus(this);
+        if (string.IsNullOrEmpty(currentStatus) || currentStatus == _autoItemStatus)
+        {
+            _autoItemStatus = nextStatus;
+            if (currentStatus != nextStatus) AutomationProperties.SetItemStatus(this, nextStatus);
+        }
     }
 
     private static void OnIsSpinningChanged(AvLoading loading, AvaloniaPropertyChangedEventArgs e)

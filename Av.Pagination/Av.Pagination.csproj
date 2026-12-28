@@ -10,7 +10,7 @@
     <AssemblyName>Av.Pagination</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.0.5" />
+    <PackageReference Include="Avalonia" />
   </ItemGroup>
   <ItemGroup>
     <!-- 每页条数下拉（Av.Select）+ 跳页输入（Av.TextBox）复用组件库既有控件 -->

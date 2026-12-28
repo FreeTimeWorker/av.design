@@ -1,0 +1,17 @@
+root = true
+
+# 源码统一使用 UTF-8（禁止 GBK / GB2312），避免跨平台构建时中文乱码。
+# 换行统一为 LF（与 .gitattributes 的 * text=auto 一致）。
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,targets,xml,axaml,xaml,json,toml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

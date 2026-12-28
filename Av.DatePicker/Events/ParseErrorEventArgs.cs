@@ -21,6 +21,15 @@ public class ParseErrorEventArgs : RoutedEventArgs
     /// <summary>原始异常。</summary>
     public Exception Exception { get; }
 
+    /// <summary>
+    /// 初始化 <see cref="ParseErrorEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源。</param>
+    /// <param name="inputText">待解析的文本。</param>
+    /// <param name="format">解析失败所用的格式串。</param>
+    /// <param name="errorMessage">错误描述。</param>
+    /// <param name="exception">原始异常。</param>
     public ParseErrorEventArgs(
         RoutedEvent routedEvent,
         object? source,

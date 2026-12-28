@@ -5,6 +5,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Media;
 using Av.Theme.Runtime;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Theme.Tests;
 
@@ -16,8 +17,6 @@ namespace Av.Theme.Tests;
 [Collection("Avalonia")]
 public class ThemeManagerTests : IDisposable
 {
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     private ThemeDefinition BuildTheme(bool isDark, string name)
         => ThemeBuilder.Build(new ThemeBuilder.Options
         {

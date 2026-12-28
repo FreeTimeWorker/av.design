@@ -1,7 +1,11 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.VisualTree;
 using Av.Columns;
 using Av.Tree;
 using Av.SelectTree.Search;
@@ -67,11 +71,88 @@ public partial class AvSelectTree : TemplatedControl, Av.Select.IAvSelectDropDow
         AllItemCheckStatusChangedCommandProperty.Changed.AddClassHandler<AvSelectTree>((p, _) => p.PushCommandsToTree());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvSelectTree"/> 实例，确保列集合与检索集合已创建。
+    /// </summary>
     public AvSelectTree()
     {
         Columns ??= new System.Collections.ObjectModel.ObservableCollection<BaseColumn>();
         SearchColumns ??= new System.Collections.ObjectModel.ObservableCollection<string>();
         AttachedSearchMembers ??= new System.Collections.ObjectModel.ObservableCollection<string>();
+        Focusable = true;
+        IsTabStop = true;
+        SyncAutomationName();
+        AddHandler(KeyDownEvent, OnPanelKeyDown, RoutingStrategies.Tunnel, handledEventsToo: true);
+    }
+
+    private string? _autoAutomationName;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = !string.IsNullOrWhiteSpace(Name) ? Name!.Trim() : "树选择面板";
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private void OnPanelKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Tab)
+        {
+            if (TryMoveFocusWithinPanel((e.KeyModifiers & KeyModifiers.Shift) != 0))
+            {
+                e.Handled = true;
+            }
+            return;
+        }
+
+        if (e.Key == Key.Escape)
+        {
+            if (HasOpenNestedPopup()) return;
+            if (Host is { IsDropDownOpen: true } host)
+            {
+                host.IsDropDownOpen = false;
+                host.Focus();
+                e.Handled = true;
+            }
+        }
+    }
+
+    private bool HasOpenNestedPopup()
+    {
+        foreach (var popup in this.GetVisualDescendants().OfType<Popup>())
+        {
+            if (popup.IsOpen) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Tab/Shift+Tab 在面板内循环移动焦点，避免弹层内焦点逃逸到外层页面。</summary>
+    private bool TryMoveFocusWithinPanel(bool shift)
+    {
+        var focusable = this.GetVisualDescendants().OfType<Control>()
+            .Where(c => !ReferenceEquals(c, this) && c.Focusable && c.IsEffectivelyEnabled &&
+                        c.IsEffectivelyVisible && c.IsAttachedToVisualTree())
+            .ToList();
+        if (focusable.Count == 0)
+        {
+            Focus();
+            return true;
+        }
+
+        var focused = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
+        var index = focused is null ? -1 : focusable.IndexOf(focused);
+        if (index < 0)
+        {
+            focusable[shift ? ^1 : 0].Focus();
+            return true;
+        }
+
+        var next = (index + (shift ? -1 : 1) + focusable.Count) % focusable.Count;
+        focusable[next].Focus();
+        return true;
     }
 
     /// <summary>宿主 Select 外壳（Select.Host 附加属性，随 DropDownContent 挂载注入）。裸面板（无外壳）时为空。</summary>
@@ -96,9 +177,13 @@ public partial class AvSelectTree : TemplatedControl, Av.Select.IAvSelectDropDow
         }
     }
 
+    /// <summary>
+    /// 应用控件模板：定位内部树与空态部件，订阅勾选状态事件并同步全部配置到树控件。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        SyncAutomationName();
         _tree = e.NameScope.Find<TreeControl>(PartTree);
         _treeHost = e.NameScope.Find<Grid>(PartTreeHost);
         _emptyText = e.NameScope.Find<TextBlock>(PartEmptyText);

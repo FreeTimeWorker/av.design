@@ -3,12 +3,12 @@ using System.Globalization;
 namespace Av.FormItem.Services
 {
     /// <summary>
-    /// ±¾µØ»¯ÅäÖÃÑ¡Ïî
+    /// æœ¬åœ°åŒ–é…ç½®é€‰é¡¹
     /// </summary>
     public class LocalizationOptions
     {
         /// <summary>
-        /// Ö§³ÖµÄÎÄ»¯ÁĞ±í
+        /// æ”¯æŒçš„æ–‡åŒ–åˆ—è¡¨
         /// </summary>
         public CultureInfo[] SupportedCultures { get; set; } = 
         {
@@ -17,17 +17,17 @@ namespace Av.FormItem.Services
         };
 
         /// <summary>
-        /// Ä¬ÈÏÎÄ»¯
+        /// é»˜è®¤æ–‡åŒ–
         /// </summary>
         public CultureInfo DefaultCulture { get; set; } = new CultureInfo("en-US");
 
         /// <summary>
-        /// ÊÇ·ñÆôÓÃ×Ô¶¯ÎÄ»¯¼ì²â
+        /// æ˜¯å¦å¯ç”¨è‡ªåŠ¨æ–‡åŒ–æ£€æµ‹
         /// </summary>
         public bool EnableAutoCultureDetection { get; set; } = true;
 
         /// <summary>
-        /// ×ÊÔ´»ù´¡Ãû³Æ
+        /// èµ„æºåŸºç¡€åç§°
         /// </summary>
         public string ResourceBaseName { get; set; } = "Av.FormItem.Resources.Strings";
     }

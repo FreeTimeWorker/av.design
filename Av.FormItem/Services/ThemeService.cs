@@ -6,8 +6,8 @@ using System.ComponentModel;
 namespace Av.FormItem.Services
 {
     /// <summary>
-    /// Ö÷Ìâ·şÎñ£¬´¦ÀíÖ÷Ìâ±ä¸üºÍ×ÔÊÊÓ¦
-    /// FormItem ÓïÒå»­Ë¢ÓÉ Av.Theme (ThemeManager) Í³Ò»×¢Èë£¬±¾·şÎñÖ»¸ºÔğ¸ú×Ù²¢ÇĞ»» Avalonia Ö÷Ìâ±äÌå¡£
+    /// ä¸»é¢˜æœåŠ¡ï¼Œå¤„ç†ä¸»é¢˜å˜æ›´å’Œè‡ªé€‚åº”
+    /// FormItem è¯­ä¹‰ç”»åˆ·ç”± Av.Theme (ThemeManager) ç»Ÿä¸€æ³¨å…¥ï¼Œæœ¬æœåŠ¡åªè´Ÿè´£è·Ÿè¸ªå¹¶åˆ‡æ¢ Avalonia ä¸»é¢˜å˜ä½“ã€‚
     /// </summary>
     public static class ThemeService
     {
@@ -15,12 +15,12 @@ namespace Av.FormItem.Services
         private static ThemeVariant? _currentTheme;
 
         /// <summary>
-        /// Ö÷Ìâ±ä¸üÊÂ¼ş
+        /// ä¸»é¢˜å˜æ›´äº‹ä»¶
         /// </summary>
         public static event EventHandler<ThemeChangedEventArgs>? ThemeChanged;
 
         /// <summary>
-        /// µ±Ç°Ö÷Ìâ
+        /// å½“å‰ä¸»é¢˜
         /// </summary>
         public static ThemeVariant? CurrentTheme
         {
@@ -37,37 +37,37 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// ÊÇ·ñÎªÉîÉ«Ö÷Ìâ
+        /// æ˜¯å¦ä¸ºæ·±è‰²ä¸»é¢˜
         /// </summary>
         public static bool IsDarkTheme => CurrentTheme == ThemeVariant.Dark;
 
         /// <summary>
-        /// ÊÇ·ñÎªÇ³É«Ö÷Ìâ
+        /// æ˜¯å¦ä¸ºæµ…è‰²ä¸»é¢˜
         /// </summary>
         public static bool IsLightTheme => CurrentTheme == ThemeVariant.Light;
 
         /// <summary>
-        /// ³õÊ¼»¯Ö÷Ìâ·şÎñ
+        /// åˆå§‹åŒ–ä¸»é¢˜æœåŠ¡
         /// </summary>
-        /// <param name="application">Ó¦ÓÃ³ÌĞòÊµÀı</param>
+        /// <param name="application">åº”ç”¨ç¨‹åºå®ä¾‹</param>
         public static void Initialize(Application application)
         {
             _application = application ?? throw new ArgumentNullException(nameof(application));
 
-            // ¼àÌıÖ÷Ìâ±ä¸ü
+            // ç›‘å¬ä¸»é¢˜å˜æ›´
             if (_application is INotifyPropertyChanged notifyPropertyChanged)
             {
                 notifyPropertyChanged.PropertyChanged += OnApplicationPropertyChanged;
             }
 
-            // »ñÈ¡µ±Ç°Ö÷Ìâ
+            // è·å–å½“å‰ä¸»é¢˜
             UpdateCurrentTheme();
         }
 
         /// <summary>
-        /// ÉèÖÃÖ÷Ìâ
+        /// è®¾ç½®ä¸»é¢˜
         /// </summary>
-        /// <param name="theme">Ö÷Ìâ±äÌå</param>
+        /// <param name="theme">ä¸»é¢˜å˜ä½“</param>
         public static void SetTheme(ThemeVariant theme)
         {
             if (_application != null)
@@ -78,7 +78,7 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// ÇĞ»»Ö÷Ìâ£¨Ç³É«/ÉîÉ«£©
+        /// åˆ‡æ¢ä¸»é¢˜ï¼ˆæµ…è‰²/æ·±è‰²ï¼‰
         /// </summary>
         public static void ToggleTheme()
         {
@@ -87,7 +87,7 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// Ó¦ÓÃ³ÌĞòÊôĞÔ±ä¸ü´¦Àí
+        /// åº”ç”¨ç¨‹åºå±æ€§å˜æ›´å¤„ç†
         /// </summary>
         private static void OnApplicationPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
@@ -99,7 +99,7 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// ¸üĞÂµ±Ç°Ö÷Ìâ
+        /// æ›´æ–°å½“å‰ä¸»é¢˜
         /// </summary>
         private static void UpdateCurrentTheme()
         {
@@ -110,10 +110,10 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// »ñÈ¡Ö÷ÌâÌØ¶¨µÄ×ÊÔ´
+        /// è·å–ä¸»é¢˜ç‰¹å®šçš„èµ„æº
         /// </summary>
-        /// <param name="resourceKey">×ÊÔ´¼ü</param>
-        /// <returns>×ÊÔ´Öµ</returns>
+        /// <param name="resourceKey">èµ„æºé”®</param>
+        /// <returns>èµ„æºå€¼</returns>
         public static object? GetThemeResource(string resourceKey)
         {
             if (_application?.TryGetResource(resourceKey, CurrentTheme, out var resource) == true)
@@ -124,11 +124,11 @@ namespace Av.FormItem.Services
         }
 
         /// <summary>
-        /// »ñÈ¡Ö÷ÌâÌØ¶¨µÄ×ÊÔ´
+        /// è·å–ä¸»é¢˜ç‰¹å®šçš„èµ„æº
         /// </summary>
-        /// <typeparam name="T">×ÊÔ´ÀàĞÍ</typeparam>
-        /// <param name="resourceKey">×ÊÔ´¼ü</param>
-        /// <returns>×ÊÔ´Öµ</returns>
+        /// <typeparam name="T">èµ„æºç±»å‹</typeparam>
+        /// <param name="resourceKey">èµ„æºé”®</param>
+        /// <returns>èµ„æºå€¼</returns>
         public static T? GetThemeResource<T>(string resourceKey) where T : class
         {
             return GetThemeResource(resourceKey) as T;
@@ -136,17 +136,22 @@ namespace Av.FormItem.Services
     }
 
     /// <summary>
-    /// Ö÷Ìâ±ä¸üÊÂ¼ş²ÎÊı
+    /// ä¸»é¢˜å˜æ›´äº‹ä»¶å‚æ•°
     /// </summary>
     public class ThemeChangedEventArgs : EventArgs
     {
-        /// <summary>±ä¸üÇ°µÄÖ÷Ìâ±äÌå¡£Ê×´Î´¥·¢£¨<c>Initialize</c> ÀïÊ×´Î <c>UpdateCurrentTheme</c>£©Ê±Îª <c>null</c>£¬±íÊ¾´ËÇ°Ã»ÓĞ¼ÇÂ¼¡£</summary>
+        /// <summary>å˜æ›´å‰çš„ä¸»é¢˜å˜ä½“ã€‚é¦–æ¬¡è§¦å‘ï¼ˆ<c>Initialize</c> é‡Œé¦–æ¬¡ <c>UpdateCurrentTheme</c>ï¼‰æ—¶ä¸º <c>null</c>ï¼Œè¡¨ç¤ºæ­¤å‰æ²¡æœ‰è®°å½•ã€‚</summary>
         public ThemeVariant? OldTheme { get; }
 
-        /// <summary>±ä¸üºóÉúĞ§µÄÖ÷Ìâ±äÌå¡£<c>ThemeService</c> ÄÚÎ¨Ò»Ğ´ÈëµãÊÇ <c>Application.ActualThemeVariant</c>£¬¹ÊÊµ¼Ê²»»áÊÇ <c>null</c>£»
-        /// ±£Áô¿É¿ÕÊÇÎªÓë Avalonia µÄ <c>ThemeVariant?</c> Ô¼¶¨¶ÔÆë£¨<c>null</c> = ¸úËæÏµÍ³£©¡£</summary>
+        /// <summary>å˜æ›´åç”Ÿæ•ˆçš„ä¸»é¢˜å˜ä½“ã€‚<c>ThemeService</c> å†…å”¯ä¸€å†™å…¥ç‚¹æ˜¯ <c>Application.ActualThemeVariant</c>ï¼Œæ•…å®é™…ä¸ä¼šæ˜¯ <c>null</c>ï¼›
+        /// ä¿ç•™å¯ç©ºæ˜¯ä¸ºä¸ Avalonia çš„ <c>ThemeVariant?</c> çº¦å®šå¯¹é½ï¼ˆ<c>null</c> = è·Ÿéšç³»ç»Ÿï¼‰ã€‚</summary>
         public ThemeVariant? NewTheme { get; }
 
+        /// <summary>
+        /// åˆå§‹åŒ– <see cref="ThemeChangedEventArgs"/> å®ä¾‹ã€‚
+        /// </summary>
+        /// <param name="oldTheme">å˜æ›´å‰çš„ä¸»é¢˜å˜ä½“ï¼›é¦–æ¬¡è§¦å‘æ—¶ä¸º <c>null</c>ã€‚</param>
+        /// <param name="newTheme">å˜æ›´åç”Ÿæ•ˆçš„ä¸»é¢˜å˜ä½“ã€‚</param>
         public ThemeChangedEventArgs(ThemeVariant? oldTheme, ThemeVariant? newTheme)
         {
             OldTheme = oldTheme;

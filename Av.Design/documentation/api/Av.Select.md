@@ -21,7 +21,7 @@ Select 控件的无障碍和键盘导航支持
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `DisplayFormatter` | `Func<object, string>` | get; set | 自定义显示文本函数（可选）。非空时优先于 Av.Select.Select.DisplayMember 与 `ToString()`： 入参为选中项数据对象（单选回显、多选 Tag、本地过滤文本统一走此函数），返回 null 则回退到 Av.Select.Select.DisplayMember／`ToString()`。用于"下拉表格里选中一行，但显示文本不由单个属性决定" 的场景（如"名称（编码）"、隐藏列参与拼接）。 |
+| `DisplayFormatter` | `Func<object, string>` | get; set | 获取或设置自定义显示文本函数，语义见 Av.Select.Select.DisplayFormatterProperty。 |
 | `IsClearEnabled` | `bool` | get; set | 是否显示一键清除按钮。默认 `true`。 |
 | `ClearIconBrush` | `IBrush` | get; set | 清除按钮的图标画刷。默认 `Gray`；可被主题覆盖。 |
 | `ItemsSource` | `IEnumerable` | get; set | 下拉数据源。双向绑定。 |
@@ -29,7 +29,7 @@ Select 控件的无障碍和键盘导航支持
 | `ValueMember` | `string` | get; set | 选中值取源对象的哪个属性名；不设时选中值即源对象本身。配合 Av.Select.Select.SelectedValue / Av.Select.Select.SelectedValues 使用。 |
 | `IsMultiSelect` | `bool` | get; set | 是否多选。默认 `false`。多选时选中项进入 Av.Select.Select.SelectedItems / Av.Select.Select.SelectedValues，并以标签（Tag）形式呈现。 |
 | `Placeholder` | `string` | get; set | 未选中时的占位提示文字。默认 `"请选择..."`。 |
-| `ItemTemplate` | `IDataTemplate` | get; set | 自定义项目模板 |
+| `ItemTemplate` | `IDataTemplate` | get; set | 获取或设置自定义下拉项模板；设置后用于构建每个下拉项内容，其内部状态表达由模板自行负责。 |
 | `DropDownContent` | `object` | get; set | 外部内容宿主（让位模式）：null = 既有 ItemsControl 列表路径（逐字节不变）； 非 null = Popup 列表区让位给该内容（通常为实现 IAvSelectDropDownPanel 的面板控件，如 AvSelectTable）。 |
 | `DropDownContentTemplate` | `IDataTemplate` | get; set | 可选包装模板：把 DropDownContent 套上面板容器/宽度后再放入 Popup 列表区。 |
 | `SelectedItem` | `object` | get; set | 单选时的当前选中项。双向绑定。 |
@@ -85,7 +85,7 @@ Select 控件的无障碍和键盘导航支持
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `SelectionChangedEvent` | `RoutedEvent<SelectionChangedEventArgs>` | 选择发生变化时触发（冒泡路由事件）。事件参数含 `AddedItems` / `RemovedItems`。 |
+| `SelectionChangedEvent` | `RoutedEvent<SelectionChangedEventArgs>` | 选择变化路由事件（冒泡）。 |
 
 
 ## `Av.Select.SelectDisplayTextConverter`
@@ -127,13 +127,13 @@ Select 下拉项控件 - 纯展示组件
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `IsSelected` | `bool` | get; set | 是否被选中 |
-| `Text` | `string` | get; set | 显示文本 |
-| `ShowCheckBox` | `bool` | get; set | 是否显示复选框（多选模式）。 兼容保留：多选/单选下拉项视觉已统一为"选中=主题色文字+右端勾"（SelectItemContainer 容器 负责 :selected/:highlighted 状态伪类），默认模板不再渲染复选框，外部自定义模板可继续读取该属性。 |
-| `HoverBackground` | `IBrush` | get; set | 悬停背景色 |
-| `PressedBackground` | `IBrush` | get; set | 按下背景色 |
-| `ContentAlignment` | `HorizontalAlignment` | get; set | 内容对齐方式 |
-| `CornerRadius` | `CornerRadius` | get; set | 圆角 |
+| `IsSelected` | `bool` | get; set | 获取或设置是否处于选中状态。 |
+| `Text` | `string` | get; set | 获取或设置下拉项显示的文本。 |
+| `ShowCheckBox` | `bool` | get; set | 获取或设置是否显示复选框（多选模式的兼容保留属性）。 |
+| `HoverBackground` | `IBrush` | get; set | 获取或设置鼠标悬停时的背景画刷。 |
+| `PressedBackground` | `IBrush` | get; set | 获取或设置按下时的背景画刷。 |
+| `ContentAlignment` | `HorizontalAlignment` | get; set | 获取或设置内容的水平对齐方式。 |
+| `CornerRadius` | `CornerRadius` | get; set | 获取或设置下拉项的圆角。 |
 
 **依赖属性字段**（7 个，均与同名属性一一对应）：`IsSelectedProperty`、`TextProperty`、`ShowCheckBoxProperty`、`HoverBackgroundProperty`、`PressedBackgroundProperty`、`ContentAlignmentProperty`、`CornerRadiusProperty`
 
@@ -152,8 +152,8 @@ Select 下拉项容器——承载下拉项内容（默认 SelectItem / 用户 I
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `IsSelected` | `bool` | get; set | 是否选中（与 Select 选中状态同步）→ :selected 伪类。 |
-| `IsHighlighted` | `bool` | get; set | 是否键盘导航高亮（焦点项）→ :highlighted 伪类（视觉由 Select 键盘导航代码托管）。 |
+| `IsSelected` | `bool` | get; set | 获取或设置是否处于选中状态，并同步 `:selected` 伪类。 |
+| `IsHighlighted` | `bool` | get; set | 获取或设置是否处于键盘导航高亮状态，并同步 `:highlighted` 伪类。 |
 
 **依赖属性字段**（2 个，均与同名属性一一对应）：`IsSelectedProperty`、`IsHighlightedProperty`
 

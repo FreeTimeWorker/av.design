@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -71,6 +72,10 @@ public partial class AvRadioButton : Avalonia.Controls.RadioButton
         LabelPlacementProperty.Changed.AddClassHandler<AvRadioButton>((o, _) => o.UpdatePseudoClasses());
         HasErrorProperty.Changed.AddClassHandler<AvRadioButton>((o, _) => o.UpdatePseudoClasses());
 
+        // 无障碍默认名称随标签/内容同步
+        LabelProperty.Changed.AddClassHandler<AvRadioButton>((o, _) => o.SyncAutomationName());
+        ContentControl.ContentProperty.Changed.AddClassHandler<AvRadioButton>((o, _) => o.SyncAutomationName());
+
         // 基类 IsChecked 变化同步推送自身内部状态（不修改 IsChecked 值）
         IsCheckedProperty.Changed.AddClassHandler<AvRadioButton>((o, e) => o.OnIsCheckedChangedInternal(e));
     }
@@ -83,6 +88,45 @@ public partial class AvRadioButton : Avalonia.Controls.RadioButton
     public AvRadioButton()
     {
         UpdatePseudoClasses();
+        SyncAutomationName();
+        SyncAutomationStatus();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = BuildAutomationName();
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        if (!string.IsNullOrWhiteSpace(Label)) return Label!.Trim();
+        var contentText = Content switch
+        {
+            string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+            TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+            _ => null
+        };
+        if (!string.IsNullOrEmpty(contentText)) return contentText;
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!;
+        return "单选框";
+    }
+
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = IsChecked == true ? "已选中" : "未选中";
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
     }
 
     #endregion
@@ -94,6 +138,7 @@ public partial class AvRadioButton : Avalonia.Controls.RadioButton
         // 单选按钮对外只暴露两态视觉（圆点 Scale 0/1），IsChecked 在基类已是 bool?。
         // 这里仅更新伪类；不修改 IsChecked 值以避免与基类 GroupName 互斥逻辑冲突。
         UpdatePseudoClasses();
+        SyncAutomationStatus();
     }
 
     #endregion

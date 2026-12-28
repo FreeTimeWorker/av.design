@@ -20,6 +20,7 @@ public class SelectItem : TemplatedControl
     public static readonly StyledProperty<bool> IsSelectedProperty =
         AvaloniaProperty.Register<SelectItem, bool>(nameof(IsSelected));
 
+    /// <summary>获取或设置是否处于选中状态。</summary>
     public bool IsSelected
     {
         get => GetValue(IsSelectedProperty);
@@ -32,6 +33,7 @@ public class SelectItem : TemplatedControl
     public static readonly StyledProperty<string?> TextProperty =
         AvaloniaProperty.Register<SelectItem, string?>(nameof(Text));
 
+    /// <summary>获取或设置下拉项显示的文本。</summary>
     public string? Text
     {
         get => GetValue(TextProperty);
@@ -46,6 +48,7 @@ public class SelectItem : TemplatedControl
     public static readonly StyledProperty<bool> ShowCheckBoxProperty =
         AvaloniaProperty.Register<SelectItem, bool>(nameof(ShowCheckBox));
 
+    /// <summary>获取或设置是否显示复选框（多选模式的兼容保留属性）。</summary>
     public bool ShowCheckBox
     {
         get => GetValue(ShowCheckBoxProperty);
@@ -58,6 +61,7 @@ public class SelectItem : TemplatedControl
     public static readonly StyledProperty<IBrush?> HoverBackgroundProperty =
         AvaloniaProperty.Register<SelectItem, IBrush?>(nameof(HoverBackground));
 
+    /// <summary>获取或设置鼠标悬停时的背景画刷。</summary>
     public IBrush? HoverBackground
     {
         get => GetValue(HoverBackgroundProperty);
@@ -70,6 +74,7 @@ public class SelectItem : TemplatedControl
     public static readonly StyledProperty<IBrush?> PressedBackgroundProperty =
         AvaloniaProperty.Register<SelectItem, IBrush?>(nameof(PressedBackground));
 
+    /// <summary>获取或设置按下时的背景画刷。</summary>
     public IBrush? PressedBackground
     {
         get => GetValue(PressedBackgroundProperty);
@@ -82,6 +87,7 @@ public class SelectItem : TemplatedControl
     public static readonly StyledProperty<Avalonia.Layout.HorizontalAlignment> ContentAlignmentProperty =
         AvaloniaProperty.Register<SelectItem, Avalonia.Layout.HorizontalAlignment>(nameof(ContentAlignment), Avalonia.Layout.HorizontalAlignment.Left);
 
+    /// <summary>获取或设置内容的水平对齐方式。</summary>
     public Avalonia.Layout.HorizontalAlignment ContentAlignment
     {
         get => GetValue(ContentAlignmentProperty);
@@ -94,6 +100,7 @@ public class SelectItem : TemplatedControl
     public static new readonly StyledProperty<CornerRadius> CornerRadiusProperty =
         AvaloniaProperty.Register<SelectItem, CornerRadius>(nameof(CornerRadius), new CornerRadius(4));
 
+    /// <summary>获取或设置下拉项的圆角。</summary>
     public new CornerRadius CornerRadius
     {
         get => GetValue(CornerRadiusProperty);
@@ -104,6 +111,7 @@ public class SelectItem : TemplatedControl
 
     #region Constructor
 
+    /// <summary>初始化 <see cref="SelectItem"/> 的新实例并设置手型光标。</summary>
     public SelectItem()
     {
         // 设置默认光标
@@ -112,6 +120,7 @@ public class SelectItem : TemplatedControl
 
     #endregion
 
+    /// <summary>应用控件模板；下拉项视觉由样式驱动，无需代码维护模板元素。</summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);

@@ -31,6 +31,17 @@ public sealed class RangeValueChangeEventArgs : RoutedEventArgs
     /// <summary>类型化访问器：事件源（<c>AvRangeSlider</c> 实例）。</summary>
     public Controls.AvRangeSlider? SourceControl => base.Source as Controls.AvRangeSlider;
 
+    /// <summary>
+    /// 初始化 <see cref="RangeValueChangeEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源（范围滑块控件）。</param>
+    /// <param name="oldLower">旧的下限值。</param>
+    /// <param name="newLower">新的下限值。</param>
+    /// <param name="oldUpper">旧的上限值。</param>
+    /// <param name="newUpper">新的上限值。</param>
+    /// <param name="changedThumb">触发变化的滑块（下限或上限）。</param>
+    /// <param name="changeSource">触发源。</param>
     public RangeValueChangeEventArgs(
         RoutedEvent routedEvent,
         Controls.AvRangeSlider source,

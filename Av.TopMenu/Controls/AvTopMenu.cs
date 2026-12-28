@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
@@ -95,6 +96,9 @@ public partial class AvTopMenu : TemplatedControl
         TriggerProperty.Changed.AddClassHandler<AvTopMenu>((o, _) => o.UpdatePseudoClasses());
     }
 
+    /// <summary>
+    /// 初始化 <see cref="AvTopMenu"/> 实例，订阅主题变化与菜单键盘/焦点事件，并刷新主题模式与伪类。
+    /// </summary>
     public AvTopMenu()
     {
         // 全局主题变体变化 → Auto 模式重新解析明暗
@@ -106,6 +110,7 @@ public partial class AvTopMenu : TemplatedControl
         // 焦点链：Tab 进入菜单时落在当前选中项（§9.1）
         AddHandler(GotFocusEvent, OnMenuGotFocus, RoutingStrategies.Bubble);
 
+        AutomationProperties.SetName(this, "顶部导航");
         ResolveThemeMode();
         UpdatePseudoClasses();
     }

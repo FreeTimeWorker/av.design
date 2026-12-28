@@ -1,5 +1,6 @@
 using Av.Theme.Runtime;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Theme.Tests;
 
@@ -10,9 +11,6 @@ namespace Av.Theme.Tests;
 /// </summary>
 public class ThemeBuilderSemanticTests
 {
-    /// <summary>仓库真实 keys.toml 绝对路径（含 38 个 #include 组件片段）。</summary>
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     private static ThemeBuilder.Result BuildReal(bool isDark)
         => ThemeBuilder.Build(new ThemeBuilder.Options
         {
@@ -275,7 +273,7 @@ internal static class KeysTomlPreprocessorViaBuilderHelper
 {
     public static Av.Theme.Tokens.TokenGraph BuildExpandedGraph()
     {
-        const string path = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
+        var path = KeysTomlPath;
         var content = ExpandIncludes(path);
         return Av.Theme.Tokens.KeysTomlParser.Parse(content, path);
     }

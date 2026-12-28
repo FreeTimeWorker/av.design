@@ -4,43 +4,43 @@ using Avalonia.Controls;
 namespace Av.Form.Extensions;
 
 /// <summary>
-/// FormItemÍø¸ñÀ©Õ¹¸½¼ÓÊôĞÔ
-/// ÓÃÓÚÖ§³ÖFormItemµÄ¿çĞĞ¿çÁĞ¹¦ÄÜ
+/// FormItemç½‘æ ¼æ‰©å±•é™„åŠ å±æ€§
+/// ç”¨äºæ”¯æŒFormItemçš„è·¨è¡Œè·¨åˆ—åŠŸèƒ½
 /// </summary>
 public static class FormItemGridExtensions
 {
     /// <summary>
-    /// FormItemÕ¼ÓÃµÄÁĞÊı¸½¼ÓÊôĞÔ
+    /// FormItemå ç”¨çš„åˆ—æ•°é™„åŠ å±æ€§
     /// </summary>
     public static readonly AttachedProperty<int> ColumnSpanProperty =
         AvaloniaProperty.RegisterAttached<Control, int>(
             "ColumnSpan", typeof(FormItemGridExtensions), 1, validate: ValidateSpan);
 
     /// <summary>
-    /// FormItemÕ¼ÓÃµÄĞĞÊı¸½¼ÓÊôĞÔ
+    /// FormItemå ç”¨çš„è¡Œæ•°é™„åŠ å±æ€§
     /// </summary>
     public static readonly AttachedProperty<int> RowSpanProperty =
         AvaloniaProperty.RegisterAttached<Control, int>(
             "RowSpan", typeof(FormItemGridExtensions), 1, validate: ValidateSpan);
 
     /// <summary>
-    /// FormItemÔÚÍø¸ñÖĞµÄÁĞË÷Òı¸½¼ÓÊôĞÔ£¨Í¨³£ÓÉNewFormÄÚ²¿ÉèÖÃ£©
+    /// FormItemåœ¨ç½‘æ ¼ä¸­çš„åˆ—ç´¢å¼•é™„åŠ å±æ€§ï¼ˆé€šå¸¸ç”±NewFormå†…éƒ¨è®¾ç½®ï¼‰
     /// </summary>
     public static readonly AttachedProperty<int> ColumnProperty =
         AvaloniaProperty.RegisterAttached<Control, int>(
             "Column", typeof(FormItemGridExtensions), 0, validate: ValidatePosition);
 
     /// <summary>
-    /// FormItemÔÚÍø¸ñÖĞµÄĞĞË÷Òı¸½¼ÓÊôĞÔ£¨Í¨³£ÓÉNewFormÄÚ²¿ÉèÖÃ£©
+    /// FormItemåœ¨ç½‘æ ¼ä¸­çš„è¡Œç´¢å¼•é™„åŠ å±æ€§ï¼ˆé€šå¸¸ç”±NewFormå†…éƒ¨è®¾ç½®ï¼‰
     /// </summary>
     public static readonly AttachedProperty<int> RowProperty =
         AvaloniaProperty.RegisterAttached<Control, int>(
             "Row", typeof(FormItemGridExtensions), 0, validate: ValidatePosition);
 
-    #region »ñÈ¡Æ÷·½·¨
+    #region è·å–å™¨æ–¹æ³•
 
     /// <summary>
-    /// »ñÈ¡FormItemµÄÁĞ¿ç¶È
+    /// è·å–FormItemçš„åˆ—è·¨åº¦
     /// </summary>
     public static int GetColumnSpan(Control element)
     {
@@ -48,7 +48,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// ÉèÖÃFormItemµÄÁĞ¿ç¶È
+    /// è®¾ç½®FormItemçš„åˆ—è·¨åº¦
     /// </summary>
     public static void SetColumnSpan(Control element, int value)
     {
@@ -56,7 +56,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// »ñÈ¡FormItemµÄĞĞ¿ç¶È
+    /// è·å–FormItemçš„è¡Œè·¨åº¦
     /// </summary>
     public static int GetRowSpan(Control element)
     {
@@ -64,7 +64,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// ÉèÖÃFormItemµÄĞĞ¿ç¶È
+    /// è®¾ç½®FormItemçš„è¡Œè·¨åº¦
     /// </summary>
     public static void SetRowSpan(Control element, int value)
     {
@@ -72,7 +72,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// »ñÈ¡FormItemµÄÁĞË÷Òı
+    /// è·å–FormItemçš„åˆ—ç´¢å¼•
     /// </summary>
     public static int GetColumn(Control element)
     {
@@ -80,7 +80,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// ÉèÖÃFormItemµÄÁĞË÷Òı
+    /// è®¾ç½®FormItemçš„åˆ—ç´¢å¼•
     /// </summary>
     public static void SetColumn(Control element, int value)
     {
@@ -88,7 +88,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// »ñÈ¡FormItemµÄĞĞË÷Òı
+    /// è·å–FormItemçš„è¡Œç´¢å¼•
     /// </summary>
     public static int GetRow(Control element)
     {
@@ -96,7 +96,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// ÉèÖÃFormItemµÄĞĞË÷Òı
+    /// è®¾ç½®FormItemçš„è¡Œç´¢å¼•
     /// </summary>
     public static void SetRow(Control element, int value)
     {
@@ -105,30 +105,30 @@ public static class FormItemGridExtensions
 
     #endregion
 
-    #region ÑéÖ¤·½·¨
+    #region éªŒè¯æ–¹æ³•
 
     /// <summary>
-    /// ÑéÖ¤¿ç¶ÈÖµ£¨ÁĞ¿ç¶ÈºÍĞĞ¿ç¶È£©
+    /// éªŒè¯è·¨åº¦å€¼ï¼ˆåˆ—è·¨åº¦å’Œè¡Œè·¨åº¦ï¼‰
     /// </summary>
     private static bool ValidateSpan(int span)
     {
-        return span >= 1 && span <= 24; // ÏŞÖÆ×î´ó¿ç¶ÈÎª24ÁĞ£¨²Î¿¼BootstrapÍø¸ñÏµÍ³£©
+        return span >= 1 && span <= 24; // é™åˆ¶æœ€å¤§è·¨åº¦ä¸º24åˆ—ï¼ˆå‚è€ƒBootstrapç½‘æ ¼ç³»ç»Ÿï¼‰
     }
 
     /// <summary>
-    /// ÑéÖ¤Î»ÖÃÖµ£¨ĞĞË÷ÒıºÍÁĞË÷Òı£©
+    /// éªŒè¯ä½ç½®å€¼ï¼ˆè¡Œç´¢å¼•å’Œåˆ—ç´¢å¼•ï¼‰
     /// </summary>
     private static bool ValidatePosition(int position)
     {
-        return position >= 0; // Î»ÖÃ²»ÄÜÎª¸ºÊı
+        return position >= 0; // ä½ç½®ä¸èƒ½ä¸ºè´Ÿæ•°
     }
 
     #endregion
 
-    #region ÊµÓÃ·½·¨
+    #region å®ç”¨æ–¹æ³•
 
     /// <summary>
-    /// ¼ì²éFormItemÊÇ·ñÓĞ¿çÁĞÉèÖÃ
+    /// æ£€æŸ¥FormItemæ˜¯å¦æœ‰è·¨åˆ—è®¾ç½®
     /// </summary>
     public static bool HasColumnSpan(Control element)
     {
@@ -136,7 +136,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// ¼ì²éFormItemÊÇ·ñÓĞ¿çĞĞÉèÖÃ
+    /// æ£€æŸ¥FormItemæ˜¯å¦æœ‰è·¨è¡Œè®¾ç½®
     /// </summary>
     public static bool HasRowSpan(Control element)
     {
@@ -144,7 +144,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// ÖØÖÃFormItemµÄÍø¸ñÊôĞÔÎªÄ¬ÈÏÖµ
+    /// é‡ç½®FormItemçš„ç½‘æ ¼å±æ€§ä¸ºé»˜è®¤å€¼
     /// </summary>
     public static void ResetGridProperties(Control element)
     {
@@ -155,7 +155,7 @@ public static class FormItemGridExtensions
     }
 
     /// <summary>
-    /// ¸´ÖÆÍø¸ñÊôĞÔ´ÓÒ»¸ö¿Ø¼şµ½ÁíÒ»¸ö¿Ø¼ş
+    /// å¤åˆ¶ç½‘æ ¼å±æ€§ä»ä¸€ä¸ªæ§ä»¶åˆ°å¦ä¸€ä¸ªæ§ä»¶
     /// </summary>
     public static void CopyGridProperties(Control source, Control target)
     {

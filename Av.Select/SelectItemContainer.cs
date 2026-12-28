@@ -21,6 +21,7 @@ public class SelectItemContainer : ContentControl
     public static readonly StyledProperty<bool> IsSelectedProperty =
         AvaloniaProperty.Register<SelectItemContainer, bool>(nameof(IsSelected));
 
+    /// <summary>获取或设置是否处于选中状态，并同步 <c>:selected</c> 伪类。</summary>
     public bool IsSelected
     {
         get => GetValue(IsSelectedProperty);
@@ -31,6 +32,7 @@ public class SelectItemContainer : ContentControl
     public static readonly StyledProperty<bool> IsHighlightedProperty =
         AvaloniaProperty.Register<SelectItemContainer, bool>(nameof(IsHighlighted));
 
+    /// <summary>获取或设置是否处于键盘导航高亮状态，并同步 <c>:highlighted</c> 伪类。</summary>
     public bool IsHighlighted
     {
         get => GetValue(IsHighlightedProperty);

@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
@@ -100,6 +101,10 @@ public partial class AvCheckBox : ToggleButton
 
     static AvCheckBox()
     {
+        // 无障碍默认名称与状态随属性同步
+        LabelProperty.Changed.AddClassHandler<AvCheckBox>((o, _) => o.SyncAutomationName());
+        ContentControl.ContentProperty.Changed.AddClassHandler<AvCheckBox>((o, _) => o.SyncAutomationName());
+
         // IsChecked（继承自 ToggleButton）变化 → 派生 CheckState / IsIndeterminate / 伪类 / CheckStateChanged
         IsCheckedProperty.Changed.AddClassHandler<AvCheckBox>((o, e) => o.OnIsCheckedChangedInternal(e));
 
@@ -122,6 +127,50 @@ public partial class AvCheckBox : ToggleButton
     {
         RecalculateCheckState(IsChecked);
         UpdatePseudoClasses();
+        SyncAutomationName();
+        SyncAutomationStatus();
+    }
+
+    private string? _autoAutomationName;
+    private string? _autoItemStatus;
+
+    private void SyncAutomationName()
+    {
+        var current = AutomationProperties.GetName(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoAutomationName) return;
+
+        var next = BuildAutomationName();
+        _autoAutomationName = next;
+        if (current != next) AutomationProperties.SetName(this, next);
+    }
+
+    private string BuildAutomationName()
+    {
+        if (!string.IsNullOrWhiteSpace(Label)) return Label!.Trim();
+        var contentText = Content switch
+        {
+            string s when !string.IsNullOrWhiteSpace(s) => s.Trim(),
+            TextBlock tb when !string.IsNullOrWhiteSpace(tb.Text) => tb.Text!.Trim(),
+            _ => null
+        };
+        if (!string.IsNullOrEmpty(contentText)) return contentText;
+        if (!string.IsNullOrWhiteSpace(Name)) return Name!;
+        return "复选框";
+    }
+
+    private void SyncAutomationStatus()
+    {
+        var current = AutomationProperties.GetItemStatus(this);
+        if (!string.IsNullOrEmpty(current) && current != _autoItemStatus) return;
+
+        var next = IsChecked switch
+        {
+            true => "已选中",
+            null => "部分选中",
+            _ => "未选中"
+        };
+        _autoItemStatus = next;
+        if (current != next) AutomationProperties.SetItemStatus(this, next);
     }
 
     #endregion
@@ -137,6 +186,7 @@ public partial class AvCheckBox : ToggleButton
 
         RecalculateCheckState(newValue);
         UpdatePseudoClasses();
+        SyncAutomationStatus();
 
         // 同步 IsIndeterminate 语义快捷通道（避免无限递归）
         if (!_syncingIndeterminate)

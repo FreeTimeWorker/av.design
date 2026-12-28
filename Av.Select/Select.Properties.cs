@@ -22,23 +22,28 @@ public partial class Select
     #region Styled Properties
 
     // 在 ItemHoverBackgroundProperty 之后添加选中状态背景属性
+    /// <summary>下拉项选中态背景画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> ItemSelectedBackgroundProperty =
         AvaloniaProperty.Register<Select, IBrush?>(nameof(ItemSelectedBackground),
             new SolidColorBrush(Color.FromArgb(50, 0, 120, 215)));
 
     // 新增：是否启用清除按钮
+    /// <summary>是否启用一键清除按钮对应的样式属性。</summary>
     public static readonly StyledProperty<bool> IsClearEnabledProperty =
         AvaloniaProperty.Register<Select, bool>(nameof(IsClearEnabled), true);
 
     // 新增：清除按钮图标颜色（可被主题覆盖），默认使用 Foreground 回退
+    /// <summary>清除按钮图标画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> ClearIconBrushProperty =
         AvaloniaProperty.Register<Select, IBrush?>(nameof(ClearIconBrush), Brushes.Gray);
    
     // 基本属性
+    /// <summary>下拉数据源对应的样式属性。</summary>
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
         AvaloniaProperty.Register<Select, IEnumerable?>(
             nameof(ItemsSource), defaultBindingMode: BindingMode.TwoWay);
 
+    /// <summary>显示文本取源对象属性名对应的样式属性。</summary>
     public static readonly StyledProperty<string?> DisplayMemberProperty =
         AvaloniaProperty.Register<Select, string?>(nameof(DisplayMember));
 
@@ -49,18 +54,22 @@ public partial class Select
     public static readonly StyledProperty<Func<object?, string?>?> DisplayFormatterProperty =
         AvaloniaProperty.Register<Select, Func<object?, string?>?>(nameof(DisplayFormatter));
 
+    /// <summary>获取或设置自定义显示文本函数，语义见 <see cref="DisplayFormatterProperty"/>。</summary>
     public Func<object?, string?>? DisplayFormatter
     {
         get => GetValue(DisplayFormatterProperty);
         set => SetValue(DisplayFormatterProperty, value);
     }
 
+    /// <summary>选中值取源对象属性名对应的样式属性。</summary>
     public static readonly StyledProperty<string?> ValueMemberProperty =
         AvaloniaProperty.Register<Select, string?>(nameof(ValueMember));
 
+    /// <summary>是否多选对应的样式属性。</summary>
     public static readonly StyledProperty<bool> IsMultiSelectProperty =
         AvaloniaProperty.Register<Select, bool>(nameof(IsMultiSelect), false);
 
+    /// <summary>未选中时的占位提示文字对应的样式属性。</summary>
     public static readonly StyledProperty<string?> PlaceholderProperty =
         AvaloniaProperty.Register<Select, string?>(nameof(Placeholder), "请选择...");
 
@@ -71,90 +80,115 @@ public partial class Select
         AvaloniaProperty.Register<Select, IDataTemplate?>(nameof(ItemTemplate));
 
     // 下拉让位扩展点（G1.2）：外部内容宿主
+    /// <summary>外部内容宿主（让位模式）对应的样式属性。</summary>
     public static readonly StyledProperty<object?> DropDownContentProperty =
         AvaloniaProperty.Register<Select, object?>(nameof(DropDownContent));
 
+    /// <summary>外部内容宿主包装模板对应的样式属性。</summary>
     public static readonly StyledProperty<IDataTemplate?> DropDownContentTemplateProperty =
         AvaloniaProperty.Register<Select, IDataTemplate?>(nameof(DropDownContentTemplate));
 
     // 选择相关属性
+    /// <summary>单选时当前选中项对应的样式属性。</summary>
     public static readonly StyledProperty<object?> SelectedItemProperty =
         AvaloniaProperty.Register<Select, object?>(
             nameof(SelectedItem), defaultBindingMode: BindingMode.TwoWay);
 
+    /// <summary>多选时选中项集合对应的样式属性。</summary>
     public static readonly StyledProperty<ObservableCollection<object>?> SelectedItemsProperty =
         AvaloniaProperty.Register<Select, ObservableCollection<object>?>(
             nameof(SelectedItems), defaultBindingMode: BindingMode.TwoWay);
 
+    /// <summary>单选时当前选中值对应的样式属性。</summary>
     public static readonly StyledProperty<object?> SelectedValueProperty =
         AvaloniaProperty.Register<Select, object?>(
             nameof(SelectedValue), defaultBindingMode: BindingMode.TwoWay);
 
+    /// <summary>多选时选中值集合对应的样式属性。</summary>
     public static readonly StyledProperty<ObservableCollection<object>?> SelectedValuesProperty =
         AvaloniaProperty.Register<Select, ObservableCollection<object>?>(
             nameof(SelectedValues), defaultBindingMode: BindingMode.TwoWay);
 
     // 下拉框属性
+    /// <summary>下拉面板是否展开对应的样式属性。</summary>
     public static readonly StyledProperty<bool> IsDropDownOpenProperty =
         AvaloniaProperty.Register<Select, bool>(nameof(IsDropDownOpen), false);
 
+    /// <summary>下拉面板宽度对应的样式属性（NaN 表示跟随控件宽度）。</summary>
     public static readonly StyledProperty<double> DropDownWidthProperty =
         AvaloniaProperty.Register<Select, double>(nameof(DropDownWidth), double.NaN);
 
+    /// <summary>下拉面板最大高度对应的样式属性。</summary>
     public static readonly StyledProperty<double> MaxDropDownHeightProperty =
         AvaloniaProperty.Register<Select, double>(nameof(MaxDropDownHeight), 300.0);
 
+    /// <summary>下拉面板相对控件的水平对齐方式对应的样式属性。</summary>
     public static readonly StyledProperty<HorizontalAlignment> DropDownHorizontalAlignmentProperty =
         AvaloniaProperty.Register<Select, HorizontalAlignment>(
             nameof(DropDownHorizontalAlignment), HorizontalAlignment.Left);
 
+    /// <summary>下拉面板内部内容的水平对齐方式对应的样式属性。</summary>
     public static readonly StyledProperty<HorizontalAlignment> DropDownContentAlignmentProperty =
         AvaloniaProperty.Register<Select, HorizontalAlignment>(
             nameof(DropDownContentAlignment), HorizontalAlignment.Left);
 
+    /// <summary>下拉面板水平偏移（像素）对应的样式属性。</summary>
     public static readonly StyledProperty<double> DropDownHorizontalOffsetProperty =
         AvaloniaProperty.Register<Select, double>(nameof(DropDownHorizontalOffset), 0.0);
 
+    /// <summary>下拉面板垂直偏移（像素）对应的样式属性。</summary>
     public static readonly StyledProperty<double> DropDownVerticalOffsetProperty =
         AvaloniaProperty.Register<Select, double>(nameof(DropDownVerticalOffset), 0.0);
 
     // 项样式属性
+    /// <summary>下拉项高度（像素）对应的样式属性。</summary>
     public static readonly StyledProperty<double> ItemHeightProperty =
         AvaloniaProperty.Register<Select, double>(nameof(ItemHeight), 32.0);
 
+    /// <summary>下拉项字号对应的样式属性。</summary>
     public static readonly StyledProperty<double> ItemFontSizeProperty =
         AvaloniaProperty.Register<Select, double>(nameof(ItemFontSize), 14.0);
 
+    /// <summary>下拉项字体对应的样式属性。</summary>
     public static readonly StyledProperty<FontFamily?> ItemFontFamilyProperty =
         AvaloniaProperty.Register<Select, FontFamily?>(nameof(ItemFontFamily), FontFamily.Default);
 
+    /// <summary>下拉项字重对应的样式属性。</summary>
     public static readonly StyledProperty<FontWeight> ItemFontWeightProperty =
         AvaloniaProperty.Register<Select, FontWeight>(nameof(ItemFontWeight), FontWeight.Normal);
 
+    /// <summary>下拉项内边距对应的样式属性。</summary>
     public static readonly StyledProperty<Thickness> ItemPaddingProperty =
         AvaloniaProperty.Register<Select, Thickness>(nameof(ItemPadding), new Thickness(12, 6));
 
+    /// <summary>下拉项外边距对应的样式属性。</summary>
     public static readonly StyledProperty<Thickness> ItemMarginProperty =
         AvaloniaProperty.Register<Select, Thickness>(nameof(ItemMargin), new Thickness(0, 1));
 
+    /// <summary>下拉项背景画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> ItemBackgroundProperty =
         AvaloniaProperty.Register<Select, IBrush?>(nameof(ItemBackground), Brushes.Transparent);
 
+    /// <summary>下拉项悬停背景画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> ItemHoverBackgroundProperty =
         AvaloniaProperty.Register<Select, IBrush?>(nameof(ItemHoverBackground), 
             new SolidColorBrush(Color.FromArgb(30, 0, 120, 215)));
 
+    /// <summary>下拉项文字颜色对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> ItemForegroundProperty =
         AvaloniaProperty.Register<Select, IBrush?>(nameof(ItemForeground), Brushes.Black);
 
+    /// <summary>下拉项分隔线画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> ItemSeparatorBrushProperty =
         AvaloniaProperty.Register<Select, IBrush?>(nameof(ItemSeparatorBrush), 
             new SolidColorBrush(Color.FromArgb(255, 238, 238, 238)));
 
+    /// <summary>下拉项分隔线粗细（像素）对应的样式属性。</summary>
     public static readonly StyledProperty<double> ItemSeparatorThicknessProperty =
         AvaloniaProperty.Register<Select, double>(nameof(ItemSeparatorThickness), 0.0);
 
     // 筛选相关属性
+    /// <summary>筛选关键字对应的样式属性。</summary>
     public static readonly StyledProperty<string?> FilterTextProperty =
         AvaloniaProperty.Register<Select, string?>(
             nameof(FilterText), defaultBindingMode: BindingMode.TwoWay);
@@ -166,38 +200,46 @@ public partial class Select
         AvaloniaProperty.Register<Select, bool>(nameof(IsFilterEnabled), true);
 
     // 事件和命令属性
+    /// <summary>选择变化命令对应的样式属性。</summary>
     public static readonly StyledProperty<ICommand?> SelectionChangedCommandProperty =
         AvaloniaProperty.Register<Select, ICommand?>(nameof(SelectionChangedCommand));
 
+    /// <summary>选择变化命令参数对应的样式属性。</summary>
     public static readonly StyledProperty<object?> SelectionChangedCommandParameterProperty =
         AvaloniaProperty.Register<Select, object?>(nameof(SelectionChangedCommandParameter));
 
     // 路由事件
+    /// <summary>选择变化路由事件（冒泡）。</summary>
     public static readonly RoutedEvent<SelectionChangedEventArgs> SelectionChangedEvent =
         RoutedEvent.Register<Select, SelectionChangedEventArgs>(
             nameof(SelectionChanged), RoutingStrategies.Bubble);
 
     // Tag 相关属性
+    /// <summary>多选标签边框画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> TagBorderBrushProperty =
         AvaloniaProperty.Register<Select, IBrush?>(
             nameof(TagBorderBrush),
             new SolidColorBrush(Color.Parse("#FFCCCCCC"))); // 默认浅灰色边框
 
+    /// <summary>多选标签背景画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> TagBackgroundBrushProperty =
         AvaloniaProperty.Register<Select, IBrush?>(
             nameof(TagBackgroundBrush),
             new SolidColorBrush(Color.Parse("#FFF5F5F5"))); // 默认淡灰背景
 
+    /// <summary>多选标签文字画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> TagForegroundBrushProperty =
         AvaloniaProperty.Register<Select, IBrush?>(
             nameof(TagForegroundBrush),
             new SolidColorBrush(Color.Parse("#FF333333"))); // 默认深色文字
 
+    /// <summary>标签关闭按钮图标画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> TagCloseButtonForegroundBrushProperty =
         AvaloniaProperty.Register<Select, IBrush?>(
             nameof(TagCloseButtonForegroundBrush),
             new SolidColorBrush(Color.Parse("#FF888888"))); // 默认中灰色
 
+    /// <summary>标签关闭按钮悬停背景画刷对应的样式属性。</summary>
     public static readonly StyledProperty<IBrush?> TagCloseButtonPointerOverBackgroundBrushProperty =
         AvaloniaProperty.Register<Select, IBrush?>(
             nameof(TagCloseButtonPointerOverBackgroundBrush),
@@ -262,6 +304,7 @@ public partial class Select
         set => SetValue(PlaceholderProperty, value);
     }
 
+    /// <summary>获取或设置自定义下拉项模板；设置后用于构建每个下拉项内容，其内部状态表达由模板自行负责。</summary>
     public IDataTemplate? ItemTemplate
     {
         get => GetValue(ItemTemplateProperty);

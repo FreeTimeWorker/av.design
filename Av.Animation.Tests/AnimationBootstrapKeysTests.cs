@@ -2,6 +2,7 @@ using Av.Animation;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Xunit;
+using static Av.Tests.Common.TestRepoPaths;
 
 namespace Av.Animation.Tests;
 
@@ -13,9 +14,6 @@ namespace Av.Animation.Tests;
 [Collection("Avalonia")]
 public class AnimationBootstrapKeysTests
 {
-    /// <summary>仓库真实的 keys.toml 绝对路径（含 38 个 #include 组件片段）。</summary>
-    private const string KeysTomlPath = @"D:\Avalonia_Project\Design\Design\Themes\keys.toml";
-
     [AvaloniaFact]
     public void InitializeFromKeys_RealFile_Initializes_System()
     {
@@ -115,7 +113,7 @@ public class AnimationBootstrapKeysTests
         {
             AnimationBootstrap.Shutdown();
             Assert.Throws<FileNotFoundException>(() =>
-                AnimationBootstrap.InitializeFromKeys(@"D:\Avalonia_Project\Design\Design\Themes\does-not-exist.toml",
+                AnimationBootstrap.InitializeFromKeys(Path.Combine(RepoRoot, "Themes", "does-not-exist.toml"),
                     new ResourceDictionary()));
         }
         finally

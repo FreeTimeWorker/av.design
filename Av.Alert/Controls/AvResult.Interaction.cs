@@ -15,6 +15,9 @@ public partial class AvResult
 
     #region OnApplyTemplate
 
+    /// <summary>
+    /// 应用控件模板：定位图标部件并刷新有效图标几何。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -81,6 +84,7 @@ public partial class AvResult
         PseudoClasses.Set(":has-title", Title != null);
         PseudoClasses.Set(":has-description", Description != null);
         PseudoClasses.Set(":has-extra", Extra != null);
+        SyncAutomationLabels();
     }
 
     #endregion

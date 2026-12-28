@@ -19,6 +19,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<bool> IsSelectedProperty =
         AvaloniaProperty.Register<CalendarDayButton, bool>(nameof(IsSelected));
 
+    /// <summary>
+    /// 是否为选中状态。
+    /// </summary>
     public bool IsSelected
     {
         get => GetValue(IsSelectedProperty);
@@ -31,6 +34,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<bool> IsTodayProperty =
         AvaloniaProperty.Register<CalendarDayButton, bool>(nameof(IsToday));
 
+    /// <summary>
+    /// 是否为今天。
+    /// </summary>
     public bool IsToday
     {
         get => GetValue(IsTodayProperty);
@@ -43,6 +49,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<bool> IsCurrentMonthProperty =
         AvaloniaProperty.Register<CalendarDayButton, bool>(nameof(IsCurrentMonth), true);
 
+    /// <summary>
+    /// 是否为当月日期。
+    /// </summary>
     public bool IsCurrentMonth
     {
         get => GetValue(IsCurrentMonthProperty);
@@ -55,6 +64,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<bool> IsDateDisabledProperty =
         AvaloniaProperty.Register<CalendarDayButton, bool>(nameof(IsDateDisabled));
 
+    /// <summary>
+    /// 该日期是否禁用。
+    /// </summary>
     public bool IsDateDisabled
     {
         get => GetValue(IsDateDisabledProperty);
@@ -67,6 +79,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<string> CellTypeProperty =
         AvaloniaProperty.Register<CalendarDayButton, string>(nameof(CellType), "day");
 
+    /// <summary>
+    /// 单元格类型（如 day、week、month-year），默认 <c>day</c>。
+    /// </summary>
     public string CellType
     {
         get => GetValue(CellTypeProperty);
@@ -79,6 +94,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<bool> IsInRangeProperty =
         AvaloniaProperty.Register<CalendarDayButton, bool>(nameof(IsInRange));
 
+    /// <summary>
+    /// 是否位于选定范围内。
+    /// </summary>
     public bool IsInRange
     {
         get => GetValue(IsInRangeProperty);
@@ -91,6 +109,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<bool> IsRangeStartProperty =
         AvaloniaProperty.Register<CalendarDayButton, bool>(nameof(IsRangeStart));
 
+    /// <summary>
+    /// 是否为范围起始。
+    /// </summary>
     public bool IsRangeStart
     {
         get => GetValue(IsRangeStartProperty);
@@ -103,6 +124,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<bool> IsRangeEndProperty =
         AvaloniaProperty.Register<CalendarDayButton, bool>(nameof(IsRangeEnd));
 
+    /// <summary>
+    /// 是否为范围结束。
+    /// </summary>
     public bool IsRangeEnd
     {
         get => GetValue(IsRangeEndProperty);
@@ -115,6 +139,9 @@ public class CalendarDayButton : Button
     public static readonly StyledProperty<System.DateTime?> DateProperty =
         AvaloniaProperty.Register<CalendarDayButton, System.DateTime?>(nameof(Date));
 
+    /// <summary>
+    /// 关联的日期。
+    /// </summary>
     public System.DateTime? Date
     {
         get => GetValue(DateProperty);
@@ -199,6 +226,9 @@ public class CalendarDayButton : Button
         PseudoClasses.Set(":range-end", IsRangeEnd);
     }
 
+    /// <summary>
+    /// 应用控件模板：刷新单元格类型样式类与伪类。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -206,6 +236,9 @@ public class CalendarDayButton : Button
         UpdatePseudoClasses();
     }
 
+    /// <summary>
+    /// 处理指针进入：存在日期时通知父级日历面板触发悬停日期变化事件。
+    /// </summary>
     protected override void OnPointerEntered(PointerEventArgs e)
     {
         base.OnPointerEntered(e);
@@ -222,6 +255,9 @@ public class CalendarDayButton : Button
         }
     }
 
+    /// <summary>
+    /// 处理指针离开：通知父级日历面板清除悬停日期。
+    /// </summary>
     protected override void OnPointerExited(PointerEventArgs e)
     {
         base.OnPointerExited(e);

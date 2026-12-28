@@ -4,37 +4,37 @@ using Av.Form.Enums;
 namespace Av.Form.Models;
 
 /// <summary>
-/// ²¼¾Ö±ä»¯ÊÂ¼ş²ÎÊı
+/// å¸ƒå±€å˜åŒ–äº‹ä»¶å‚æ•°
 /// </summary>
 public class LayoutChangedEventArgs : EventArgs
 {
     /// <summary>
-    /// ¾ÉÁĞÊı
+    /// æ—§åˆ—æ•°
     /// </summary>
     public int OldColumns { get; }
 
     /// <summary>
-    /// ĞÂÁĞÊı
+    /// æ–°åˆ—æ•°
     /// </summary>
     public int NewColumns { get; }
 
     /// <summary>
-    /// ¾É¶Ïµã
+    /// æ—§æ–­ç‚¹
     /// </summary>
     public ResponsiveBreakpoint OldBreakpoint { get; }
 
     /// <summary>
-    /// ĞÂ¶Ïµã
+    /// æ–°æ–­ç‚¹
     /// </summary>
     public ResponsiveBreakpoint NewBreakpoint { get; }
 
     /// <summary>
-    /// µ±Ç°´°¿Ú¿í¶È
+    /// å½“å‰çª—å£å®½åº¦
     /// </summary>
     public double WindowWidth { get; }
 
     /// <summary>
-    /// ²¼¾Ö±ä»¯Ê±¼ä
+    /// å¸ƒå±€å˜åŒ–æ—¶é—´
     /// </summary>
     public DateTime ChangeTime { get; }
 
@@ -52,7 +52,7 @@ public class LayoutChangedEventArgs : EventArgs
     }
 
     /// <summary>
-    /// ¼ò»¯¹¹Ôìº¯Êı£¨Ö»ÓĞÁĞÊı±ä»¯£©
+    /// ç®€åŒ–æ„é€ å‡½æ•°ï¼ˆåªæœ‰åˆ—æ•°å˜åŒ–ï¼‰
     /// </summary>
     public LayoutChangedEventArgs(int oldColumns, int newColumns)
         : this(oldColumns, newColumns, ResponsiveBreakpoint.MD, ResponsiveBreakpoint.MD, 0)
@@ -61,22 +61,22 @@ public class LayoutChangedEventArgs : EventArgs
 }
 
 /// <summary>
-/// ÑéÖ¤Íê³ÉÊÂ¼ş²ÎÊı
+/// éªŒè¯å®Œæˆäº‹ä»¶å‚æ•°
 /// </summary>
 public class ValidationCompletedEventArgs : EventArgs
 {
     /// <summary>
-    /// ÑéÖ¤½á¹û
+    /// éªŒè¯ç»“æœ
     /// </summary>
     public ValidationResult Result { get; }
 
     /// <summary>
-    /// ÑéÖ¤Íê³ÉÊ±¼ä
+    /// éªŒè¯å®Œæˆæ—¶é—´
     /// </summary>
     public DateTime CompletedTime { get; }
 
     /// <summary>
-    /// ÊÇ·ñÎªÒì²½ÑéÖ¤
+    /// æ˜¯å¦ä¸ºå¼‚æ­¥éªŒè¯
     /// </summary>
     public bool IsAsyncValidation { get; }
 
@@ -90,32 +90,32 @@ public class ValidationCompletedEventArgs : EventArgs
 }
 
 /// <summary>
-/// ¶ÏµãÅäÖÃÄ£ĞÍ
+/// æ–­ç‚¹é…ç½®æ¨¡å‹
 /// </summary>
 public class BreakpointConfig
 {
     /// <summary>
-    /// ¶ÏµãÃû³Æ
+    /// æ–­ç‚¹åç§°
     /// </summary>
     public string Name { get; set; } = string.Empty;
 
     /// <summary>
-    /// ×îĞ¡¿í¶È (px)
+    /// æœ€å°å®½åº¦ (px)
     /// </summary>
     public double MinWidth { get; set; }
 
     /// <summary>
-    /// ×î´ó¿í¶È (px)£¬null±íÊ¾ÎŞÉÏÏŞ
+    /// æœ€å¤§å®½åº¦ (px)ï¼Œnullè¡¨ç¤ºæ— ä¸Šé™
     /// </summary>
     public double? MaxWidth { get; set; }
 
     /// <summary>
-    /// ¸Ã¶ÏµãÏÂµÄÄ¬ÈÏÁĞÊı
+    /// è¯¥æ–­ç‚¹ä¸‹çš„é»˜è®¤åˆ—æ•°
     /// </summary>
     public int DefaultColumns { get; set; } = 1;
 
     /// <summary>
-    /// ¼ì²é¸ø¶¨¿í¶ÈÊÇ·ñÆ¥Åä´Ë¶Ïµã
+    /// æ£€æŸ¥ç»™å®šå®½åº¦æ˜¯å¦åŒ¹é…æ­¤æ–­ç‚¹
     /// </summary>
     public bool Matches(double width)
     {
@@ -124,32 +124,32 @@ public class BreakpointConfig
 }
 
 /// <summary>
-/// FormItemÎ»ÖÃĞÅÏ¢
+/// FormItemä½ç½®ä¿¡æ¯
 /// </summary>
 public class FormItemPosition
 {
     /// <summary>
-    /// Íø¸ñĞĞË÷Òı
+    /// ç½‘æ ¼è¡Œç´¢å¼•
     /// </summary>
     public int Row { get; set; }
 
     /// <summary>
-    /// Íø¸ñÁĞË÷Òı
+    /// ç½‘æ ¼åˆ—ç´¢å¼•
     /// </summary>
     public int Column { get; set; }
 
     /// <summary>
-    /// ¿çÔ½µÄÁĞÊı
+    /// è·¨è¶Šçš„åˆ—æ•°
     /// </summary>
     public int ColumnSpan { get; set; } = 1;
 
     /// <summary>
-    /// ¿çÔ½µÄĞĞÊı
+    /// è·¨è¶Šçš„è¡Œæ•°
     /// </summary>
     public int RowSpan { get; set; } = 1;
 
     /// <summary>
-    /// FormItemÊµÀıµÄÈõÒıÓÃ
+    /// FormItemå®ä¾‹çš„å¼±å¼•ç”¨
     /// </summary>
     public WeakReference? FormItemRef { get; set; }
 

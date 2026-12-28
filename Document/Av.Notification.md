@@ -43,7 +43,7 @@
 
 组件提供 4 种通知类型（Info / Success / Warning / Error）、6 种弹出位置（TopRight / TopLeft / BottomRight / BottomLeft / Top / Bottom）、可配置自动关闭时长（默认 4500ms，`0` 表示不自动关闭）、可配置关闭按钮显隐。所有样式均通过 `DynamicResource` 引用主题令牌，支持 Light/Dark 主题动态切换。
 
-> **技术栈**：程序集 `Av.Notification.csproj` 目标框架 `net10.0`，引用 `Avalonia 12.0.5`（与解决方案 `Directory.Build.props` 的 `AvaloniaVersion=12.0.5` 一致）。`Themes/**` 以 `AvaloniaResource` 方式内嵌（`avares://Av.Notification/Themes/...`）。
+> **技术栈**：程序集 `Av.Notification.csproj` 目标框架 `net10.0`，引用 `Avalonia 12.0.5`（版本由解决方案根目录 `Directory.Packages.props` 的中央包版本管理统一为 `12.0.5`）。`Themes/**` 以 `AvaloniaResource` 方式内嵌（`avares://Av.Notification/Themes/...`）。
 
 > **与 Toast 的关键差异**（详见 [§15](#15-与-toast-的差异)）：
 > 1. **信息密度**：Notification 带标题 + 正文 + 类型图标；Toast 仅图标 + 单行消息

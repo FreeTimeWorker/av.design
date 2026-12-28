@@ -863,15 +863,15 @@ AvTimePicker.ParseError
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `IsSelected` | `bool` | get; set | 是否为选中状态 |
-| `IsToday` | `bool` | get; set | 是否为今天 |
-| `IsCurrentMonth` | `bool` | get; set | 是否为当月日期 |
-| `IsDateDisabled` | `bool` | get; set | 是否禁用 |
-| `CellType` | `string` | get; set | 单元格类型（day/week/month-year） |
-| `IsInRange` | `bool` | get; set | 是否在范围内 |
-| `IsRangeStart` | `bool` | get; set | 是否为范围起始 |
-| `IsRangeEnd` | `bool` | get; set | 是否为范围结束 |
-| `Date` | `DateTime?` | get; set | 关联的日期 |
+| `IsSelected` | `bool` | get; set | 是否为选中状态。 |
+| `IsToday` | `bool` | get; set | 是否为今天。 |
+| `IsCurrentMonth` | `bool` | get; set | 是否为当月日期。 |
+| `IsDateDisabled` | `bool` | get; set | 该日期是否禁用。 |
+| `CellType` | `string` | get; set | 单元格类型（如 day、week、month-year），默认 `day`。 |
+| `IsInRange` | `bool` | get; set | 是否位于选定范围内。 |
+| `IsRangeStart` | `bool` | get; set | 是否为范围起始。 |
+| `IsRangeEnd` | `bool` | get; set | 是否为范围结束。 |
+| `Date` | `DateTime?` | get; set | 关联的日期。 |
 
 **依赖属性字段**（9 个，均与同名属性一一对应）：`IsSelectedProperty`、`IsTodayProperty`、`IsCurrentMonthProperty`、`IsDateDisabledProperty`、`CellTypeProperty`、`IsInRangeProperty`、`IsRangeStartProperty`、`IsRangeEndProperty`、`DateProperty`
 

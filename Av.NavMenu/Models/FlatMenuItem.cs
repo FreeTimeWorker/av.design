@@ -3,6 +3,14 @@ namespace Av.NavMenu.Models;
 /// <summary>扁平化后的菜单项视图（只读，由 MenuFlattener 生成）。</summary>
 public sealed class FlatMenuItem
 {
+    /// <summary>
+    /// 初始化 <see cref="FlatMenuItem"/> 实例。
+    /// </summary>
+    /// <param name="item">原始层级数据项。</param>
+    /// <param name="parent">父项；根节点为 <c>null</c>。</param>
+    /// <param name="depth">层级深度（根为 0）。</param>
+    /// <param name="hasChildren">是否有子级。</param>
+    /// <param name="isOpen">是否展开（仅在有子级时有意义）。</param>
     public FlatMenuItem(IHierarchicalMenuItem item, IHierarchicalMenuItem? parent, int depth,
                         bool hasChildren, bool isOpen)
     {

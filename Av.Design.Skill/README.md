@@ -43,7 +43,7 @@ av-design/
 ## 内容基准与维护
 
 - 事实来源（唯一权威）：`Av.Design` NuGet 包内的 `documentation/api/Av.<组件>.md`（由 `ApiDocGen` 从源码 XML 注释生成）。
-- 本 skill 内容对应 **Av.Design 0.5.1**（与 `Av.Design` NuGet 包同版同步）。
+- 本 skill 内容对应 **Av.Design 0.5.2**（与 `Av.Design` NuGet 包同版同步）。
 - 包升级后需要同步的情况与做法：
   1. 新增组件 → 在 `SKILL.md` 第四节速查表、`01-setup-and-conventions.md` 第三节元素名对照表补一行，并新增/并入对应分册；
   2. 新增/改名的公开成员 → 更新对应分册（以包内 `documentation/api/` 为准，勿凭记忆改）；

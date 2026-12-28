@@ -9,31 +9,31 @@ AvSelectTree = Select(外壳 DropDownContent 让位) + Av.Tree(虚拟化) 的下
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
 | `Host` | `Select` | get | 宿主 Select 外壳（Select.Host 附加属性，随 DropDownContent 挂载注入）。裸面板（无外壳）时为空。 |
-| `ItemsSource` | `IEnumerable` | get; set | 扁平树数据（Id/ParentId 字段建树，直通 Av.Tree；面板数据快照属主）。 |
-| `IdField` | `string` | get; set | 节点主键字段名（直通 Av.Tree，默认 "Id"）。 |
-| `ParentIdField` | `string` | get; set | 父节点键字段名（直通 Av.Tree，默认 "ParentId"；无匹配父的节点按根处理）。 |
-| `Columns` | `ObservableCollection<BaseColumn>` | get; set | 列集合（直通 Av.Tree，契约 §5.1；多选时 Tree 会原位插入 SelectionColumn—— 多面板共用同一实例会互相污染，使用方须为每个面板提供独立 Columns 实例）。 |
-| `TreeCellBinding` | `string` | get; set | 树形缩进列（内容列）的列 Binding 名（直通 Av.Tree；null = 首个非勾选列）。 |
-| `ExpandAll` | `bool` | get; set | 还原/初始展开语义（直通 Av.Tree.ExpandAll，默认 true=全展开；§18#4 清空关键字按此还原）。 |
-| `IsMultiple` | `bool` | get; set | 多选（勾选列/行切换，§18#3 行点击同勾选）；最终以外壳 IsMultiSelect 为准并 Warn（契约 §4.2）。 |
-| `SelectionMode` | `TreeSelectionMode` | get; set | 树选择模式（直通 Av.Tree：Independent/Cascading/Constrained）；外壳单选时仅 Cascading 冲突并 Warn（§9）。 |
-| `ConstrainedSelectionType` | `ConstrainedSelectionType` | get; set | 限制选择类型（直通 Av.Tree，仅 SelectionMode=Constrained 生效）：LeafNodesOnly = 禁用非叶节点 （只有末级可选，点上级退化为展开/折叠）；SpecificLevel = 只有指定层级可选；MaxCount = 数量上限。 |
-| `MaxSelectionCount` | `int` | get; set | 最大选择数量（直通 Av.Tree，仅 Constrained+MaxCount 生效；默认 int.MaxValue = 不限）。 |
-| `SelectableSpecificLevel` | `int` | get; set | 可选择的目标层级（直通 Av.Tree，仅 Constrained+SpecificLevel 生效；0 = 根层）。 |
-| `IsSelectableMember` | `string` | get; set | 节点可选性的数据成员名（直通 Av.Tree）：数据对象上的布尔属性（支持一层路径）， 取值为 false 即该节点被禁用（行文字置灰、勾选框禁用、点击不改变选中）。null = 不做数据级判定。 |
-| `SelectablePredicate` | `Func<object, bool>` | get; set | 节点可选性谓词（直通 Av.Tree）：返回 false 即该节点被禁用（如"停用机构不可选"这类运行时规则）。 与 Av.SelectTree.AvSelectTree.IsSelectableMember 同时配置时两者都需通过（AND）。 |
-| `SelectionBindingPath` | `string` | get; set | 勾选写回数据属性名（契约 §5.1 占位。诚实边界：Av.Tree 选择态真相在内部 TreeNode， 不写回用户对象——本属性为契约对齐保留，勾选镜像 = 外壳 SelectedItems 数据对象列表）。 |
-| `SearchColumns` | `ObservableCollection<string>` | get; set | 参与检索列白名单（空 = 默认仅树内容列 TreeCellBinding + AttachedSearchMembers；非空 = 仅白名单内成员 + 附带列）。 |
-| `AttachedSearchMembers` | `ObservableCollection<string>` | get; set | 附带检索数据列（编码/别名等：参与匹配但不显示；默认检索集恒追加）。 |
-| `SearchProvider` | `IAvSelectTreeSearchProvider` | get; set | 个性化检索服务（null = 默认规则 AvDefaultSelectTreeSearchProvider，§3.3 扩展点）。 |
-| `AutoExpandOnFilter` | `bool` | get; set | 筛选时是否强制展开命中路径（默认 true；清空关键字按 §18#4 ExpandAll 还原）。 |
-| `HeaderRowHeight` | `GridLength` | get; set | 表头行高（直通 Av.Tree，默认 40px）。 |
-| `BodyRowHeight` | `GridLength` | get; set | 表体行高（直通 Av.Tree，默认 36px；像素值 + ≥80 平铺节点启用行虚拟化）。 |
-| `ShowHeader` | `bool?` | get; set | 树表头开关（直通 Av.Tree.RenderHeader）。默认 null = 自动：可见列数 ≥2（多列需要列头语义， 多选含勾选列时保留表头全选入口）显示表头；单内容列隐藏——弹出层纯树形内容 = 传统下拉树形态。 显式 true/false 覆盖自动判定。 |
-| `EmptyText` | `string` | get; set | 空态文案（无数据 / 检索无命中共用，默认 "无匹配数据" 由 Base 样式注入）。 |
-| `RowClickCommand` | `ICommand` | get; set | 行点击命令（直通 Av.Tree。面板内部占用 Tree.RowClickCommand 实现 §18#3 多选行点击同勾选， 使用方命令在此组合链上追加执行——参数与 Tree 行点击一致（匿名对象 RowData/Column/TreeNode））。 |
-| `ItemCheckStatusChangedCommand` | `ICommand` | get; set | 行选中状态变化命令（直通 Av.Tree，参数 = 行数据对象；勾选列切换与行点击均触发）。 |
-| `AllItemCheckStatusChangedCommand` | `ICommand` | get; set | 全选/取消全选命令（直通 Av.Tree，参数 = bool）。 |
+| `ItemsSource` | `IEnumerable` | get; set | 扁平树数据源（按 Av.SelectTree.AvSelectTree.IdField 与 Av.SelectTree.AvSelectTree.ParentIdField 建树）。 |
+| `IdField` | `string` | get; set | 节点主键字段名，默认 `Id`。 |
+| `ParentIdField` | `string` | get; set | 父节点键字段名，默认 `ParentId`。 |
+| `Columns` | `ObservableCollection<BaseColumn>` | get; set | 列集合；多选时需为每个面板提供独立实例，避免勾选列互相污染。 |
+| `TreeCellBinding` | `string` | get; set | 树形缩进列的列绑定名；为 `null` 时使用首个非勾选列。 |
+| `ExpandAll` | `bool` | get; set | 初始/清空检索后是否全展开，默认 `true`。 |
+| `IsMultiple` | `bool` | get; set | 是否多选；存在宿主外壳时以外壳的 IsMultiSelect 为准。 |
+| `SelectionMode` | `TreeSelectionMode` | get; set | 树选择模式：独立、级联或受限。 |
+| `ConstrainedSelectionType` | `ConstrainedSelectionType` | get; set | 受限模式下的限制类型：最大数量、仅叶节点或指定层级。 |
+| `MaxSelectionCount` | `int` | get; set | 最大选择数量，默认 System.Int32.MaxValue（不限）。 |
+| `SelectableSpecificLevel` | `int` | get; set | 指定可选层级（0 为根层），仅在受限模式的指定层级类型下生效。 |
+| `IsSelectableMember` | `string` | get; set | 节点可选性的数据成员名；取值为 `false` 时该节点禁用。 |
+| `SelectablePredicate` | `Func<object, bool>` | get; set | 节点可选性谓词；返回 `false` 时该节点禁用。 |
+| `SelectionBindingPath` | `string` | get; set | 勾选写回数据属性名（契约占位，默认 `IsSelected`）。 |
+| `SearchColumns` | `ObservableCollection<string>` | get; set | 参与检索的列白名单；为空时使用默认检索列集合。 |
+| `AttachedSearchMembers` | `ObservableCollection<string>` | get; set | 附带检索数据列（参与匹配但不显示）。 |
+| `SearchProvider` | `IAvSelectTreeSearchProvider` | get; set | 个性化检索服务；为 `null` 时使用默认检索实现。 |
+| `AutoExpandOnFilter` | `bool` | get; set | 筛选时是否自动展开命中路径，默认 `true`。 |
+| `HeaderRowHeight` | `GridLength` | get; set | 表头行高，默认 `40` 像素。 |
+| `BodyRowHeight` | `GridLength` | get; set | 表体行高，默认 `36` 像素。 |
+| `ShowHeader` | `bool?` | get; set | 是否显示树表头；为 `null` 时按可见列数自动判定，显式布尔值覆盖自动判定。 |
+| `EmptyText` | `string` | get; set | 空态文案（无数据或检索无命中时显示）。 |
+| `RowClickCommand` | `ICommand` | get; set | 行点击命令，参数与底层树的点击参数一致。 |
+| `ItemCheckStatusChangedCommand` | `ICommand` | get; set | 行选中状态变化命令，参数为行数据对象。 |
+| `AllItemCheckStatusChangedCommand` | `ICommand` | get; set | 全选/取消全选命令，参数为布尔值。 |
 
 | 方法 | 返回 | 说明 |
 |---|---|---|

@@ -10,13 +10,17 @@
     <AssemblyName>Av.Theme.Tests</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia.Headless" Version="12.0.5" />
-    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.0.5" />
-    <PackageReference Include="xunit.v3" Version="3.2.2" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="All" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.7.0" />
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Av.Theme\Av.Theme.csproj" />
+    <ProjectReference Include="..\Av.DatePicker\Av.DatePicker.csproj" />
+    <ProjectReference Include="..\Av.Toast\Av.Toast.csproj" />
+    <ProjectReference Include="..\Av.Dialog\Av.Dialog.csproj" />
+    <ProjectReference Include="..\Av.Dropdown\Av.Dropdown.csproj" />
   </ItemGroup>
 </Project>

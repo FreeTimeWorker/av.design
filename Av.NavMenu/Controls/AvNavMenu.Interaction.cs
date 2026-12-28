@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -35,6 +36,9 @@ public partial class AvNavMenu
     private Button? _collapseToggle;
     private Path? _collapseIcon;
 
+    /// <summary>
+    /// 应用控件模板：定位根容器、头部、滚动区、条目宿主与折叠按钮，并重建菜单项。
+    /// </summary>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -54,12 +58,24 @@ public partial class AvNavMenu
         // 折叠图标：按状态切换几何 Data（无控件 RenderTransform，见 UpdateCollapseIcon）
         _collapseIcon = e.NameScope.Get<Path>(NavMenuParts.CollapseIcon);
 
+        UpdateCollapseToggleAutomation();
         RebuildItems();
         UpdateCollapseIcon();
         UpdateWidth();
     }
 
     private void OnCollapseToggleClick(object? sender, RoutedEventArgs e) => ToggleCollapsed();
+
+    private void UpdateCollapseToggleAutomation()
+    {
+        if (_collapseToggle == null) return;
+        var name = IsCollapsed ? "展开导航菜单" : "折叠导航菜单";
+        AutomationProperties.SetName(_collapseToggle, name);
+        AutomationProperties.SetHelpText(_collapseToggle, IsCollapsed ? "当前已折叠，点击展开" : "当前已展开，点击折叠");
+        AutomationProperties.SetItemStatus(_collapseToggle, IsCollapsed ? "已折叠" : "已展开");
+        _collapseToggle.Focusable = true;
+        _collapseToggle.IsTabStop = true;
+    }
 
     /// <summary>
     /// 折叠开关图标随 IsCollapsed 切换几何（展开态 ◀ = 点击收起 / 折叠态 ▶ = 点击展开）。

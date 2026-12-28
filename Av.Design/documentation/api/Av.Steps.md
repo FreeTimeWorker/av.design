@@ -22,18 +22,18 @@ AvSteps
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `Index` | `int` | get; set | 步骤序号（0 基），显示为 Index + 1。默认 0。 |
+| `Index` | `int` | get; set | 步骤序号（0 基），界面显示为 `Index + 1`。 |
 | `Title` | `string` | get; set | 步骤标题。 |
 | `Description` | `string` | get; set | 步骤描述。 |
-| `Icon` | `object` | get; set | 自定义图标内容（任意对象）；非空时替代默认序号/对勾/错误图标。 |
-| `Status` | `StepsStatus` | get; set | 最终生效状态（推导结果，非原始覆盖值），驱动 :status-* 伪类。默认 StepsStatus.Wait。 |
-| `IsDisabled` | `bool` | get; set | 禁用（不可点击、不聚焦、文字/圈弱化）。默认 false。 |
-| `IsLast` | `bool` | get; set | 是否为最后一步（隐藏尾部连线）。默认 false。 |
-| `IsClickable` | `bool` | get; set | 是否可点击（由 AvSteps.IsClickable 注入）。默认 false。 |
-| `Direction` | `StepsDirection` | get; set | 布局方向（由父级注入，决定连线走向）。默认 StepsDirection.Horizontal。 |
-| `LabelPlacement` | `StepsLabelPlacement` | get; set | 标签位置（由父级注入）。默认 StepsLabelPlacement.Horizontal。 |
-| `Variant` | `StepsVariant` | get; set | 变体（由父级注入）。默认 StepsVariant.Default。 |
-| `Size` | `StepsSize` | get; set | 尺寸档位（由父级注入，驱动 :size-* 伪类）。默认 StepsSize.MD。 |
+| `Icon` | `object` | get; set | 自定义图标内容；非空时替代默认的序号/对勾/错误图标。 |
+| `Status` | `StepsStatus` | get; set | 最终生效状态（由父级 AvSteps 推导后注入），驱动 `:status-*` 伪类。 |
+| `IsDisabled` | `bool` | get; set | 是否禁用：禁用时不可点击、不可聚焦，文字与圆圈弱化显示。 |
+| `IsLast` | `bool` | get; set | 是否为最后一步（为 `true` 时隐藏尾部连接线）。 |
+| `IsClickable` | `bool` | get; set | 是否可点击（由父级 AvSteps.IsClickable 注入）。 |
+| `Direction` | `StepsDirection` | get; set | 布局方向（由父级注入，决定连接线走向）。 |
+| `LabelPlacement` | `StepsLabelPlacement` | get; set | 标签位置（由父级注入）。 |
+| `Variant` | `StepsVariant` | get; set | 视觉变体（由父级注入）。 |
+| `Size` | `StepsSize` | get; set | 尺寸档位（由父级注入，驱动 `:size-*` 伪类）。 |
 
 **依赖属性字段**（12 个，均与同名属性一一对应）：`IndexProperty`、`TitleProperty`、`DescriptionProperty`、`IconProperty`、`StatusProperty`、`IsDisabledProperty`、`IsLastProperty`、`IsClickableProperty`、`DirectionProperty`、`LabelPlacementProperty`、`VariantProperty`、`SizeProperty`
 
@@ -80,25 +80,25 @@ AvSteps.LabelPlacement
 
 | 属性 | 类型 | 访问 | 说明 |
 |---|---|---|---|
-| `ItemsSource` | `IEnumerable<object>` | get; set | 业务对象集合数据源。非空时优先于 AvSteps.Steps，配合 AvSteps.TitlePath / AvSteps.DescriptionPath 映射 Title/Description。 |
-| `Steps` | `IList<StepItem>` | get; set | 直接承载 StepItem 的集合，支持 XAML 集合语法；赋 null 视为清空。 |
-| `Current` | `int` | get; set | 当前步索引（0 基）。推导时钳制到 [0, Count-1]；无步骤时为 -1。默认 0。 |
-| `Direction` | `StepsDirection` | get; set | 布局方向：Horizontal / Vertical。默认 StepsDirection.Horizontal。 |
-| `Status` | `StepsStatus` | get; set | 全局状态，只作用于当前步（Ant Design 语义）。默认 StepsStatus.Process。 |
-| `Variant` | `StepsVariant` | get; set | 视觉变体：Default / Navigation / Dot。默认 StepsVariant.Default。 |
-| `Size` | `StepsSize` | get; set | 尺寸档位：SM / MD / LG，联动圈直径与字号。默认 StepsSize.MD。 |
-| `LabelPlacement` | `StepsLabelPlacement` | get; set | 标签位置：Horizontal（圈右侧）/ Vertical（圈下方）。默认 StepsLabelPlacement.Horizontal。 |
-| `IsClickable` | `bool` | get; set | 步骤是否可点击跳转。true 时生成可聚焦条目，点击触发 StepClicked + StepCommand + 更新 Current。默认 false。 |
-| `StepCommand` | `ICommand` | get; set | 点击命令，参数为被点击步的 StepItem（null 时不调用）。 |
-| `TitlePath` | `string` | get; set | ItemsSource 模式下取标题的属性名（反射取值，缺属性/取空 → 空字符串，不抛异常）。 |
-| `DescriptionPath` | `string` | get; set | ItemsSource 模式下取描述的属性名（同上）。 |
+| `ItemsSource` | `IEnumerable<object>` | get; set | 业务对象集合数据源；非空时优先于 AvSteps.Steps，配合 AvSteps.TitlePath 与 AvSteps.DescriptionPath 映射标题和描述。 |
+| `Steps` | `IList<StepItem>` | get; set | 直接承载步骤定义的集合，支持 XAML 集合语法；赋 `null` 视为清空。 |
+| `Current` | `int` | get; set | 当前步索引（0 基）；推导时钳制到有效范围，无步骤时为 `-1`。 |
+| `Direction` | `StepsDirection` | get; set | 布局方向：水平或垂直。 |
+| `Status` | `StepsStatus` | get; set | 全局状态，仅作用于当前步。 |
+| `Variant` | `StepsVariant` | get; set | 视觉变体：默认、导航或圆点。 |
+| `Size` | `StepsSize` | get; set | 尺寸档位，联动圆圈直径与字号。 |
+| `LabelPlacement` | `StepsLabelPlacement` | get; set | 标签位置：水平（圆圈右侧）或垂直（圆圈下方）。 |
+| `IsClickable` | `bool` | get; set | 步骤是否可点击跳转；为 `true` 时条目可聚焦，点击会更新 AvSteps.Current 并触发事件与命令。 |
+| `StepCommand` | `ICommand` | get; set | 点击命令，参数为被点击步骤的 StepItem。 |
+| `TitlePath` | `string` | get; set | AvSteps.ItemsSource 模式下取标题的属性名；属性缺失或取空时显示空字符串。 |
+| `DescriptionPath` | `string` | get; set | AvSteps.ItemsSource 模式下取描述的属性名；属性缺失或取空时显示空字符串。 |
 | `EffectiveSteps` | `IReadOnlyList<StepItem>` | get | 状态推导后的最终步骤列表（只读）。 |
 | `EffectiveCurrent` | `int` | get | 钳制后的当前索引。 |
 
 | 事件 | 类型 | 说明 |
 |---|---|---|
-| `StepClicked` | `EventHandler<StepClickedEventArgs>` | 用户点击某一步（仅 IsClickable = true 且该步未禁用时触发）。 触发后按序执行：更新 Current → 调用 StepCommand。 |
-| `CurrentChanged` | `EventHandler<CurrentChangedEventArgs>` | Current 变化后触发（来源：用户点击跳转或代码赋值）。 |
+| `StepClicked` | `EventHandler<StepClickedEventArgs>` | 用户点击某一步（仅 AvSteps.IsClickable 为 `true` 且该步未禁用时触发）的冒泡路由事件。 |
+| `CurrentChanged` | `EventHandler<CurrentChangedEventArgs>` | AvSteps.Current 变化后触发的冒泡路由事件（来源：用户点击跳转或代码赋值）。 |
 
 **依赖属性字段**（14 个，均与同名属性一一对应）：`ItemsSourceProperty`、`StepsProperty`、`CurrentProperty`、`DirectionProperty`、`StatusProperty`、`VariantProperty`、`SizeProperty`、`LabelPlacementProperty`、`IsClickableProperty`、`StepCommandProperty`、`TitlePathProperty`、`DescriptionPathProperty`、`EffectiveStepsProperty`、`EffectiveCurrentProperty`
 

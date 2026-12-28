@@ -21,6 +21,15 @@ public class DateChangedEventArgs : RoutedEventArgs
     /// <summary>变更来源枚举。</summary>
     public DateChangeSource ChangeSource { get; }
 
+    /// <summary>
+    /// 初始化 <see cref="DateChangedEventArgs"/> 实例。
+    /// </summary>
+    /// <param name="routedEvent">触发的路由事件。</param>
+    /// <param name="source">事件源。</param>
+    /// <param name="oldDate">变更前的日期。</param>
+    /// <param name="newDate">变更后的日期。</param>
+    /// <param name="changeSource">变更来源。</param>
+    /// <param name="isUserInitiated">是否为用户主动触发。</param>
     public DateChangedEventArgs(
         RoutedEvent routedEvent,
         object? source,

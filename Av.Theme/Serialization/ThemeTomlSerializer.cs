@@ -12,16 +12,16 @@ namespace Av.Theme.Serialization;
 
 /// <summary>
 /// Phase 5: Serialize/Deserialize ThemeDefinition to/from TOML (*.theme.toml).
-/// Ö÷ÌâĞòÁĞ»¯¹¤¾ß£º¸ºÔğ ThemeDefinition Óë TOML ÎÄ±¾ (*.theme.toml) Ö®¼äµÄ»¥Ïà×ª»»¡£
-/// ¸ñÊ½½á¹¹£º
-///  [theme] »ù´¡ĞÅÏ¢ name / dark / primary(l,c,h)
-///  [palette.*] ¸÷µ÷É«°åÏÂ 50..900 µÄ OKLCH Öµ (l,c,h)
-///  [semantic] ÓïÒå¼ü -> { from = sourceExpression, alpha = optional }
+/// ä¸»é¢˜åºåˆ—åŒ–å·¥å…·ï¼šè´Ÿè´£ ThemeDefinition ä¸ TOML æ–‡æœ¬ (*.theme.toml) ä¹‹é—´çš„äº’ç›¸è½¬æ¢ã€‚
+/// æ ¼å¼ç»“æ„ï¼š
+///  [theme] åŸºç¡€ä¿¡æ¯ name / dark / primary(l,c,h)
+///  [palette.*] å„è°ƒè‰²æ¿ä¸‹ 50..900 çš„ OKLCH å€¼ (l,c,h)
+///  [semantic] è¯­ä¹‰é”® -> { from = sourceExpression, alpha = optional }
 /// </summary>
 public static class ThemeTomlSerializer
 {
     /// <summary>
-    /// ½« ThemeDefinition ĞòÁĞ»¯Îª TOML ×Ö·û´®¡£
+    /// å°† ThemeDefinition åºåˆ—åŒ–ä¸º TOML å­—ç¬¦ä¸²ã€‚
     /// </summary>
     public static string Serialize(ThemeDefinition theme)
     {
@@ -60,7 +60,7 @@ public static class ThemeTomlSerializer
     }
 
     /// <summary>
-    /// ´Ó TOML ×Ö·û´®·´ĞòÁĞ»¯Îª ThemeDefinition¡£
+    /// ä» TOML å­—ç¬¦ä¸²ååºåˆ—åŒ–ä¸º ThemeDefinitionã€‚
     /// </summary>
     public static ThemeDefinition Deserialize(string toml)
     {
@@ -81,7 +81,7 @@ public static class ThemeTomlSerializer
         string name = themeTable.TryGetValue("name", out var nObj) ? nObj?.ToString() ?? "Unnamed" : "Unnamed";
         bool isDark = themeTable.TryGetValue("dark", out var dObj) && dObj is bool b && b;
 
-        OklchColor primaryBase = new(0.66, 0.14, 220); // Ä¬ÈÏÖ÷É«»ù×¼
+        OklchColor primaryBase = new(0.66, 0.14, 220); // é»˜è®¤ä¸»è‰²åŸºå‡†
         if (themeTable.TryGetValue("primary", out var pObj) && pObj is TomlTable pTable)
         {
             double l = GetDouble(pTable, "l", 0.66);
@@ -90,7 +90,7 @@ public static class ThemeTomlSerializer
             primaryBase = new OklchColor(l, c, h);
         }
 
-        // ½âÎö palette.* ±í
+        // è§£æ palette.* è¡¨
         var palettes = new Dictionary<string, Dictionary<string, OklchColor>>(StringComparer.OrdinalIgnoreCase);
         foreach (var kv in root.ToList())
         {
@@ -112,7 +112,7 @@ public static class ThemeTomlSerializer
             }
         }
 
-        // ½âÎö [semantic]
+        // è§£æ [semantic]
         var semantic = new Dictionary<string, SemanticResource>(StringComparer.OrdinalIgnoreCase);
         if (root.TryGetValue("semantic", out var semObj) && semObj is TomlTable semTable)
         {
@@ -124,7 +124,7 @@ public static class ThemeTomlSerializer
                     double? alpha = null;
                     if (srTable.TryGetValue("alpha", out var aObj) && double.TryParse(aObj.ToString(), out var ad))
                         alpha = ad;
-                    if (string.IsNullOrWhiteSpace(from)) continue; // ºöÂÔÎŞÀ´Ô´
+                    if (string.IsNullOrWhiteSpace(from)) continue; // å¿½ç•¥æ— æ¥æº
                     semantic[kv.Key] = new SemanticResource(kv.Key, from, alpha);
                 }
             }
@@ -133,23 +133,23 @@ public static class ThemeTomlSerializer
         return new ThemeDefinition(name, isDark, primaryBase, palettes, semantic);
     }
 
-    /// <summary>ĞòÁĞ»¯²¢Ğ´ÈëÎÄ¼ş¡£</summary>
+    /// <summary>åºåˆ—åŒ–å¹¶å†™å…¥æ–‡ä»¶ã€‚</summary>
     public static void SerializeToFile(ThemeDefinition theme, string path)
     {
         File.WriteAllText(path, Serialize(theme));
     }
 
-    /// <summary>´ÓÎÄ¼ş¶ÁÈ¡²¢·´ĞòÁĞ»¯¡£</summary>
+    /// <summary>ä»æ–‡ä»¶è¯»å–å¹¶ååºåˆ—åŒ–ã€‚</summary>
     public static ThemeDefinition DeserializeFile(string path) => Deserialize(File.ReadAllText(path));
 
-    // ¶Ô´¿Êı×ÖÉ«½×ÅÅĞòÊ±²¹Áã£¬Èç 50 -> 0050£¬±£Ö¤×Ö·û´®ÅÅĞòÓëÊıÖµÅÅĞòÒ»ÖÂ¡£
+    // å¯¹çº¯æ•°å­—è‰²é˜¶æ’åºæ—¶è¡¥é›¶ï¼Œå¦‚ 50 -> 0050ï¼Œä¿è¯å­—ç¬¦ä¸²æ’åºä¸æ•°å€¼æ’åºä¸€è‡´ã€‚
     private static string PadNumeric(string key)
     {
         if (int.TryParse(key, out var n)) return n.ToString("D4");
         return key;
     }
 
-    // Èİ´í»ñÈ¡ double£¨Ö§³Ö long / string£©¡£
+    // å®¹é”™è·å– doubleï¼ˆæ”¯æŒ long / stringï¼‰ã€‚
     private static double GetDouble(TomlTable table, string key, double def)
     {
         if (table.TryGetValue(key, out var obj))

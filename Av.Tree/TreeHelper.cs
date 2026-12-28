@@ -5,17 +5,17 @@ using Avalonia.Media;
 namespace Av.Tree;
 
 /// <summary>
-/// Tree ¿Ø¼şµÄÑùÊ½¸¨ÖúÀà
+/// Tree æ§ä»¶çš„æ ·å¼è¾…åŠ©ç±»
 /// </summary>
 public static class TreeHelper
 {
     /// <summary>
-    /// Ó¦ÓÃÄ¬ÈÏÑùÊ½
+    /// åº”ç”¨é»˜è®¤æ ·å¼
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ApplyDefaultStyle(Tree tree)
     {
-        // ÖØÖÃÑùÊ½µ½Ä¬ÈÏÖµ£¬ÈÃ¿Ø¼şÊ¹ÓÃÖ÷ÌâÑùÊ½
+        // é‡ç½®æ ·å¼åˆ°é»˜è®¤å€¼ï¼Œè®©æ§ä»¶ä½¿ç”¨ä¸»é¢˜æ ·å¼
         tree.ClearValue(Tree.HeaderFontSizeProperty);
         tree.ClearValue(Tree.HeaderFontWeightProperty);
         tree.ClearValue(Tree.HeaderBackgroundProperty);
@@ -28,9 +28,9 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃ½ô´ÕÑùÊ½
+    /// åº”ç”¨ç´§å‡‘æ ·å¼
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ApplyCompactStyle(Tree tree)
     {
         tree.HeaderRowHeight = new GridLength(32, GridUnitType.Pixel);
@@ -42,9 +42,9 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃ¿íËÉÑùÊ½
+    /// åº”ç”¨å®½æ¾æ ·å¼
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ApplySpacedStyle(Tree tree)
     {
         tree.HeaderRowHeight = new GridLength(48, GridUnitType.Pixel);
@@ -56,9 +56,9 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃ´ó×ÖÌåÑùÊ½
+    /// åº”ç”¨å¤§å­—ä½“æ ·å¼
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ApplyLargeStyle(Tree tree)
     {
         tree.HeaderRowHeight = new GridLength(56, GridUnitType.Pixel);
@@ -72,13 +72,13 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃ×Ô¶¨ÒåÑÕÉ«Ö÷Ìâ
+    /// åº”ç”¨è‡ªå®šä¹‰é¢œè‰²ä¸»é¢˜
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
-    /// <param name="headerBackground">±íÍ·±³¾°É«</param>
-    /// <param name="bodyBackground">±íÌå±³¾°É«</param>
-    /// <param name="selectedRowBackground">Ñ¡ÖĞĞĞ±³¾°É«</param>
-    /// <param name="foreground">Ç°¾°É«</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
+    /// <param name="headerBackground">è¡¨å¤´èƒŒæ™¯è‰²</param>
+    /// <param name="bodyBackground">è¡¨ä½“èƒŒæ™¯è‰²</param>
+    /// <param name="selectedRowBackground">é€‰ä¸­è¡ŒèƒŒæ™¯è‰²</param>
+    /// <param name="foreground">å‰æ™¯è‰²</param>
     public static void ApplyCustomColorTheme(Tree tree, 
         IBrush? headerBackground = null, 
         IBrush? bodyBackground = null, 
@@ -108,10 +108,10 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// ÅäÖÃÊ÷ĞÎÑ¡ÔñÄ£Ê½ - ¶ÀÁ¢Ñ¡Ôñ
+    /// é…ç½®æ ‘å½¢é€‰æ‹©æ¨¡å¼ - ç‹¬ç«‹é€‰æ‹©
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
-    /// <param name="isMultiple">ÊÇ·ñ¶àÑ¡</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
+    /// <param name="isMultiple">æ˜¯å¦å¤šé€‰</param>
     public static void ConfigureIndependentSelection(Tree tree, bool isMultiple = true)
     {
         tree.SelectionMode = TreeSelectionMode.Independent;
@@ -119,10 +119,10 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// ÅäÖÃÊ÷ĞÎÑ¡ÔñÄ£Ê½ - ¼¶ÁªÑ¡Ôñ
+    /// é…ç½®æ ‘å½¢é€‰æ‹©æ¨¡å¼ - çº§è”é€‰æ‹©
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
-    /// <param name="isMultiple">ÊÇ·ñ¶àÑ¡</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
+    /// <param name="isMultiple">æ˜¯å¦å¤šé€‰</param>
     public static void ConfigureCascadingSelection(Tree tree, bool isMultiple = true)
     {
         tree.SelectionMode = TreeSelectionMode.Cascading;
@@ -130,10 +130,10 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// ÅäÖÃÊ÷ĞÎÑ¡ÔñÄ£Ê½ - ÏŞÖÆÑ¡Ôñ£¨×î´óÊıÁ¿£©
+    /// é…ç½®æ ‘å½¢é€‰æ‹©æ¨¡å¼ - é™åˆ¶é€‰æ‹©ï¼ˆæœ€å¤§æ•°é‡ï¼‰
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
-    /// <param name="maxCount">×î´óÑ¡ÔñÊıÁ¿</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
+    /// <param name="maxCount">æœ€å¤§é€‰æ‹©æ•°é‡</param>
     public static void ConfigureMaxCountConstraint(Tree tree, int maxCount = 3)
     {
         tree.SelectionMode = TreeSelectionMode.Constrained;
@@ -143,9 +143,9 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// ÅäÖÃÊ÷ĞÎÑ¡ÔñÄ£Ê½ - ½öÒ¶×Ó½Úµã
+    /// é…ç½®æ ‘å½¢é€‰æ‹©æ¨¡å¼ - ä»…å¶å­èŠ‚ç‚¹
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ConfigureLeafNodesOnlyConstraint(Tree tree)
     {
         tree.SelectionMode = TreeSelectionMode.Constrained;
@@ -154,10 +154,10 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// ÅäÖÃÊ÷ĞÎÑ¡ÔñÄ£Ê½ - ÌØ¶¨²ã¼¶
+    /// é…ç½®æ ‘å½¢é€‰æ‹©æ¨¡å¼ - ç‰¹å®šå±‚çº§
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
-    /// <param name="level">Ö¸¶¨²ã¼¶</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
+    /// <param name="level">æŒ‡å®šå±‚çº§</param>
     public static void ConfigureSpecificLevelConstraint(Tree tree, int level = 1)
     {
         tree.SelectionMode = TreeSelectionMode.Constrained;
@@ -167,9 +167,9 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// ÅäÖÃµ¥Ñ¡Ä£Ê½
+    /// é…ç½®å•é€‰æ¨¡å¼
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ConfigureSingleSelection(Tree tree)
     {
         tree.IsMultiple = false;
@@ -179,13 +179,13 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃÉîÉ«Ö÷ÌâÑùÊ½
+    /// åº”ç”¨æ·±è‰²ä¸»é¢˜æ ·å¼
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ApplyDarkTheme(Tree tree)
     {
-        // ×¢Òâ£ºÕâÀïÌá¹©µÄÊÇºó±¸ÑÕÉ«£¬Êµ¼ÊÓ¦¸ÃÊ¹ÓÃDynamicResource
-        // Ö÷ÒªÓÃÓÚÑİÊ¾£¬ÕæÕıµÄÖ÷ÌâÇĞ»»Ó¦¸ÃÍ¨¹ıÓ¦ÓÃ¼¶±ğµÄÖ÷ÌâÏµÍ³
+        // æ³¨æ„ï¼šè¿™é‡Œæä¾›çš„æ˜¯åå¤‡é¢œè‰²ï¼Œå®é™…åº”è¯¥ä½¿ç”¨DynamicResource
+        // ä¸»è¦ç”¨äºæ¼”ç¤ºï¼ŒçœŸæ­£çš„ä¸»é¢˜åˆ‡æ¢åº”è¯¥é€šè¿‡åº”ç”¨çº§åˆ«çš„ä¸»é¢˜ç³»ç»Ÿ
         var darkBackground = new SolidColorBrush(Color.FromRgb(45, 45, 48));
         var darkForeground = new SolidColorBrush(Color.FromRgb(240, 240, 240));
         var darkHeaderBackground = new SolidColorBrush(Color.FromRgb(37, 37, 38));
@@ -195,13 +195,13 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// Ó¦ÓÃÇ³É«Ö÷ÌâÑùÊ½
+    /// åº”ç”¨æµ…è‰²ä¸»é¢˜æ ·å¼
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ApplyLightTheme(Tree tree)
     {
-        // ×¢Òâ£ºÕâÀïÌá¹©µÄÊÇºó±¸ÑÕÉ«£¬Êµ¼ÊÓ¦¸ÃÊ¹ÓÃDynamicResource
-        // Ö÷ÒªÓÃÓÚÑİÊ¾£¬ÕæÕıµÄÖ÷ÌâÇĞ»»Ó¦¸ÃÍ¨¹ıÓ¦ÓÃ¼¶±ğµÄÖ÷ÌâÏµÍ³
+        // æ³¨æ„ï¼šè¿™é‡Œæä¾›çš„æ˜¯åå¤‡é¢œè‰²ï¼Œå®é™…åº”è¯¥ä½¿ç”¨DynamicResource
+        // ä¸»è¦ç”¨äºæ¼”ç¤ºï¼ŒçœŸæ­£çš„ä¸»é¢˜åˆ‡æ¢åº”è¯¥é€šè¿‡åº”ç”¨çº§åˆ«çš„ä¸»é¢˜ç³»ç»Ÿ
         var lightBackground = new SolidColorBrush(Color.FromRgb(255, 255, 255));
         var lightForeground = new SolidColorBrush(Color.FromRgb(0, 0, 0));
         var lightHeaderBackground = new SolidColorBrush(Color.FromRgb(248, 248, 248));
@@ -211,12 +211,12 @@ public static class TreeHelper
     }
 
     /// <summary>
-    /// ÖØÖÃÑùÊ½µ½Ä¬ÈÏÖµ
+    /// é‡ç½®æ ·å¼åˆ°é»˜è®¤å€¼
     /// </summary>
-    /// <param name="tree">Tree¿Ø¼şÊµÀı</param>
+    /// <param name="tree">Treeæ§ä»¶å®ä¾‹</param>
     public static void ResetToDefaultStyle(Tree tree)
     {
-        // Çå³ıËùÓĞ×Ô¶¨ÒåÑùÊ½ÉèÖÃ£¬ÈÃ¿Ø¼şÊ¹ÓÃÖ÷ÌâÑùÊ½
+        // æ¸…é™¤æ‰€æœ‰è‡ªå®šä¹‰æ ·å¼è®¾ç½®ï¼Œè®©æ§ä»¶ä½¿ç”¨ä¸»é¢˜æ ·å¼
         tree.ClearValue(Tree.HeaderRowHeightProperty);
         tree.ClearValue(Tree.BodyRowHeightProperty);
         tree.ClearValue(Tree.HeaderFontSizeProperty);
@@ -230,7 +230,7 @@ public static class TreeHelper
         tree.ClearValue(Tree.SelectedRowBackgroundProperty);
         tree.ClearValue(Tree.CellBorderBrushProperty);
         tree.ClearValue(Tree.TreeIconBrushProperty);
-        tree.ClearValue(Tree.TreeIconHoverBrushProperty); // ĞÂÔö£ºÇå³ıÊ÷ĞÎÍ¼±êĞüÍ£ÑÕÉ«
+        tree.ClearValue(Tree.TreeIconHoverBrushProperty); // æ–°å¢ï¼šæ¸…é™¤æ ‘å½¢å›¾æ ‡æ‚¬åœé¢œè‰²
         tree.ClearValue(Tree.SortIconBrushProperty);
         tree.ClearValue(Tree.ActiveSortIconBrushProperty);
         tree.ClearValue(Tree.IndentWidthProperty);

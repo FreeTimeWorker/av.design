@@ -5,42 +5,42 @@ using System.Linq;
 namespace Av.Form.Models;
 
 /// <summary>
-/// ±íµ¥ÑéÖ¤½á¹ûÄ£ĞÍ
+/// è¡¨å•éªŒè¯ç»“æœæ¨¡å‹
 /// </summary>
 public class ValidationResult
 {
     /// <summary>
-    /// ÑéÖ¤ÊÇ·ñÍ¨¹ı
+    /// éªŒè¯æ˜¯å¦é€šè¿‡
     /// </summary>
     public bool IsValid { get; set; } = true;
 
     /// <summary>
-    /// ÑéÖ¤´íÎóÁĞ±í
+    /// éªŒè¯é”™è¯¯åˆ—è¡¨
     /// </summary>
     public List<ValidationError> Errors { get; set; } = new();
 
     /// <summary>
-    /// ÑéÖ¤¿ªÊ¼Ê±¼ä
+    /// éªŒè¯å¼€å§‹æ—¶é—´
     /// </summary>
     public DateTime ValidationTime { get; set; } = DateTime.Now;
 
     /// <summary>
-    /// ÑéÖ¤ºÄÊ±(ºÁÃë)
+    /// éªŒè¯è€—æ—¶(æ¯«ç§’)
     /// </summary>
     public double ElapsedMilliseconds { get; set; }
 
     /// <summary>
-    /// ²ÎÓëÑéÖ¤µÄFormItemÊıÁ¿
+    /// å‚ä¸éªŒè¯çš„FormItemæ•°é‡
     /// </summary>
     public int ValidatedItemsCount { get; set; }
 
     /// <summary>
-    /// »ñÈ¡µÚÒ»¸ö´íÎóÏûÏ¢
+    /// è·å–ç¬¬ä¸€ä¸ªé”™è¯¯æ¶ˆæ¯
     /// </summary>
     public string? FirstErrorMessage => Errors.Count > 0 ? Errors[0].ErrorMessage : null;
 
     /// <summary>
-    /// »ñÈ¡Ö¸¶¨×Ö¶ÎµÄ´íÎóÏûÏ¢
+    /// è·å–æŒ‡å®šå­—æ®µçš„é”™è¯¯æ¶ˆæ¯
     /// </summary>
     public string? GetErrorMessage(string fieldName)
     {
@@ -48,7 +48,7 @@ public class ValidationResult
     }
 
     /// <summary>
-    /// ¼ì²éÖ¸¶¨×Ö¶ÎÊÇ·ñÓĞ´íÎó
+    /// æ£€æŸ¥æŒ‡å®šå­—æ®µæ˜¯å¦æœ‰é”™è¯¯
     /// </summary>
     public bool HasError(string fieldName)
     {
@@ -57,32 +57,32 @@ public class ValidationResult
 }
 
 /// <summary>
-/// ÑéÖ¤´íÎóÄ£ĞÍ
+/// éªŒè¯é”™è¯¯æ¨¡å‹
 /// </summary>
 public class ValidationError
 {
     /// <summary>
-    /// ×Ö¶ÎÃû³Æ
+    /// å­—æ®µåç§°
     /// </summary>
     public string FieldName { get; set; } = string.Empty;
 
     /// <summary>
-    /// ´íÎóÏûÏ¢
+    /// é”™è¯¯æ¶ˆæ¯
     /// </summary>
     public string? ErrorMessage { get; set; } = string.Empty;
 
     /// <summary>
-    /// ×Ö¶ÎÖµ
+    /// å­—æ®µå€¼
     /// </summary>
     public object? FieldValue { get; set; }
 
     /// <summary>
-    /// ´íÎóÂë£¨¿ÉÑ¡£©
+    /// é”™è¯¯ç ï¼ˆå¯é€‰ï¼‰
     /// </summary>
     public string? ErrorCode { get; set; }
 
     /// <summary>
-    /// ´íÎó·¢ÉúÊ±¼ä
+    /// é”™è¯¯å‘ç”Ÿæ—¶é—´
     /// </summary>
     public DateTime ErrorTime { get; set; } = DateTime.Now;
 
@@ -94,41 +94,41 @@ public class ValidationError
 }
 
 /// <summary>
-/// ÏìÓ¦Ê½ÅäÖÃÄ£ĞÍ
+/// å“åº”å¼é…ç½®æ¨¡å‹
 /// </summary>
 public class ResponsiveConfig
 {
     /// <summary>
-    /// ÏìÓ¦Ê½¶ÏµãÅäÖÃ×Öµä
-    /// Key: ¶ÏµãÃû³Æ (XS, SM, MD, LG, XL)
-    /// Value: ÁĞÊı
+    /// å“åº”å¼æ–­ç‚¹é…ç½®å­—å…¸
+    /// Key: æ–­ç‚¹åç§° (XS, SM, MD, LG, XL)
+    /// Value: åˆ—æ•°
     /// </summary>
     public Dictionary<string, int> BreakpointColumns { get; set; } = new();
 
     /// <summary>
-    /// Ä¬ÈÏÁĞÊı£¨µ±Ã»ÓĞÆ¥ÅäµÄ¶ÏµãÊ±Ê¹ÓÃ£©
+    /// é»˜è®¤åˆ—æ•°ï¼ˆå½“æ²¡æœ‰åŒ¹é…çš„æ–­ç‚¹æ—¶ä½¿ç”¨ï¼‰
     /// </summary>
     public int DefaultColumns { get; set; } = 1;
 
     /// <summary>
-    /// ¸ù¾İ¶Ïµã»ñÈ¡ÁĞÊı
-    /// Ê¹ÓÃ¸üÁé»îµÄ¶Ïµã½µ¼¶²ßÂÔ
+    /// æ ¹æ®æ–­ç‚¹è·å–åˆ—æ•°
+    /// ä½¿ç”¨æ›´çµæ´»çš„æ–­ç‚¹é™çº§ç­–ç•¥
     /// </summary>
     public int GetColumnsForBreakpoint(string breakpoint)
     {
-        // Ê×ÏÈ¼ì²éÊÇ·ñÓĞ¸Ã¶ÏµãµÄÖ±½ÓÅäÖÃ
+        // é¦–å…ˆæ£€æŸ¥æ˜¯å¦æœ‰è¯¥æ–­ç‚¹çš„ç›´æ¥é…ç½®
         if (BreakpointColumns.TryGetValue(breakpoint, out var columns))
         {
             return columns;
         }
 
-        // Èç¹ûÃ»ÓĞÖ±½ÓÅäÖÃ£¬Ê¹ÓÃ½µ¼¶²ßÂÔ£ºÑ¡Ôñ×î½Ó½üÇÒĞ¡ÓÚµÈÓÚµ±Ç°¶ÏµãµÄÅäÖÃ
+        // å¦‚æœæ²¡æœ‰ç›´æ¥é…ç½®ï¼Œä½¿ç”¨é™çº§ç­–ç•¥ï¼šé€‰æ‹©æœ€æ¥è¿‘ä¸”å°äºç­‰äºå½“å‰æ–­ç‚¹çš„é…ç½®
         var breakpointOrder = new[] { "XL", "LG", "MD", "SM", "XS" };
         var currentIndex = Array.IndexOf(breakpointOrder, breakpoint);
         
         if (currentIndex >= 0)
         {
-            // ´Óµ±Ç°¶Ïµã¿ªÊ¼£¬ÏòÏÂ²éÕÒÓĞÅäÖÃµÄ¶Ïµã
+            // ä»å½“å‰æ–­ç‚¹å¼€å§‹ï¼Œå‘ä¸‹æŸ¥æ‰¾æœ‰é…ç½®çš„æ–­ç‚¹
             for (int i = currentIndex; i < breakpointOrder.Length; i++)
             {
                 if (BreakpointColumns.TryGetValue(breakpointOrder[i], out var fallbackColumns))
@@ -138,13 +138,13 @@ public class ResponsiveConfig
             }
         }
 
-        // Èç¹û¶¼Ã»ÓĞÕÒµ½£¬·µ»ØÄ¬ÈÏÁĞÊı
+        // å¦‚æœéƒ½æ²¡æœ‰æ‰¾åˆ°ï¼Œè¿”å›é»˜è®¤åˆ—æ•°
         return DefaultColumns;
     }
 
     /// <summary>
-    /// ½âÎöÏìÓ¦Ê½ÅäÖÃ×Ö·û´®
-    /// ¸ñÊ½: "XS=1,SM=2,MD=3,LG=4,XL=6"
+    /// è§£æå“åº”å¼é…ç½®å­—ç¬¦ä¸²
+    /// æ ¼å¼: "XS=1,SM=2,MD=3,LG=4,XL=6"
     /// </summary>
     public static ResponsiveConfig Parse(string configString)
     {
