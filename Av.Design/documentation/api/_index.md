@@ -19,7 +19,7 @@
 | `Av.Drawer` | 9 | 90 | [Av.Drawer.md](Av.Drawer.md) |
 | `Av.Dropdown` | 14 | 229 | [Av.Dropdown.md](Av.Dropdown.md) |
 | `Av.Empty` | 1 | 6 | [Av.Empty.md](Av.Empty.md) |
-| `Av.Form` | 17 | 185 | [Av.Form.md](Av.Form.md) |
+| `Av.Form` | 17 | 186 | [Av.Form.md](Av.Form.md) |
 | `Av.FormItem` | 13 | 200 | [Av.FormItem.md](Av.FormItem.md) |
 | `Av.Inspector` | 8 | 41 | [Av.Inspector.md](Av.Inspector.md) |
 | `Av.Loading` | 2 | 25 | [Av.Loading.md](Av.Loading.md) |
