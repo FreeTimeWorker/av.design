@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <!-- 浏览器宿主：net10.0-browser + Avalonia.Browser（WASM）。桌面 Gallery 保持原样不动。 -->
+    <TargetFramework>net10.0-browser</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- 复用 Gallery 的 View/ViewModel 与 avares:// / x:Class 路径，程序集名必须保持 AvGallery -->
+    <RootNamespace>AvGallery</RootNamespace>
+    <AssemblyName>AvGallery</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GalleryDir>..\Gallery</GalleryDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 共享 Gallery 的 XAML / 资源 / 代码（排除桌面专属：MainWindow、ThemeDemo、ThemeEditor） -->
+    <!-- App.axaml 为浏览器专属副本（字形回退字体指向本工程嵌入的 Noto Sans CJK SC 子集） -->
+    <AvaloniaResource Include="Assets\**\*" />
+    <AvaloniaXaml Include="$(GalleryDir)\Styles\**\*.axaml" Link="Styles\%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaXaml Include="$(GalleryDir)\Controls\DemoFooter.axaml" Link="Controls\DemoFooter.axaml" />
+    <AvaloniaXaml Include="$(GalleryDir)\Views\**\*.axaml"
+                  Exclude="$(GalleryDir)\Views\Main\**;$(GalleryDir)\Views\ThemeDemo\**;$(GalleryDir)\Views\ThemeEditor\**"
+                  Link="Views\%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaResource Include="$(GalleryDir)\Assets\**\*" Link="Assets\%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <Compile Include="$(GalleryDir)\Controls\DemoDocsCatalog.cs" Link="Controls\DemoDocsCatalog.cs" />
+    <Compile Include="$(GalleryDir)\RouteConfig\Routes.cs" Link="RouteConfig\Routes.cs" />
+    <Compile Include="$(GalleryDir)\Services\NavigationService.cs" Link="Services\NavigationService.cs" />
+    <Compile Include="$(GalleryDir)\Services\AvThemeDemoState.cs" Link="Services\AvThemeDemoState.cs" />
+    <Compile Include="$(GalleryDir)\State\**\*.cs" Link="State\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(GalleryDir)\Tools\**\*.cs" Link="Tools\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(GalleryDir)\ViewModels\**\*.cs" Link="ViewModels\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(GalleryDir)\Views\**\*.cs"
+             Exclude="$(GalleryDir)\Views\Main\**;$(GalleryDir)\Views\ThemeDemo\**;$(GalleryDir)\Views\ThemeEditor\**;$(GalleryDir)\Views\Shared\AppShellViewModel.cs"
+             Link="Views\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 组件库：与 Gallery 相同的项目引用（Av.Design 对组件设了 PrivateAssets=all，需显式补齐） -->
+    <ProjectReference Include="..\Av.Design\Av.Design.csproj" />
+    <ProjectReference Include="..\Av.*\Av.*.csproj"
+                      Exclude="..\Av.Design\Av.Design.csproj;..\Av.Design.Templates\Av.Design.Templates.csproj;..\Av.*.Tests\Av.*.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Browser" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <!-- 发布前准备：
+       1) 把组件程序集的 XML 文档嵌入浏览器程序集（WASM 无磁盘文件系统，DemoFooter 的 API 表从嵌入资源读取）；
+       2) 把 AvGallery 与全部 Av.* 程序集设为裁剪根：ViewLocator 按类型名反射创建页面、
+          AvDesignHost 按 avares:// URI 动态加载组件 Generic.axaml（预编译 XAML 类型无静态引用），
+          不设根会被 WASM 链接器裁掉，运行时报“No precompiled XAML found”。 -->
+  <Target Name="PrepareBrowserResources" AfterTargets="ResolveReferences">
+    <ItemGroup>
+      <_AvApiDocs Include="$(MSBuildThisFileDirectory)..\Av.Design\bin\$(Configuration)\net10.0\Av.*.xml" />
+      <EmbeddedResource Include="@(_AvApiDocs)">
+        <LogicalName>ApiDocs.%(Filename)%(Extension)</LogicalName>
+      </EmbeddedResource>
+
+      <TrimmerRootAssembly Include="AvGallery" />
+      <TrimmerRootAssembly Include="@(ProjectReference->'%(Filename)')" />
+    </ItemGroup>
+  </Target>
+</Project>

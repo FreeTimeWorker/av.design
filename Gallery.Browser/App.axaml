@@ -1,0 +1,161 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvGallery.App"
+             RequestedThemeVariant="Light">
+    <!--
+      显式 Light 而非 Default：AvDesignHost.Configure() 按 RequestedThemeVariant 判定初始明暗，
+      用 Default 时"跟随系统"会让 Av 主题恒为浅色、而 FluentTheme 可能已随系统转深色，壳层与组件观感不一致。
+
+      组件样式不在此处手工登记：全部 39 个组件的 Generic.axaml 由 AvDesignHost.Configure()（见 App.axaml.cs）
+      从 Av.Design 包内统一并入 Application.Styles，内置默认主题也由它一并应用。
+      要改主题（换主色 / 改令牌）在本工程走 ThemeService 的"工作副本"机制，见 Services/ThemeService.cs。
+    -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary x:Key="Default">
+              <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF"/>
+              <SolidColorBrush x:Key="ShellSidebar" Color="#F6F7F9"/>
+              <SolidColorBrush x:Key="ShellBorder" Color="#E4E7EC"/>
+              <SolidColorBrush x:Key="ShellContent" Color="#F4F5F7"/>
+              <SolidColorBrush x:Key="SurfaceSubtle" Color="#F8FAFC"/>
+              <SolidColorBrush x:Key="TextForeground" Color="#0F172A"/>
+              <SolidColorBrush x:Key="TextForegroundSecondary" Color="#64748B"/>
+            </ResourceDictionary>
+            <ResourceDictionary x:Key="Light">
+              <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF"/>
+              <SolidColorBrush x:Key="ShellSidebar" Color="#F6F7F9"/>
+              <SolidColorBrush x:Key="ShellBorder" Color="#E4E7EC"/>
+              <SolidColorBrush x:Key="ShellContent" Color="#F4F5F7"/>
+              <SolidColorBrush x:Key="SurfaceSubtle" Color="#F8FAFC"/>
+              <SolidColorBrush x:Key="TextForeground" Color="#0F172A"/>
+              <SolidColorBrush x:Key="TextForegroundSecondary" Color="#64748B"/>
+            </ResourceDictionary>
+            <ResourceDictionary x:Key="Dark">
+              <SolidColorBrush x:Key="CardBackground" Color="#1E293B"/>
+              <SolidColorBrush x:Key="ShellSidebar" Color="#0F172A"/>
+              <SolidColorBrush x:Key="ShellBorder" Color="#334155"/>
+              <SolidColorBrush x:Key="ShellContent" Color="#0B1220"/>
+              <SolidColorBrush x:Key="SurfaceSubtle" Color="#0F172A"/>
+              <SolidColorBrush x:Key="TextForeground" Color="#F1F5F9"/>
+              <SolidColorBrush x:Key="TextForegroundSecondary" Color="#94A3B8"/>
+            </ResourceDictionary>
+          </ResourceDictionary.ThemeDictionaries>
+            <!-- 侧栏分类图标（几何图标语言，走 IconKeyConverter 的 Av.Geometry.Icon.* 约定） -->
+            <StreamGeometry x:Key="Av.Geometry.Icon.CategoryBasic">M 4 4 H 10 V 10 H 4 Z M 14 4 H 20 V 10 H 14 Z M 4 14 H 10 V 20 H 4 Z M 14 14 H 20 V 20 H 14 Z</StreamGeometry>
+            <StreamGeometry x:Key="Av.Geometry.Icon.CategoryData">M 4 6 C 4 4.3 7.6 3 12 3 C 16.4 3 20 4.3 20 6 C 20 7.7 16.4 9 12 9 C 7.6 9 4 7.7 4 6 Z M 4 6 V 18 C 4 19.7 7.6 21 12 21 C 16.4 21 20 19.7 20 18 V 6 M 4 12 C 4 13.7 7.6 15 12 15 C 16.4 15 20 13.7 20 12</StreamGeometry>
+            <StreamGeometry x:Key="Av.Geometry.Icon.CategoryTime">M 12 3 A 9 9 0 1 0 12 21 A 9 9 0 1 0 12 3 M 12 7 V 12 L 15.5 14</StreamGeometry>
+            <StreamGeometry x:Key="Av.Geometry.Icon.CategoryFeedback">M 6 17 H 18 L 16.5 15 V 10 A 4.5 4.5 0 0 0 7.5 10 V 15 Z M 10 19 A 2 2 0 0 0 14 19</StreamGeometry>
+            <StreamGeometry x:Key="Av.Geometry.Icon.CategoryNav">M 4 6 H 20 M 4 12 H 20 M 4 18 H 20</StreamGeometry>
+            <StreamGeometry x:Key="Av.Geometry.Icon.CategoryDisplay">M 4 4 H 20 V 20 H 4 Z M 4 10 H 20 M 10 10 V 20</StreamGeometry>
+            <StreamGeometry x:Key="Av.Geometry.Icon.CategoryTheme">M 12 3 A 9 9 0 1 0 12 21 C 14 21 14.5 19.5 14 18 C 13.5 16.5 15 15 16.5 15 H 18.5 A 2.5 2.5 0 0 0 21 12.5 A 9 9 0 0 0 12 3 Z M 8.5 11 A 1 1 0 1 0 8.5 9 A 1 1 0 1 0 8.5 11 M 12 8.5 A 1 1 0 1 0 12 6.5 A 1 1 0 1 0 12 8.5 M 16 11 A 1 1 0 1 0 16 9 A 1 1 0 1 0 16 11</StreamGeometry>
+
+            <!-- 浏览器无系统字体可枚举：指向本工程嵌入的 Noto Sans CJK SC 子集（Assets/Fonts，含 Regular/Bold） -->
+            <FontFamily x:Key="PrimaryFont">avares://AvGallery/Assets/Fonts#Noto Sans CJK SC</FontFamily>
+            <FontFamily x:Key="Av.FontFamily.Base">avares://AvGallery/Assets/Fonts#Noto Sans CJK SC</FontFamily>
+            <FontFamily x:Key="Av.FontFamily.Mono">avares://AvGallery/Assets/Fonts#Noto Sans CJK SC</FontFamily>
+            <x:Double x:Key="DefaultFontSize">14</x:Double>
+            <x:Double x:Key="SmallFontSize">12</x:Double>
+            <x:Double x:Key="LargeFontSize">16</x:Double>
+            <x:Double x:Key="TitleFontSize">18</x:Double>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+		<FluentTheme>
+			<FluentTheme.Palettes>
+				<!-- 适用于浅色主题变体的调色板 -->
+				<ColorPaletteResources x:Key="Light" Accent="#3B82F6" ErrorText="Red" />
+				<!-- 适用于暗色主题变体的调色板 -->
+				<ColorPaletteResources x:Key="Dark"  />
+
+			</FluentTheme.Palettes>
+		</FluentTheme>
+		<!-- 仅取色控件需在宿主登记样式（它不在 Av.Design 的依赖闭包内） -->
+		<StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+			<Setter Property="FontWeight" Value="Normal"/>
+			<Setter Property="FontSize" Value="{StaticResource DefaultFontSize}"/>
+        </Style>
+
+        <!-- 设置 TextBox 的默认样式 -->
+        <Style Selector="TextBox">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource DefaultFontSize}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+
+        <!-- 设置 ComboBox 的默认样式 -->
+        <Style Selector="ComboBox">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource DefaultFontSize}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+
+        <!-- 设置 Button 的默认样式 -->
+        <Style Selector="Button">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource DefaultFontSize}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+
+        <!-- 设置 Label 的默认样式 -->
+        <Style Selector="Label">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource DefaultFontSize}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+
+        <!-- 设置 CheckBox 的默认样式 -->
+        <Style Selector="CheckBox">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource DefaultFontSize}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+
+        <!-- 设置 RadioButton 的默认样式 -->
+        <Style Selector="RadioButton">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource DefaultFontSize}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+
+        <!-- 设置 ListBox 的默认样式 -->
+        <Style Selector="ListBox">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource DefaultFontSize}"/>
+        </Style>
+
+        <!-- 特殊用途的字体样式类 -->
+        <Style Selector="TextBlock.Title">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource TitleFontSize}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style Selector="TextBlock.Small">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource SmallFontSize}"/>
+        </Style>
+
+        <Style Selector="TextBlock.Large">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            <Setter Property="FontSize" Value="{StaticResource LargeFontSize}"/>
+        </Style>
+
+        <!-- 字体切换样式类 -->
+        <Style Selector="TextBlock.NotoFont">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+        </Style>
+
+        <Style Selector="TextBlock.AlibabaFont">
+            <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+        </Style>
+
+        <!-- 演示页公共样式：标题/说明/卡片/代码块等 -->
+        <StyleInclude Source="avares://AvGallery/Styles/DemoStyles.axaml"/>
+
+    </Application.Styles>
+</Application>

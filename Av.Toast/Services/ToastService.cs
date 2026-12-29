@@ -170,16 +170,11 @@ public static class ToastService
 
     private static void EnsureHostsAttached(TopLevel topLevel)
     {
-        var overlayLayer = OverlayLayer.GetOverlayLayer(topLevel);
-        if (overlayLayer is null) return;
-
-        foreach (var host in _hosts.Values)
-        {
-            if (!overlayLayer.Children.Contains(host))
-            {
-                overlayLayer.Children.Add(host);
-            }
-        }
+        if (OverlayLayer.GetOverlayLayer(topLevel) is null) return;
+        // 复用内部路径：附加 Host 的同时必须设置 Width/Height（AvToastHost.MeasureOverride 直接返回它们，
+        // 未设置时为 NaN → OverlayLayer 测量抛 "Invalid size returned for Measure"；非 Window 的 TopLevel
+        // 如浏览器单视图不会走 Initialize 里的 Window.IsVisible 分支，只能靠 LayoutUpdated 补挂）。
+        EnsureHostsAttachedInternal();
     }
 
     /// <summary>确保 Hosts 已附加到 OverlayLayer（内部方法）。</summary>

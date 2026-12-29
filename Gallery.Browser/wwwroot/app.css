@@ -1,0 +1,59 @@
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #f4f5f7;
+}
+
+.avalonia-splash {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f5f7;
+    color: #0f172a;
+    pointer-events: none;
+    font-family: "Microsoft YaHei UI", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Segoe UI", sans-serif;
+}
+
+.splash-card {
+    text-align: center;
+}
+
+.splash-logo {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    border-radius: 14px;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 56px;
+    letter-spacing: 0.5px;
+}
+
+.avalonia-splash h2 {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.avalonia-splash p {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.avalonia-splash .splash-hint {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.avalonia-splash.splash-close {
+    display: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
