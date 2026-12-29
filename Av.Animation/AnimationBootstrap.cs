@@ -431,6 +431,8 @@ public static partial class AnimationBootstrap // made partial
         Registry = null;
         Parser = null;
         _resourceDurationProvider = null;
+        // 复位为默认实现：Shutdown 后重新 Initialize（非 FromResources）不应残留资源型 DurationProvider
+        DurationProvider = new DefaultDurationProvider();
         _initialized = false;
     }
 
