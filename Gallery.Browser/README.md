@@ -33,7 +33,7 @@ python3 -m http.server 8080 -d dist/wwwroot
 
 ## 部署到 GitHub Pages
 
-仓库已提供 `.github/workflows/pages.yml`：推送到 `master`/`main` 后自动安装 `wasm-tools`、发布并上传 `dist/wwwroot` 到 GitHub Pages。
+仓库已提供 `.github/workflows/pages.yml`：推送到默认分支 `main` 后自动安装 `wasm-tools`、发布并上传 `dist/wwwroot` 到 GitHub Pages（`github-pages` 环境只允许默认分支部署）。
 
 首次使用需在 GitHub 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**（工作流里的 `configure-pages` 也尝试自动开启）。
 
