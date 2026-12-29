@@ -39,6 +39,28 @@ jobs:
       - name: Publish browser demo
         run: dotnet publish Gallery.Browser/AvGallery.Browser.csproj -c Release -o dist --nologo
 
+      - name: Ensure GitHub Pages build type is GitHub Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(curl -sS -o /tmp/pages.json -w "%{http_code}" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages")
+          echo "GET /pages -> HTTP $status"
+          if [ "$status" = "200" ]; then
+            build_type=$(python3 -c "import json;print(json.load(open('/tmp/pages.json')).get('build_type',''))")
+            echo "current build_type=$build_type"
+            if [ "$build_type" != "workflow" ]; then
+              curl -fsS -X PUT \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${{ github.repository }}/pages" \
+                -d '{"build_type":"workflow"}' > /tmp/pages-put.json
+              echo "PUT /pages done"
+            fi
+          fi
+
       - uses: actions/configure-pages@v5
         with:
           enablement: true
