@@ -1,0 +1,38 @@
+name: CI Diagnostics
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/diag.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect recent run logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p /tmp/report
+          gh run list --limit 10 --json databaseId,name,workflowName,status,conclusion,headBranch,event,createdAt,url > /tmp/report/runs.json || true
+          cat /tmp/report/runs.json
+          ids=$(python3 -c "import json;print(' '.join(str(r['databaseId']) for r in json.load(open('/tmp/report/runs.json'))))")
+          for id in $ids; do
+            gh run view "$id" --json databaseId,workflowName,status,conclusion,jobs,url > "/tmp/report/run-$id.json" 2>&1 || true
+            gh run view "$id" --log > "/tmp/report/run-$id.log" 2>&1 || true
+          done
+          cp -r /tmp/report ./ci-report
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B ci-diag
+          git add ci-report
+          git commit -m "chore: 收集工作流诊断日志"
+          git push -f origin ci-diag
