@@ -2,7 +2,7 @@ name: CI Diagnostics
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - '.github/workflows/diag.yml'
 
@@ -24,10 +24,16 @@ jobs:
           mkdir -p /tmp/report
           gh run list --limit 10 --json databaseId,name,workflowName,status,conclusion,headBranch,event,createdAt,url > /tmp/report/runs.json || true
           cat /tmp/report/runs.json
-          ids=$(python3 -c "import json;print(' '.join(str(r['databaseId']) for r in json.load(open('/tmp/report/runs.json'))))")
+          ids=$(python3 -c "import json;print(' '.join(str(r['databaseId']) for r in json.load(open('/tmp/report/runs.json')) if r['status']=='completed'))")
           for id in $ids; do
             gh run view "$id" --json databaseId,workflowName,status,conclusion,jobs,url > "/tmp/report/run-$id.json" 2>&1 || true
-            gh run view "$id" --log > "/tmp/report/run-$id.log" 2>&1 || true
+            curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/runs/$id/logs" \
+              -o "/tmp/report/run-$id.zip" || true
+            if [ -s "/tmp/report/run-$id.zip" ]; then
+              mkdir -p "/tmp/report/logs-$id"
+              unzip -o -q "/tmp/report/run-$id.zip" -d "/tmp/report/logs-$id" || rm -rf "/tmp/report/logs-$id"
+            fi
           done
           cp -r /tmp/report ./ci-report
           git config user.name "github-actions[bot]"

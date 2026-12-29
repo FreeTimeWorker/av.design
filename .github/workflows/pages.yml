@@ -2,7 +2,8 @@ name: Deploy Web Demo
 
 on:
   push:
-    branches: [master, main]
+    # 仓库默认分支是 main；GitHub Pages 的 github-pages 环境只允许默认分支部署
+    branches: [main]
     paths:
       - 'Gallery.Browser/**'
       - 'Gallery/**'
