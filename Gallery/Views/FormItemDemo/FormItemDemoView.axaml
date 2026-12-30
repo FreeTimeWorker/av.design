@@ -14,55 +14,56 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
       <StackPanel Spacing="4">
         <TextBlock Classes="demoTitle" Text="FormItem 表单项"/>
         <TextBlock Classes="demoSubtitle" Text="表单项：标签宽度、必填标记、校验时机与错误提示。"/>
       </StackPanel>
 
-      <!-- ===== 全局控制面板 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="10">
-          <TextBlock Text="全局控制（作用于下方水平布局表单）" FontWeight="Bold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="布局控制"/>
+            <TextBlock Classes="demoSectionDesc" Text="调整下方参数可实时改变表单的布局、标签宽度、校验时机与对齐方式。"/>
+          </StackPanel>
           <WrapPanel Orientation="Horizontal">
             <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
-              <TextBlock Text="LayoutMode:" VerticalAlignment="Center"/>
+              <TextBlock Classes="demoLabel" Text="布局方式" VerticalAlignment="Center"/>
               <ComboBox ItemsSource="{Binding LayoutModeOptions}" SelectedItem="{Binding LayoutMode}" Width="120"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
-              <TextBlock Text="ValidationTiming:" VerticalAlignment="Center"/>
+              <TextBlock Classes="demoLabel" Text="校验时机" VerticalAlignment="Center"/>
               <ComboBox ItemsSource="{Binding ValidationTimingOptions}" SelectedItem="{Binding ValidationTiming}" Width="120"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
-              <TextBlock Text="LabelWidth:" VerticalAlignment="Center"/>
+              <TextBlock Classes="demoLabel" Text="标签宽度" VerticalAlignment="Center"/>
               <ComboBox ItemsSource="{Binding LabelWidthOptions}" SelectedItem="{Binding LabelWidth}" Width="80"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
-              <TextBlock Text="Label水平:" VerticalAlignment="Center"/>
+              <TextBlock Classes="demoLabel" Text="标签水平对齐" VerticalAlignment="Center"/>
               <ComboBox ItemsSource="{Binding HorizontalAlignments}" SelectedItem="{Binding LabelHorizontalAlignment}" Width="110"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
-              <TextBlock Text="Label垂直:" VerticalAlignment="Center"/>
+              <TextBlock Classes="demoLabel" Text="标签垂直对齐" VerticalAlignment="Center"/>
               <ComboBox ItemsSource="{Binding VerticalAlignments}" SelectedItem="{Binding LabelVerticalAlignment}" Width="110"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
-              <TextBlock Text="Content水平:" VerticalAlignment="Center"/>
+              <TextBlock Classes="demoLabel" Text="内容水平对齐" VerticalAlignment="Center"/>
               <ComboBox ItemsSource="{Binding HorizontalAlignments}" SelectedItem="{Binding ContentHorizontalAlignment}" Width="110"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8" VerticalAlignment="Center">
-              <TextBlock Text="Content垂直:" VerticalAlignment="Center"/>
+              <TextBlock Classes="demoLabel" Text="内容垂直对齐" VerticalAlignment="Center"/>
               <ComboBox ItemsSource="{Binding VerticalAlignments}" SelectedItem="{Binding ContentVerticalAlignment}" Width="110"/>
             </StackPanel>
           </WrapPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 1. 水平布局 + 校验区 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="1. 水平布局 + DataAnnotations 校验" Classes="demoSectionTitle" />
-          <TextBlock Text="通过全局控制面板可实时切换 LayoutMode / LabelWidth / ValidationTiming / 对齐方式"
-                     Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="水平布局与校验"/>
+            <TextBlock Classes="demoSectionDesc" Text="通过上方的布局控制可实时切换排列方式、标签宽度、校验时机与对齐方式。"/>
+          </StackPanel>
 
           <av:Form x:Name="DemoForm"
                      DataContext="{Binding UserModel}"
@@ -75,101 +76,96 @@
                      ContentVerticalAlignment="{Binding #Root.((vm:FormItemDemoViewModel)DataContext).ContentVerticalAlignment}"
                      ResponsiveColumns="XS=1,SM=2,MD=2,LG=2,XL=2">
 
-            <!-- Required -->
             <av:FormItem Label="姓名" IsRequired="True" BindingPath="Name">
               <av:AvTextBox Placeholder="必填项测试" MinWidth="200"/>
             </av:FormItem>
 
-            <!-- StringLength -->
             <av:FormItem Label="描述" BindingPath="Description">
               <av:AvTextBox Placeholder="5-50 个字符" MinWidth="200"/>
             </av:FormItem>
 
-            <!-- Range -->
             <av:FormItem Label="年龄" BindingPath="Age">
               <av:AvNumberInput Min="0" Max="200" MinWidth="150"/>
             </av:FormItem>
 
-            <!-- RegularExpression -->
             <av:FormItem Label="手机" BindingPath="Phone">
               <av:AvTextBox Placeholder="1[3-9]\d{9}" MinWidth="200"/>
             </av:FormItem>
 
-            <!-- EmailAddress -->
             <av:FormItem Label="邮箱" BindingPath="Email">
               <av:AvTextBox Placeholder="foo@bar.com" MinWidth="200"/>
             </av:FormItem>
 
-            <!-- Url -->
             <av:FormItem Label="网址" BindingPath="Website">
               <av:AvTextBox Placeholder="https://..." MinWidth="200"/>
             </av:FormItem>
 
-            <!-- MinLength / MaxLength -->
-            <av:FormItem Label="最短3字符" BindingPath="MinLengthField">
+            <av:FormItem Label="最短 3 字符" BindingPath="MinLengthField">
               <av:AvTextBox Placeholder="至少 3 个字符" MinWidth="200"/>
             </av:FormItem>
-            <av:FormItem Label="最长20字符" BindingPath="MaxLengthField">
+            <av:FormItem Label="最长 20 字符" BindingPath="MaxLengthField">
               <av:AvTextBox Placeholder="最多 20 个字符" MinWidth="200"/>
             </av:FormItem>
 
-            <!-- CreditCard -->
             <av:FormItem Label="信用卡号" BindingPath="CreditCard">
               <av:AvTextBox Placeholder="信用卡号校验" MinWidth="200"/>
             </av:FormItem>
           </av:Form>
 
-          <StackPanel Orientation="Horizontal" Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="12">
             <btn:AvButton Content="校验表单" Command="{Binding ValidateFormCommand}"
-                    CommandParameter="{Binding ElementName=DemoForm}" Variant="Outline" />
+                    CommandParameter="{Binding ElementName=DemoForm}" Variant="Secondary" />
             <btn:AvButton Content="重置" Command="{Binding ResetFormCommand}" Variant="Outline" />
           </StackPanel>
 
-          <Border MinHeight="60" Classes="demoCard">
+          <Border MinHeight="60" Background="{DynamicResource Av.Brush.Surface.Base}"
+                  BorderBrush="{DynamicResource Av.Brush.Neutral.200}"
+                  BorderThickness="1" CornerRadius="8" Padding="12">
             <TextBlock Text="{Binding SubmitResult}" TextWrapping="Wrap"
                        FontFamily="{DynamicResource Av.FontFamily.Mono}" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
           </Border>
         </StackPanel>
       </Border>
 
-      <!-- ===== 2. 垂直布局区 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="2. 垂直布局（LayoutMode=Vertical）" Classes="demoSectionTitle" />
-          <TextBlock Text="Label 在上、Content 在下。适合窄屏或长控件场景。" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="垂直布局"/>
+            <TextBlock Classes="demoSectionDesc" Text="标签在上、内容在下，适合窄屏或长控件场景。"/>
+          </StackPanel>
 
           <av:Form DataContext="{Binding UserModel}"
                      LayoutMode="Vertical" LabelWidth="Auto"
                      ResponsiveColumns="XS=1,SM=2,MD=3,LG=3,XL=3"
                      ValidationTiming="OnInput">
 
-            <av:FormItem Label="姓名（垂直）" IsRequired="True" BindingPath="Name" LayoutMode="Vertical">
-              <av:AvTextBox Placeholder="Vertical 演示"/>
+            <av:FormItem Label="姓名" IsRequired="True" BindingPath="Name" LayoutMode="Vertical">
+              <av:AvTextBox Placeholder="垂直布局演示"/>
             </av:FormItem>
-            <av:FormItem Label="邮箱（垂直）" BindingPath="Email" LayoutMode="Vertical">
+            <av:FormItem Label="邮箱" BindingPath="Email" LayoutMode="Vertical">
               <av:AvTextBox Placeholder="foo@bar.com"/>
             </av:FormItem>
-            <av:FormItem Label="描述（垂直）" BindingPath="Description" LayoutMode="Vertical">
+            <av:FormItem Label="描述" BindingPath="Description" LayoutMode="Vertical">
               <av:AvTextBox Placeholder="5-50 字"/>
             </av:FormItem>
           </av:Form>
         </StackPanel>
       </Border>
 
-      <!-- ===== 3. EnableValidation 禁用校验区 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="3. EnableValidation 禁用校验对比" Classes="demoSectionTitle" />
-          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
-                     Text="同一字段（带 [Required]），左侧启用校验(默认)会实时报错，右侧禁用校验则不报错。"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="校验开关"/>
+            <TextBlock Classes="demoSectionDesc" Text="同一必填字段下，开启校验会实时提示错误，关闭校验后不再提示。"/>
+          </StackPanel>
 
           <av:Form DataContext="{Binding UserModel}" LabelWidth="130" LayoutMode="Horizontal"
                      ResponsiveColumns="XS=1,SM=2,MD=2,LG=2,XL=2">
-            <av:FormItem Label="EnableValidation=True" BindingPath="SkipValidateField" IsRequired="True">
+            <av:FormItem Label="启用校验" BindingPath="SkipValidateField" IsRequired="True">
               <av:AvTextBox Placeholder="留空会报错"/>
             </av:FormItem>
 
-            <av:FormItem Label="EnableValidation=False" BindingPath="SkipValidateField"
+            <av:FormItem Label="关闭校验" BindingPath="SkipValidateField"
                          IsRequired="True" EnableValidation="False">
               <av:AvTextBox Placeholder="留空不会报错"/>
             </av:FormItem>
@@ -177,12 +173,12 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 4. CustomValidator 自定义校验区 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="4. CustomValidator（自定义校验器）" Classes="demoSectionTitle" />
-          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
-                     Text="规则：必须以 AV- 开头，长度 6-20。CustomValidator 委托由 ViewModel 提供。"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="自定义校验器"/>
+            <TextBlock Classes="demoSectionDesc" Text="规则为必须以「AV-」开头且长度为 6 到 20 个字符，由 ViewModel 提供校验委托。"/>
+          </StackPanel>
 
           <av:Form DataContext="{Binding UserModel}" LabelWidth="120" LayoutMode="Horizontal"
                      ValidationTiming="OnInput">
@@ -190,60 +186,60 @@
                          BindingPath="ProductCode"
                          IsRequired="True"
                          CustomValidator="{Binding #Root.((vm:FormItemDemoViewModel)DataContext).ProductCodeValidator}">
-              <av:AvTextBox Placeholder="例如: AV-1001"/>
+              <av:AvTextBox Placeholder="例如：AV-1001"/>
             </av:FormItem>
           </av:Form>
         </StackPanel>
       </Border>
 
-      <!-- ===== 5. 手动 ErrorMessage 区 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="5. ErrorMessage（手动指定错误文本）" Classes="demoSectionTitle" />
-          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
-                     Text="不依赖 DataAnnotations，直接通过 ErrorMessage 属性显示自定义错误。"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="手动错误提示"/>
+            <TextBlock Classes="demoSectionDesc" Text="不依赖数据注解，直接指定错误文本即可显示自定义提示。"/>
+          </StackPanel>
 
           <av:Form DataContext="{Binding UserModel}" LabelWidth="120" LayoutMode="Horizontal">
             <av:FormItem Label="静态错误"
                          BindingPath="StaticErrorField"
                          ErrorMessage="这是通过 ErrorMessage 直接设置的错误提示"
                          EnableValidation="False">
-              <av:AvTextBox Placeholder="即使输入内容错误仍然显示"/>
+              <av:AvTextBox Placeholder="即使输入内容仍然显示错误"/>
             </av:FormItem>
           </av:Form>
         </StackPanel>
       </Border>
 
-      <!-- ===== 6. 对齐方式演示区 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="6. Label / Content 对齐方式对比" Classes="demoSectionTitle" />
-          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" TextWrapping="Wrap"
-                     Text="每一行展示不同的 LabelHorizontalAlignment / ContentHorizontalAlignment 组合。"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="对齐方式"/>
+            <TextBlock Classes="demoSectionDesc" Text="每一行展示不同的标签与内容对齐组合，便于对比实际效果。"/>
+          </StackPanel>
 
           <av:Form DataContext="{Binding UserModel}" LabelWidth="140" LayoutMode="Horizontal">
-            <av:FormItem Label="Label Left / Content Stretch"
+            <av:FormItem Label="标签靠左 / 内容拉伸"
                          BindingPath="ShortText"
                          LabelHorizontalAlignment="Left"
                          ContentHorizontalAlignment="Stretch">
-              <av:AvTextBox Placeholder="Stretch 会占满剩余宽度"/>
+              <av:AvTextBox Placeholder="内容会占满剩余宽度"/>
             </av:FormItem>
 
-            <av:FormItem Label="Label Right / Content Left"
+            <av:FormItem Label="标签靠右 / 内容靠左"
                          BindingPath="ShortText"
                          LabelHorizontalAlignment="Right"
                          ContentHorizontalAlignment="Left">
               <av:AvTextBox Width="200" Placeholder="靠左"/>
             </av:FormItem>
 
-            <av:FormItem Label="Label Center / Content Center"
+            <av:FormItem Label="标签居中 / 内容居中"
                          BindingPath="ShortText"
                          LabelHorizontalAlignment="Center"
                          ContentHorizontalAlignment="Center">
               <av:AvTextBox Width="200" Placeholder="居中"/>
             </av:FormItem>
 
-            <av:FormItem Label="Label Right / Content Right"
+            <av:FormItem Label="标签靠右 / 内容靠右"
                          BindingPath="ShortText"
                          LabelHorizontalAlignment="Right"
                          ContentHorizontalAlignment="Right">
@@ -253,7 +249,7 @@
         </StackPanel>
       </Border>
 
-    <controls:DemoFooter Key="FormItemDemo"/>
+      <controls:DemoFooter Key="FormItemDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

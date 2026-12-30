@@ -7,69 +7,81 @@
              xmlns:controls="clr-namespace:AvGallery.Controls"
              x:Class="AvGallery.Views.ButtonDemo.ButtonDemoView"
              x:DataType="demo:ButtonDemoViewModel"
-             mc:Ignorable="d">
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="900">
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
-      <TextBlock Classes="demoTitle" Text="Button 按钮"/>
-      <TextBlock Classes="demoSubtitle" Text="按钮的六种视觉变体、四档尺寸、图标、加载态与命令绑定。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Button 按钮"/>
+        <TextBlock Classes="demoSubtitle" Text="按钮的六种视觉变体、四档尺寸、图标、加载态与命令绑定。"/>
+      </StackPanel>
 
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="demoSectionTitle" Text="1. Variant（6 种视觉变体）"/>
-          <TextBlock Classes="demoSectionDesc" Text="Primary 主操作、Secondary 次操作、Outline 描边、Text 文字、Danger 危险操作、Ghost 幽灵按钮。"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="视觉变体"/>
+            <TextBlock Classes="demoSectionDesc" Text="从主操作到危险操作，六种变体覆盖常见交互层级，可按场景组合使用。"/>
+          </StackPanel>
           <WrapPanel Orientation="Horizontal">
-            <btn:AvButton Content="Primary" Variant="Primary" Command="{Binding PrimaryCommand}" Margin="0,0,8,8"/>
-            <btn:AvButton Content="Secondary" Variant="Secondary" Command="{Binding SecondaryCommand}" Margin="0,0,8,8"/>
-            <btn:AvButton Content="Text" Variant="Text" Margin="0,0,8,8"/>
-            <btn:AvButton Content="Danger" Variant="Danger" Command="{Binding DangerCommand}" Margin="0,0,8,8"/>
-            <btn:AvButton Content="Outline" Variant="Outline" Margin="0,0,8,8"/>
-            <btn:AvButton Content="Ghost" Variant="Ghost" Margin="0,0,8,8"/>
+            <btn:AvButton Content="主操作" Variant="Primary" Command="{Binding PrimaryCommand}" Margin="0,0,12,8"/>
+            <btn:AvButton Content="次要操作" Variant="Secondary" Command="{Binding SecondaryCommand}" Margin="0,0,12,8"/>
+            <btn:AvButton Content="文字按钮" Variant="Text" Margin="0,0,12,8"/>
+            <btn:AvButton Content="危险操作" Variant="Danger" Command="{Binding DangerCommand}" Margin="0,0,12,8"/>
+            <btn:AvButton Content="描边按钮" Variant="Outline" Margin="0,0,12,8"/>
+            <btn:AvButton Content="幽灵按钮" Variant="Ghost" Margin="0,0,12,8"/>
           </WrapPanel>
         </StackPanel>
       </Border>
 
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="demoSectionTitle" Text="2. Size（4 档尺寸）"/>
-          <TextBlock Classes="demoSectionDesc" Text="XS / SM / MD / LG 四档高度与内边距由主题令牌统一控制。"/>
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <btn:AvButton Content="XS" Size="XS"/>
-            <btn:AvButton Content="SM" Size="SM"/>
-            <btn:AvButton Content="MD" Size="MD"/>
-            <btn:AvButton Content="LG" Size="LG"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="尺寸"/>
+            <TextBlock Classes="demoSectionDesc" Text="四档尺寸统一由主题令牌控制，适配不同密度的界面。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <btn:AvButton Content="超小" Size="XS"/>
+            <btn:AvButton Content="小" Size="SM"/>
+            <btn:AvButton Content="中" Size="MD"/>
+            <btn:AvButton Content="大" Size="LG"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="demoSectionTitle" Text="3. 图标位置"/>
-          <TextBlock Classes="demoSectionDesc" Text="IconPlacement 控制图标位于文字左侧、右侧或仅图标。"/>
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <btn:AvButton GeometryIcon="{DynamicResource Av.Geometry.Icon.Star}" Variant="Primary" Content="Left" IconPlacement="Left"/>
-            <btn:AvButton GeometryIcon="{DynamicResource Av.Geometry.Icon.Star}" Variant="Primary" Content="Right" IconPlacement="Right"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="图标位置"/>
+            <TextBlock Classes="demoSectionDesc" Text="图标可置于文字左侧、右侧，或仅显示图标。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <btn:AvButton GeometryIcon="{DynamicResource Av.Geometry.Icon.Star}" Variant="Primary" Content="图标在左" IconPlacement="Left"/>
+            <btn:AvButton GeometryIcon="{DynamicResource Av.Geometry.Icon.Star}" Variant="Primary" Content="图标在右" IconPlacement="Right"/>
             <btn:AvButton GeometryIcon="{DynamicResource Av.Geometry.Icon.Star}" Variant="Primary" IconPlacement="Only"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="demoSectionTitle" Text="4. 图标类型"/>
-          <TextBlock Classes="demoSectionDesc" Text="支持矢量几何图标、图片图标与字体图标三种来源。"/>
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <btn:AvButton GeometryIcon="{DynamicResource Av.Geometry.Icon.Star}" Variant="Primary" Content="Geometry" IconType="Geometry"/>
-            <btn:AvButton ImageIcon="{Binding ImageIconSource}" Variant="Primary" Content="Image" IconType="Bitmap"/>
-            <btn:AvButton Glyph="★" Variant="Primary" Content="Glyph" IconType="Glyph"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="图标类型"/>
+            <TextBlock Classes="demoSectionDesc" Text="支持矢量图标、图片与字体图标三种来源。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <btn:AvButton GeometryIcon="{DynamicResource Av.Geometry.Icon.Star}" Variant="Primary" Content="矢量图标" IconType="Geometry"/>
+            <btn:AvButton ImageIcon="{Binding ImageIconSource}" Variant="Primary" Content="图片图标" IconType="Bitmap"/>
+            <btn:AvButton Glyph="★" Variant="Primary" Content="字体图标" IconType="Glyph"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="demoSectionTitle" Text="5. 加载态与禁用态"/>
-          <TextBlock Classes="demoSectionDesc" Text="IsLoading 期间阻止点击并展示加载指示；IsEnabled=False 展示禁用样式。"/>
-          <StackPanel Orientation="Horizontal" Spacing="8">
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="加载与禁用"/>
+            <TextBlock Classes="demoSectionDesc" Text="加载期间自动阻止重复点击，禁用态保持清晰的视觉反馈。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
             <btn:AvButton Content="切换加载" Variant="Primary" Command="{Binding ToggleLoadingCommand}" IsLoading="{Binding IsLoadingPrimary}"/>
             <btn:AvButton Content="加载中" Variant="Primary" IsLoading="True"/>
             <btn:AvButton Content="禁用" Variant="Primary" IsEnabled="False"/>
@@ -78,23 +90,33 @@
       </Border>
 
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="demoSectionTitle" Text="6. 命令与事件"/>
-          <TextBlock Classes="demoSectionDesc" Text="点击触发 Command，并记录最近一次动作与操作日志。"/>
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <btn:AvButton Content="Primary Cmd" Variant="Primary" Command="{Binding PrimaryCommand}"/>
-            <btn:AvButton Content="Secondary Cmd" Variant="Secondary" Command="{Binding SecondaryCommand}"/>
-            <btn:AvButton Content="Danger Cmd" Variant="Danger" Command="{Binding DangerCommand}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="命令与事件"/>
+            <TextBlock Classes="demoSectionDesc" Text="点击按钮触发对应命令，并实时记录最近一次动作与操作日志。"/>
           </StackPanel>
-          <TextBlock Classes="demoLabel" Text="最后动作：" Margin="0,4,0,0"/>
-          <TextBlock Text="{Binding LastAction}" FontWeight="SemiBold"/>
-          <ItemsControl ItemsSource="{Binding Log}">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="x:String">
-                <TextBlock Text="{Binding .}" Classes="demoLabel"/>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <btn:AvButton Content="主命令" Variant="Primary" Command="{Binding PrimaryCommand}"/>
+            <btn:AvButton Content="次要命令" Variant="Secondary" Command="{Binding SecondaryCommand}"/>
+            <btn:AvButton Content="危险命令" Variant="Danger" Command="{Binding DangerCommand}"/>
+          </StackPanel>
+          <Border Background="{DynamicResource Av.Brush.Surface.Base}"
+                  BorderBrush="{DynamicResource Av.Brush.Neutral.200}"
+                  BorderThickness="1" CornerRadius="8" Padding="12">
+            <StackPanel Spacing="6">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="demoLabel" Text="最后动作" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding LastAction}" FontWeight="Medium" VerticalAlignment="Center"/>
+              </StackPanel>
+              <ItemsControl ItemsSource="{Binding Log}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding .}" Classes="demoLabel"/>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
         </StackPanel>
       </Border>
 

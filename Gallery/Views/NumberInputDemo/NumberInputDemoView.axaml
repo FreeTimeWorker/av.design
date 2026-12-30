@@ -12,304 +12,315 @@
              xmlns:btn="using:Av.Button.Controls"
              xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <UserControl.Resources>
-  </UserControl.Resources>
-
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
       <StackPanel Spacing="4">
         <TextBlock Classes="demoTitle" Text="NumberInput 数字输入"/>
         <TextBlock Classes="demoSubtitle" Text="数字输入框：步进、格式化、精度与校验。"/>
       </StackPanel>
 
-      <!-- 操作面板 -->
-      <WrapPanel Orientation="Horizontal">
-        
-        <btn:AvButton Content="填充示例" Command="{Binding FillSampleCommand}" Margin="0,0,8,0" Variant="Primary" />
-        <btn:AvButton Content="清空全部" Command="{Binding ClearAllCommand}" Variant="Danger" />
-      </WrapPanel>
-
-      <!-- ===== 区 1：基础用法 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
-          <TextBlock Text="Value / Placeholder / 双向绑定" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="基础绑定：" VerticalAlignment="Center" Width="120"/>
-            <avni:AvNumberInput Value="{Binding BasicValue, Mode=TwoWay}" Placeholder="请输入数字" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="{Binding BasicValue, StringFormat='当前值: {0:F0}'}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="基础用法"/>
+            <TextBlock Classes="demoSectionDesc" Text="支持数值双向绑定、占位提示与自定义步进。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="步进 Step=5：" VerticalAlignment="Center" Width="120"/>
-            <avni:AvNumberInput Value="{Binding StepValue, Mode=TwoWay}" Step="5" Placeholder="每次 ±5" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="{Binding StepValue, StringFormat='Value={0:F0}'}"/>
-          </StackPanel>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="基础绑定" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding BasicValue, Mode=TwoWay}" Placeholder="请输入数字" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center"
+                         Text="{Binding BasicValue, StringFormat='当前值：{0:F0}'}"/>
+            </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="Placeholder：" VerticalAlignment="Center" Width="120"/>
-            <avni:AvNumberInput Value="{Binding PlaceholderValue, Mode=TwoWay}" Placeholder="仅当为空时显示占位符" MinWidth="220"/>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="步进为 5" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding StepValue, Mode=TwoWay}" Step="5" Placeholder="每次加减 5" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center"
+                         Text="{Binding StepValue, StringFormat='当前值：{0:F0}'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="占位提示" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding PlaceholderValue, Mode=TwoWay}" Placeholder="仅当为空时显示占位符" MinWidth="220"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 2：Size（4 档尺寸） ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="2. Size（4 档尺寸：XS / SM / MD / LG）" Classes="demoSectionTitle" />
-          <TextBlock Text="整体高度 26/30/34/42，Stepper 宽度 18/20/24/28" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="尺寸"/>
+            <TextBlock Classes="demoSectionDesc" Text="四档尺寸对应不同高度与步进器宽度，可按界面密度选用。"/>
+          </StackPanel>
 
-          <WrapPanel Orientation="Horizontal" ItemWidth="200" ItemHeight="60">
+          <WrapPanel Orientation="Horizontal" ItemWidth="200" ItemHeight="64">
             <StackPanel Spacing="4">
-              <TextBlock Text="XS (h=26)" Classes="demoLabel" />
+              <TextBlock Classes="demoLabel" Text="超小尺寸"/>
               <avni:AvNumberInput Value="{Binding SizeXs, Mode=TwoWay}" Size="XS" Placeholder="XS"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="SM (h=30)" Classes="demoLabel" />
+              <TextBlock Classes="demoLabel" Text="小尺寸"/>
               <avni:AvNumberInput Value="{Binding SizeSm, Mode=TwoWay}" Size="SM" Placeholder="SM"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="MD (h=34, 默认)" Classes="demoLabel" />
+              <TextBlock Classes="demoLabel" Text="中尺寸（默认）"/>
               <avni:AvNumberInput Value="{Binding SizeMd, Mode=TwoWay}" Size="MD" Placeholder="MD"/>
             </StackPanel>
             <StackPanel Spacing="4">
-              <TextBlock Text="LG (h=42)" Classes="demoLabel" />
+              <TextBlock Classes="demoLabel" Text="大尺寸"/>
               <avni:AvNumberInput Value="{Binding SizeLg, Mode=TwoWay}" Size="LG" Placeholder="LG"/>
             </StackPanel>
           </WrapPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 3：Variant（3 种变体） ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="3. Variant（视觉变体：Outline / Filled / Underline）" Classes="demoSectionTitle" />
-          <TextBlock Text="3 种视觉变体；Stepper 区域始终有可见背景" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="视觉变体"/>
+            <TextBlock Classes="demoSectionDesc" Text="描边、填充与下划线三种外观，步进器区域始终保留可见背景。"/>
+          </StackPanel>
 
-          <StackPanel Spacing="10">
+          <StackPanel Spacing="12">
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-              <TextBlock Text="Outline（默认）：" VerticalAlignment="Center" Width="160"/>
+              <TextBlock Classes="demoLabel" Text="描边（默认）" Width="110" VerticalAlignment="Center"/>
               <avni:AvNumberInput Value="{Binding OutlineValue, Mode=TwoWay}" Variant="Outline" MinWidth="220"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-              <TextBlock Text="Filled：" VerticalAlignment="Center" Width="160"/>
+              <TextBlock Classes="demoLabel" Text="填充" Width="110" VerticalAlignment="Center"/>
               <avni:AvNumberInput Value="{Binding FilledValue, Mode=TwoWay}" Variant="Filled" MinWidth="220"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-              <TextBlock Text="Underline：" VerticalAlignment="Center" Width="160"/>
+              <TextBlock Classes="demoLabel" Text="下划线" Width="110" VerticalAlignment="Center"/>
               <avni:AvNumberInput Value="{Binding UnderlineValue, Mode=TwoWay}" Variant="Underline" MinWidth="220"/>
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 4：Min/Max 边界 + Step ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="4. Min / Max 边界 + Step 步进" Classes="demoSectionTitle" />
-          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="Min / Max 自动夹紧超限值；Up/Down 触界时视觉变灰（Opacity 0.4）但仍可点击；Home/End 跳到边界。"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="0~100 整数：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding RangeValue, Mode=TwoWay}" Min="0" Max="100" Step="1"
-                                Placeholder="0~100 整数" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="{Binding RangeValue, StringFormat='当前={0:F0}'}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="边界与步进"/>
+            <TextBlock Classes="demoSectionDesc" Text="超出范围的输入会自动夹紧到边界，到达极值时步进按钮变淡提示，仍可继续操作。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="-50~50 Step=5：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding SymmetricValue, Mode=TwoWay}" Min="-50" Max="50" Step="5"
-                                Placeholder="-50~50，步进 5" MinWidth="220"/>
-          </StackPanel>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="0 到 100 整数" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding RangeValue, Mode=TwoWay}" Min="0" Max="100" Step="1"
+                                  Placeholder="0~100 整数" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center"
+                         Text="{Binding RangeValue, StringFormat='当前值：{0:F0}'}"/>
+            </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="尝试越界：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding OutOfRange, Mode=TwoWay}" Min="0" Max="10"
-                                Placeholder="尝试输入 999 看看夹紧" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
-                       Text="{Binding OutOfRange, StringFormat='已夹紧到={0:F0}'}"/>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="对称范围 ±50" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding SymmetricValue, Mode=TwoWay}" Min="-50" Max="50" Step="5"
+                                  Placeholder="-50~50，步进 5" MinWidth="220"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="越界夹紧" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding OutOfRange, Mode=TwoWay}" Min="0" Max="10"
+                                  Placeholder="尝试输入 999 查看夹紧" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
+                         Text="{Binding OutOfRange, StringFormat='已夹紧到：{0:F0}'}"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 5：Precision 小数精度 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="5. Precision（精度控制）" Classes="demoSectionTitle" />
-          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="Precision 控制小数位数：-1 不限制，0 整数，N 保留 N 位。取整规则 MidpointRounding.AwayFromZero（四舍五入）。"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="Precision=2：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding Precision2, Mode=TwoWay}" Precision="2" Step="0.1"
-                                Placeholder="保留 2 位小数" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="{Binding Precision2, StringFormat='显示={0:F2}'}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="小数精度"/>
+            <TextBlock Classes="demoSectionDesc" Text="按业务需要固定小数位数，支持不限制、整数及任意位数，并采用四舍五入规则。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="Precision=0（货币分）：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding Precision0, Mode=TwoWay}" Precision="0" Step="1"
-                                Placeholder="强制整数（货币分）" MinWidth="220"/>
-          </StackPanel>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="保留两位小数" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding Precision2, Mode=TwoWay}" Precision="2" Step="0.1"
+                                  Placeholder="保留 2 位小数" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center"
+                         Text="{Binding Precision2, StringFormat='显示：{0:F2}'}"/>
+            </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="Precision=4（科学计算）：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding Precision4, Mode=TwoWay}" Precision="4" Step="0.0001"
-                                Placeholder="保留 4 位小数" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="{Binding Precision4, StringFormat='显示={0:F4}'}"/>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="整数（货币分）" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding Precision0, Mode=TwoWay}" Precision="0" Step="1"
+                                  Placeholder="强制整数" MinWidth="220"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="保留四位小数" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding Precision4, Mode=TwoWay}" Precision="4" Step="0.0001"
+                                  Placeholder="保留 4 位小数" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center"
+                         Text="{Binding Precision4, StringFormat='显示：{0:F4}'}"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 6：Formatter / Parser 自定义 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="6. Formatter / Parser（自定义格式）" Classes="demoSectionTitle" />
-          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="Formatter/Parser 实现自定义显示与解析：货币、百分比、本地化、单位后缀等。"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="货币格式 ¥：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding CurrencyValue, Mode=TwoWay}" Min="0"
-                                Formatter="{Binding CurrencyFormatter}"
-                                Parser="{Binding CurrencyParser}"
-                                Prefix="¥"
-                                Placeholder="输入金额" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="{Binding CurrencyValue, StringFormat='Value={0:F2}'}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="自定义格式"/>
+            <TextBlock Classes="demoSectionDesc" Text="通过自定义格式化与解析，实现货币、百分比与单位后缀等显示方式。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="百分比 0~1：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding PercentValue, Mode=TwoWay}" Min="0" Max="1" Step="0.01" Precision="2"
-                                Formatter="{Binding PercentFormatter}"
-                                Parser="{Binding PercentParser}"
-                                Suffix="%"
-                                Placeholder="0.0~1.0 显示为百分比" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
-                       Text="{Binding PercentValue, StringFormat='Value={0:F2}'}"/>
-          </StackPanel>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="货币（¥）" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding CurrencyValue, Mode=TwoWay}" Min="0"
+                                  Formatter="{Binding CurrencyFormatter}"
+                                  Parser="{Binding CurrencyParser}"
+                                  Prefix="¥"
+                                  Placeholder="输入金额" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center"
+                         Text="{Binding CurrencyValue, StringFormat='当前值：{0:F2}'}"/>
+            </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="单位 kg：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding KgValue, Mode=TwoWay}" Min="0" Step="0.5"
-                                Formatter="{Binding KgFormatter}"
-                                Parser="{Binding KgParser}"
-                                Suffix="kg"
-                                Placeholder="重量（kg）" MinWidth="220"/>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="百分比" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding PercentValue, Mode=TwoWay}" Min="0" Max="1" Step="0.01" Precision="2"
+                                  Formatter="{Binding PercentFormatter}"
+                                  Parser="{Binding PercentParser}"
+                                  Suffix="%"
+                                  Placeholder="0.0~1.0 显示为百分比" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
+                         Text="{Binding PercentValue, StringFormat='当前值：{0:F2}'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="重量（kg）" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding KgValue, Mode=TwoWay}" Min="0" Step="0.5"
+                                  Formatter="{Binding KgFormatter}"
+                                  Parser="{Binding KgParser}"
+                                  Suffix="kg"
+                                  Placeholder="重量（kg）" MinWidth="220"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 7：Stepper 显示控制 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="7. ShowStepper（Stepper 显隐）" Classes="demoSectionTitle" />
-          <TextBlock Text="ShowStepper=False 时仅保留文本输入区域（等价于带约束的 AvTextBox）" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="显示 Stepper：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding WithStepper, Mode=TwoWay}" ShowStepper="True" MinWidth="220"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="步进器显隐"/>
+            <TextBlock Classes="demoSectionDesc" Text="隐藏步进器后，仅保留受约束的文本输入区域。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="隐藏 Stepper：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding WithoutStepper, Mode=TwoWay}" ShowStepper="False" MinWidth="220"/>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="显示步进器" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding WithStepper, Mode=TwoWay}" ShowStepper="True" MinWidth="220"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="隐藏步进器" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding WithoutStepper, Mode=TwoWay}" ShowStepper="False" MinWidth="220"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 8：受控/非受控 + 实时事件 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="8. 受控 / 非受控 + ValueChanged 事件" Classes="demoSectionTitle" />
-          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="受控模式：ViewModel 持有 Value，双向绑定；非受控：用户自管。ValueChanged 实时捕获变更。"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="受控（双绑）：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding ControlledValue, Mode=TwoWay}" Min="0" Max="100"
-                                ValueChanged="OnControlledValueChanged"
-                                Placeholder="受控绑定" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
-                       Text="{Binding ControlledDisplay, StringFormat='最近事件: {0}'}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="受控与非受控"/>
+            <TextBlock Classes="demoSectionDesc" Text="既可通过双向绑定受控管理数值，也可由代码直接操作控件并监听变更事件。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="计数器（非受控）：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput x:Name="CounterInput" Value="0" Step="1" Min="0" Max="99" MinWidth="120"/>
-            <btn:AvButton Content="+10" Click="OnCounterAdd" Variant="Outline" />
-            <btn:AvButton Content="-5" Click="OnCounterSub" Variant="Outline" />
-            <btn:AvButton Content="清零" Click="OnCounterReset" Variant="Outline" />
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="受控绑定" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding ControlledValue, Mode=TwoWay}" Min="0" Max="100"
+                                  ValueChanged="OnControlledValueChanged"
+                                  Placeholder="受控绑定" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
+                         Text="{Binding ControlledDisplay, StringFormat='最近事件：{0}'}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="非受控操作" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput x:Name="CounterInput" Value="0" Step="1" Min="0" Max="99" MinWidth="120"/>
+              <btn:AvButton Content="+10" Click="OnCounterAdd" Variant="Outline" />
+              <btn:AvButton Content="-5" Click="OnCounterSub" Variant="Outline" />
+              <btn:AvButton Content="清零" Click="OnCounterReset" Variant="Outline" />
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 9：错误态 (HasError / ErrorMessage) ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="9. 错误态 (HasError / ErrorMessage)" Classes="demoSectionTitle" />
-          <TextBlock Text="手动控制 HasError / ErrorMessage 演示错误态（边框变红 + 加粗）" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <avni:AvNumberInput Value="{Binding ErrorValue, Mode=TwoWay}"
-                                HasError="{Binding HasError}"
-                                ErrorMessage="{Binding ErrorMessage}"
-                                Placeholder="点击右侧切换错误态" MinWidth="240"/>
-            <btn:AvButton Content="切换错误态" Command="{Binding ToggleErrorCommand}" Variant="Outline" />
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="错误状态"/>
+            <TextBlock Classes="demoSectionDesc" Text="可手动切换错误提示，或观察超限输入被自动夹紧后的结果。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <avni:AvNumberInput Value="{Binding InvalidInput, Mode=TwoWay}" Min="0" Max="10"
-                                Placeholder="输入超过 10 的值触发解析错误" MinWidth="240"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Error.500}"
-                       Text="尝试输入 999（解析后会夹紧到 10）"/>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <avni:AvNumberInput Value="{Binding ErrorValue, Mode=TwoWay}"
+                                  HasError="{Binding HasError}"
+                                  ErrorMessage="{Binding ErrorMessage}"
+                                  Placeholder="点击右侧切换错误态" MinWidth="240"/>
+              <btn:AvButton Content="切换错误态" Command="{Binding ToggleErrorCommand}" Variant="Outline" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <avni:AvNumberInput Value="{Binding InvalidInput, Mode=TwoWay}" Min="0" Max="10"
+                                  Placeholder="输入超过 10 的值触发夹紧" MinWidth="240"/>
+              <TextBlock Classes="demoLabel" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Error.500}"
+                         Text="尝试输入 999（解析后会夹紧到 10）"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 10：禁用 / 只读 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="10. 禁用 / 只读" Classes="demoSectionTitle" />
-          <TextBlock Text="IsEnabled=False 完全禁用；IsReadOnly=True 可选中但不可编辑" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="禁用（IsEnabled）：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="42" IsEnabled="False" MinWidth="220"/>
-            <TextBlock Text="禁用：实色禁用画刷（不叠透明度）" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="禁用与只读"/>
+            <TextBlock Classes="demoSectionDesc" Text="禁用后完全不可交互，只读时保留选中与复制能力。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="只读（IsReadOnly）：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="100" IsReadOnly="True" MinWidth="220"/>
-            <TextBlock Text="Stepper 禁用 + 选中可复制" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-          </StackPanel>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="禁用" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="42" IsEnabled="False" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="使用实色禁用画刷，不叠加透明度"/>
+            </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="可清空（IsClearable）：" VerticalAlignment="Center" Width="160"/>
-            <avni:AvNumberInput Value="{Binding ClearableValue, Mode=TwoWay}" IsClearable="True" Placeholder="有 × 清空按钮" MinWidth="220"/>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="只读" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="100" IsReadOnly="True" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="步进器禁用，文本可选中复制"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="可清空" Width="110" VerticalAlignment="Center"/>
+              <avni:AvNumberInput Value="{Binding ClearableValue, Mode=TwoWay}" IsClearable="True" Placeholder="有内容时显示清除按钮" MinWidth="220"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 11：FormItem 集成 + 校验 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="11. FormItem 集成 + DataAnnotations 校验" Classes="demoSectionTitle" />
-          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="AvFormItem 包裹 AvNumberInput，DataAnnotations 校验规则在失焦时自动触发。Min/Max 走 Range 校验，Required 走必填。"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="表单集成"/>
+            <TextBlock Classes="demoSectionDesc" Text="配合表单项使用时，数据注解会在失焦时自动触发校验。"/>
+          </StackPanel>
 
-          <StackPanel DataContext="{Binding FormModel}" Spacing="10">
+          <StackPanel DataContext="{Binding FormModel}" Spacing="12">
 
             <fi:FormItem Label="年龄" IsRequired="True" BindingPath="Age" LabelWidth="100">
               <avni:AvNumberInput Placeholder="请输入年龄" Min="0" Max="150" Step="1" MinWidth="240"/>
@@ -335,7 +346,7 @@
         </StackPanel>
       </Border>
 
-    <controls:DemoFooter Key="NumberInputDemo"/>
+      <controls:DemoFooter Key="NumberInputDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

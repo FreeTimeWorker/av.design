@@ -10,38 +10,28 @@
              xmlns:btn="using:Av.Button.Controls"
              xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <UserControl.Resources>
-  </UserControl.Resources>
-
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
       <StackPanel Spacing="4">
         <TextBlock Classes="demoTitle" Text="DateRangePicker 日期范围"/>
         <TextBlock Classes="demoSubtitle" Text="日期范围选择器：双月历面板、范围限制与快捷选项。"/>
       </StackPanel>
 
-      <!-- 操作面板 -->
-      <WrapPanel Orientation="Horizontal">
-        
-        <btn:AvButton Content="填充示例" Command="{Binding FillSampleCommand}" Margin="0,0,8,0" Variant="Primary" />
-        <btn:AvButton Content="清空全部" Command="{Binding ClearAllCommand}" Variant="Danger" />
-      </WrapPanel>
-
-      <!-- ===== 区 1：基础用法 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
-          <TextBlock Text="选择日期范围" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="基础用法"/>
+            <TextBlock Classes="demoSectionDesc" Text="双向绑定起止日期，选择结果会实时同步到页面。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="受控绑定：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="受控绑定" Width="110" VerticalAlignment="Center"/>
             <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
                                     EndDate="{Binding EndDate, Mode=TwoWay}"
                                     MinWidth="280"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}">
-              <Run Text="当前: "/>
+            <TextBlock Classes="demoMuted" VerticalAlignment="Center">
+              <Run Text="当前："/>
               <Run Text="{Binding StartDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
               <Run Text=" ~ "/>
               <Run Text="{Binding EndDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
@@ -50,14 +40,15 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 2：格式化 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="2. 格式化（Format / Separator）" Classes="demoSectionTitle" />
-          <TextBlock Text="自定义日期格式和分隔符" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="格式化"/>
+            <TextBlock Classes="demoSectionDesc" Text="可自定义日期显示格式与起止日期之间的分隔符。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="yyyy/MM/dd 至：" VerticalAlignment="Center" Width="140"/>
+            <TextBlock Classes="demoLabel" Text="斜杠与「至」" Width="110" VerticalAlignment="Center"/>
             <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
                                     EndDate="{Binding EndDate, Mode=TwoWay}"
                                     Format="yyyy/MM/dd"
@@ -67,14 +58,15 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 3：范围限制 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="3. 范围限制（MinDate / MaxDate）" Classes="demoSectionTitle" />
-          <TextBlock Text="限制可选日期范围" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="范围限制"/>
+            <TextBlock Classes="demoSectionDesc" Text="通过最小与最大日期限定可选范围，超出的日期不可选择。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="限制一年内：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="限制一年内" Width="110" VerticalAlignment="Center"/>
             <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
                                     EndDate="{Binding EndDate, Mode=TwoWay}"
                                     MinDate="{Binding MinDate}"
@@ -84,34 +76,36 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 4：最大天数限制 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="4. 最大天数限制（MaxRangeDays）" Classes="demoSectionTitle" />
-          <TextBlock Text="限制最大选择天数" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="最大天数限制"/>
+            <TextBlock Classes="demoSectionDesc" Text="可限制一次选择的最大跨度天数，并支持快速切换限制值。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="最大天数：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="最大天数" Width="110" VerticalAlignment="Center"/>
             <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
                                     EndDate="{Binding EndDate, Mode=TwoWay}"
                                     MaxRangeDays="{Binding MaxRangeDays}"
                                     MinWidth="280"/>
-            <btn:AvButton Content="7天" Command="{Binding SetMaxRange7DaysCommand}" Margin="4,0" Variant="Outline" />
-            <btn:AvButton Content="30天" Command="{Binding SetMaxRange30DaysCommand}" Margin="4,0" Variant="Outline" />
+            <btn:AvButton Content="7 天" Command="{Binding SetMaxRange7DaysCommand}" Margin="4,0" Variant="Outline" />
+            <btn:AvButton Content="30 天" Command="{Binding SetMaxRange30DaysCommand}" Margin="4,0" Variant="Outline" />
             <btn:AvButton Content="无限制" Command="{Binding ClearMaxRangeCommand}" Margin="4,0" Variant="Outline" />
           </StackPanel>
-          <TextBlock Text="{Binding MaxRangeDays, StringFormat='当前限制: {0} 天'}" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+          <TextBlock Classes="demoMuted" Text="{Binding MaxRangeDays, StringFormat='当前限制：{0} 天'}"/>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 5：快捷选项 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="5. 快捷选项（Shortcuts）" Classes="demoSectionTitle" />
-          <TextBlock Text="预置快捷入口" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="快捷选项"/>
+            <TextBlock Classes="demoSectionDesc" Text="在面板中提供预置的常用日期区间，一键完成选择。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="含快捷选项：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="含快捷入口" Width="110" VerticalAlignment="Center"/>
             <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
                                     EndDate="{Binding EndDate, Mode=TwoWay}"
                                     Shortcuts="{Binding Shortcuts}"
@@ -120,14 +114,15 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 6：清空功能 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="6. 清空功能（IsClearable）" Classes="demoSectionTitle" />
-          <TextBlock Text="显示清空按钮" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="清空功能"/>
+            <TextBlock Classes="demoSectionDesc" Text="开启后可一键清空已选择的日期范围。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="可清空：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="可清空" Width="110" VerticalAlignment="Center"/>
             <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
                                     EndDate="{Binding EndDate, Mode=TwoWay}"
                                     IsClearable="True"
@@ -136,14 +131,15 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 7：错误态 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="7. 错误态（HasError / ErrorMessage）" Classes="demoSectionTitle" />
-          <TextBlock Text="校验失败时显示错误提示" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="错误状态"/>
+            <TextBlock Classes="demoSectionDesc" Text="校验失败时显示错误提示，并可手动切换错误态。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="错误态：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="错误态" Width="110" VerticalAlignment="Center"/>
             <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
                                     EndDate="{Binding EndDate, Mode=TwoWay}"
                                     HasError="{Binding HasError}"
@@ -154,21 +150,22 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 8：双向绑定演示 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="8. 双向绑定演示" Classes="demoSectionTitle" />
-          <TextBlock Text="ViewModel 与 DateRangePicker 双向同步" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="双向绑定"/>
+            <TextBlock Classes="demoSectionDesc" Text="ViewModel 与选择器保持双向同步，修改任一侧都会更新另一侧。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="双向绑定：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="双向绑定" Width="110" VerticalAlignment="Center"/>
             <avdp:AvDateRangePicker StartDate="{Binding StartDate, Mode=TwoWay}"
                                     EndDate="{Binding EndDate, Mode=TwoWay}"
                                     MinWidth="280"/>
           </StackPanel>
 
-          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}">
-            <Run Text="ViewModel 值: "/>
+          <TextBlock Classes="demoMuted">
+            <Run Text="ViewModel 当前值："/>
             <Run Text="{Binding StartDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
             <Run Text=" ~ "/>
             <Run Text="{Binding EndDate, StringFormat='{}{0:yyyy-MM-dd}'}"/>
@@ -176,7 +173,7 @@
         </StackPanel>
       </Border>
 
-    <controls:DemoFooter Key="DateRangePickerDemo"/>
+      <controls:DemoFooter Key="DateRangePickerDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>
