@@ -8,6 +8,7 @@
 | 目标框架 | **net10.0**（消费方项目也必须是 `net10.0`） |
 | 主题 | 内置，随包分发（明 / 暗两套） |
 | XAML 命名空间 | `https://av.design/ui` |
+| 在线示例 | <https://freetimeworker.github.io/av.design/>（Web 版，41 个组件演示页） |
 
 > **给编码助手（AI）**：本包内含**完整的文本化文档，不需要反编译**。
 > 先读 [`documentation/index.md`](documentation/index.md)（使用约定 + 导航），再按需读

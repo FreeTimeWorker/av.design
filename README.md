@@ -8,6 +8,8 @@ Avalonia UI 政企业务组件库
 
 Av.Design 是一个基于 Avalonia UI 框架的政企业务组件库，以**单个 NuGet 包**分发 39 个组件程序集与内置默认主题（TOML 设计令牌驱动），适用于构建企业级桌面应用。消费方无需自己准备主题文件、无需手工注册组件样式，一行 `AvDesignHost.Configure()` 全库可用。
 
+**在线示例（Web 版）**：<https://freetimeworker.github.io/av.design/> —— 41 个组件演示页，支持明暗主题切换。
+
 ## 特性
 
 - **39 个组件程序集**：覆盖表单、表格、导航、反馈、日期时间等常见业务场景
@@ -213,6 +215,7 @@ MIT License
 
 ## 相关链接
 
+- [在线示例（Web 版）](https://freetimeworker.github.io/av.design/)
 - [官方文档](https://av.design)
 - [Avalonia UI](https://avaloniaui.net/)
 - [Gitee 仓库](https://gitee.com/zzf_1/av.-design)

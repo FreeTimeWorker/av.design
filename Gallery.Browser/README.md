@@ -41,6 +41,8 @@ grep -a -q "sk_colortype_get_default_8888" dist/wwwroot/_framework/dotnet.native
 
 仓库已提供 `.github/workflows/pages.yml`：推送到默认分支 `main` 后自动安装 `wasm-tools`、发布并上传 `dist/wwwroot` 到 GitHub Pages（`github-pages` 环境只允许默认分支部署）。
 
+当前线上地址：<https://freetimeworker.github.io/av.design/>。
+
 首次使用需在 GitHub 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**（工作流里的 `configure-pages` 也尝试自动开启）。
 
 ## 更新中文字体子集

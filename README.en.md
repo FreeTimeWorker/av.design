@@ -8,6 +8,8 @@ Avalonia UI Government & Enterprise Business Component Library
 
 Av.Design is a Government & Enterprise Business Component Library based on the Avalonia UI framework. It ships as a **single NuGet package** containing 39 component assemblies and a built-in default theme (driven by TOML design tokens). Consumers do not need to prepare theme files or register component styles manually — a single `AvDesignHost.Configure()` call enables the whole library.
 
+**Live Demo (Web)**: <https://freetimeworker.github.io/av.design/> — 41 component demo pages with light/dark theme switching.
+
 ## Features
 
 - **39 Component Assemblies**: Covers forms, tables, navigation, feedback, date/time and other common business scenarios
@@ -213,6 +215,7 @@ MIT License
 
 ## Related Links
 
+- [Live Demo (Web)](https://freetimeworker.github.io/av.design/)
 - [Official Website](https://av.design)
 - [Avalonia UI](https://avaloniaui.net/)
 - [Gitee Repository](https://gitee.com/zzf_1/av.-design)
