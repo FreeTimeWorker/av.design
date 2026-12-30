@@ -51,10 +51,10 @@ public partial class AppShellView : UserControl
         base.OnDetachedFromVisualTree(e);
     }
 
-    /// <summary>主题切换时给内容区一个轻微淡入，避免颜色瞬变过于生硬。</summary>
+    /// <summary>主题切换时给内容区一个轻微淡入，避免颜色瞬变过于生硬（Web 端跳过，避免与重绘叠加造成卡顿感）。</summary>
     private void OnThemeChanged(ThemeVariant variant)
     {
-        if (!IsVisible) return;
+        if (!IsVisible || OperatingSystem.IsBrowser()) return;
         Root.Transitions = new Transitions();
         Root.Opacity = 0.55;
         Dispatcher.UIThread.Post(() =>

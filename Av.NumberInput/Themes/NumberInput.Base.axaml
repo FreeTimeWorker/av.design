@@ -45,6 +45,7 @@
             <avtb:AvTextBox x:Name="PART_TextBox"
                             Grid.Column="0"
                             InputType="Number"
+                            Size="{TemplateBinding Size}"
                             Placeholder="{TemplateBinding Placeholder}"
                             IsReadOnly="{TemplateBinding IsReadOnly}"
                             IsClearable="{TemplateBinding IsClearable}"
@@ -73,8 +74,8 @@
                     VerticalAlignment="Stretch"
                     Width="24">
               <Grid x:Name="PART_Stepper"
-                    RowDefinitions="Auto,Auto,Auto"
-                    VerticalAlignment="Center">
+                    RowDefinitions="*,Auto,*"
+                    VerticalAlignment="Stretch">
                 <!-- StepperUp 按钮 -->
                 <Button x:Name="PART_StepperUp"
                         Grid.Row="0"
@@ -86,7 +87,6 @@
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center"
-                        Height="16"
                         Padding="0">
                   <Viewbox Width="10" Height="6"
                             HorizontalAlignment="Center">
@@ -115,7 +115,6 @@
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center"
-                        Height="16"
                         Padding="0">
                   <Viewbox Width="10" Height="6"
                             HorizontalAlignment="Center">

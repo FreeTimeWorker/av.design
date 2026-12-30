@@ -24,6 +24,9 @@ public static class AvDesignHost
     /// <summary>组件样式清单（avares://…/Themes/Generic.axaml）——新增组件后在此登记。</summary>
     public static readonly IReadOnlyList<string> ComponentStyles = new[]
     {
+        // 基础输入控件先注册：DatePicker / NumberInput / Pagination 等模板内嵌 AvTextBox，
+        // 它们通过 /template/ 选择器覆盖内部 TextBox 样式，需声明在 AvTextBox 样式之后才不被覆盖。
+        "avares://Av.TextBox/Themes/Generic.axaml",
         "avares://Av.Alert/Themes/Generic.axaml",
         "avares://Av.Breadcrumb/Themes/Generic.axaml",
         "avares://Av.Button/Themes/Generic.axaml",
@@ -54,7 +57,6 @@ public static class AvDesignHost
         "avares://Av.Steps/Themes/Generic.axaml",
         "avares://Av.Switch/Themes/Generic.axaml",
         "avares://Av.Tabs/Themes/Generic.axaml",
-        "avares://Av.TextBox/Themes/Generic.axaml",
         "avares://Av.Toast/Themes/Generic.axaml",
         "avares://Av.Tooltip/Themes/Generic.axaml",
         "avares://Av.TopMenu/Themes/Generic.axaml",

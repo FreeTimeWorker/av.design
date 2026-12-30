@@ -45,28 +45,47 @@ public static class BrowserThemeBootstrap
         }
 
         var isDark = app.RequestedThemeVariant == ThemeVariant.Dark;
-        Apply(app, isDark, new OklchColor(0.66, 0.14, 220));
+        var primary = new OklchColor(0.66, 0.14, 220);
+        Apply(app, isDark, primary);
+        // 预热另一套明暗主题，首次切换时无需再解析/合成。
+        _ = GetTheme(!isDark, primary);
     }
+
+    private static TokenGraph? _graph;
+    private static bool _animationInitialized;
+    private static readonly Dictionary<(bool IsDark, OklchColor Primary), ThemeBuilder.Result> ThemeCache = new();
 
     public static void Apply(Application app, bool isDark, OklchColor primaryBase)
     {
-        var result = ThemeBuilder.Build(new ThemeBuilder.Options
+        ThemeManager.Instance.Apply(GetTheme(isDark, primaryBase).Theme);
+        app.RequestedThemeVariant = isDark ? ThemeVariant.Dark : ThemeVariant.Light;
+
+        // 动画资源（Av.Duration/Av.Easing/Av.Transition）在明暗主题间相同，只发射并初始化一次。
+        // 之前每次切换都重新 Emit 到 Application.Resources，在 WASM 下会逐键触发整棵树资源重算，耗时约 2.8 秒。
+        if (!_animationInitialized && app.Resources is ResourceDictionary rd)
+        {
+            _animationInitialized = true;
+            AnimationResourceBuilder.Emit(GetGraph(), rd);
+            AnimationBootstrap.InitializeFromResources(rd);
+        }
+    }
+
+    private static TokenGraph GetGraph()
+        => _graph ??= KeysTomlParser.Parse(ExpandedKeys, "browser", null);
+
+    private static ThemeBuilder.Result GetTheme(bool isDark, OklchColor primaryBase)
+    {
+        var key = (isDark, primaryBase);
+        if (ThemeCache.TryGetValue(key, out var cached)) return cached;
+        var result = ThemeBuilder.Compose(new ThemeBuilder.Options
         {
             Name = AvDesignHost.DefaultThemeName,
             IsDark = isDark,
             PrimaryBase = primaryBase,
             KeysToml = ExpandedKeys,
-        });
-
-        ThemeManager.Instance.Apply(result.Theme);
-        app.RequestedThemeVariant = isDark ? ThemeVariant.Dark : ThemeVariant.Light;
-
-        if (app.Resources is ResourceDictionary rd)
-        {
-            var graph = KeysTomlParser.Parse(ExpandedKeys, "browser", null);
-            AnimationResourceBuilder.Emit(graph, rd);
-            AnimationBootstrap.InitializeFromResources(rd);
-        }
+        }, GetGraph());
+        ThemeCache[key] = result;
+        return result;
     }
 
     private static string BuildExpandedKeys()

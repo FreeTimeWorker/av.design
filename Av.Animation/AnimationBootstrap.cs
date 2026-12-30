@@ -93,6 +93,7 @@ public static partial class AnimationBootstrap // made partial
         {
             Reinitialize(lines);
         }
+        _lastTransitionLinesFingerprint = string.Join("\n", lines);
 
         // Update DurationProvider with resources
         UpdateDurationProviderFromResources(resources);
@@ -118,6 +119,8 @@ public static partial class AnimationBootstrap // made partial
         ThemeManager.Instance.ThemeChanged += OnThemeChanged;
     }
 
+    private static string? _lastTransitionLinesFingerprint;
+
     private static void OnThemeChanged(object? sender, ThemeDefinition? theme)
     {
         if (Application.Current?.Resources is ResourceDictionary rd)
@@ -125,6 +128,10 @@ public static partial class AnimationBootstrap // made partial
             var lines = CollectTransitionLinesFromResources(rd);
             if (lines.Count > 0)
             {
+                // 明暗切换通常不改变转场令牌：内容一致时跳过重新解析，避免 WASM 下每次切主题都重放初始化。
+                var fingerprint = string.Join("\n", lines);
+                if (fingerprint == _lastTransitionLinesFingerprint) return;
+                _lastTransitionLinesFingerprint = fingerprint;
                 Reinitialize(lines);
                 UpdateDurationProviderFromResources(rd);
             }

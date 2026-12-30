@@ -11,7 +11,7 @@
   - `Services/ThemeService.cs`：与桌面同名公开成员，主题构建走内存。
   - `RouteConfig/RouteRegistry.cs`、`Views/Shared/AppShellViewModel.cs`：剔除依赖桌面窗口/文件系统的 `ThemeEditor`、`ThemeDemo`，其余 41 个演示页全部保留。
   - `Controls/DemoFooter.axaml.cs`：隐藏「调整外观」入口；API 表从嵌入的 XML 文档资源读取。
-- 中文字体：`Assets/Fonts/NotoSansCJKsc-{Regular,Bold}.otf` 是按仓库源码用到的字符裁剪后的 Noto Sans CJK SC 子集（约 1.5 MB），构建时作为 `AvaloniaResource` 打包，页面通过 `avares://AvGallery/Assets/Fonts#Noto Sans CJK SC` 引用。
+- 中文字体：`Assets/Fonts/NotoSansCJKsc-{Regular,Medium,Bold}.otf` 是按仓库源码用到的字符裁剪后的 Noto Sans CJK SC 子集（约 2.2 MB），构建时作为 `AvaloniaResource` 打包，页面通过 `avares://AvGallery/Assets/Fonts#Noto Sans CJK SC` 引用；Medium 用于对齐桌面端 `FontWeight="Medium"` 的字重。
 - 裁剪：`AvGallery` 与全部 `Av.*` 程序集设为 `TrimmerRootAssembly`，避免 WASM 链接器裁掉 `ViewLocator` 动态创建的类型以及 `AvDesignHost` 按 URI 加载的预编译 XAML。
 
 ## 本地运行
@@ -55,5 +55,5 @@ pyftsubset /usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc --font-number=2 \
   --text-file=/tmp/fonttext.txt \
   --output-file=Gallery.Browser/Assets/Fonts/NotoSansCJKsc-Regular.otf \
   --layout-features='*' --name-IDs='*' --notdef-outline --recommended-glyphs
-# Bold 同理（NotoSansCJK-Bold.ttc --font-number=2）
+# Medium / Bold 同理（NotoSansCJK-Medium.ttc、NotoSansCJK-Bold.ttc 均取 --font-number=2）
 ```
