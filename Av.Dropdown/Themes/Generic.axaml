@@ -5,6 +5,7 @@
       <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="avares://Av.Dropdown/Themes/Dropdown.Resources.axaml"/>
       </ResourceDictionary.MergedDictionaries>
+      <BoxShadows x:Key="Av.BoxShadows.Dropdown.Panel">0 2 8 0 #0F0F172A, 0 8 24 0 #140F172A</BoxShadows>
     </ResourceDictionary>
   </Styles.Resources>
   <StyleInclude Source="avares://Av.Dropdown/Themes/Dropdown.Base.axaml"/>

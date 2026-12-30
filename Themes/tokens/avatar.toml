@@ -35,7 +35,7 @@ values = [
 [[tokens]]
 name = "Corner"
 kind = "radius"
-values = ["Avatar.Corner=6"]
+values = ["Avatar.Corner=8"]
 
 # ---- 厚度（1 个 thickness） ----
 [[tokens]]

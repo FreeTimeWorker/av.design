@@ -74,6 +74,6 @@ values = [
 name = "Corner"
 kind = "radius"
 values = [
-  "Slider.Track=3",
+  "Slider.Track=4",
   "Slider.Thumb=9999"
 ]

@@ -11,7 +11,7 @@
 		<Setter Property="Padding" Value="{DynamicResource Av.Thickness.Select.Item.Padding}"/>
 		<Setter Property="Margin" Value="0,1"/>
 		<Setter Property="MinHeight" Value="{DynamicResource Av.Double.Select.Item.Height}"/>
-		<Setter Property="CornerRadius" Value="4"/>
+		<Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Select}"/>
 		<Setter Property="Cursor" Value="Hand"/>
 		<Setter Property="Template">
 			<ControlTemplate>

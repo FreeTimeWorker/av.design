@@ -17,19 +17,19 @@ states = [
 [[tokens]]
 name = "TextBoxSize"
 kind = "double"
-values = ["XS=26","SM=30","MD=34","LG=42"]
+values = ["XS=24","SM=28","MD=32","LG=40"]
 
 # TextBox 内边距
 [[tokens]]
 name = "TextBoxPadding"
 kind = "thickness"
-values = ["XS=6,2,6,2","SM=8,4,8,4","MD=10,6,10,6","LG=14,8,14,8"]
+values = ["XS=8,0,8,0","SM=10,0,10,0","MD=12,0,12,0","LG=14,0,14,0"]
 
 # TextBox 字号
 [[tokens]]
 name = "TextBoxFontSize"
 kind = "double"
-values = ["XS=12","SM=13","MD=14","LG=15"]
+values = ["XS=12","SM=13","MD=14","LG=16"]
 
 # TextBox 图标间距
 [[tokens]]

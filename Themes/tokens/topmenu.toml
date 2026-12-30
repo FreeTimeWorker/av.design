@@ -63,9 +63,9 @@ values = [
 name = "Corner"
 kind = "radius"
 values = [
-  "TopMenu=4",
-  "TopMenu.Item=4",
-  "TopMenu.Popup=4"
+  "TopMenu=8",
+  "TopMenu.Item=6",
+  "TopMenu.Popup=8"
 ]
 
 # ---- 动画时长（3 个 duration）----
@@ -102,4 +102,4 @@ values = [
 [[tokens]]
 name = "BoxShadows"
 kind = "boxshadow"
-values = ["TopMenu.Popup=0 2 8 0 #1A000000"]
+values = ["TopMenu.Popup=0 2 8 0 #0F0F172A, 0 8 24 0 #140F172A"]

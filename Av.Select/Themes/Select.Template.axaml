@@ -125,7 +125,7 @@
 								Background="{DynamicResource Av.Brush.Select.Accent}"
 								Width="0"
 								IsHitTestVisible="False"
-								CornerRadius="1"/>
+								CornerRadius="4"/>
 						</Grid>
 						</Border>
 

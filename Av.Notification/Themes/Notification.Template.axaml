@@ -6,7 +6,7 @@
     <Setter Property="Background" Value="{DynamicResource Av.Brush.Notification.Bg}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Notification.Border}"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource Av.Corner.Notification}"/>
     <Setter Property="Padding" Value="16"/>
     <Setter Property="MinWidth" Value="300"/>
     <Setter Property="MaxWidth" Value="400"/>
@@ -31,7 +31,7 @@
               <TextBlock x:Name="PART_Title"
                          Text="{TemplateBinding Title}"
                          FontWeight="SemiBold"
-                         FontSize="15"
+                         FontSize="16"
                          Foreground="{DynamicResource Av.Brush.Notification.Title}"/>
               <TextBlock x:Name="PART_Message"
                          Text="{TemplateBinding Message}"

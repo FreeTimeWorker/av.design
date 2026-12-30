@@ -21,7 +21,7 @@ values = ["SM=14","MD=16","LG=20"]
 [[tokens]]
 name = "CheckBoxFontSize"
 kind = "double"
-values = ["SM=12","MD=14","LG=15"]
+values = ["SM=12","MD=14","LG=16"]
 
 # CheckBox 图标与标签间距
 [[tokens]]
@@ -39,7 +39,7 @@ values = ["ItemSpacing=12","RowSpacing=8"]
 [[tokens]]
 name = "Corner"
 kind = "radius"
-values = ["CheckBox=3"]
+values = ["CheckBox=4"]
 
 # CheckBox 边框厚度
 [[tokens]]

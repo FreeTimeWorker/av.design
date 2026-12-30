@@ -126,8 +126,8 @@ name = "Corner"
 kind = "radius"
 values = [
   "DateRangePicker=6",
-  "DateRangePicker.Panel=8",
-  "DateRangePicker.Shortcut=4"
+  "DateRangePicker.Panel=12",
+  "DateRangePicker.Shortcut=6"
 ]
 
 # DateRangePicker 动画时长

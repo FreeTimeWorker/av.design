@@ -24,7 +24,7 @@ values = ["XS=24","SM=28","MD=32","LG=40"]
 [[tokens]]
 name = "ButtonPadding"
 kind = "thickness"
-values = ["XS=4,0,4,0","SM=6,0,6,0","MD=8,0,8,0","LG=12,0,12,0"]
+values = ["XS=8,0,8,0","SM=12,0,12,0","MD=16,0,16,0","LG=20,0,20,0"]
 
 # Button margins (thickness)
 [[tokens]]
@@ -36,7 +36,7 @@ values = ["XS=0","SM=2","MD=4","LG=8"]
 [[tokens]]
 name = "ButtonIconGap"
 kind = "double"
-values = ["XS=2","SM=4","MD=6","LG=8"]
+values = ["XS=4","SM=5","MD=6","LG=8"]
 
 # Elevation levels (double)
 [[tokens]]
@@ -122,14 +122,14 @@ values = ["Button.SpinnerDot.Size=6", "Button.Spinner.Size=14"]
 [[tokens]]
 name = "ButtonFontSize"
 kind = "double"
-values = ["XS=13", "SM=14", "MD=14", "LG=15"]
+values = ["XS=12", "SM=13", "MD=14", "LG=16"]
 
 [[tokens]]
 name = "BoxShadows"
 kind = "boxshadow"
 values = [
   "Button.None=0 0 0 0 Transparent",
-  "Button.Base=0 1 2 0 #26000000",
-  "Button.Hover=0 2 6 0 #33000000",
-  "Button.Pressed=0 1 1 0 #1F000000"
+  "Button.Base=0 1 2 0 #140F172A",
+  "Button.Hover=0 4 12 0 #1F0F172A",
+  "Button.Pressed=0 1 1 0 #140F172A"
 ]

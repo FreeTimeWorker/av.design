@@ -66,8 +66,8 @@ values = [
 name = "Corner"
 kind = "radius"
 values = [
-  "Dropdown.Panel=6",
-  "Dropdown.Item=4"
+  "Dropdown.Panel=8",
+  "Dropdown.Item=6"
 ]
 
 # ── 动画时长（4 个 duration） ──
@@ -90,3 +90,9 @@ values = [
   "Dropdown.Panel.Hide=CubicEaseIn",
   "Dropdown.SubMenu.Show=CubicEaseOut"
 ]
+
+# ── 阴影（1 个 boxshadow） ──
+[[tokens]]
+name = "BoxShadows"
+kind = "boxshadow"
+values = ["Dropdown.Panel=0 2 8 0 #0F0F172A, 0 8 24 0 #140F172A"]

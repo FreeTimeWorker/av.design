@@ -174,7 +174,7 @@
     <Setter Property="Padding" Value="{DynamicResource Av.Thickness.Dropdown.Panel.Padding}"/>
     <Setter Property="MinWidth" Value="{DynamicResource Av.Double.Dropdown.Panel.Size.MinWidth}"/>
     <Setter Property="MaxHeight" Value="{DynamicResource Av.Double.Dropdown.Panel.Size.MaxHeight}"/>
-    <Setter Property="BoxShadow" Value="{DynamicResource Dropdown.Panel.BoxShadow}"/>
+    <Setter Property="BoxShadow" Value="{DynamicResource Av.BoxShadows.Dropdown.Panel}"/>
   </Style>
 
   <!-- 内置默认模板：分组头（GroupHeaderItem，见 §12.2） -->

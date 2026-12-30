@@ -35,7 +35,7 @@
             <Border x:Name="PART_Accent"
                     Grid.Column="0"
                     Width="{DynamicResource Av.Double.Alert.Accent}"
-                    CornerRadius="2"
+                    CornerRadius="4"
                     Margin="0,0,8,0"
                     VerticalAlignment="Stretch"
                     Background="{DynamicResource Av.Brush.Alert.Type.Info.Icon}"/>
