@@ -12,6 +12,7 @@ on:
       - 'Directory.Build.props'
       - 'Directory.Build.targets'
       - 'Directory.Packages.props'
+      - 'global.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -38,7 +39,18 @@ jobs:
         run: dotnet workload install wasm-tools
 
       - name: Publish browser demo
-        run: dotnet publish Gallery.Browser/AvGallery.Browser.csproj -c Release -o dist --nologo
+        run: |
+          dotnet --version
+          dotnet publish Gallery.Browser/AvGallery.Browser.csproj -c Release -o dist --nologo
+
+      - name: Verify SkiaSharp native library is linked
+        run: |
+          native_wasm=$(ls dist/wwwroot/_framework/dotnet.native.*.wasm)
+          echo "native wasm: $native_wasm ($(stat -c%s "$native_wasm") bytes)"
+          if ! grep -a -q "sk_colortype_get_default_8888" "$native_wasm"; then
+            echo "::error::dotnet.native.wasm 未链接 SkiaSharp 原生库，浏览器会在 SkiaSharp.SKImageInfo 初始化时崩溃" >&2
+            exit 1
+          fi
 
       - name: Ensure GitHub Pages build type is GitHub Actions
         env:

@@ -12,6 +12,10 @@
     <AssemblyName>AvGallery</AssemblyName>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <!-- SkiaSharp/HarfBuzzSharp 原生静态库必须链接进 dotnet.native.wasm；
+         不显式开启时，某些 SDK（如 .NET 11）会跳过原生链接并静默产出缺 SkiaSharp 的运行时，
+         浏览器启动时报 SkiaSharp.SKImageInfo 类型初始化失败。 -->
+    <WasmBuildNative>true</WasmBuildNative>
   </PropertyGroup>
 
   <PropertyGroup>

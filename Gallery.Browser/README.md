@@ -16,7 +16,7 @@
 
 ## 本地运行
 
-需要 .NET 10 SDK，并安装 wasm-tools 工作负载（只需一次）：
+需要 .NET 10 SDK（仓库根目录的 `global.json` 已把 SDK 锁定在 10.0.x；用 .NET 11 SDK 构建会跳过 SkiaSharp 原生链接，浏览器启动时报 `SkiaSharp.SKImageInfo` 初始化失败），并安装 wasm-tools 工作负载（只需一次）：
 
 ```bash
 dotnet workload install wasm-tools
@@ -30,6 +30,12 @@ python3 -m http.server 8080 -d dist/wwwroot
 ```
 
 浏览器打开 <http://localhost:8080/>。站点内全部使用相对路径，可部署在任意子路径（例如 GitHub Pages 的 `https://<user>.github.io/<repo>/`）。
+
+发布后可确认 SkiaSharp 原生库已链进运行时（无输出即异常）：
+
+```bash
+grep -a -q "sk_colortype_get_default_8888" dist/wwwroot/_framework/dotnet.native.*.wasm && echo OK
+```
 
 ## 部署到 GitHub Pages
 
