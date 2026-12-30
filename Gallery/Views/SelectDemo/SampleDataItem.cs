@@ -1,5 +1,6 @@
 using Av.Select;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Media;
 using System;
 using System.Collections.Generic;
@@ -22,7 +23,7 @@ namespace AvGallery.Views.SelectDemo
         private string _value = string.Empty;
         private bool _isSelected;
         private string _icon = string.Empty;
-        private IBrush _iconColor = Brushes.Gray;
+        private IBrush _iconColor = new SolidColorBrush(default(Color));
 
         public int Id
         {
@@ -141,15 +142,28 @@ namespace AvGallery.Views.SelectDemo
         {
             return new ObservableCollection<SampleDataItem>
         {
-            new() { Id = 1, Name = "选项1", Value = "value1", Description = "这是第一个选项", Icon = "file", IconColor = Brushes.Blue },
-            new() { Id = 2, Name = "选项2", Value = "value2", Description = "这是第二个选项", Icon = "image", IconColor = Brushes.Green },
-            new() { Id = 3, Name = "选项3", Value = "value3", Description = "这是第三个选项", Icon = "music", IconColor = Brushes.Orange },
-            new() { Id = 4, Name = "选项4", Value = "value4", Description = "这是第四个选项", Icon = "package", IconColor = Brushes.Purple },
-            new() { Id = 5, Name = "选项5", Value = "value5", Description = "这是第五个选项", Icon = "settings", IconColor = Brushes.Red },
-            new() { Id = 6, Name = "选项6", Value = "value6", Description = "这是第六个选项", Icon = "chart", IconColor = Brushes.DarkCyan },
-            new() { Id = 7, Name = "选项7", Value = "value7", Description = "这是第七个选项", Icon = "lock", IconColor = Brushes.Brown },
-            new() { Id = 8, Name = "选项8", Value = "value8", Description = "这是第八个选项", Icon = "star", IconColor = Brushes.Gold },
+            new() { Id = 1, Name = "选项1", Value = "value1", Description = "这是第一个选项", Icon = "file", IconColor = ResolveThemeBrush("Av.Brush.Primary.500") },
+            new() { Id = 2, Name = "选项2", Value = "value2", Description = "这是第二个选项", Icon = "image", IconColor = ResolveThemeBrush("Av.Brush.Success.500") },
+            new() { Id = 3, Name = "选项3", Value = "value3", Description = "这是第三个选项", Icon = "music", IconColor = ResolveThemeBrush("Av.Brush.Warning.500") },
+            new() { Id = 4, Name = "选项4", Value = "value4", Description = "这是第四个选项", Icon = "package", IconColor = ResolveThemeBrush("Av.Brush.Primary.700") },
+            new() { Id = 5, Name = "选项5", Value = "value5", Description = "这是第五个选项", Icon = "settings", IconColor = ResolveThemeBrush("Av.Brush.Error.500") },
+            new() { Id = 6, Name = "选项6", Value = "value6", Description = "这是第六个选项", Icon = "chart", IconColor = ResolveThemeBrush("Av.Brush.Primary.300") },
+            new() { Id = 7, Name = "选项7", Value = "value7", Description = "这是第七个选项", Icon = "lock", IconColor = ResolveThemeBrush("Av.Brush.Neutral.500") },
+            new() { Id = 8, Name = "选项8", Value = "value8", Description = "这是第八个选项", Icon = "star", IconColor = ResolveThemeBrush("Av.Brush.Primary.600") },
         };
+        }
+
+        /// <summary>从当前主题解析语义画刷，避免在演示数据里写死颜色。</summary>
+        private static IBrush ResolveThemeBrush(string key)
+        {
+            if (Application.Current is { } app
+                && app.TryFindResource(key, out var value)
+                && value is IBrush brush)
+            {
+                return brush;
+            }
+
+            return new SolidColorBrush(default(Color));
         }
 
         /// <summary>
@@ -255,10 +269,10 @@ namespace AvGallery.Views.SelectDemo
             control.ItemPadding = new Thickness(12, 6);
             control.ItemMargin = new Thickness(0, 1);
 
-            // 设置颜色
-            control.ItemBackground = Brushes.Transparent;
-            control.ItemHoverBackground = new SolidColorBrush(Color.FromArgb(30, 0, 120, 215)); // 浅蓝色悬停
-            control.ItemForeground = Brushes.Black;
+            // 颜色走主题语义令牌
+            control.ItemBackground = new SolidColorBrush(default(Color));
+            control.ItemHoverBackground = ResolveThemeBrush("Av.Brush.Primary.50");
+            control.ItemForeground = ResolveThemeBrush("Av.Brush.Text.Primary");
         }
 
         /// <summary>
@@ -273,10 +287,10 @@ namespace AvGallery.Views.SelectDemo
             control.ItemPadding = new Thickness(8, 4);
             control.ItemMargin = new Thickness(0, 0);
 
-            // 设置颜色
-            control.ItemBackground = Brushes.Transparent;
-            control.ItemHoverBackground = new SolidColorBrush(Color.FromArgb(25, 0, 120, 215));
-            control.ItemForeground = Brushes.Black;
+            // 颜色走主题语义令牌
+            control.ItemBackground = new SolidColorBrush(default(Color));
+            control.ItemHoverBackground = ResolveThemeBrush("Av.Brush.Primary.50");
+            control.ItemForeground = ResolveThemeBrush("Av.Brush.Text.Primary");
         }
 
         /// <summary>
@@ -291,10 +305,10 @@ namespace AvGallery.Views.SelectDemo
             control.ItemPadding = new Thickness(16, 8);
             control.ItemMargin = new Thickness(0, 2);
 
-            // 设置颜色
-            control.ItemBackground = Brushes.Transparent;
-            control.ItemHoverBackground = new SolidColorBrush(Color.FromArgb(35, 0, 120, 215));
-            control.ItemForeground = Brushes.Black;
+            // 颜色走主题语义令牌
+            control.ItemBackground = new SolidColorBrush(default(Color));
+            control.ItemHoverBackground = ResolveThemeBrush("Av.Brush.Primary.50");
+            control.ItemForeground = ResolveThemeBrush("Av.Brush.Text.Primary");
         }
 
         /// <summary>

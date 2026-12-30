@@ -19,47 +19,50 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
       <StackPanel Spacing="4">
         <TextBlock Classes="demoTitle" Text="SelectTree 下拉树"/>
-        <TextBlock Classes="demoSubtitle" Text="下拉树选择器：树形展示、拼音检索与多列形态。"/>
+        <TextBlock Classes="demoSubtitle" Text="下拉树选择器：支持树形展示、拼音检索与多列形态。"/>
       </StackPanel>
 
-      <!-- ==================== 区 1：多列形态 + 拼音直筛 ==================== -->
+      <!-- 多列展示与拼音检索 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="1. 多列形态（默认自动表头）+ 拼音直筛" Classes="demoSectionTitle" />
-          <TextBlock Text="双列（名称 + 编码）→ ShowHeader 默认 null 自动显示表头（列头语义合理）。默认检索列 = 树内容列 TreeCellBinding（Name，§18#1）。派生：原文 / 全拼串 / 简拼串——输入「NCP」（农产品首字母）「JIANCE」（全拼）「监管」（原文子串）均命中；命中即保树（祖先链完整可见）" Classes="demoSectionDesc" />
-          <StackPanel Orientation="Horizontal" Spacing="16">
-            <sel:Select x:Name="SingleShell"
-                        Width="400"
-                        HorizontalAlignment="Left"
-                        Placeholder="输入：NCP / JIANCE / 监管…"
-                        DisplayMember="Name"
-                        ValueMember="Id"
-                        SelectedValue="{Binding SelectedSingleId, Mode=TwoWay}"
-                        DropDownWidth="460">
-              <sel:Select.DropDownContent>
-                <selt:AvSelectTree x:Name="SinglePanel"
-                                   ItemsSource="{Binding OrgTree}"
-                                   TreeCellBinding="Name">
-                  <selt:AvSelectTree.Columns>
-                    <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
-                    <columns:Column Header="编码" Binding="Code" Width="120" IsReadOnly="True"/>
-                  </selt:AvSelectTree.Columns>
-                </selt:AvSelectTree>
-              </sel:Select.DropDownContent>
-            </sel:Select>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="多列展示与拼音检索" Classes="demoSectionTitle"/>
+            <TextBlock Text="以两列展示名称与编码，支持按原文、全拼或首字母检索。"
+                       Classes="demoSectionDesc"/>
           </StackPanel>
-          <TextBlock Text="{Binding SingleSummary}" Classes="demoSectionDesc" />
+          <sel:Select x:Name="SingleShell"
+                      Width="400"
+                      HorizontalAlignment="Left"
+                      Placeholder="输入：NCP / JIANCE / 监管…"
+                      DisplayMember="Name"
+                      ValueMember="Id"
+                      SelectedValue="{Binding SelectedSingleId, Mode=TwoWay}"
+                      DropDownWidth="460">
+            <sel:Select.DropDownContent>
+              <selt:AvSelectTree x:Name="SinglePanel"
+                                 ItemsSource="{Binding OrgTree}"
+                                 TreeCellBinding="Name">
+                <selt:AvSelectTree.Columns>
+                  <columns:Column Header="名称" Binding="Name" IsReadOnly="True"/>
+                  <columns:Column Header="编码" Binding="Code" Width="120" IsReadOnly="True"/>
+                </selt:AvSelectTree.Columns>
+              </selt:AvSelectTree>
+            </sel:Select.DropDownContent>
+          </sel:Select>
+          <TextBlock Text="{Binding SingleSummary}" Classes="demoSectionDesc"/>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 2：单列形态 + 附带列 ==================== -->
+      <!-- 单列展示与附带检索 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="2. 单列形态（默认无表头=传统下拉树）+ 附带列" Classes="demoSectionTitle" />
-          <TextBlock Text="面板只显示名称单列 → 自动隐藏表头，纯树形内容接近传统下拉树。Code 经 AttachedSearchMembers 注入检索集（不显示）——输入「JC-001」「NYCL」可命中对应机构；命中保树同区 1" Classes="demoSectionDesc" />
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="单列展示与附带检索" Classes="demoSectionTitle"/>
+            <TextBlock Text="只显示名称列时自动隐藏表头，也可以让不显示的编码列参与搜索。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <sel:Select x:Name="AttachedShell"
                       Width="400"
                       HorizontalAlignment="Left"
@@ -81,15 +84,18 @@
               </selt:AvSelectTree>
             </sel:Select.DropDownContent>
           </sel:Select>
-          <TextBlock Text="{Binding AttachedSummary}" Classes="demoSectionDesc" />
+          <TextBlock Text="{Binding AttachedSummary}" Classes="demoSectionDesc"/>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 3：级联多选 + Tag ==================== -->
+      <!-- 级联多选 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="3. 级联多选 + Tag（外壳多选）" Classes="demoSectionTitle" />
-          <TextBlock Text="SelectionMode=Cascading：勾选/点击父节点 → 级联全选子孙；取消父 → 级联清空。行点击（非勾选列）同勾选（§18#3）。诚实边界：Av.Tree 无半选三态——子节点部分勾选时父节点不勾选也不上报外壳 Tag（§18#7 半选上报待 Tree 三态支持，§15#6）" Classes="demoSectionDesc" />
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="级联多选" Classes="demoSectionTitle"/>
+            <TextBlock Text="勾选或点击父节点会级联选中子节点，取消时同步清空，已选项会以标签回显。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <sel:Select x:Name="CascadeShell"
                       Width="400"
                       HorizontalAlignment="Left"
@@ -110,15 +116,18 @@
               </selt:AvSelectTree>
             </sel:Select.DropDownContent>
           </sel:Select>
-          <TextBlock Text="{Binding CascadeSummary}" Classes="demoSectionDesc" />
+          <TextBlock Text="{Binding CascadeSummary}" Classes="demoSectionDesc"/>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 4：个性化 provider ==================== -->
+      <!-- 自定义检索规则 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="4. 个性化检索服务（SearchProvider 覆盖默认规则）" Classes="demoSectionTitle" />
-          <TextBlock Text="注入 IAvSelectTreeSearchProvider：本例「机构编码精确（IgnoreCase）或 名称包含」——输入「jc-001」「检测」命中，输入「JCZ」（仅拼音初始子串，无编码/原文命中）不命中（默认拼音规则已被整体替换）" Classes="demoSectionDesc" />
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="自定义检索规则" Classes="demoSectionTitle"/>
+            <TextBlock Text="可以接入自定义检索服务，本示例按机构编码或名称匹配。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <sel:Select x:Name="CustomShell"
                       Width="400"
                       HorizontalAlignment="Left"
@@ -138,15 +147,18 @@
               </selt:AvSelectTree>
             </sel:Select.DropDownContent>
           </sel:Select>
-          <TextBlock Text="{Binding CustomSummary}" Classes="demoSectionDesc" />
+          <TextBlock Text="{Binding CustomSummary}" Classes="demoSectionDesc"/>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 5：命中保树形态展示 ==================== -->
+      <!-- 搜索时保留树结构 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="5. 命中保树形态（折叠-展开感知命中路径）" Classes="demoSectionTitle" />
-          <TextBlock Text="ExpandAll=false（初始全折叠）+ AutoExpandOnFilter=true：输入关键字后命中路径被强制展开成可见树骨架（命中即内容，§18#2 无行级高亮）；清空关键字 → 还原全量并按初始展开态折叠（§18#4 全折叠还原）" Classes="demoSectionDesc" />
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="搜索时保留树结构" Classes="demoSectionTitle"/>
+            <TextBlock Text="初始折叠展示，输入关键字后自动展开命中路径，清空后恢复初始状态。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <sel:Select x:Name="ShapeShell"
                       Width="400"
                       HorizontalAlignment="Left"
@@ -166,20 +178,20 @@
               </selt:AvSelectTree>
             </sel:Select.DropDownContent>
           </sel:Select>
-          <TextBlock Text="{Binding ShapeSummary}" Classes="demoSectionDesc" />
+          <TextBlock Text="{Binding ShapeSummary}" Classes="demoSectionDesc"/>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 6：令牌与边界说明 ==================== -->
+      <!-- 说明 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="6. 令牌与诚实边界" Classes="demoSectionTitle" />
-          <TextBlock TextWrapping="Wrap"
-                     Text="令牌（Themes/tokens/selecttree.toml，零 Rule，命名约定推导）：尺寸 Av.Double.SelectTree.Panel.{MinWidth,MaxWidth,MinHeight,MaxHeight}=240/560/96/300（§4.4 防展示失控）；空态文字 Av.Brush.SelectTree.TextFg（次要文字）。表头自适应：ShowHeader 默认 null=自动——可见列数 ≥2 显示表头（含多选勾选列→保留表头全选入口），单内容列隐藏（传统下拉树），显式 true/false 覆盖。命中/检索视觉 = 树常规内容（§18#2 无专有高亮令牌）；表头/行/展开图标全部走 Av.Tree 既有令牌。诚实清单：级联半选父不上报（区 3）；懒加载树检索非目标；多音字不消歧；单选打开不定位高亮当前值行；面板键盘导航/滚动定位待评估（Av.Tree 无内建）。" Classes="demoLabel" />
+        <StackPanel Spacing="8">
+          <TextBlock Text="说明" Classes="demoSectionTitle"/>
+          <TextBlock Text="多列时自动显示表头，单列时隐藏表头；下拉面板尺寸与颜色均自动跟随当前主题。"
+                     Classes="demoSectionDesc"/>
         </StackPanel>
       </Border>
 
-    <controls:DemoFooter Key="SelectTreeDemo"/>
+      <controls:DemoFooter Key="SelectTreeDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

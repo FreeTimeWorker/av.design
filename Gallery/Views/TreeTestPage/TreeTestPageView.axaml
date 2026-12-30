@@ -1,231 +1,143 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:tree="clr-namespace:Av.Tree;assembly=Av.Tree"
              xmlns:cols="clr-namespace:Av.Columns;assembly=Av.Columns"
-			 xmlns:select="clr-namespace:Av.Select;assembly=Av.Select"
+             xmlns:select="clr-namespace:Av.Select;assembly=Av.Select"
              xmlns:vm="clr-namespace:AvGallery.Views.TreeTestPage"
              x:Class="AvGallery.Views.TreeTestPage.TreeTestPageView"
              x:DataType="vm:TreeTestPageViewModel"
-			 mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800">
-             
-	<UserControl.DataContext>
-		<vm:TreeTestPageViewModel />
-	</UserControl.DataContext>
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800">
 
-  <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto"/>
-      <RowDefinition Height="*"/>
-    </Grid.RowDefinitions>
-    
-    <!-- Header -->
-    <Border Grid.Row="0" Padding="20,15" Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
-      <StackPanel>
-        <TextBlock Text="Tree 组件选择模式演示" 
-                   FontSize="24" 
-                   FontWeight="Bold"
-				   Foreground="Wheat"
-                   HorizontalAlignment="Center"
-                   Margin="0,0,0,10"/>
-        <TextBlock Text="展示独立选择、级联选择和限制选择等多种模式的使用方法" 
-                  
-                   HorizontalAlignment="Center"/>
+  <UserControl.DataContext>
+    <vm:TreeTestPageViewModel />
+  </UserControl.DataContext>
+
+  <ScrollViewer Classes="demoScroll">
+    <StackPanel Classes="demoPage">
+
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="树形选择模式"/>
+        <TextBlock Classes="demoSubtitle" Text="演示独立选择、级联选择与限制选择等多种选择模式。"/>
       </StackPanel>
-    </Border>
 
-    <!-- Main Content -->
-    <Grid Grid.Row="1" Margin="20">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="300"/>
-        <ColumnDefinition Width="20"/>
-        <ColumnDefinition Width="*"/>
-      </Grid.ColumnDefinitions>
+      <Grid ColumnDefinitions="320,*" ColumnSpacing="20">
 
-      <!-- Left Panel - Configuration -->
-      <Border Grid.Column="0"
-              BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-              BorderThickness="1"
-              CornerRadius="8"
-              Padding="15"
-              Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
-        <ScrollViewer>
-          <StackPanel Spacing="20">
-            <!-- Selection Mode Section -->
-            <StackPanel>
-              <TextBlock Text="选择模式配置" 
-                         FontSize="16" 
-						 Foreground="Wheat"
-                         FontWeight="Bold" 
-                         Margin="0,0,0,10"/>
-              
-              <TextBlock Text="选择模式:" 
-                         FontWeight="SemiBold" 
-                         Margin="0,0,0,5"/>
-				<select:Select ItemsSource="{Binding SelectionModeOptions}"
-						  SelectedItem="{Binding SelectedModeOption}"
-					      DisplayMember="Name"
-                          ValueMember="Value"
-						  HorizontalAlignment="Stretch">
-					
-				</select:Select >
+        <!-- 左侧配置 -->
+        <Border Grid.Column="0" Classes="demoCard">
+          <StackPanel Spacing="16">
+            <StackPanel Spacing="4">
+              <TextBlock Text="选择配置" Classes="demoSectionTitle"/>
+              <TextBlock Text="切换选择模式与限制条件，右侧树形组件会实时生效。"
+                         Classes="demoSectionDesc"/>
+            </StackPanel>
 
-              <!-- Constrained Settings -->
-              <StackPanel IsVisible="{Binding CurrentSelectionMode, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static tree:TreeSelectionMode.Constrained}}">
-                <TextBlock Text="限制类型:" 
-                           FontWeight="SemiBold" 
-						   Foreground="Wheat"
-                           Margin="0,10,0,5"/>
-				  <select:Select ItemsSource="{Binding ConstraintTypeOptions}"
-                          SelectedItem="{Binding SelectedConstraintOption}"
-                          HorizontalAlignment="Stretch"
-						  DisplayMember="Name"
-                          ValueMember="Type">
-                </select:Select>
+            <StackPanel Spacing="6">
+              <TextBlock Text="选择模式" Classes="demoLabel"/>
+              <select:Select ItemsSource="{Binding SelectionModeOptions}"
+                             SelectedItem="{Binding SelectedModeOption}"
+                             DisplayMember="Name"
+                             ValueMember="Value"
+                             HorizontalAlignment="Stretch"/>
+            </StackPanel>
 
-                <!-- Max Count Settings -->
-                <StackPanel IsVisible="{Binding ConstrainedType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static tree:ConstrainedSelectionType.MaxCount}}">
-                  <TextBlock Text="最大选择数量:" 
-							 Foreground="Wheat"
-                             FontWeight="SemiBold" 
-                             Margin="0,10,0,5"/>
-                  <NumericUpDown Value="{Binding MaxSelectionCount}"
-                                 Minimum="1"
-                                 Maximum="10"
-                                 HorizontalAlignment="Stretch"/>
-                </StackPanel>
+            <StackPanel Spacing="10"
+                        IsVisible="{Binding CurrentSelectionMode, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static tree:TreeSelectionMode.Constrained}}">
+              <StackPanel Spacing="6">
+                <TextBlock Text="限制方式" Classes="demoLabel"/>
+                <select:Select ItemsSource="{Binding ConstraintTypeOptions}"
+                               SelectedItem="{Binding SelectedConstraintOption}"
+                               DisplayMember="Name"
+                               ValueMember="Type"
+                               HorizontalAlignment="Stretch"/>
+              </StackPanel>
 
-                <!-- Specific Level Settings -->
-                <StackPanel IsVisible="{Binding ConstrainedType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static tree:ConstrainedSelectionType.SpecificLevel}}">
-                  <TextBlock Text="指定层级 (0=根节点):" 
-							 Foreground="Wheat"
-                             FontWeight="SemiBold" 
-                             Margin="0,10,0,5"/>
-                  <NumericUpDown Value="{Binding SpecificLevel}"
-                                 Minimum="0"
-                                 Maximum="3"
-                                 HorizontalAlignment="Stretch"/>
-                </StackPanel>
+              <StackPanel Spacing="6"
+                          IsVisible="{Binding ConstrainedType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static tree:ConstrainedSelectionType.MaxCount}}">
+                <TextBlock Text="最大选择数量" Classes="demoLabel"/>
+                <NumericUpDown Value="{Binding MaxSelectionCount}"
+                               Minimum="1"
+                               Maximum="10"
+                               HorizontalAlignment="Stretch"/>
+              </StackPanel>
+
+              <StackPanel Spacing="6"
+                          IsVisible="{Binding ConstrainedType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static tree:ConstrainedSelectionType.SpecificLevel}}">
+                <TextBlock Text="指定层级（0 为根节点）" Classes="demoLabel"/>
+                <NumericUpDown Value="{Binding SpecificLevel}"
+                               Minimum="0"
+                               Maximum="3"
+                               HorizontalAlignment="Stretch"/>
               </StackPanel>
             </StackPanel>
 
-            <!-- Description -->
-            <Border  
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                    BorderThickness="1"
-                    CornerRadius="4"
-                    Padding="12"
-                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
-              <StackPanel>
-                <TextBlock Text="当前模式说明" 
-						   
-                           FontWeight="SemiBold" 
-						   Foreground="Wheat"
-                           Margin="0,0,0,8"/>
-                <TextBlock Text="{Binding SelectedModeDescription}" 
-                           TextWrapping="Wrap" 
-						   
-                           FontSize="13"
-                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
-              </StackPanel>
-            </Border>
+            <StackPanel Spacing="6">
+              <TextBlock Text="当前模式说明" Classes="demoLabel"/>
+              <TextBlock Text="{Binding SelectedModeDescription}"
+                         TextWrapping="Wrap"
+                         Classes="demoSectionDesc"/>
+            </StackPanel>
 
-            <!-- Selection Info -->
-            <Border BorderThickness="1" 
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" 
-                    CornerRadius="4" 
-                    Padding="12" 
-                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
-              <StackPanel>
-                <TextBlock Text="选择状态" 
-                           FontWeight="SemiBold" 
-                           Margin="0,0,0,8"
-						   Foreground="Wheat"
-						   />
-                <TextBlock Text="{Binding SelectedItems.Count, StringFormat='已选择: {0} 项'}" 
-                           FontSize="13" Foreground="Wheat"/>
-                <!-- Selected Items List -->
-                <ItemsControl ItemsSource="{Binding SelectedItems}" 
-                              Margin="0,8,0,0">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                      <TextBlock Text="{Binding Name}" 
-                                 FontSize="12" 
-                                 Margin="0,2,0,0"
-                                 Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-              </StackPanel>
-            </Border>
+            <StackPanel Spacing="6">
+              <TextBlock Text="选择状态" Classes="demoLabel"/>
+              <TextBlock Text="{Binding SelectedItems.Count, StringFormat='已选择 {0} 项'}"
+                         Foreground="{DynamicResource Av.Brush.Primary.500}"/>
+              <ItemsControl ItemsSource="{Binding SelectedItems}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding Name}"
+                               Classes="demoLabel"
+                               Margin="0,2,0,0"/>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
 
-            <!-- Usage Examples -->
-            <StackPanel>
-              <TextBlock Text="使用示例代码" 
-                         FontSize="14" 
-                         FontWeight="SemiBold" 
-                         Margin="0,0,0,10"/>
-              
-              <Border 
-                      BorderThickness="1" 
-                      BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" 
-                      CornerRadius="4" 
-                      Padding="10" 
-                      Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
-                <SelectableTextBlock Text="&lt;tree:Tree SelectionMode=&quot;{Binding CurrentSelectionMode}&quot;&#x0A;           IsMultiple=&quot;True&quot;&#x0A;           ItemsSource=&quot;{Binding TreeData}&quot;&#x0A;           SelectedItems=&quot;{Binding SelectedItems}&quot;&#x0A;           TreeCellBinding=&quot;Name&quot;&gt;&#x0A;  &lt;tree:Tree.Columns&gt;&#x0A;    &lt;tree:Column Header=&quot;名称&quot; Binding=&quot;Name&quot;/&gt;&#x0A;    &lt;tree:Column Header=&quot;描述&quot; Binding=&quot;Description&quot;/&gt;&#x0A;  &lt;/tree:Tree.Columns&gt;&#x0A;&lt;/tree:Tree&gt;"/>
+            <StackPanel Spacing="6">
+              <TextBlock Text="使用示例" Classes="demoLabel"/>
+              <Border Classes="demoCode">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled">
+                  <SelectableTextBlock Classes="demoCodeText"
+                                       Text="&lt;tree:Tree SelectionMode=&quot;{Binding CurrentSelectionMode}&quot;&#x0A;           IsMultiple=&quot;True&quot;&#x0A;           ItemsSource=&quot;{Binding TreeData}&quot;&#x0A;           SelectedItems=&quot;{Binding SelectedItems}&quot;&#x0A;           TreeCellBinding=&quot;Name&quot;&gt;&#x0A;  &lt;tree:Tree.Columns&gt;&#x0A;    &lt;tree:Column Header=&quot;名称&quot; Binding=&quot;Name&quot;/&gt;&#x0A;    &lt;tree:Column Header=&quot;描述&quot; Binding=&quot;Description&quot;/&gt;&#x0A;  &lt;/tree:Tree.Columns&gt;&#x0A;&lt;/tree:Tree&gt;"/>
+                </ScrollViewer>
               </Border>
             </StackPanel>
           </StackPanel>
-        </ScrollViewer>
-      </Border>
+        </Border>
 
-      <!-- Right Panel - Tree Component -->
-      <Border Grid.Column="2"
-              Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
-              BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-              BorderThickness="1"
-              CornerRadius="8"
-              Padding="15">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-          </Grid.RowDefinitions>
-
-          <!-- Tree Header -->
-          <TextBlock Grid.Row="0" 
-                     Text="树形结构演示" 
-                     FontSize="18" 
-					 Foreground="Wheat"
-                     FontWeight="SemiBold" 
-                     Margin="0,0,0,15"
-                     HorizontalAlignment="Center"/>
-
-          <!-- Tree Component -->
-          <tree:Tree Grid.Row="1"
-                     ItemsSource="{Binding TreeData}" 
-                     SelectedItems="{Binding SelectedItems}"
-                     SelectionMode="{Binding CurrentSelectionMode}"
-                     ConstrainedSelectionType="{Binding ConstrainedType}"
-                     MaxSelectionCount="{Binding MaxSelectionCount}"
-                     SelectableSpecificLevel="{Binding SpecificLevel}"
-                     IsMultiple="True" 
-                     RenderHeader="True" 
-                     CanUserReorderColumns="True"
-                     Editable="False"
-                     ExpandAll="True"
-                     IdField="Id"
-                     ParentIdField="ParentId"
-                     TreeCellBinding="Name"
-                     > 
-            <tree:Tree.Columns>
-              <cols:Column Header="名称" Binding="Name" Width="Auto" HorizontalAlignment="Center"/>
-              <cols:Column Header="描述" Binding="Description" Width="*" HorizontalAlignment="Center"/>
-            </tree:Tree.Columns>
-          </tree:Tree>
-        </Grid>
-      </Border>
-    </Grid>
-  </Grid>
+        <!-- 右侧树形组件 -->
+        <Border Grid.Column="1" Classes="demoCard">
+          <StackPanel Spacing="12">
+            <StackPanel Spacing="4">
+              <TextBlock Text="树形结构" Classes="demoSectionTitle"/>
+              <TextBlock Text="勾选节点或点击行，观察不同选择模式下的行为。"
+                         Classes="demoSectionDesc"/>
+            </StackPanel>
+            <tree:Tree ItemsSource="{Binding TreeData}"
+                       SelectedItems="{Binding SelectedItems}"
+                       SelectionMode="{Binding CurrentSelectionMode}"
+                       ConstrainedSelectionType="{Binding ConstrainedType}"
+                       MaxSelectionCount="{Binding MaxSelectionCount}"
+                       SelectableSpecificLevel="{Binding SpecificLevel}"
+                       IsMultiple="True"
+                       RenderHeader="True"
+                       CanUserReorderColumns="True"
+                       Editable="False"
+                       ExpandAll="True"
+                       IdField="Id"
+                       ParentIdField="ParentId"
+                       TreeCellBinding="Name"
+                       Height="520">
+              <tree:Tree.Columns>
+                <cols:Column Header="名称" Binding="Name" Width="Auto" HorizontalAlignment="Center"/>
+                <cols:Column Header="描述" Binding="Description" Width="*" HorizontalAlignment="Center"/>
+              </tree:Tree.Columns>
+            </tree:Tree>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
 </UserControl>

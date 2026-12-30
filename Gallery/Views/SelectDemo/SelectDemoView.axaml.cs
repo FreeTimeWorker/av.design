@@ -85,7 +85,7 @@ public partial class SelectDemoView : UserControl
             // 显示加载状态
             if (this.FindControl<TextBlock>("DataCountText") is { } dataCountText)
             {
-                dataCountText.Text = $"正在加载 {count} 项数据...";
+                dataCountText.Text = $"正在加载 {count:N0} 项数据...";
             }
 
             // 异步加载数据以避免UI阻塞
@@ -100,7 +100,7 @@ public partial class SelectDemoView : UserControl
 
                     if (this.FindControl<TextBlock>("DataCountText") is { } dataCountTextFinal)
                     {
-                        dataCountTextFinal.Text = $"当前数据量: {count:N0} 项";
+                        dataCountTextFinal.Text = $"当前数据量：{count:N0} 项";
                     }
 
                     // 重置选择
