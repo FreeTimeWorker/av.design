@@ -37,9 +37,9 @@ public partial class ThemeService : ObservableObject
 
     /// <summary>
     /// 当前主色基准（仅 C/H 参与调色板生成，L 由调色板分布决定）。
-    /// 默认值与 ThemeBuilder.Options 默认一致（Oklch 0.66/0.14/220）。
+    /// 默认值为顶栏默认色板「靛蓝 #3B82F6」（Oklch 0.6231 / 0.1880 / 259.8）。
     /// </summary>
-    private OklchColor _primaryBase = new(0.66, 0.14, 220);
+    private OklchColor _primaryBase = new(0.6231, 0.1880, 259.8);
 
     /// <summary>用户是否改过主色。未改过时明暗切换直接走 AvDesignHost.SetThemeVariant（包内置主题）。</summary>
     private bool _primaryOverridden;

@@ -138,14 +138,6 @@ values = [
   "ElevationChange=ShadowDepth:SM:Emphasized",
   "PressFeedback=Scale:XS:Accelerate",
 
-  # Button 组件过渡
-  "Button.Press=Scale:XS:Accelerate+Elevation:XS:Accelerate",
-  "Button.Release=Scale:SM:Decelerate>Elevation:SM:Decelerate",
-  "Button.Hover=Scale:SM:Standard+Elevation:SM:Standard+Color:SM:Linear",
-  "Button.HoverLeave=Scale:SM:Decelerate+Elevation:SM:Decelerate",
-  "Button.Ripple=Ripple:MD:Linear",
-  "Button.Wave=TranslateY:LG:Standard",
-
   # Select 组件过渡
   "Select.Open=Opacity:SM:Accelerate+TranslateY:SM:Accelerate",
   "Select.Close=Opacity:XS:Decelerate",

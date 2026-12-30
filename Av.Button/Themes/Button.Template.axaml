@@ -7,8 +7,6 @@
     <Setter Property="anim:TransitionBehavior.ReleaseName" Value="Button.Release" />
     <Setter Property="anim:TransitionBehavior.HoverEnterName" Value="Button.Hover" />
     <Setter Property="anim:TransitionBehavior.HoverLeaveName" Value="Button.HoverLeave" />
-    <Setter Property="anim:TransitionBehavior.RippleName" Value="Button.Ripple" />
-    <Setter Property="anim:TransitionBehavior.WaveName" Value="Button.Wave" />
     <Setter Property="Template">
       <ControlTemplate TargetType="local:AvButton">
         <Border x:Name="PART_Root"
@@ -17,7 +15,6 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}"
                 Padding="{TemplateBinding Padding}"
-                Margin="{TemplateBinding Margin}"
                 BoxShadow="{DynamicResource Av.BoxShadows.Button.None}">
           <Grid x:Name="PART_TransformHost" RenderTransformOrigin="0.5,0.5">
             <Grid.RenderTransform>
