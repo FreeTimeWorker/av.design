@@ -90,7 +90,7 @@ public readonly struct OklchColor : IEquatable<OklchColor>
 | `SrgbToLinear(double)` | sRGB 分量线性化 |
 | `LinearToSrgb(double)` | 线性值转 sRGB |
 
-**色域处理：** 当前采用简单裁剪（clipping），未实现平滑色域映射。
+**色域处理：** `ColorConverter` 输出采用裁剪；`PaletteGenerator` 在生成各阶颜色时对越界 OKLCH 做「保持 L/H、二分收缩 C」的色域映射，避免出现裁切荧光色。
 
 ---
 
@@ -105,19 +105,18 @@ public readonly struct OklchColor : IEquatable<OklchColor>
 | 阶位 | Light L | Dark L |
 |------|---------|--------|
 | 50 | 0.97 | 0.82 |
-| 100 | 0.93 | 0.74 |
-| 200 | 0.87 | 0.66 |
-| 300 | 0.80 | 0.58 |
-| 400 | 0.73 | 0.50 |
-| 500 | 0.66 | 0.44 |
-| 600 | 0.58 | 0.38 |
-| 700 | 0.50 | 0.32 |
-| 800 | 0.42 | 0.27 |
-| 900 | 0.35 | 0.22 |
+| 100 | 0.94 | 0.74 |
+| 200 | 0.89 | 0.66 |
+| 300 | 0.82 | 0.58 |
+| 400 | 0.74 | 0.50 |
+| 500 | 0.65 | 0.44 |
+| 600 | 0.55 | 0.38 |
+| 700 | 0.46 | 0.32 |
+| 800 | 0.39 | 0.27 |
+| 900 | 0.32 | 0.22 |
 
-**色度调整策略：** 中段（500 阶）色度增强，两端降低。
-- 公式: `C = Cb * (0.85 + 0.30 * centerBias)`
-- `centerBias = 1 - |0.5 - progress| * 0.7` （中间=1，两端=0.65）
+**色度调整策略：** 正弦对称收束，中段最鲜明、两端平滑降低饱和度；越界时对该阶 C 二分收缩至 sRGB 色域内。
+- 公式: `factor = 0.25 + 0.75 * sin(pi * progress)`，`C = Cb * factor`
 - Hue 在所有阶位保持不变
 
 ### PaletteConfig
@@ -130,9 +129,9 @@ ThemeBuilder 的 `ResolveBaseColors()` 自动构建 7 个标准调色板：
 
 | 名称 | 基准 Hue | Chroma 策略 | 说明 |
 |------|----------|------------|------|
-| Primary | 由用户指定（默认 220°） | 用户指定 | 主色 |
+| Primary | 由用户指定（默认 259.8°，#3B82F6） | 用户指定 | 主色 |
 | Secondary | Primary + 40° | 同 Primary | 次级色 |
-| Neutral | Primary Hue | 0.02 (极低) | 中性色 |
+| Neutral | Primary Hue | 0.012 (极低) | 中性色 |
 | Info | 210° | clamp(Primary.C, 0.12) | 信息蓝 |
 | Success | 145° | clamp(Primary.C, 0.14) | 成功绿 |
 | Warning | 75° | clamp(Primary.C, 0.14) | 警告琥珀 |
@@ -363,7 +362,7 @@ Themes/
 |------|------|--------|------|
 | `Name` | string | "Generated" | 主题名称 |
 | `IsDark` | bool | false | 暗色模式 |
-| `PrimaryBase` | OklchColor | (0.66, 0.14, 220) | 主色基准 |
+| `PrimaryBase` | OklchColor | (0.6231, 0.1880, 259.8) | 主色基准（#3B82F6） |
 | `SecondaryBase` | OklchColor? | null (自动偏移 Hue+40°) | 次级色基准 |
 | `NeutralBase` | OklchColor? | null | 中性色基准 |
 | `InfoBase` | OklchColor? | null (Hue=210) | 信息色基准 |
@@ -428,7 +427,7 @@ var result = ThemeBuilder.Build(new ThemeBuilder.Options { ... });
 [theme]
 name = "MyTheme"
 dark = false
-primary = { l = 0.66, c = 0.14, h = 220.0 }
+primary = { l = 0.6231, c = 0.1880, h = 259.8 }
 
 [palette.Primary]
 50 = { l = 0.97, c = 0.04, h = 220.0 }

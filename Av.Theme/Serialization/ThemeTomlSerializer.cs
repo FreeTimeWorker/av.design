@@ -81,12 +81,12 @@ public static class ThemeTomlSerializer
         string name = themeTable.TryGetValue("name", out var nObj) ? nObj?.ToString() ?? "Unnamed" : "Unnamed";
         bool isDark = themeTable.TryGetValue("dark", out var dObj) && dObj is bool b && b;
 
-        OklchColor primaryBase = new(0.66, 0.14, 220); // 默认主色基准
+        OklchColor primaryBase = new(0.6231, 0.1880, 259.8); // 默认主色基准（#3B82F6）
         if (themeTable.TryGetValue("primary", out var pObj) && pObj is TomlTable pTable)
         {
-            double l = GetDouble(pTable, "l", 0.66);
-            double c = GetDouble(pTable, "c", 0.14);
-            double h = GetDouble(pTable, "h", 220);
+            double l = GetDouble(pTable, "l", 0.6231);
+            double c = GetDouble(pTable, "c", 0.1880);
+            double h = GetDouble(pTable, "h", 259.8);
             primaryBase = new OklchColor(l, c, h);
         }
 

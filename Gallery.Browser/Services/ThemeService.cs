@@ -21,7 +21,7 @@ public partial class ThemeService : ObservableObject
     private bool _isDarkTheme;
 
     /// <summary>当前主色基准（仅 C/H 参与调色板生成，L 由调色板分布决定）。</summary>
-    private OklchColor _primaryBase = new(0.66, 0.14, 220);
+    private OklchColor _primaryBase = new(0.6231, 0.1880, 259.8);
 
     public event Action<ThemeVariant>? ThemeChanged;
 

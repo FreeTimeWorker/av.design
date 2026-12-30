@@ -1,6 +1,6 @@
 # Avalonia 组件库开发路线图
 
-> **说明**：本文档是早期历史规划，阶段状态已按当前 v0.5.3 的实际交付情况更新。
+> **说明**：本文档是早期历史规划，阶段状态已按当前 v0.6.0 的实际交付情况更新。
 > **当前组件清单与接入方式以 [README.md](README.md) / [Av.Design/README.md](Av.Design/README.md) 为准。**
 
 ## 📋 概述
@@ -115,12 +115,12 @@
 
 | 阶段 | 时间估算 | 状态 | 备注 |
 |------|----------|------|------|
-| 设计系统基础 | 1-2周 | ✅ 已交付（v0.5.3） | Av.Theme / 设计令牌（TOML）+ 单包分发 |
-| 现有组件优化 | 2-3周 | ✅ 已交付（v0.5.3） | 主题令牌驱动、单包接入 `AvDesignHost.Configure()` |
-| 导航系统 | 2-3周 | ✅ 已交付（v0.5.3） | NavMenu / TopMenu / Tabs / Breadcrumb / Steps / Dropdown |
-| 表单增强 | 2-3周 | ✅ 已交付（v0.5.3） | DatePicker（含日期/时间/范围）、选择器组、Slider、NumberInput |
-| 复合组件 | 3-4周 | ✅ 已交付（v0.5.3） | SelectTable / SelectTree / Dialog / Drawer / Pagination |
-| 反馈系统 | 1-2周 | ✅ 已交付（v0.5.3） | Toast / Notification / Tooltip / Progress / Skeleton / Empty |
+| 设计系统基础 | 1-2周 | ✅ 已交付（v0.6.0） | Av.Theme / 设计令牌（TOML）+ 单包分发 |
+| 现有组件优化 | 2-3周 | ✅ 已交付（v0.6.0） | 主题令牌驱动、单包接入 `AvDesignHost.Configure()` |
+| 导航系统 | 2-3周 | ✅ 已交付（v0.6.0） | NavMenu / TopMenu / Tabs / Breadcrumb / Steps / Dropdown |
+| 表单增强 | 2-3周 | ✅ 已交付（v0.6.0） | DatePicker（含日期/时间/范围）、选择器组、Slider、NumberInput |
+| 复合组件 | 3-4周 | ✅ 已交付（v0.6.0） | SelectTable / SelectTree / Dialog / Drawer / Pagination |
+| 反馈系统 | 1-2周 | ✅ 已交付（v0.6.0） | Toast / Notification / Tooltip / Progress / Skeleton / Empty |
 
 ## 🔧 技术考量
 
@@ -153,4 +153,4 @@
 ---
 
 **最后更新**: 2026-12-30
-**版本**: v0.5.3
+**版本**: v0.6.0

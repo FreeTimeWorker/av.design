@@ -54,7 +54,7 @@ public class ThemeBuilderSemanticTests
     {
         var theme = BuildReal(false).Theme;
         Assert.Equal("literal:32", theme.Semantic["Av.Double.ButtonSize.MD"].Source);
-        Assert.Equal("literal:8,0,8,0", theme.Semantic["Av.Thickness.ButtonPadding.MD"].Source);
+        Assert.Equal("literal:16,0,16,0", theme.Semantic["Av.Thickness.ButtonPadding.MD"].Source);
         Assert.Equal("literal:0:0:0.150", theme.Semantic["Av.Duration.Alert.Closed"].Source);
         Assert.Equal("literal:CubicOut", theme.Semantic["Av.Easing.Alert.TypeChange"].Source);
     }

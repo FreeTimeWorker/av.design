@@ -54,7 +54,7 @@ dotnet run
 指定组件库版本（默认取模板发布时的当前版本，可回退对齐既有项目）：
 
 ```bat
-dotnet new av-app -o MyApp --AvDesignVersion 0.5.3
+dotnet new av-app -o MyApp --AvDesignVersion 0.6.0
 ```
 
 ### 要一份完整示例当参考
