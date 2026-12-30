@@ -23,12 +23,14 @@ public static class BrowserThemeBootstrap
 {
     private const string LinkMarker = ".ThemeSrc.";
     private const string SystemFontStack = "Microsoft YaHei UI, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Micro Hei, PingFang SC, Segoe UI, Arial, sans-serif";
+    private const string MonoFontStack = "Cascadia Code, Consolas, monospace";
     private const string BrowserFontFamily = "avares://AvGallery/Assets/Fonts#Noto Sans CJK SC";
     private static string? _expandedKeys;
 
     /// <summary>内存中展开后的完整 keys.toml（含全部 tokens，字体令牌已指向随站点下发的 CJK 字体子集）。</summary>
     public static string ExpandedKeys => _expandedKeys ??= BuildExpandedKeys()
-        .Replace(SystemFontStack, BrowserFontFamily, StringComparison.Ordinal);
+        .Replace(SystemFontStack, BrowserFontFamily, StringComparison.Ordinal)
+        .Replace(MonoFontStack, BrowserFontFamily, StringComparison.Ordinal);
 
     public static void Configure(Application app)
     {

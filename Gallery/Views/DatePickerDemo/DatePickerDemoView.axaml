@@ -137,7 +137,7 @@
           <StackPanel Spacing="6">
             <TextBlock Text="事件日志（DateSelected）：" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             <Border Classes="demoCard">
-              <TextBlock Text="{Binding ShortcutLog}" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontFamily="Consolas,monospace"/>
+              <TextBlock Text="{Binding ShortcutLog}" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontFamily="{DynamicResource Av.FontFamily.Mono}"/>
             </Border>
           </StackPanel>
         </StackPanel>

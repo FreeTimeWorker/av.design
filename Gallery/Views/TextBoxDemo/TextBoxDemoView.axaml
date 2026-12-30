@@ -201,7 +201,7 @@
                               DebounceDelay="500"
                               Placeholder="停止输入 500ms 后才通知" MinWidth="260"/>
               <TextBlock Text="{Binding DebounceOutput}" VerticalAlignment="Center"
-                         Foreground="{DynamicResource Av.Brush.Primary.500}" FontFamily="Consolas"/>
+                         Foreground="{DynamicResource Av.Brush.Primary.500}" FontFamily="{DynamicResource Av.FontFamily.Mono}"/>
             </StackPanel>
 
           </StackPanel>

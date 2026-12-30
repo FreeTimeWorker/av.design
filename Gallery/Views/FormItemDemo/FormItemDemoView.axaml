@@ -127,7 +127,7 @@
 
           <Border MinHeight="60" Classes="demoCard">
             <TextBlock Text="{Binding SubmitResult}" TextWrapping="Wrap"
-                       FontFamily="Consolas" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+                       FontFamily="{DynamicResource Av.FontFamily.Mono}" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
           </Border>
         </StackPanel>
       </Border>

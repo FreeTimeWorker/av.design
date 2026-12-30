@@ -220,7 +220,7 @@
           <Border MinHeight="80" Classes="demoCard">
             <ScrollViewer MaxHeight="220">
               <TextBlock Text="{Binding SubmitResult}" TextWrapping="Wrap"
-                         FontFamily="Consolas" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+                         FontFamily="{DynamicResource Av.FontFamily.Mono}" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
             </ScrollViewer>
           </Border>
         </StackPanel>

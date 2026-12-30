@@ -506,7 +506,7 @@
             ValueMember="Value"
             Width="300"
             ItemSelectedBackground="#FFAADD"
-            ItemFontFamily="Microsoft YaHei UI"
+            ItemFontFamily="{DynamicResource Av.FontFamily.Select.Item}"
             Placeholder="选中后显示绿色背景..."
             IsMultiSelect="True"/>
         </StackPanel>

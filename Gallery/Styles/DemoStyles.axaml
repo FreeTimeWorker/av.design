@@ -63,7 +63,7 @@
   </Style>
 
   <Style Selector="SelectableTextBlock.demoCodeText">
-    <Setter Property="FontFamily" Value="Cascadia Code, Consolas, DejaVu Sans Mono, monospace" />
+    <Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.Mono}" />
     <Setter Property="FontSize" Value="12" />
     <Setter Property="LineHeight" Value="19" />
     <Setter Property="TextWrapping" Value="NoWrap" />
