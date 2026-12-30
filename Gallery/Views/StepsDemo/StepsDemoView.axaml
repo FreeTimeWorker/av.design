@@ -15,14 +15,18 @@
     <StackPanel Classes="demoPage">
 
       <!-- 标题 -->
-      <TextBlock Classes="demoTitle" Text="Steps 步骤条"/>
-<TextBlock Classes="demoSubtitle" Text="步骤条：横向 / 纵向与受控推进。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Steps 步骤条"/>
+        <TextBlock Classes="demoSubtitle" Text="步骤条：横向与纵向流程、变体、状态、尺寸和受控推进。"/>
+      </StackPanel>
 
-      <!-- 区 1：基础横向 -->
+      <!-- 基础横向 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础横向" Classes="demoSectionTitle" />
-          <TextBlock Text="4 步 Default 变体，Current 受控推进，观察状态推导 Finish → Process → Wait" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="基础横向" Classes="demoSectionTitle" />
+            <TextBlock Text="四步横向流程，当前步骤可由按钮推进，状态自动在已完成、进行中与未开始之间推导。" Classes="demoSectionDesc" />
+          </StackPanel>
           <steps:AvSteps Current="{Binding Current, Mode=TwoWay}">
             <steps:AvSteps.Steps>
               <models:StepItem Title="填写信息" Description="第一步：填写基础资料"/>
@@ -33,17 +37,19 @@
           </steps:AvSteps>
           <StackPanel Orientation="Horizontal" Spacing="12">
             <btn:AvButton Content="上一步" Command="{Binding PreviousCommand}" Variant="Outline" />
-            <TextBlock Text="{Binding CurrentText}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding CurrentText}" VerticalAlignment="Center" Classes="demoLabel"/>
             <btn:AvButton Content="下一步" Command="{Binding NextCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 2：纵向 -->
+      <!-- 纵向 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 纵向" Classes="demoSectionTitle" />
-          <TextBlock Text="Direction=Vertical，连线向下，描述长文本自动换行" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="纵向" Classes="demoSectionTitle" />
+            <TextBlock Text="纵向排列步骤，连接线向下延伸，长描述会自动换行。" Classes="demoSectionDesc" />
+          </StackPanel>
           <steps:AvSteps Direction="Vertical" Current="1">
             <steps:AvSteps.Steps>
               <models:StepItem Title="填写信息" Description="第一步：填写基础资料，包括姓名、联系方式、收货地址等个人基础信息，请务必保证信息的真实性与准确性。"/>
@@ -54,14 +60,16 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 3：Dot 变体 -->
+      <!-- 圆点变体 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. Dot 变体" Classes="demoSectionTitle" />
-          <TextBlock Text="Variant=Dot，3 档尺寸对比，圆点无序号/图标" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="圆点变体" Classes="demoSectionTitle" />
+            <TextBlock Text="以圆点代替序号，提供小、中、大三档尺寸。" Classes="demoSectionDesc" />
+          </StackPanel>
           <StackPanel Spacing="12">
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="SM" Width="36" Classes="demoLabel" />
+              <TextBlock Text="小" Width="28" Classes="demoLabel" />
               <steps:AvSteps Variant="Dot" Size="SM" Current="1" HorizontalAlignment="Stretch">
                 <steps:AvSteps.Steps>
                   <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
@@ -69,7 +77,7 @@
               </steps:AvSteps>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="MD" Width="36" Classes="demoLabel" />
+              <TextBlock Text="中" Width="28" Classes="demoLabel" />
               <steps:AvSteps Variant="Dot" Size="MD" Current="1" HorizontalAlignment="Stretch">
                 <steps:AvSteps.Steps>
                   <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
@@ -77,7 +85,7 @@
               </steps:AvSteps>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="LG" Width="36" Classes="demoLabel" />
+              <TextBlock Text="大" Width="28" Classes="demoLabel" />
               <steps:AvSteps Variant="Dot" Size="LG" Current="1" HorizontalAlignment="Stretch">
                 <steps:AvSteps.Steps>
                   <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
@@ -88,11 +96,13 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 4：Navigation 变体 -->
+      <!-- 导航变体 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. Navigation 变体" Classes="demoSectionTitle" />
-          <TextBlock Text="箭头分段 + IsClickable，整段可点击跳转" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="导航变体" Classes="demoSectionTitle" />
+            <TextBlock Text="以箭头分段展示流程，整段可点击并可跳转到指定步骤。" Classes="demoSectionDesc" />
+          </StackPanel>
           <steps:AvSteps Variant="Navigation" IsClickable="True"
                          Current="{Binding NavigationCurrent, Mode=TwoWay}"
                          StepCommand="{Binding JumpToCommand}">
@@ -103,15 +113,17 @@
               <models:StepItem Title="提交完成"/>
             </steps:AvSteps.Steps>
           </steps:AvSteps>
-          <TextBlock Text="{Binding NavigationCurrent, StringFormat='当前步 = {0}'}" Classes="demoSectionDesc" />
+          <TextBlock Text="{Binding NavigationCurrent, StringFormat='当前步：{0}'}" Classes="demoSectionDesc" />
         </StackPanel>
       </Border>
 
-      <!-- 区 5：错误状态 -->
+      <!-- 错误状态 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 错误状态" Classes="demoSectionTitle" />
-          <TextBlock Text="Status=Error 联动 Current=2：第 3 步红圈 + 红标题，错误图标替代序号" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="错误状态" Classes="demoSectionTitle" />
+            <TextBlock Text="将指定步骤标记为错误，展示错误图标与错误标题，并联动当前到达步骤。" Classes="demoSectionDesc" />
+          </StackPanel>
           <steps:AvSteps Current="2" Status="{Binding Status}">
             <steps:AvSteps.Steps>
               <models:StepItem Title="填写信息" Description="第一步"/>
@@ -120,43 +132,47 @@
               <models:StepItem Title="提交完成" Description="第四步"/>
             </steps:AvSteps.Steps>
           </steps:AvSteps>
-          <ToggleButton Content="Error 状态开关" IsChecked="{Binding IsError}" HorizontalAlignment="Left"/>
+          <ToggleButton Content="显示错误状态" IsChecked="{Binding IsError}" HorizontalAlignment="Left"/>
         </StackPanel>
       </Border>
 
-      <!-- 区 6：可点击跳转 + 命令（ItemsSource 模式） -->
+      <!-- 点击跳转与命令 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 可点击跳转 + 命令" Classes="demoSectionTitle" />
-          <TextBlock Text="ItemsSource + TitlePath/DescriptionPath 映射，StepCommand 参数携带 Data（原始业务对象）" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="点击跳转与命令" Classes="demoSectionTitle" />
+            <TextBlock Text="以业务数据源声明步骤，点击任一可点击步骤时把对应业务对象作为参数传入命令。" Classes="demoSectionDesc" />
+          </StackPanel>
           <steps:AvSteps ItemsSource="{Binding OrderSteps}" TitlePath="Name" DescriptionPath="Detail"
                          IsClickable="True" StepCommand="{Binding LogStepCommand}"/>
-          <TextBlock Text="{Binding ClickLog}" Classes="demoSectionDesc" />
+          <TextBlock Text="{Binding ClickLog}" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
-      <!-- 区 7：自定义图标 -->
+      <!-- 自定义图标 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 自定义图标" Classes="demoSectionTitle" />
-          <TextBlock Text="StepItem.Icon 替换默认序号/对勾/错误图标（此处以 Finish 覆盖展示彩色圈 + 白图标）" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="自定义图标" Classes="demoSectionTitle" />
+            <TextBlock Text="用自定义图标替换默认序号、对勾或错误图标，此处演示完成态的自定义符号。" Classes="demoSectionDesc" />
+          </StackPanel>
           <steps:AvSteps>
             <steps:AvSteps.Steps>
               <models:StepItem Title="填写信息" Status="Finish">
                 <models:StepItem.Icon>
-                  <TextBlock Text="✓" FontSize="14" FontWeight="Bold"
+                  <TextBlock Text="✓" FontSize="14" FontWeight="Medium"
                              Foreground="{DynamicResource Av.Brush.Steps.Circle.Check}"/>
                 </models:StepItem.Icon>
               </models:StepItem>
               <models:StepItem Title="确认内容" Status="Finish">
                 <models:StepItem.Icon>
-                  <TextBlock Text="★" FontSize="14" FontWeight="Bold"
+                  <TextBlock Text="★" FontSize="14" FontWeight="Medium"
                              Foreground="{DynamicResource Av.Brush.Steps.Circle.Check}"/>
                 </models:StepItem.Icon>
               </models:StepItem>
               <models:StepItem Title="提交完成" Status="Finish">
                 <models:StepItem.Icon>
-                  <TextBlock Text="➤" FontSize="14" FontWeight="Bold"
+                  <TextBlock Text="➤" FontSize="14" FontWeight="Medium"
                              Foreground="{DynamicResource Av.Brush.Steps.Circle.Check}"/>
                 </models:StepItem.Icon>
               </models:StepItem>
@@ -165,11 +181,13 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 8：受控 Current -->
+      <!-- 受控当前步骤 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. 受控 Current" Classes="demoSectionTitle" />
-          <TextBlock Text="Current 双向绑定 + CurrentChanged 事件日志，外部按钮与点击双向驱动" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="受控当前步骤" Classes="demoSectionTitle" />
+            <TextBlock Text="当前步骤可双向绑定，也可点击步骤切换，变化会记录到日志。" Classes="demoSectionDesc" />
+          </StackPanel>
           <steps:AvSteps x:Name="ControlledSteps" IsClickable="True"
                          Current="{Binding ControlledCurrent, Mode=TwoWay}">
             <steps:AvSteps.Steps>
@@ -179,7 +197,7 @@
           </steps:AvSteps>
           <StackPanel Orientation="Horizontal" Spacing="12">
             <btn:AvButton Content="上一步" Command="{Binding ControlledPreviousCommand}" Variant="Outline" />
-            <TextBlock Text="{Binding ControlledCurrent, StringFormat='Current = {0}'}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding ControlledCurrent, StringFormat='当前步：{0}'}" VerticalAlignment="Center" Classes="demoLabel"/>
             <btn:AvButton Content="下一步" Command="{Binding ControlledNextCommand}" Variant="Outline" />
           </StackPanel>
           <TextBlock Text="{Binding ControlledLog}"
@@ -187,14 +205,16 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 9：标签位置 -->
+      <!-- 标签位置 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. 标签位置" Classes="demoSectionTitle" />
-          <TextBlock Text="横向 + LabelPlacement=Vertical（标题在圈下）与默认（标题在圈右）并排对比" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="标签位置" Classes="demoSectionTitle" />
+            <TextBlock Text="标签可位于步骤图标右侧或下方，两种排列并排对比。" Classes="demoSectionDesc" />
+          </StackPanel>
           <StackPanel Orientation="Horizontal" Spacing="40">
             <StackPanel Spacing="8">
-              <TextBlock Text="LabelPlacement=Horizontal" Classes="demoLabel" />
+              <TextBlock Text="标签在右侧" Classes="demoLabel" FontWeight="Medium"/>
               <steps:AvSteps Current="1" LabelPlacement="Horizontal">
                 <steps:AvSteps.Steps>
                   <models:StepItem Title="填写信息" Description="第一步"/><models:StepItem Title="确认内容" Description="第二步"/><models:StepItem Title="提交完成" Description="第三步"/>
@@ -202,7 +222,7 @@
               </steps:AvSteps>
             </StackPanel>
             <StackPanel Spacing="8">
-              <TextBlock Text="LabelPlacement=Vertical" Classes="demoLabel" />
+              <TextBlock Text="标签在下方" Classes="demoLabel" FontWeight="Medium"/>
               <steps:AvSteps Current="1" LabelPlacement="Vertical">
                 <steps:AvSteps.Steps>
                   <models:StepItem Title="填写信息" Description="第一步"/><models:StepItem Title="确认内容" Description="第二步"/><models:StepItem Title="提交完成" Description="第三步"/>
@@ -213,14 +233,16 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 10：尺寸与禁用 -->
+      <!-- 尺寸与禁用 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. 尺寸与禁用" Classes="demoSectionTitle" />
-          <TextBlock Text="SM/MD/LG 三档并排；含 IsDisabled 步骤（不可点击不聚焦）；IsClickable=false 对照组" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="尺寸与禁用" Classes="demoSectionTitle" />
+            <TextBlock Text="小、中、大三档尺寸并排对比，同时展示禁用步骤与不可点击的对照。" Classes="demoSectionDesc" />
+          </StackPanel>
           <StackPanel Spacing="12">
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="SM" Width="36" Classes="demoLabel" />
+              <TextBlock Text="小" Width="28" Classes="demoLabel" />
               <steps:AvSteps Size="SM" Current="1" HorizontalAlignment="Stretch">
                 <steps:AvSteps.Steps>
                   <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
@@ -228,7 +250,7 @@
               </steps:AvSteps>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="MD" Width="36" Classes="demoLabel" />
+              <TextBlock Text="中" Width="28" Classes="demoLabel" />
               <steps:AvSteps Size="MD" Current="1" HorizontalAlignment="Stretch">
                 <steps:AvSteps.Steps>
                   <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
@@ -236,7 +258,7 @@
               </steps:AvSteps>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-              <TextBlock Text="LG" Width="36" Classes="demoLabel" />
+              <TextBlock Text="大" Width="28" Classes="demoLabel" />
               <steps:AvSteps Size="LG" Current="1" HorizontalAlignment="Stretch">
                 <steps:AvSteps.Steps>
                   <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>
@@ -244,7 +266,7 @@
               </steps:AvSteps>
             </StackPanel>
             <Separator Margin="0,4"/>
-            <TextBlock Text="IsDisabled 步骤（第 2 步禁用，点击无响应）" Classes="demoLabel" />
+            <TextBlock Text="第 2 步禁用（点击无响应）" Classes="demoLabel" />
             <steps:AvSteps Current="1" IsClickable="True" HorizontalAlignment="Stretch">
               <steps:AvSteps.Steps>
                 <models:StepItem Title="填写信息"/>
@@ -252,7 +274,7 @@
                 <models:StepItem Title="提交完成"/>
               </steps:AvSteps.Steps>
             </steps:AvSteps>
-            <TextBlock Text="IsClickable=false 对照组（点击无响应）" Classes="demoLabel" />
+            <TextBlock Text="全部不可点击（点击无响应）" Classes="demoLabel" />
             <steps:AvSteps Current="1" IsClickable="False" HorizontalAlignment="Stretch">
               <steps:AvSteps.Steps>
                 <models:StepItem Title="填写信息"/><models:StepItem Title="确认内容"/><models:StepItem Title="提交完成"/>

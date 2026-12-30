@@ -28,6 +28,9 @@ public partial class ThemeEditorView : UserControl
     private static IBrush OverrideAccent => ThemeBrush("Av.Brush.Warning.500", Color.Parse("#B45309"));
     private static IBrush SecondaryText => ThemeBrush("Av.Brush.Text.Secondary", Color.FromArgb(0x8A, 0, 0, 0));
     private static IBrush AmberText => ThemeBrush("Av.Brush.Warning.500", Color.Parse("#B45309"));
+    private static IBrush ConfigCardBackground => ThemeBrush("Av.Brush.Surface.Raised", Color.FromArgb(0xFF, 0xFF, 0xFF, 0xFF));
+    private static IBrush ConfigCardBorder => ThemeBrush("Av.Brush.Neutral.200", Color.FromArgb(0xFF, 0xE2, 0xE8, 0xF0));
+    private static IBrush SwatchOutline => ThemeBrush("Av.Brush.Neutral.300", Color.FromArgb(0xFF, 0xCB, 0xD5, 0xE1));
 
     private static IBrush ThemeBrush(string key, Color fallback, double? alpha = null)
     {
@@ -476,10 +479,10 @@ public partial class ThemeEditorView : UserControl
         {
             var card = new Border
             {
-                Background = new SolidColorBrush(Color.Parse("#0A000000")),
+                Background = ConfigCardBackground,
                 CornerRadius = new CornerRadius(8),
                 Padding = new Thickness(14, 8, 14, 10),
-                BorderBrush = new SolidColorBrush(Color.Parse("#14000000")),
+                BorderBrush = ConfigCardBorder,
                 BorderThickness = new Thickness(1),
                 Child = new StackPanel { Spacing = 2 }
             };
@@ -609,7 +612,7 @@ public partial class ThemeEditorView : UserControl
                 Height = 22,
                 CornerRadius = new CornerRadius(4),
                 Background = item.PreviewBrush ?? SwatchFallback,
-                BorderBrush = new SolidColorBrush(Color.Parse("#33000000")),
+                BorderBrush = SwatchOutline,
                 BorderThickness = new Thickness(1),
                 Cursor = new Cursor(StandardCursorType.Hand),
                 VerticalAlignment = VerticalAlignment.Center
@@ -742,7 +745,7 @@ public partial class ThemeEditorView : UserControl
         var total = groups.Sum(g => g.Items.Count);
         var overridden = groups.Sum(g => g.Items.Count(i => i.IsOverride));
 
-        ConfigTitle.Text = $"② {_currentComponent} — 随主题可配置项（共 {total} 项）";
+        ConfigTitle.Text = $"{_currentComponent} — 随主题可配置项（共 {total} 项）";
         ConfigSubtitle.Text = overridden == 0
             ? "全部为规则推导值：颜色点左侧色块取色，或直接输 #hex / 角色:档（如 Primary:500）；数字/厚度/文本直接改；留空 = 恢复推导。"
             : $"已定制 {overridden} 项（行首琥珀条标记）· 点色块取色或直接改值；留空或点“恢复”还原推导值。";

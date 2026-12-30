@@ -105,7 +105,7 @@ public partial class ThemeEditorView
                 Width = 42, Height = 22, Margin = new Thickness(0, 0, 3, 3),
                 CornerRadius = new CornerRadius(4),
                 BorderThickness = new Thickness(1),
-                BorderBrush = new SolidColorBrush(Color.Parse("#33000000")),
+                BorderBrush = SwatchOutline,
                 Child = new Grid { Children = { label, dot } }
             };
             cell.PointerPressed += (_, _) =>
@@ -122,8 +122,8 @@ public partial class ThemeEditorView
         // 选中档详情卡
         var detail = new Border
         {
-            Background = new SolidColorBrush(Color.Parse("#0A000000")),
-            CornerRadius = new CornerRadius(6),
+            Background = ConfigCardBackground,
+            CornerRadius = new CornerRadius(8),
             Padding = new Thickness(8, 6),
             Child = new StackPanel { Spacing = 4 }
         };
@@ -134,7 +134,7 @@ public partial class ThemeEditorView
         var selSwatch = new Border
         {
             Width = 26, Height = 22, CornerRadius = new CornerRadius(4),
-            BorderBrush = new SolidColorBrush(Color.Parse("#33000000")),
+            BorderBrush = SwatchOutline,
             BorderThickness = new Thickness(1),
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -283,7 +283,7 @@ public partial class ThemeEditorView
             cell.BorderThickness = step == _tunerStep ? new Thickness(2) : new Thickness(1);
             cell.BorderBrush = step == _tunerStep
                 ? OverrideAccent
-                : new SolidColorBrush(Color.Parse("#33000000"));
+                : SwatchOutline;
             if (cell.Child is Grid g && g.Children.Count > 0 && g.Children[0] is TextBlock tb)
             {
                 tb.Foreground = IsLight(color) ? Brushes.Black : Brushes.White;

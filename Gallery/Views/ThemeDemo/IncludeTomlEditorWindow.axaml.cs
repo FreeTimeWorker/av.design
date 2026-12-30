@@ -132,7 +132,18 @@ public partial class IncludeTomlEditorWindow : Window
         if (_statusBlock != null)
         {
             _statusBlock.Text = message;
-            _statusBlock.Foreground = isError ? Brushes.Red : Brushes.Green;
+            _statusBlock.Foreground = ResolveBrush(
+                isError ? "Av.Brush.Error.500" : "Av.Brush.Success.500",
+                isError
+                    ? Color.FromArgb(0xFF, 0xDC, 0x26, 0x26)
+                    : Color.FromArgb(0xFF, 0x16, 0xA3, 0x4A));
         }
+    }
+
+    private static IBrush ResolveBrush(string key, Color fallback)
+    {
+        if (Application.Current is { } app && app.TryFindResource(key, out var resource) && resource is IBrush brush)
+            return brush;
+        return new SolidColorBrush(fallback);
     }
 }
