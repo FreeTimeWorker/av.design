@@ -44,13 +44,11 @@ internal static class ColorConverter
     }
 
     /// <summary>
-    /// 将 OKLCH 转回 sRGB (Avalonia Color)。使用简单裁剪确保分量位于 [0,1]。
+    /// 将 OKLCH 转回线性 sRGB 通道（可能超出 [0,1]，供色域判定使用）。
     /// </summary>
-    public static Color OklchToRgb(in OklchColor oklch)
+    internal static (double R, double G, double B) OklchToLinearRgb(double L, double C, double H)
     {
-        double L = oklch.L;
-        double C = oklch.C;
-        double Hrad = oklch.H * Math.PI / 180.0;
+        double Hrad = H * Math.PI / 180.0;
         double a = C * Math.Cos(Hrad);
         double b = C * Math.Sin(Hrad);
 
@@ -67,15 +65,24 @@ internal static class ColorConverter
         double r = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
         double g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
         double b2 = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+        return (r, g, b2);
+    }
 
-        // 裁剪进入 sRGB 色域（简单 clipping，未来可升级为更平滑的色域映射策略）。
+    /// <summary>
+    /// 将 OKLCH 转回 sRGB (Avalonia Color)。使用简单裁剪确保分量位于 [0,1]。
+    /// </summary>
+    public static Color OklchToRgb(in OklchColor oklch)
+    {
+        var (r, g, b) = OklchToLinearRgb(oklch.L, oklch.C, oklch.H);
+
+        // 裁剪进入 sRGB 色域（调色板生成阶段已通过二分收缩 C 保证在色域内）。
         r = Math.Clamp(r, 0, 1);
         g = Math.Clamp(g, 0, 1);
-        b2 = Math.Clamp(b2, 0, 1);
+        b = Math.Clamp(b, 0, 1);
 
         byte R = (byte)Math.Round(LinearToSrgb(r) * 255.0);
         byte G = (byte)Math.Round(LinearToSrgb(g) * 255.0);
-        byte B = (byte)Math.Round(LinearToSrgb(b2) * 255.0);
+        byte B = (byte)Math.Round(LinearToSrgb(b) * 255.0);
 
         return Color.FromRgb(R, G, B);
     }

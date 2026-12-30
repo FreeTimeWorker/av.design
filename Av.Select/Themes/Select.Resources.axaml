@@ -24,27 +24,27 @@
 			<Thickness x:Key="Av.Thickness.Select.Popup.Border">1</Thickness>
 
 			<!-- 颜色 / 画刷 - fallback defaults (ThemeManager semantic resources take precedence when applied) -->
-			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#008CB9"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#2F6DD2"/>
 			<SolidColorBrush x:Key="Av.Brush.Select.Background" Color="#FFFFFF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#BEBEBE"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#4D4D4D"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#99A8A8A8"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#D7DBE1"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#323334"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#A68B8F97"/>
 
 			<SolidColorBrush x:Key="Av.Brush.Select.Option" Color="#00000000"/>
 			<SolidColorBrush x:Key="Av.Brush.Select.Option.Hover" Color="#14000000"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#2E00BDEC"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#4700BDEC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#1A448BFE"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#29448BFE"/>
 			<SolidColorBrush x:Key="Av.Brush.Select.Dropdown.Background" Color="#FFFFFF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#D4D4D4"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#E9EBEF"/>
 
 			<x:Double x:Key="Av.Double.Opacity.Select.Placeholder">0.60</x:Double>
 
 			<!-- Tag 相关 -->
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#00D3FF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#53FFFF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#005B84"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#929292"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#636363"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#C6DCFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#E0ECFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#2455A3"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#8B8F97"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#55585D"/>
 		</ResourceDictionary>
 
 		<!-- Light 主题 -->
@@ -65,27 +65,27 @@
 			<Thickness x:Key="Av.Thickness.Select.Popup.Border">1</Thickness>
 
 			<!-- 颜色 / 画刷 -->
-			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#008CB9"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#2F6DD2"/>
 			<SolidColorBrush x:Key="Av.Brush.Select.Background" Color="#FFFFFF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#BEBEBE"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#4D4D4D"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#99A8A8A8"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#D7DBE1"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#323334"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#A68B8F97"/>
 
 			<SolidColorBrush x:Key="Av.Brush.Select.Option" Color="#00000000"/>
 			<SolidColorBrush x:Key="Av.Brush.Select.Option.Hover" Color="#14000000"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#2E00BDEC"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#4700BDEC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#1A448BFE"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#29448BFE"/>
 			<SolidColorBrush x:Key="Av.Brush.Select.Dropdown.Background" Color="#FFFFFF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#D4D4D4"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#E9EBEF"/>
 
 			<x:Double x:Key="Av.Double.Opacity.Select.Placeholder">0.60</x:Double>
 
 			<!-- Tag 相关 -->
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#00D3FF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#53FFFF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#005B84"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#929292"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#636363"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#C6DCFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#E0ECFF"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#2455A3"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#8B8F97"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#55585D"/>
 		</ResourceDictionary>
 
 		<!-- Dark 主题 -->
@@ -105,25 +105,25 @@
 			<Thickness x:Key="Av.Thickness.Select.Popup.Border">1</Thickness>
 
 			<!-- 颜色 / 画刷 -->
-			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#00A6D2"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Background" Color="#262626"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#7A7A7A"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#C4C4C4"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#99636363"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Accent" Color="#3876DC"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Background" Color="#1E222A"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Border" Color="#3F4348"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Foreground" Color="#C3C4C6"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Watermark" Color="#B25F636A"/>
 			<x:Double x:Key="Av.Double.Opacity.Select.Placeholder">0.60</x:Double>
 
 			<SolidColorBrush x:Key="Av.Brush.Select.Option" Color="#00000000"/>
 			<SolidColorBrush x:Key="Av.Brush.Select.Option.Hover" Color="#1FFFFFFF"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#520074A1"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#700074A1"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Dropdown.Background" Color="#262626"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#7A7A7A"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected" Color="#33135BCA"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Option.Selected.Hover" Color="#47135BCA"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Dropdown.Background" Color="#1E222A"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Separator" Color="#303337"/>
 
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#00628E"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#00507A"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#C4C4C4"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#7A7A7A"/>
-			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#C4C4C4"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Border" Color="#003B92"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Background" Color="#052354"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Foreground" Color="#C3C4C6"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close" Color="#777B81"/>
+			<SolidColorBrush x:Key="Av.Brush.Select.Tag.Close.Hover" Color="#C3C4C6"/>
 		</ResourceDictionary>
 	</ResourceDictionary.ThemeDictionaries>
 

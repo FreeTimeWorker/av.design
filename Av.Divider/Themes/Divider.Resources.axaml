@@ -11,8 +11,8 @@
 
     <ResourceDictionary x:Key="Default">
       <!-- 画刷（2 个） -->
-      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#3A3A3A"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#323334"/>
 
       <!-- 尺寸（3 个 double） -->
       <x:Double x:Key="Av.Double.Divider.Content.FontSize">14</x:Double>
@@ -26,14 +26,14 @@
 
     <ResourceDictionary x:Key="Light">
       <!-- 画刷（2 个）：Neutral:200（线段）/ Neutral:900（内容文字） -->
-      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#3A3A3A"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#323334"/>
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
       <!-- 画刷（2 个）：Neutral:700（线段）/ Neutral:50（内容文字） -->
-      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#333333"/>
-      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#C4C4C4"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Line.Bg" Color="#303337"/>
+      <SolidColorBrush x:Key="Av.Brush.Divider.Content.Foreground" Color="#C3C4C6"/>
     </ResourceDictionary>
 
   </ResourceDictionary.ThemeDictionaries>

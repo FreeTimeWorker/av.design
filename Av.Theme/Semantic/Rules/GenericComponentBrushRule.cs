@@ -39,7 +39,7 @@ internal sealed class GenericComponentBrushRule : ISemanticRule
         if (path.Contains("Mask", StringComparison.OrdinalIgnoreCase))
             return new SemanticResource(key, "#80000000");
         if (path.Contains("Shadow", StringComparison.OrdinalIgnoreCase))
-            return new SemanticResource(key, "#1A000000");
+            return new SemanticResource(key, "#1A0F172A");
 
         // ---- 2. 状态色（优先于基础色系） ----
         if (path.Contains("Error", StringComparison.OrdinalIgnoreCase) || path.Contains("Danger", StringComparison.OrdinalIgnoreCase))
@@ -56,7 +56,7 @@ internal sealed class GenericComponentBrushRule : ISemanticRule
         if (path.Contains("Disabled", StringComparison.OrdinalIgnoreCase))
             return Disabled(key, path, dark);
         if (path.Contains("ReadOnly", StringComparison.OrdinalIgnoreCase))
-            return new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300");
+            return new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100");
         if (path.Contains("Checked", StringComparison.OrdinalIgnoreCase) || SegmentEquals(path, "On"))
             return Hoverable(key, dark, "Primary", "500", "400", path);
         if (SegmentEquals(path, "Off"))
@@ -75,21 +75,21 @@ internal sealed class GenericComponentBrushRule : ISemanticRule
         if (path.Contains("Title", StringComparison.OrdinalIgnoreCase) || path.Contains("Foreground", StringComparison.OrdinalIgnoreCase))
             return new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900");
         if (path.Contains("TextFg", StringComparison.OrdinalIgnoreCase) || path.Contains("Label", StringComparison.OrdinalIgnoreCase))
-            return new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:600");
+            return new SemanticResource(key, dark ? "palette:Neutral:200" : "palette:Neutral:600");
         if (path.Contains("Description", StringComparison.OrdinalIgnoreCase) || path.Contains("Message", StringComparison.OrdinalIgnoreCase))
             return new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:500");
 
         // 背景（Background 为容器背景，Track/Bg 为轨道/基底）
         if (path.Contains("Background", StringComparison.OrdinalIgnoreCase))
-            return new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF");
+            return new SemanticResource(key, dark ? "#1E222A" : "#FFFFFF");
         if (path.Contains("Animated", StringComparison.OrdinalIgnoreCase))
             return new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100");
         if (path.Contains("Track", StringComparison.OrdinalIgnoreCase) || path.Contains("Bg", StringComparison.OrdinalIgnoreCase))
-            return new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:200");
+            return new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100");
 
         // 边框
         if (path.Contains("Border", StringComparison.OrdinalIgnoreCase))
-            return new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300");
+            return new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:200");
 
         // 彩色背景上的浅色前景（Thumb / Dot / Check）
         if (path.Contains("Thumb", StringComparison.OrdinalIgnoreCase)
@@ -99,7 +99,7 @@ internal sealed class GenericComponentBrushRule : ISemanticRule
 
         // 图标
         if (path.Contains("Icon", StringComparison.OrdinalIgnoreCase))
-            return new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300");
+            return new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:500");
 
         // ---- 4. 默认兜底 ----
         return new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300");

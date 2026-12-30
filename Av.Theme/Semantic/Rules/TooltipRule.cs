@@ -42,7 +42,7 @@ internal sealed class TooltipRule : ISemanticRule
 
                 // ---- Shadow（阴影）----
                 // 低透明度黑色
-                "Shadow" => new SemanticResource(key, "#1A000000"),
+                "Shadow" => new SemanticResource(key, "#1A0F172A"),
 
                 _ => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF")
             };

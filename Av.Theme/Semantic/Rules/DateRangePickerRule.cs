@@ -46,7 +46,7 @@ internal sealed class DateRangePickerRule : ISemanticRule
                 // ---- 弹出面板 ----
                 "Panel.Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
                 "Panel.Border"     => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:200"),
-                "Panel.Shadow"     => new SemanticResource(key, "#000000", 0.15),
+                "Panel.Shadow"     => new SemanticResource(key, "#0F172A", 0.15),
 
                 // ---- 面板 Header ----
                 "Panel.Header.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),

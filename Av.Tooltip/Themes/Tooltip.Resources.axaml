@@ -6,11 +6,11 @@
     <ResourceDictionary x:Key="Default">
       <!-- 画刷 -->
       <SolidColorBrush x:Key="Av.Brush.Tooltip.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#D4D4D4"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#D7DBE1"/>
       <SolidColorBrush x:Key="Av.Brush.Tooltip.Arrow" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#00A6D5"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#448BFE"/>
 
       <!-- 尺寸 -->
       <x:Double x:Key="Av.Double.Tooltip.FontSize.SM">12</x:Double>
@@ -38,11 +38,11 @@
     <ResourceDictionary x:Key="Light">
       <!-- 画刷 -->
       <SolidColorBrush x:Key="Av.Brush.Tooltip.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#D4D4D4"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#D7DBE1"/>
       <SolidColorBrush x:Key="Av.Brush.Tooltip.Arrow" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#00A6D5"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#448BFE"/>
 
       <!-- 尺寸 -->
       <x:Double x:Key="Av.Double.Tooltip.FontSize.SM">12</x:Double>
@@ -69,12 +69,12 @@
 
     <ResourceDictionary x:Key="Dark">
       <!-- 画刷 -->
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Background" Color="#262626"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Arrow" Color="#262626"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#0074A1"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Background" Color="#252729"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Border" Color="#3F4348"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Arrow" Color="#252729"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Tooltip.Accent" Color="#135BCA"/>
 
       <!-- 尺寸 -->
       <x:Double x:Key="Av.Double.Tooltip.FontSize.SM">12</x:Double>

@@ -44,7 +44,7 @@ internal sealed class TimePickerRule : ISemanticRule
                 // ---- 弹出面板 (Panel 段) ----
                 "Panel.Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
                 "Panel.Border"     => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:200"),
-                "Panel.Shadow"     => new SemanticResource(key, "#000000", 0.15),
+                "Panel.Shadow"     => new SemanticResource(key, "#0F172A", 0.15),
                 "Panel.Divider"    => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:200"),
 
                 // ---- 面板列标题 ----

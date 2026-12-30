@@ -48,7 +48,7 @@ internal sealed class TopMenuRule : ISemanticRule
                 // ---- 弹出面板（浮层） ----
                 "Popup.Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
                 "Popup.Border" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:300"),
-                "Popup.Shadow" => new SemanticResource(key, "#1A000000"),
+                "Popup.Shadow" => new SemanticResource(key, "#1A0F172A"),
 
                 _ => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:300")
             };
