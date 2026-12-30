@@ -13,97 +13,98 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
-      <TextBlock Classes="demoTitle" Text="Progress 进度条"/>
-<TextBlock Classes="demoSubtitle" Text="进度条：线形与环形，支持状态色与动态更新。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Progress 进度条"/>
+        <TextBlock Classes="demoSubtitle" Text="线形与环形进度条，支持状态配色与动态更新。"/>
+      </StackPanel>
 
-      <!-- 区 1：基础用法 -->
+      <!-- 基础用法 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
-          <TextBlock Text="线形进度条，展示操作进度" Classes="demoSectionDesc" />
+          <TextBlock Text="基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="线形进度条适合展示任务的完成百分比。" Classes="demoSectionDesc" />
           <progress:AvProgress Value="{Binding LineValue}" Max="100"/>
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="-10" Command="{Binding DecreaseLineCommand}" Variant="Outline" />
-            <TextBlock Text="{Binding LineValue, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" Width="40"/>
-            <btn:AvButton Content="+10" Command="{Binding IncreaseLineCommand}" Variant="Outline" />
+            <btn:AvButton Content="减少 10" Command="{Binding DecreaseLineCommand}" Variant="Outline" />
+            <TextBlock Text="{Binding LineValue, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" MinWidth="40" Classes="demoLabel"/>
+            <btn:AvButton Content="增加 10" Command="{Binding IncreaseLineCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 2：圆形进度条 -->
+      <!-- 圆形进度条 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 圆形进度条" Classes="demoSectionTitle" />
-          <TextBlock Text="Type=Circle 显示圆形进度" Classes="demoSectionDesc" />
+          <TextBlock Text="圆形进度条" Classes="demoSectionTitle" />
+          <TextBlock Text="环形进度条适合紧凑空间与状态概览。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <progress:AvProgress Value="{Binding CircleValue}" Max="100" Type="Circle"/>
             <progress:AvProgress Value="100" Max="100" Type="Circle" Status="Success"/>
             <progress:AvProgress Value="30" Max="100" Type="Circle" Status="Error"/>
           </StackPanel>
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="-10" Command="{Binding DecreaseCircleCommand}" Variant="Outline" />
-            <TextBlock Text="{Binding CircleValue, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" Width="40"/>
-            <btn:AvButton Content="+10" Command="{Binding IncreaseCircleCommand}" Variant="Outline" />
+            <btn:AvButton Content="减少 10" Command="{Binding DecreaseCircleCommand}" Variant="Outline" />
+            <TextBlock Text="{Binding CircleValue, StringFormat='{}{0:F0}%'}" VerticalAlignment="Center" MinWidth="40" Classes="demoLabel"/>
+            <btn:AvButton Content="增加 10" Command="{Binding IncreaseCircleCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 3：状态 -->
+      <!-- 状态 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 状态" Classes="demoSectionTitle" />
-          <TextBlock Text="Active / Success / Warning / Error" Classes="demoSectionDesc" />
+          <TextBlock Text="状态配色" Classes="demoSectionTitle" />
+          <TextBlock Text="进度条可切换进行中、成功、警告与错误状态。" Classes="demoSectionDesc" />
           <progress:AvProgress Value="{Binding StatusValue}" Max="100" Status="{Binding CurrentStatus}"/>
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="Active" Command="{Binding SetStatusActiveCommand}" Variant="Outline" />
-            <btn:AvButton Content="Success" Command="{Binding SetStatusSuccessCommand}" Variant="Outline" />
-            <btn:AvButton Content="Warning" Command="{Binding SetStatusWarningCommand}" Variant="Outline" />
-            <btn:AvButton Content="Error" Command="{Binding SetStatusErrorCommand}" Variant="Outline" />
+            <btn:AvButton Content="进行中" Command="{Binding SetStatusActiveCommand}" Variant="Outline" />
+            <btn:AvButton Content="成功" Command="{Binding SetStatusSuccessCommand}" Variant="Outline" />
+            <btn:AvButton Content="警告" Command="{Binding SetStatusWarningCommand}" Variant="Outline" />
+            <btn:AvButton Content="错误" Command="{Binding SetStatusErrorCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 4：动态进度 -->
+      <!-- 动态进度 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 动态进度" Classes="demoSectionTitle" />
-          <TextBlock Text="模拟异步任务进度" Classes="demoSectionDesc" />
+          <TextBlock Text="动态进度" Classes="demoSectionTitle" />
+          <TextBlock Text="模拟异步任务推进时的动态进度变化。" Classes="demoSectionDesc" />
           <progress:AvProgress Value="{Binding DynamicValue}" Max="100"/>
           <btn:AvButton Content="{Binding ToggleButtonText}" Command="{Binding ToggleDynamicCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
-      <!-- 区 5：尺寸 -->
+      <!-- 尺寸 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 尺寸" Classes="demoSectionTitle" />
-          <TextBlock Text="SM / MD / LG" Classes="demoSectionDesc" />
-          <StackPanel Spacing="8">
-            <TextBlock Text="Small" Classes="demoLabel" />
+          <TextBlock Text="尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="提供小、中、大三档尺寸。" Classes="demoSectionDesc" />
+          <StackPanel Spacing="12">
+            <TextBlock Text="小" Classes="demoLabel" />
             <progress:AvProgress Value="30" Max="100" Size="SM"/>
-            <TextBlock Text="Medium (default)" Classes="demoLabel" />
+            <TextBlock Text="中" Classes="demoLabel" />
             <progress:AvProgress Value="50" Max="100" Size="MD"/>
-            <TextBlock Text="Large" Classes="demoLabel" />
+            <TextBlock Text="大" Classes="demoLabel" />
             <progress:AvProgress Value="70" Max="100" Size="LG"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 6：隐藏文本 -->
+      <!-- 隐藏文本 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 隐藏文本" Classes="demoSectionTitle" />
-          <TextBlock Text="ShowText=false 隐藏百分比" Classes="demoSectionDesc" />
+          <TextBlock Text="隐藏文本" Classes="demoSectionTitle" />
+          <TextBlock Text="隐藏右侧百分比文字，仅保留进度轨道。" Classes="demoSectionDesc" />
           <progress:AvProgress Value="60" Max="100" ShowText="False"/>
         </StackPanel>
       </Border>
 
-      <!-- 区 7：自定义格式 -->
+      <!-- 自定义格式 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 自定义格式" Classes="demoSectionTitle" />
-          <TextBlock Text="Format 属性自定义显示文本（{1}/{2} = 值/最大值）" Classes="demoSectionDesc" />
+          <TextBlock Text="自定义格式" Classes="demoSectionTitle" />
+          <TextBlock Text="自定义右侧显示格式，例如展示已完成数量。" Classes="demoSectionDesc" />
           <progress:AvProgress Value="3" Max="10" Format="{}{1}/{2}"/>
         </StackPanel>
       </Border>

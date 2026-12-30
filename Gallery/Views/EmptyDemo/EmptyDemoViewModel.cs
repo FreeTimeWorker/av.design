@@ -34,7 +34,7 @@ public partial class EmptyDemoViewModel : ObservableObject
     private void Refresh()
     {
         RefreshCount++;
-        ActionStatus = $"已触发「刷新」操作 {RefreshCount} 次（演示占位）";
+        ActionStatus = $"已触发「刷新」操作 {RefreshCount} 次";
     }
 
     /// <summary>区 4：「新建」操作（演示占位，不真正创建数据）。</summary>
@@ -42,6 +42,6 @@ public partial class EmptyDemoViewModel : ObservableObject
     private void Create()
     {
         CreateCount++;
-        ActionStatus = $"已触发「新建」操作 {CreateCount} 次（演示占位）";
+        ActionStatus = $"已触发「新建」操作 {CreateCount} 次";
     }
 }

@@ -14,15 +14,16 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
-      <TextBlock Classes="demoTitle" Text="Skeleton 骨架屏"/>
-<TextBlock Classes="demoSubtitle" Text="骨架屏：加载占位图形与动画。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Skeleton 骨架屏"/>
+        <TextBlock Classes="demoSubtitle" Text="在内容加载完成前展示占位图形与动画。"/>
+      </StackPanel>
 
-      <!-- 区 1：Skeleton 基础 -->
+      <!-- 基础骨架 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. Skeleton 骨架屏" Classes="demoSectionTitle" />
-          <TextBlock Text="加载占位图形" Classes="demoSectionDesc" />
+          <TextBlock Text="基础骨架" Classes="demoSectionTitle" />
+          <TextBlock Text="多行占位条模拟标题与正文的加载占位。" Classes="demoSectionDesc" />
           <StackPanel Spacing="8">
             <skeleton:AvSkeleton Width="200" Height="20"/>
             <skeleton:AvSkeleton Width="160" Height="16"/>
@@ -31,42 +32,48 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 2：Skeleton 圆形 -->
+      <!-- 圆形骨架 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 圆形骨架" Classes="demoSectionTitle" />
+          <TextBlock Text="圆形骨架" Classes="demoSectionTitle" />
+          <TextBlock Text="圆形占位用于头像或图标的加载占位。" Classes="demoSectionDesc" />
           <skeleton:AvSkeleton IsCircle="True" Width="48" Height="48"/>
         </StackPanel>
       </Border>
 
-      <!-- 区 3：Skeleton 动画 -->
+      <!-- 动画控制 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 动画控制" Classes="demoSectionTitle" />
+          <TextBlock Text="动画控制" Classes="demoSectionTitle" />
+          <TextBlock Text="可开启或关闭占位图形的呼吸动画。" Classes="demoSectionDesc" />
           <StackPanel Spacing="8">
             <skeleton:AvSkeleton Width="200" Height="20" IsAnimated="{Binding IsAnimated}"/>
             <skeleton:AvSkeleton Width="160" Height="16" IsAnimated="{Binding IsAnimated}"/>
           </StackPanel>
-          <ToggleButton Content="动画开关" IsChecked="{Binding IsAnimated}"/>
+          <ToggleButton Content="开启动画" IsChecked="{Binding IsAnimated}" HorizontalAlignment="Left"/>
         </StackPanel>
       </Border>
 
-      <!-- 区 4：Empty 空状态 -->
+      <!-- 空状态 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. Empty 空状态" Classes="demoSectionTitle" />
+          <TextBlock Text="空状态" Classes="demoSectionTitle" />
+          <TextBlock Text="加载完成但没有数据时，展示空状态占位。" Classes="demoSectionDesc" />
           <empty:AvEmpty Description="暂无数据">
             <empty:AvEmpty.Icon>
-              <TextBlock Text="📭" FontSize="48" HorizontalAlignment="Center"/>
+              <Path Data="{DynamicResource Av.Geometry.Icon.Package}"
+                    Width="40" Height="40" Stretch="Uniform"
+                    Fill="{DynamicResource Av.Brush.Empty.Icon}" HorizontalAlignment="Center"/>
             </empty:AvEmpty.Icon>
           </empty:AvEmpty>
         </StackPanel>
       </Border>
 
-      <!-- 区 5：Loading 加载指示器 -->
+      <!-- 加载指示器 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. Loading 加载指示器" Classes="demoSectionTitle" />
+          <TextBlock Text="加载指示器" Classes="demoSectionTitle" />
+          <TextBlock Text="提供多种尺寸的加载指示器，可与骨架屏搭配使用。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
             <loading:AvLoading Size="24" StrokeWidth="2"/>
             <loading:AvLoading Size="32" StrokeWidth="3"/>
