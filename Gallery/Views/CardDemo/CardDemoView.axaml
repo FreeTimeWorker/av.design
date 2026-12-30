@@ -16,15 +16,19 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
-      <TextBlock Classes="demoTitle" Text="Card 卡片"/>
-<TextBlock Classes="demoSubtitle" Text="卡片容器：支持标题、内容、页脚分区与折叠交互。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Card 卡片"/>
+        <TextBlock Classes="demoSubtitle" Text="卡片容器：支持标题、内容、页脚分区与折叠交互。"/>
+      </StackPanel>
 
-      <!-- ============ 区 1：基础卡片（Header + Content + Footer） ============ -->
+      <!-- 基础卡片 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础卡片" Classes="demoSectionTitle" />
-          <TextBlock Text="Header + Content + Footer 三区齐备；Footer 次要文字演示 Av.Brush.Card.TextFg" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="基础卡片" Classes="demoSectionTitle"/>
+            <TextBlock Text="包含标题、内容与页脚三个区域，页脚适合放置次要信息。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <card:AvCard Header="订单概览" Footer="创建于 2026-08-12" Size="MD">
             <StackPanel Spacing="8">
               <TextBlock Text="订单号：#20260812001"/>
@@ -34,112 +38,131 @@
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 2：Size 四档 ============ -->
+      <!-- 尺寸 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. Size 四档" Classes="demoSectionTitle" />
-          <TextBlock Text="XS / SM / MD / LG 并排，观察内边距 / 头部字号 / 圆角差异（Size 全覆盖）" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="尺寸" Classes="demoSectionTitle"/>
+            <TextBlock Text="提供四种尺寸，内边距、标题字号与圆角随尺寸变化。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
             <card:AvCard Grid.Column="0" Header="XS 卡片" Size="XS">
-              <TextBlock Text="内边距 8 · 字号 12 · 圆角 4" FontSize="12"/>
+              <TextBlock Text="内边距 8 · 字号 12 · 圆角 4" Classes="demoLabel"/>
             </card:AvCard>
             <card:AvCard Grid.Column="1" Header="SM 卡片" Size="SM">
-              <TextBlock Text="内边距 12 · 字号 14 · 圆角 6" FontSize="12"/>
+              <TextBlock Text="内边距 12 · 字号 14 · 圆角 6" Classes="demoLabel"/>
             </card:AvCard>
             <card:AvCard Grid.Column="2" Header="MD 卡片" Size="MD">
-              <TextBlock Text="内边距 16 · 字号 16 · 圆角 8" FontSize="12"/>
+              <TextBlock Text="内边距 16 · 字号 16 · 圆角 8" Classes="demoLabel"/>
             </card:AvCard>
             <card:AvCard Grid.Column="3" Header="LG 卡片" Size="LG">
-              <TextBlock Text="内边距 20 · 字号 18 · 圆角 12" FontSize="12"/>
+              <TextBlock Text="内边距 20 · 字号 18 · 圆角 12" Classes="demoLabel"/>
             </card:AvCard>
           </Grid>
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 3：边框与悬停（IsBordered × Hoverable 对照矩阵） ============ -->
+      <!-- 边框与悬停 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 边框与悬停" Classes="demoSectionTitle" />
-          <TextBlock Text="IsBordered=true/false × Hoverable=true/false 对照矩阵，悬停观察阴影抬升" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="边框与悬停" Classes="demoSectionTitle"/>
+            <TextBlock Text="可按需显示描边并开启悬停反馈，鼠标移入时阴影抬升。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12">
             <card:AvCard Grid.Row="0" Grid.Column="0" Header="描边 + 可悬停" IsBordered="True" Hoverable="True">
-              <TextBlock Text="IsBordered=true · Hoverable=true（悬停阴影抬升）" FontSize="12"/>
+              <TextBlock Text="显示边框，悬停时阴影抬升" Classes="demoLabel"/>
             </card:AvCard>
             <card:AvCard Grid.Row="0" Grid.Column="1" Header="仅描边" IsBordered="True" Hoverable="False">
-              <TextBlock Text="IsBordered=true · Hoverable=false（悬停无变化）" FontSize="12"/>
+              <TextBlock Text="显示边框，悬停时无变化" Classes="demoLabel"/>
             </card:AvCard>
             <card:AvCard Grid.Row="1" Grid.Column="0" Header="仅可悬停" IsBordered="False" Hoverable="True">
-              <TextBlock Text="IsBordered=false · Hoverable=true（无边框，悬停仅阴影）" FontSize="12"/>
+              <TextBlock Text="无边框，悬停时仅显示阴影" Classes="demoLabel"/>
             </card:AvCard>
             <card:AvCard Grid.Row="1" Grid.Column="1" Header="极简" IsBordered="False" Hoverable="False">
-              <TextBlock Text="IsBordered=false · Hoverable=false（仅底色区隔）" FontSize="12"/>
+              <TextBlock Text="无边框、无悬停，仅用底色区分" Classes="demoLabel"/>
             </card:AvCard>
           </Grid>
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 4：可折叠（非受控）+ 事件日志 ============ -->
+      <!-- 可折叠卡片 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 可折叠（非受控）" Classes="demoSectionTitle" />
-          <TextBlock Text="IsCollapsible=true，点击头部折叠/展开，Collapsed / Expanded 事件日志实时追加" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="可折叠卡片" Classes="demoSectionTitle"/>
+            <TextBlock Text="点击头部即可折叠或展开内容区域，标题与页脚保持可见。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <card:AvCard x:Name="UncontrolledCard" Header="可折叠卡片（点击头部试试）" IsCollapsible="True"
                        Collapsed="OnUncontrolledCollapsed" Expanded="OnUncontrolledExpanded">
             <StackPanel Spacing="8">
-              <TextBlock Text="折叠仅作用于主体 Content 区域，Header 与 Footer 保持可见（文档 §8）" TextWrapping="Wrap"/>
-              <TextBlock Text="Footer 常驻" Foreground="{DynamicResource Av.Brush.Card.TextFg}"/>
+              <TextBlock Text="折叠仅作用于内容区域，标题与页脚保持可见。" TextWrapping="Wrap"/>
+              <TextBlock Text="页脚常驻" Foreground="{DynamicResource Av.Brush.Card.TextFg}"/>
             </StackPanel>
           </card:AvCard>
-          <TextBlock Text="{Binding CollapseLog}" TextWrapping="Wrap" Classes="demoLabel" />
+          <TextBlock Text="{Binding CollapseLog}" TextWrapping="Wrap" Classes="demoLabel"/>
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 5：受控折叠（IsCollapsed TwoWay） ============ -->
+      <!-- 受控折叠 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 受控折叠" Classes="demoSectionTitle" />
-          <TextBlock Text="IsCollapsed TwoWay 绑定 VM，外部按钮与卡片头部双向驱动，验证状态同步" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="受控折叠" Classes="demoSectionTitle"/>
+            <TextBlock Text="通过双向绑定同步折叠状态，外部按钮与卡片头部均可驱动。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="折叠" Command="{Binding CollapsePanelCommand}" Variant="Outline" />
-            <btn:AvButton Content="展开" Command="{Binding ExpandPanelCommand}" Variant="Outline" />
-            <btn:AvButton Content="切换" Command="{Binding TogglePanelCommand}" Variant="Outline" />
-            <TextBlock Text="{Binding ControlledStateText}" VerticalAlignment="Center" Classes="demoSectionDesc" />
+            <btn:AvButton Content="折叠" Command="{Binding CollapsePanelCommand}" Variant="Outline"/>
+            <btn:AvButton Content="展开" Command="{Binding ExpandPanelCommand}" Variant="Outline"/>
+            <btn:AvButton Content="切换" Command="{Binding TogglePanelCommand}" Variant="Outline"/>
+            <TextBlock Text="{Binding ControlledStateText}" VerticalAlignment="Center" Classes="demoLabel"/>
           </StackPanel>
           <card:AvCard Header="受控折叠卡片" IsCollapsible="True" IsCollapsed="{Binding PanelCollapsed, Mode=TwoWay}">
-            <TextBlock Text="点击头部或使用左侧按钮，状态在 VM 与卡片间双向同步（true → false → true）" TextWrapping="Wrap"/>
+            <TextBlock Text="点击头部或使用上方按钮，折叠状态会在卡片与数据模型之间双向同步。" TextWrapping="Wrap"/>
           </card:AvCard>
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 6：Extra 操作区（点击区隔离） ============ -->
+      <!-- 头部操作区 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. Extra 操作区" Classes="demoSectionTitle" />
-          <TextBlock Text="Extra 放置「编辑 / 更多」按钮组；点击按钮不触发折叠（§8.1 点击区隔离）" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="头部操作区" Classes="demoSectionTitle"/>
+            <TextBlock Text="在标题右侧放置操作按钮，点击按钮不会触发折叠。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <card:AvCard Header="订单详情" IsCollapsible="True">
             <card:AvCard.Extra>
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <btn:AvButton Content="编辑" Variant="Outline" />
-                <btn:AvButton Content="更多" Variant="Outline" />
+                <btn:AvButton Content="编辑" Variant="Outline"/>
+                <btn:AvButton Content="更多" Variant="Outline"/>
               </StackPanel>
             </card:AvCard.Extra>
-            <TextBlock Text="点击「编辑 / 更多」不会折叠卡片；点击左侧头部区域才会折叠" TextWrapping="Wrap"/>
+            <TextBlock Text="点击右侧「编辑 / 更多」不会折叠卡片，点击左侧标题区域才会折叠。" TextWrapping="Wrap"/>
           </card:AvCard>
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 7：模板定制（Header/Content/Footer/Extra Template 全覆盖） ============ -->
+      <!-- 自定义模板 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 模板定制" Classes="demoSectionTitle" />
-          <TextBlock Text="HeaderTemplate / ContentTemplate / FooterTemplate / ExtraTemplate 用数据对象（OrderSummary）呈现" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="自定义模板" Classes="demoSectionTitle"/>
+            <TextBlock Text="标题、内容、页脚和头部操作区均可使用自定义模板。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <card:AvCard Header="{Binding Order}">
             <card:AvCard.HeaderTemplate>
               <DataTemplate x:DataType="vm:OrderSummary">
                 <StackPanel Orientation="Horizontal" Spacing="12">
-                  <TextBlock Text="{Binding OrderNo}" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding OrderNo}" FontWeight="Medium"/>
                   <Border Background="{DynamicResource Av.Brush.Primary.500}" CornerRadius="4" Padding="6,2">
-                    <TextBlock Text="{Binding Status}" FontSize="12" Foreground="White"/>
+                    <TextBlock Text="{Binding Status}" Classes="demoLabel"
+                               Foreground="{DynamicResource Av.Brush.Text.Inverse}"/>
                   </Border>
                 </StackPanel>
               </DataTemplate>
@@ -156,27 +179,29 @@
               <DataTemplate x:DataType="vm:OrderSummary">
                 <StackPanel Orientation="Horizontal" Spacing="16">
                   <TextBlock Text="{Binding CreatedAt, StringFormat='创建于 {0}'}"/>
-                  <TextBlock Text="{Binding Amount, StringFormat='合计 ¥ {0:F2}'}" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding Amount, StringFormat='合计 ¥ {0:F2}'}" FontWeight="Medium"/>
                 </StackPanel>
               </DataTemplate>
             </card:AvCard.FooterTemplate>
             <card:AvCard.ExtraTemplate>
               <DataTemplate x:DataType="vm:OrderSummary">
-                <btn:AvButton Content="查看详情" Variant="Outline" />
+                <btn:AvButton Content="查看详情" Variant="Outline"/>
               </DataTemplate>
             </card:AvCard.ExtraTemplate>
           </card:AvCard>
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 8：网格卡片布局 ============ -->
+      <!-- 网格卡片布局 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. 网格卡片布局" Classes="demoSectionTitle" />
-          <TextBlock Text="WrapPanel / ItemsControl 多卡片栅格：表单（Av.FormItem 集成）、列表、统计数字" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="网格卡片布局" Classes="demoSectionTitle"/>
+            <TextBlock Text="卡片可自由组合为表单、列表与数据概览等布局。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
 
           <WrapPanel Orientation="Horizontal" ItemWidth="300" ItemHeight="260">
-            <!-- 表单卡片 -->
             <card:AvCard Header="快速录入" Width="284" Height="244" Margin="0,0,16,16">
               <StackPanel Spacing="8">
                 <av:FormItem Label="姓名" LayoutMode="Horizontal" LabelWidth="80">
@@ -191,14 +216,13 @@
               </StackPanel>
             </card:AvCard>
 
-            <!-- 列表卡片 -->
             <card:AvCard Header="订单列表" Width="284" Height="244" Margin="0,0,16,16">
               <ItemsControl ItemsSource="{Binding Orders}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:OrderSummary">
                     <Grid ColumnDefinitions="*,Auto" Margin="0,4">
-                      <TextBlock Text="{Binding OrderNo}" FontSize="13"/>
-                      <TextBlock Grid.Column="1" Text="{Binding Amount, StringFormat='¥ {0:F2}'}" FontSize="13"
+                      <TextBlock Text="{Binding OrderNo}"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Amount, StringFormat='¥ {0:F2}'}"
                                  Foreground="{DynamicResource Av.Brush.Card.TextFg}"/>
                     </Grid>
                   </DataTemplate>
@@ -206,39 +230,44 @@
               </ItemsControl>
             </card:AvCard>
 
-            <!-- 统计数字卡片 -->
             <card:AvCard Header="本月销售额" Width="284" Height="244">
               <StackPanel Spacing="8">
-                <TextBlock Text="¥ 128,450.00" FontSize="28" FontWeight="Bold"/>
-                <TextBlock Text="较上月 +12.5%" Foreground="{DynamicResource Av.Brush.Card.Description}" FontSize="13"/>
-                <TextBlock Text="有效订单 1,032 笔" Foreground="{DynamicResource Av.Brush.Card.TextFg}" FontSize="13"/>
+                <TextBlock Text="¥ 128,450.00" FontSize="{DynamicResource Av.FontSize.XL}" FontWeight="SemiBold"/>
+                <TextBlock Text="较上月 +12.5%" Foreground="{DynamicResource Av.Brush.Card.Description}" Classes="demoLabel"/>
+                <TextBlock Text="有效订单 1,032 笔" Foreground="{DynamicResource Av.Brush.Card.TextFg}" Classes="demoLabel"/>
               </StackPanel>
             </card:AvCard>
           </WrapPanel>
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 9：键盘与无障碍 ============ -->
+      <!-- 键盘操作 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. 键盘与无障碍" Classes="demoSectionTitle" />
-          <TextBlock Text="IsCollapsible=true 卡片：Tab 聚焦头部 → 焦点环显示 → Enter/Space 折叠；焦点停留在头部" Classes="demoSectionDesc" />
-          <card:AvCard Header="键盘可达卡片（Tab 聚焦后按 Enter/Space）" IsCollapsible="True">
-            <TextBlock Text="头部为可聚焦元素（Focusable = IsTabStop = IsCollapsible，§9）；焦点环 2px 主色不依赖颜色单通道（§12）" TextWrapping="Wrap"/>
+          <StackPanel Spacing="4">
+            <TextBlock Text="键盘操作" Classes="demoSectionTitle"/>
+            <TextBlock Text="可折叠卡片的头部支持键盘聚焦，按 Enter 或空格进行折叠。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
+          <card:AvCard Header="键盘可达卡片（Tab 聚焦后按 Enter / 空格）" IsCollapsible="True">
+            <TextBlock Text="头部可通过 Tab 聚焦并显示焦点环，按 Enter 或空格即可折叠与展开。" TextWrapping="Wrap"/>
           </card:AvCard>
         </StackPanel>
       </Border>
 
-      <!-- ============ 区 10：空状态与组合场景 ============ -->
+      <!-- 空状态与组合场景 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. 空状态与组合场景" Classes="demoSectionTitle" />
-          <TextBlock Text="卡片 + Av.Empty / Av.Skeleton 组合；无 Header 仅 Extra 的极简卡片（验证 :has-chrome）" Classes="demoSectionDesc" />
+          <StackPanel Spacing="4">
+            <TextBlock Text="空状态与组合场景" Classes="demoSectionTitle"/>
+            <TextBlock Text="卡片可与空状态、骨架屏组合使用，也可以只保留头部操作区。"
+                       Classes="demoSectionDesc"/>
+          </StackPanel>
           <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
             <card:AvCard Grid.Column="0" Header="空内容">
               <empty:AvEmpty Description="暂无数据">
                 <empty:AvEmpty.Icon>
-                  <TextBlock Text="📭" FontSize="28"/>
+                  <TextBlock Text="📭" FontSize="{DynamicResource Av.FontSize.XL}"/>
                 </empty:AvEmpty.Icon>
               </empty:AvEmpty>
             </card:AvCard>
@@ -249,17 +278,17 @@
                 <skeleton:AvSkeleton Width="120" Height="16"/>
               </StackPanel>
             </card:AvCard>
-            <card:AvCard Grid.Column="2" Header="极简卡片（无 Header，仅 Extra）" IsCollapsible="True">
+            <card:AvCard Grid.Column="2" Header="极简卡片（无标题，仅操作区）" IsCollapsible="True">
               <card:AvCard.Extra>
-                <btn:AvButton Content="操作" Variant="Outline" />
+                <btn:AvButton Content="操作" Variant="Outline"/>
               </card:AvCard.Extra>
-              <TextBlock Text="头部行仅剩折叠箭头 + Extra（:has-chrome = Extra 非空）" TextWrapping="Wrap" FontSize="13"/>
+              <TextBlock Text="头部仅显示折叠箭头与操作按钮。" TextWrapping="Wrap" Classes="demoLabel"/>
             </card:AvCard>
           </Grid>
         </StackPanel>
       </Border>
 
-    <controls:DemoFooter Key="CardDemo"/>
+      <controls:DemoFooter Key="CardDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

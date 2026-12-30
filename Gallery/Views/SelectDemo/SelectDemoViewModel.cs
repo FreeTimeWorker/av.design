@@ -95,15 +95,6 @@ public partial class SelectDemoViewModel : ObservableObject
     [ObservableProperty]
     private ObservableCollection<object> tagStyleSelectedItems = new();
 
-    [ObservableProperty]
-    private string tagBorderBrush = "#FFCCCCCC";
-
-    [ObservableProperty]
-    private string tagBackgroundBrush = "#FFF5F5F5";
-
-    [ObservableProperty]
-    private string tagForegroundBrush = "#FF333333";
-
     // SelectionChangedCommand 日志
     [ObservableProperty]
     private string selectionLog = "(无事件)";

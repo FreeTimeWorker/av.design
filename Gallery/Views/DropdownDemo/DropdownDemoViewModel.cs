@@ -117,11 +117,28 @@ public partial class DropdownDemoViewModel : ObservableObject
         => new()
         {
             Data = StreamGeometry.Parse(data),
-            Stroke = Brushes.Gray,
+            Stroke = ResolveBrush("Av.Brush.Text.Secondary"),
             StrokeThickness = 1.5,
             StrokeJoin = PenLineJoin.Round,
             Stretch = Stretch.Uniform,
         };
+
+    /// <summary>从当前主题解析语义画刷，避免在演示数据里写死颜色。</summary>
+    private static IBrush ResolveBrush(string key)
+    {
+        if (Application.Current is { } app
+            && app.TryFindResource(key, out var value)
+            && value is IBrush brush)
+        {
+            return brush;
+        }
+
+        return new SolidColorBrush(default(Color));
+    }
+
+    /// <summary>从当前主题解析语义颜色。</summary>
+    private static Color ResolveColor(string key)
+        => ResolveBrush(key) is ISolidColorBrush solid ? solid.Color : default;
 
     /// <summary>复杂菜单：图标 + InputGestureText + 禁用项 + 分隔线 + GroupName 分组头。</summary>
     public IReadOnlyList<AvMenuItem> ComplexMenu { get; } = new List<AvMenuItem>
@@ -244,9 +261,9 @@ public partial class DropdownDemoViewModel : ObservableObject
     /// <summary>自定义模板菜单数据（带颜色圆点 + 多行标题）。</summary>
     public IReadOnlyList<DemoColorItem> ColorMenu { get; } = new List<DemoColorItem>
     {
-        new("默认主题", Color.FromRgb(0x3B, 0x82, 0xF6)),
-        new("深色主题", Color.FromRgb(0x1E, 0x29, 0x3B)),
-        new("高对比度", Color.FromRgb(0xF5, 0x9E, 0x0B)),
+        new("默认主题", ResolveColor("Av.Brush.Primary.500")),
+        new("深色主题", ResolveColor("Av.Brush.Neutral.800")),
+        new("高对比度", ResolveColor("Av.Brush.Warning.500")),
     };
 
     [ObservableProperty]
