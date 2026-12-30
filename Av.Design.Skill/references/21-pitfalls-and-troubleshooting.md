@@ -238,7 +238,7 @@
 - 来源：`Av.Design.Templates/README.md` 第二节、卸载节。
 
 ### E3 模板名与参数
-- **症状**：`dotnet new av-gallery --AvDesignVersion 0.5.2` 不生效/报参数未知。
+- **症状**：`dotnet new av-gallery --AvDesignVersion 0.5.3` 不生效/报参数未知。
 - **根因**：`--AvDesignVersion` **只有 `av-app` 支持**；`av-gallery` 固定取模板发布时的版本。
 - **处置**：新项目用 `dotnet new av-app -o MyApp`（可取旧版本对齐既有项目）；读示例用 `dotnet new av-gallery -o MyGallery`。注意 `-o` 的目录名会成为**命名空间与程序集名**，Gallery 的主题工作副本目录也随之取名——改名请重新生成，别手工重命名目录。
 - 来源：`Av.Design.Templates/README.md` 使用节与模板参数节；`content/av-app/.template.config/template.json`（有 `AvDesignVersion`）、`content/av-gallery/.template.config/template.json`（无该 symbol）。

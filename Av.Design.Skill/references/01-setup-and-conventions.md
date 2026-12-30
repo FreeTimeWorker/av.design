@@ -32,7 +32,7 @@
 ```bat
 :: A. 从零开始（推荐）：生成"顶栏 + 侧导航壳 + 两页示例"的最小可运行工程
 dotnet new install Av.Design.Templates --force
-dotnet new av-app -o MyApp --AvDesignVersion 0.5.2
+dotnet new av-app -o MyApp --AvDesignVersion 0.5.3
 cd MyApp && dotnet run
 
 :: B. 既有项目手工接入：见下面第二节
@@ -54,7 +54,7 @@ dotnet new av-gallery -o MyGallery
   <TargetFramework>net10.0</TargetFramework>
 </PropertyGroup>
 <ItemGroup>
-  <PackageReference Include="Av.Design" Version="0.5.2" />
+  <PackageReference Include="Av.Design" Version="0.5.3" />
 </ItemGroup>
 ```
 

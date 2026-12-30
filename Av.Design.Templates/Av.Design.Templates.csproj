@@ -6,7 +6,7 @@
     <!-- 第二个分发单元：dotnet new 模板包（仓库级 Directory.Build.props 默认 IsPackable=false） -->
     <IsPackable>true</IsPackable>
     <PackageId>Av.Design.Templates</PackageId>
-    <Version>0.5.2</Version>
+    <Version>0.5.3</Version>
     <Authors>Av.Design</Authors>
     <Title>Av.Design 应用模板与示例（dotnet new）</Title>
     <Description>dotnet new 模板包，含两个模板：av-app 生成最小可运行应用骨架（导航壳 + 两页示例，已接好组件样式/默认主题/明暗切换）；av-gallery 生成完整的组件库示例工程（41 个组件演示页 + 主题编辑器 + 主题实验台），可运行、可照抄、可改造成业务页面。均只引用 Av.Design 单包、零项目引用。</Description>

@@ -26,6 +26,6 @@
     <PackageVersion Include="xunit.v3" Version="3.2.2" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
     <!-- av-gallery 模板生成的项目消费的已发布 Av.Design（仓库内 Gallery 改用 ProjectReference） -->
-    <PackageVersion Include="Av.Design" Version="0.5.2" />
+    <PackageVersion Include="Av.Design" Version="0.5.3" />
   </ItemGroup>
 </Project>
