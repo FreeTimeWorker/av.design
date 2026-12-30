@@ -45,7 +45,8 @@ public static class BrowserThemeBootstrap
         }
 
         var isDark = app.RequestedThemeVariant == ThemeVariant.Dark;
-        var primary = new OklchColor(0.66, 0.14, 220);
+        // 默认主色与 Gallery 顶栏默认色板「靛蓝 #3B82F6」一致（Oklch 0.6231 / 0.1880 / 259.8）。
+        var primary = new OklchColor(0.6231, 0.1880, 259.8);
         Apply(app, isDark, primary);
         // 预热另一套明暗主题，首次切换时无需再解析/合成。
         _ = GetTheme(!isDark, primary);

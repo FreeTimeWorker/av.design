@@ -4,37 +4,37 @@
        所有颜色与字号都走 Av 主题语义令牌，保证明暗主题与主色切换时整站一致。 -->
 
   <Style Selector="ScrollViewer.demoScroll">
-    <Setter Property="Padding" Value="28,20,28,32" />
+    <Setter Property="Padding" Value="32,24,32,48" />
   </Style>
 
   <Style Selector="StackPanel.demoPage">
-    <Setter Property="Spacing" Value="20" />
+    <Setter Property="Spacing" Value="24" />
     <Setter Property="MaxWidth" Value="1120" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
   </Style>
 
   <Style Selector="TextBlock.demoTitle">
-    <Setter Property="FontSize" Value="24" />
-    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="26" />
+    <Setter Property="FontWeight" Value="Medium" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Primary}" />
   </Style>
 
   <Style Selector="TextBlock.demoSubtitle">
-    <Setter Property="FontSize" Value="13" />
-    <Setter Property="LineHeight" Value="20" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="LineHeight" Value="22" />
     <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Secondary}" />
   </Style>
 
   <Style Selector="TextBlock.demoSectionTitle">
     <Setter Property="FontSize" Value="16" />
-    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontWeight" Value="Medium" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Primary}" />
   </Style>
 
   <Style Selector="TextBlock.demoSectionDesc">
     <Setter Property="FontSize" Value="13" />
-    <Setter Property="LineHeight" Value="20" />
+    <Setter Property="LineHeight" Value="21" />
     <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Secondary}" />
   </Style>
@@ -45,27 +45,27 @@
   </Style>
 
   <Style Selector="Border.demoCard">
-    <Setter Property="Background" Value="{DynamicResource CardBackground}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource ShellBorder}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Surface.Raised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Neutral.200}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="10" />
-    <Setter Property="Padding" Value="16" />
-    <Setter Property="BoxShadow" Value="0 1 2 0 #0D000000" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="20" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #0F0F172A, 0 4 16 0 #0A0F172A" />
   </Style>
 
   <!-- 代码示例块 -->
   <Style Selector="Border.demoCode">
-    <Setter Property="Background" Value="{DynamicResource SurfaceSubtle}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource ShellBorder}" />
+    <Setter Property="Background" Value="{DynamicResource Av.Brush.Surface.Base}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Av.Brush.Neutral.200}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="8" />
-    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="Padding" Value="14,12" />
   </Style>
 
   <Style Selector="SelectableTextBlock.demoCodeText">
     <Setter Property="FontFamily" Value="{DynamicResource Av.FontFamily.Mono}" />
     <Setter Property="FontSize" Value="12" />
-    <Setter Property="LineHeight" Value="19" />
+    <Setter Property="LineHeight" Value="20" />
     <Setter Property="TextWrapping" Value="NoWrap" />
     <Setter Property="Foreground" Value="{DynamicResource Av.Brush.Text.Primary}" />
   </Style>
