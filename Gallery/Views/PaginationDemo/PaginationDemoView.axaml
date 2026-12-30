@@ -14,95 +14,117 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <TextBlock Classes="demoTitle" Text="Pagination 分页"/>
-      <TextBlock Classes="demoSubtitle" Text="分页控件：页码、每页条数与跳转，纯展示型可独立复用。"/>
-      
+      <!-- 标题 -->
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Pagination 分页"/>
+        <TextBlock Classes="demoSubtitle" Text="分页控件：页码、每页条数与跳转，纯展示型可独立复用。"/>
+      </StackPanel>
 
-      <!-- ================= 区 1：基础分页 + 属性回显 ================= -->
+      <!-- 基础分页 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="1. 基础分页（含属性回显）" Classes="demoSectionTitle" />
-          <StackPanel Orientation="Horizontal" Spacing="16">
-            <TextBlock Text="{Binding TotalCount, StringFormat='总条数 {0}'}" FontSize="13"/>
-            <TextBlock Text="{Binding PageSize, StringFormat='每页 {0} 条'}" FontSize="13"/>
-            <TextBlock Text="{Binding PageIndex, StringFormat='当前页 {0}'}" FontSize="13"/>
-            <TextBlock Text="{Binding PageCount, StringFormat='总页数 {0}'}" FontSize="13"/>
-            <TextBlock Text="（首页无前导省略号；当前页为浅主色底 + 主色文字）" Classes="demoLabel" />
-          </StackPanel>
-          <av:AvPagination TotalCount="{Binding TotalCount}"
-                           PageIndex="{Binding PageIndex, Mode=TwoWay}"
-                           PageSize="{Binding PageSize, Mode=TwoWay}"
-                           HorizontalAlignment="Left"/>
-        </StackPanel>
-      </Border>
-
-      <!-- ================= 区 2：每页条数（自定义候选） ================= -->
-      <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="2. 每页条数切换（PageSizeOptions 自定义 5 / 10 / 25）" Classes="demoSectionTitle" />
-          <TextBlock Text="切换每页条数会触发 Reason=PageSize 事件，并实时重算总页数（页码保持，越界自动回钳）" Classes="demoSectionDesc" />
-          <av:AvPagination TotalCount="{Binding CustomTotalCount}"
-                           PageIndex="{Binding CustomPageIndex, Mode=TwoWay}"
-                           PageSize="{Binding CustomPageSize, Mode=TwoWay}"
-                           PageSizeOptions="{Binding CustomPageSizeOptions}"
-                           ShowQuickJumper="False"
-                           PageChangedCommand="{Binding LogPageChangedCommand}"
-                           HorizontalAlignment="Left"/>
-          <TextBlock Text="{Binding EventLogText}" Classes="demoSectionDesc" />
-        </StackPanel>
-      </Border>
-
-      <!-- ================= 区 3：快速跳页 + 三档尺寸 + 对齐 ================= -->
-      <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="3. 快速跳页 / 三档尺寸 / 右对齐" Classes="demoSectionTitle" />
-          <TextBlock Text="SM(24px) / MD(32px) / LG(40px) 三档；跳页输入回车提交，越界钳制、非法输入回显当前页" Classes="demoSectionDesc" />
-
+        <StackPanel Spacing="16">
           <StackPanel Spacing="4">
-            <TextBlock Text="Size = SM（紧凑工具栏）" Classes="demoLabel" />
-            <av:AvPagination TotalCount="128" PageSize="10" Size="SM"
-                             PageIndex="{Binding SmPageIndex, Mode=TwoWay}"
-                             ShowTotal="False" ShowSizeChanger="False"
-                             HorizontalAlignment="Left"/>
+            <TextBlock Text="基础分页" Classes="demoSectionTitle" />
+            <TextBlock Text="展示页码与上一页 / 下一页，并实时回显总条数、每页条数、当前页与总页数。" Classes="demoSectionDesc" />
           </StackPanel>
-
-          <StackPanel Spacing="4">
-            <TextBlock Text="Size = MD（默认）+ 快速跳页 + 右对齐" Classes="demoLabel" />
-            <av:AvPagination TotalCount="128" PageSize="10" ShowQuickJumper="True"
-                             HorizontalAlignment="Right"/>
-          </StackPanel>
-
-          <StackPanel Spacing="4">
-            <TextBlock Text="Size = LG（触屏 / 移动）" Classes="demoLabel" />
-            <av:AvPagination TotalCount="200" PageSize="10" Size="LG"
-                             PageIndex="{Binding LgPageIndex, Mode=TwoWay}"
-                             ShowSizeChanger="False"
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <TextBlock Text="{Binding TotalCount, StringFormat='总条数 {0}'}" Classes="demoLabel"/>
+              <TextBlock Text="{Binding PageSize, StringFormat='每页 {0} 条'}" Classes="demoLabel"/>
+              <TextBlock Text="{Binding PageIndex, StringFormat='当前页 {0}'}" Classes="demoLabel"/>
+              <TextBlock Text="{Binding PageCount, StringFormat='总页数 {0}'}" Classes="demoLabel"/>
+            </StackPanel>
+            <TextBlock Text="首页无前导省略号；当前页以浅主色底与主色文字突出显示。" Classes="demoLabel" />
+            <av:AvPagination TotalCount="{Binding TotalCount}"
+                             PageIndex="{Binding PageIndex, Mode=TwoWay}"
+                             PageSize="{Binding PageSize, Mode=TwoWay}"
                              HorizontalAlignment="Left"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ================= 区 4：禁用 / 空数据 / 单页边界 ================= -->
+      <!-- 每页条数切换 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="4. 禁用 / 空数据 / 单页边界" Classes="demoSectionTitle" />
-          <CheckBox Content="IsDisabled（整体禁用，含内部按钮与下拉）" IsChecked="{Binding IsDisabled, Mode=TwoWay}"/>
-          <av:AvPagination TotalCount="128" PageIndex="3" IsDisabled="{Binding IsDisabled}" HorizontalAlignment="Left"/>
-
-          <TextBlock Text="空数据（PageCount=0，页号区只剩 1；:empty 伪类）" Classes="demoLabel" />
-          <av:AvPagination TotalCount="0" ShowSizeChanger="False" HorizontalAlignment="Left"/>
-
-          <TextBlock Text="单页（TotalCount ≤ PageSize → 无省略号、上下页均禁用）" Classes="demoLabel" />
-          <av:AvPagination TotalCount="8" PageSize="10" PageIndex="{Binding SinglePageIndex, Mode=TwoWay}"
-                           ShowSizeChanger="False" HorizontalAlignment="Left"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="每页条数切换" Classes="demoSectionTitle" />
+            <TextBlock Text="自定义每页条数候选为 5、10、25；切换后会重算总页数并记录事件，页码越界时自动回到有效范围。" Classes="demoSectionDesc" />
+          </StackPanel>
+          <StackPanel Spacing="12">
+            <av:AvPagination TotalCount="{Binding CustomTotalCount}"
+                             PageIndex="{Binding CustomPageIndex, Mode=TwoWay}"
+                             PageSize="{Binding CustomPageSize, Mode=TwoWay}"
+                             PageSizeOptions="{Binding CustomPageSizeOptions}"
+                             ShowQuickJumper="False"
+                             PageChangedCommand="{Binding LogPageChangedCommand}"
+                             HorizontalAlignment="Left"/>
+            <TextBlock Text="{Binding EventLogText}" Classes="demoLabel" />
+          </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ================= 区 5：与 DataGrid 集成（本地切片，§12.1） ================= -->
+      <!-- 快速跳页、尺寸与对齐 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="5. 与 DataGrid 集成 — 本地切片（43 条全在内存）" Classes="demoSectionTitle" />
-          <TextBlock Text="TotalCount 绑全量集合数量，PageIndex / PageSize 双向绑定，切片结果给 DataGrid；表格 Editable=False（只读单元格文本可拖选 / Ctrl+C 复制）" Classes="demoSectionDesc" />
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="快速跳页、尺寸与对齐" Classes="demoSectionTitle" />
+            <TextBlock Text="提供紧凑、默认、宽松三档尺寸，可显示快速跳页输入框，并支持左右对齐。" Classes="demoSectionDesc" />
+          </StackPanel>
+
+          <StackPanel Spacing="12">
+            <StackPanel Spacing="6">
+              <TextBlock Text="紧凑尺寸（工具栏场景）" Classes="demoLabel" />
+              <av:AvPagination TotalCount="128" PageSize="10" Size="SM"
+                               PageIndex="{Binding SmPageIndex, Mode=TwoWay}"
+                               ShowTotal="False" ShowSizeChanger="False"
+                               HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+              <TextBlock Text="默认尺寸 + 快速跳页 + 右对齐" Classes="demoLabel" />
+              <av:AvPagination TotalCount="128" PageSize="10" ShowQuickJumper="True"
+                               HorizontalAlignment="Right"/>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+              <TextBlock Text="宽松尺寸（触屏场景）" Classes="demoLabel" />
+              <av:AvPagination TotalCount="200" PageSize="10" Size="LG"
+                               PageIndex="{Binding LgPageIndex, Mode=TwoWay}"
+                               ShowSizeChanger="False"
+                               HorizontalAlignment="Left"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 禁用、空数据与单页 -->
+      <Border Classes="demoCard">
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="禁用、空数据与单页" Classes="demoSectionTitle" />
+            <TextBlock Text="整体禁用时所有按钮与下拉均不可交互；无数据与仅有一页时展示对应的边界形态。" Classes="demoSectionDesc" />
+          </StackPanel>
+          <StackPanel Spacing="12">
+            <CheckBox Content="整体禁用" IsChecked="{Binding IsDisabled, Mode=TwoWay}"/>
+            <av:AvPagination TotalCount="128" PageIndex="3" IsDisabled="{Binding IsDisabled}" HorizontalAlignment="Left"/>
+
+            <TextBlock Text="空数据：仅保留页码 1" Classes="demoLabel" />
+            <av:AvPagination TotalCount="0" ShowSizeChanger="False" HorizontalAlignment="Left"/>
+
+            <TextBlock Text="仅一页：无省略号，上下页均禁用" Classes="demoLabel" />
+            <av:AvPagination TotalCount="8" PageSize="10" PageIndex="{Binding SinglePageIndex, Mode=TwoWay}"
+                             ShowSizeChanger="False" HorizontalAlignment="Left"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 与 DataGrid 集成：本地分页 -->
+      <Border Classes="demoCard">
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="与 DataGrid 集成 · 本地分页" Classes="demoSectionTitle" />
+            <TextBlock Text="全量数据保留在内存中（共 43 条），分页控件绑定总量与当前页，将当前页切片交给表格展示。" Classes="demoSectionDesc" />
+          </StackPanel>
           <Grid RowDefinitions="*,Auto">
             <grid:DataGrid Grid.Row="0"
                            ItemsSource="{Binding PagedRows}"
@@ -125,11 +147,13 @@
         </StackPanel>
       </Border>
 
-      <!-- ================= 区 6：与 DataGrid 集成（模拟服务端查询，§12.2） ================= -->
+      <!-- 与 DataGrid 集成：服务端查询 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="6. 与 DataGrid 集成 — 模拟服务端查询（共 137 条，每页 20）" Classes="demoSectionTitle" />
-          <TextBlock Text="PageChangedCommand 是唯一入口：翻页 → 延迟 400ms 模拟往返 → 回写 TotalCount / PageIndex；查询在途用 IsDisabled 挂起交互" Classes="demoSectionDesc" />
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="与 DataGrid 集成 · 服务端查询" Classes="demoSectionTitle" />
+            <TextBlock Text="翻页通过命令触发，模拟 400ms 往返后回写总量与页码；查询期间分页控件暂时禁用交互。共 137 条，每页 20 条。" Classes="demoSectionDesc" />
+          </StackPanel>
           <Grid RowDefinitions="*,Auto">
             <grid:DataGrid Grid.Row="0"
                            ItemsSource="{Binding ServerRows}"
@@ -151,19 +175,23 @@
                              PageChangedCommand="{Binding ReloadServerPageCommand}"
                              HorizontalAlignment="Right"/>
           </Grid>
-          <TextBlock Text="{Binding ServerLog}" Classes="demoSectionDesc" />
+          <TextBlock Text="{Binding ServerLog}" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
-      <!-- ================= 区 7：事件与命令双通道 ================= -->
+      <!-- 事件与命令日志 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="7. 事件与命令双通道日志" Classes="demoSectionTitle" />
-          <TextBlock Text="PageChanged 路由事件与 PageChangedCommand 命令同时可用；参数含 Old/New 页码、Old/New 每页条数与 Reason" Classes="demoSectionDesc" />
-          <av:AvPagination TotalCount="128" PageIndex="4"
-                           PageChangedCommand="{Binding LogPageChangedCommand}"
-                           HorizontalAlignment="Left"/>
-          <TextBlock Text="{Binding EventLogText}" FontSize="13" FontWeight="SemiBold"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="事件与命令日志" Classes="demoSectionTitle" />
+            <TextBlock Text="翻页既可通过命令处理，也会发出事件；事件参数包含新旧页码、每页条数与变化原因。" Classes="demoSectionDesc" />
+          </StackPanel>
+          <StackPanel Spacing="12">
+            <av:AvPagination TotalCount="128" PageIndex="4"
+                             PageChangedCommand="{Binding LogPageChangedCommand}"
+                             HorizontalAlignment="Left"/>
+            <TextBlock Text="{Binding EventLogText}" Classes="demoLabel" FontWeight="Medium"/>
+          </StackPanel>
         </StackPanel>
       </Border>
 
