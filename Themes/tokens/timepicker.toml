@@ -84,7 +84,7 @@ values = ["Width=60"]
 name = "Corner"
 kind = "radius"
 values = [
-  "TimePicker=8",
+  "TimePicker=6",
   "TimePicker.Panel=12",
   "TimePicker.Item=6"
 ]

@@ -66,12 +66,12 @@
                     Height="{DynamicResource Av.Double.Toast.ProgressBarHeight}"
                     Background="{DynamicResource Av.Brush.Toast.ProgressBar.Background}"
                     IsVisible="{TemplateBinding ShowProgress}"
-                    CornerRadius="0,0,7,7"
+                    CornerRadius="0,0,6,6"
                     Margin="-10,-2,-10,-10">
               <Border x:Name="PART_ProgressFill"
                       HorizontalAlignment="Left"
                       Background="{DynamicResource Av.Brush.Toast.ProgressBar.Fill.Info}"
-                      CornerRadius="0,0,7,7"/>
+                      CornerRadius="0,0,6,6"/>
             </Border>
           </Grid>
         </Border>

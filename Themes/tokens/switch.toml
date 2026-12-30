@@ -26,7 +26,7 @@ values = [
 [[tokens]]
 name = "SwitchFontSize"
 kind = "double"
-values = ["SM=12","MD=14","LG=15"]
+values = ["SM=12","MD=14","LG=16"]
 
 [[tokens]]
 name = "SwitchLabelGap"

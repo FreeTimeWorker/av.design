@@ -74,7 +74,7 @@ kind = "radius"
 values = [
   "Tabs.Segment.Track=9999",
   "Tabs.Segment.Thumb=9999",
-  "Tabs.Card=6",
+  "Tabs.Card=8",
   "Tabs.CloseButton=9999",
   "Tabs.AddButton=9999"
 ]

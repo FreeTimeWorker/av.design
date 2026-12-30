@@ -30,7 +30,7 @@ values = ["Inner.SM=6","Inner.MD=8","Inner.LG=10"]
 [[tokens]]
 name = "RadioButtonFontSize"
 kind = "double"
-values = ["SM=12","MD=14","LG=15"]
+values = ["SM=12","MD=14","LG=16"]
 
 # RadioButton 圆环与标签间距
 [[tokens]]

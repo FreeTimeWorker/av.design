@@ -38,7 +38,7 @@
                     BorderThickness="{DynamicResource Av.Thickness.Dropdown.Border}"
                     CornerRadius="{DynamicResource Av.Corner.Dropdown.Panel}"
                     Padding="{DynamicResource Av.Thickness.Dropdown.Panel.Padding}"
-                    BoxShadow="{DynamicResource Dropdown.Panel.BoxShadow}"
+                    BoxShadow="{DynamicResource Av.BoxShadows.Dropdown.Panel}"
                     Opacity="0"
                     RenderTransformOrigin="0.5,0">
               <Border.RenderTransform>
@@ -216,7 +216,7 @@
                     BorderThickness="{DynamicResource Av.Thickness.Dropdown.Border}"
                     CornerRadius="{DynamicResource Av.Corner.Dropdown.Panel}"
                     Padding="{DynamicResource Av.Thickness.Dropdown.Panel.Padding}"
-                    BoxShadow="{DynamicResource Dropdown.Panel.BoxShadow}"
+                    BoxShadow="{DynamicResource Av.BoxShadows.Dropdown.Panel}"
                     Opacity="0"
                     RenderTransformOrigin="0,0.5">
               <Border.RenderTransform>

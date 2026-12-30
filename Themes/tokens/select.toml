@@ -27,7 +27,7 @@ states = [
 [[tokens]]
 name = "Corner"
 kind = "radius"
-values = ["Select=4", "Select.Popup=4"]
+values = ["Select=6", "Select.Popup=8"]
 
 [[tokens]]
 name = "Thickness"

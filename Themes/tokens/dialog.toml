@@ -41,7 +41,7 @@ values = [
   "Dialog.MinHeight=120",
   "Dialog.Title.FontSize=16",
   "Dialog.CloseButtonSize=24",
-  "Dialog.Button.Height=36",
+  "Dialog.Button.Height=32",
   "Dialog.Spacing=16",
   "Dialog.IconSize=24",
   "Dialog.Message.FontSize=14"
@@ -69,7 +69,7 @@ values = [
 [[tokens]]
 name = "Corner"
 kind = "radius"
-values = ["Dialog=8", "Dialog.Button=4"]
+values = ["Dialog=12", "Dialog.Button=6"]
 
 # ── 动画时长令牌 ──
 
@@ -90,4 +90,4 @@ values = ["Dialog.Show=CubicEaseOut", "Dialog.Hide=CubicEaseIn"]
 [[tokens]]
 name = "BoxShadows"
 kind = "boxshadow"
-values = ["Dialog=0 8 32 0 #1A000000"]
+values = ["Dialog=0 8 24 0 #1A0F172A, 0 24 64 0 #1F0F172A"]

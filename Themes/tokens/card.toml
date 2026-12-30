@@ -53,9 +53,9 @@ name = "Corner"
 kind = "radius"
 values = [
   "Card.RadiusXS=4",
-  "Card.RadiusSM=6",
-  "Card.RadiusMD=8",
-  "Card.RadiusLG=12"
+  "Card.RadiusSM=8",
+  "Card.RadiusMD=12",
+  "Card.RadiusLG=16"
 ]
 
 # ---- 动画时长（2 个 duration） ----
@@ -81,6 +81,6 @@ values = [
 name = "BoxShadows"
 kind = "boxshadow"
 values = [
-  "Card=0 2 8 0 #1A000000",
-  "Card.Hover=0 6 16 0 #1A000000"
+  "Card=0 1 2 0 #0F0F172A, 0 4 16 0 #0A0F172A",
+  "Card.Hover=0 2 4 0 #140F172A, 0 12 28 0 #140F172A"
 ]

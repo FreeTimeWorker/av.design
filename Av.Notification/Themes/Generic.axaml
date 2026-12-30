@@ -4,6 +4,7 @@
     <ResourceDictionary>
       <!-- 内置图标几何（统一图标语言，无主题变体差异）：组件资源作用域兜底，键值同源 icons.toml 的 Av.Geometry.Icon.*，ThemeManager.Apply 后由主题字典覆盖 -->
       <Geometry x:Key="Av.Geometry.Icon.CloseFilled">M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z</Geometry>
+      <CornerRadius x:Key="Av.Corner.Notification">12</CornerRadius>
     </ResourceDictionary>
   </Styles.Resources>
   <StyleInclude Source="avares://Av.Notification/Themes/Notification.Template.axaml"/>

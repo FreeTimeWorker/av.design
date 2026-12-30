@@ -63,7 +63,7 @@
                     Width="{DynamicResource Av.Double.Steps.Item.Spacing}"
                     Height="{DynamicResource Av.Double.Steps.Line.Thickness}"
                     Background="{DynamicResource Av.Brush.Steps.Line.Bg}"
-                    CornerRadius="2"
+                    CornerRadius="4"
                     IsHitTestVisible="False">
               <!-- Navigation 箭头（默认隐藏，:variant-navigation 显示，填充 = 分段色） -->
               <Path x:Name="PART_LineArrow"

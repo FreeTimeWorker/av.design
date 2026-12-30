@@ -29,10 +29,10 @@ public class AvNumberInputTemplateStyleTests
     }
 
     [AvaloniaTheory]
-    [InlineData(TextBoxSize.XS, 26, 12)]
-    [InlineData(TextBoxSize.SM, 30, 13)]
-    [InlineData(TextBoxSize.MD, 34, 14)]
-    [InlineData(TextBoxSize.LG, 42, 15)]
+    [InlineData(TextBoxSize.XS, 24, 12)]
+    [InlineData(TextBoxSize.SM, 28, 13)]
+    [InlineData(TextBoxSize.MD, 32, 14)]
+    [InlineData(TextBoxSize.LG, 40, 16)]
     public void InnerTextBox_MatchesOuterSize_AndDrawsNoOwnChrome(TextBoxSize size, double expectedHeight, double expectedFontSize)
     {
         EnsureStylesLoaded();

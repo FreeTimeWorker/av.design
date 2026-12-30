@@ -67,4 +67,4 @@ values = ["Drawer.Show=CubicEaseOut", "Drawer.Hide=CubicEaseIn"]
 [[tokens]]
 name = "BoxShadows"
 kind = "boxshadow"
-values = ["Drawer=0 0 16 0 #1A000000"]
+values = ["Drawer=0 0 24 0 #140F172A, 0 0 64 0 #1F0F172A"]

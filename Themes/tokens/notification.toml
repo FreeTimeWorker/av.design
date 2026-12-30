@@ -13,6 +13,11 @@ states = [
 ]
 
 [[tokens]]
+name = "Corner"
+kind = "radius"
+values = ["Notification=12"]
+
+[[tokens]]
 name = "BoxShadows"
 kind = "boxshadow"
-values = ["Notification=0 4 12 0 #1A000000"]
+values = ["Notification=0 4 12 0 #0F0F172A, 0 12 32 0 #140F172A"]
