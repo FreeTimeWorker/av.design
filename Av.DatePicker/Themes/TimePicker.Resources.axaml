@@ -8,39 +8,39 @@
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Default">
       <!-- 整体外观 -->
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#F5F5F5"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Focus" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Disabled" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground.Disabled" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Placeholder" Color="#B2A8A8A8"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#F4F5F7"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#C0C4CB"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Focus" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Disabled" Color="#C0C4CB"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground.Disabled" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Placeholder" Color="#B2A6ABB2"/>
 
       <!-- 触发按钮 -->
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Default" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Hover" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Pressed" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Disabled" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Hover" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Pressed" Color="#53FFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Default" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Hover" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Pressed" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Disabled" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Hover" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Pressed" Color="#E0ECFF"/>
 
       <!-- 弹出面板 -->
       <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shadow" Color="#26000000"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Column.Header.Foreground" Color="#929292"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Muted" Color="#B2A8A8A8"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Disabled" Color="#7A7A7A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shadow" Color="#260F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Column.Header.Foreground" Color="#8B8F97"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Muted" Color="#B2A6ABB2"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Disabled" Color="#6E7278"/>
       <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Selected" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Hover" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground" Color="#636363"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground.Hover" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Hover" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Pressed" Color="#53FFFF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Hover" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground" Color="#55585D"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground.Hover" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Hover" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Pressed" Color="#E0ECFF"/>
 
       <!-- 尺寸值 -->
       <x:Double x:Key="Av.Double.TimePicker.Panel.Width">240</x:Double>
@@ -51,49 +51,49 @@
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Light">
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#F5F5F5"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#BEBEBE"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#F4F5F7"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#C0C4CB"/>
       <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#3A3A3A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#323334"/>
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#ABABAB"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#636363"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Focus" Color="#0074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Placeholder" Color="#B2636363"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Background" Color="#A8ABAF"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border" Color="#5F636A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Focus" Color="#135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Placeholder" Color="#B25F636A"/>
 
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Default" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Hover" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Pressed" Color="#00628E"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Hover" Color="#929292"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Default" Color="#777B81"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Hover" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Pressed" Color="#004AB2"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Hover" Color="#8F9298"/>
 
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Background" Color="#262626"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Column.Header.Foreground" Color="#636363"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Muted" Color="#B2525252"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Disabled" Color="#929292"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Background" Color="#252729"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Border" Color="#3F4348"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Divider" Color="#3F4348"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Column.Header.Foreground" Color="#5F636A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Muted" Color="#B24F5359"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Disabled" Color="#8F9298"/>
       <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Foreground.Selected" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Hover" Color="#333333"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#00628E"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground" Color="#929292"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground.Hover" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Hover" Color="#333333"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Hover" Color="#303337"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Item.Background.Selected" Color="#004AB2"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground" Color="#8F9298"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Foreground.Hover" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Hover" Color="#303337"/>
 
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Disabled" Color="#636363"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Error" Color="#971A20"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground.Disabled" Color="#929292"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shadow" Color="#26000000"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Pressed" Color="#003E67"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Pressed" Color="#003E67"/>
-      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Disabled" Color="#929292"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Disabled" Color="#5F636A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Border.Error" Color="#932324"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Foreground.Disabled" Color="#8F9298"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shadow" Color="#260F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Panel.Shortcut.Background.Pressed" Color="#002D73"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Background.Pressed" Color="#002D73"/>
+      <SolidColorBrush x:Key="Av.Brush.TimePicker.Trigger.Icon.Disabled" Color="#8F9298"/>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 

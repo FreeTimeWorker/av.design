@@ -8,11 +8,12 @@ namespace Av.Theme.Contrast;
 /// Phase 6 默认文本对比策略实现。
 /// 策略说明：
 ///  1. 以 Neutral 调色板中 (Light=50 / Dark=700) 的 L 作为代表背景亮度 backgroundL。
-///  2. 若 backgroundL > 0.55 视为“浅底”→ 采用深色文字基准 (Primary≈0.18 / Secondary≈0.32)。
-///     否则视为“深底”→ 采用浅色文字基准 (Primary≈0.87 / Secondary≈0.74)。
-///  3. Inverse 取与 Primary 相反的明度端；Disabled 在 Secondary 基础上附加 alpha=0.7 衰减（仍保持 ≥3:1 可读）。
-///  4. Chroma 固定 0.02（近中性灰，保证可读），Hue 复用主题 PrimaryHue 保持协调。
-///  5. 结果以 source 表达式 oklch:L:C:H + Alpha 输出，由 ThemeManager 解析生成颜色 / Brush。
+///  2. 若 backgroundL > 0.55 视为“浅底”→ 采用深色文字层级：Primary≈0.18 / Secondary≈0.48 /
+///     Inverse≈0.90 / Disabled≈0.50（alpha 0.75）。
+///     否则视为“深底”→ 采用浅色文字层级：Primary≈0.92 / Secondary≈0.68 /
+///     Inverse≈0.16 / Disabled≈0.62（alpha 0.78）。
+///  3. Chroma 固定 0.010（近中性灰，保证可读），Hue 复用主题 PrimaryHue 保持协调。
+///  4. 结果以 source 表达式 oklch:L:C:H + Alpha 输出，由 ThemeManager 解析生成颜色 / Brush。
 /// </summary>
 public sealed class DefaultContrastAdjuster : IContrastAdjuster
 {
@@ -35,13 +36,14 @@ public sealed class DefaultContrastAdjuster : IContrastAdjuster
 
         bool lightBackground = backgroundL > 0.55; // 阈值可抽象配置
         double hue = theme.PrimaryBase.H;          // 使用主色 Hue 保持体系统一
-        const double chroma = 0.02;                // 固定低色度提升可读性
+        const double chroma = 0.010;               // 固定低色度提升可读性
 
         // 2. 按背景类别设定主/次文本目标明度
-        double primaryL = lightBackground ? 0.18 : 0.87;
-        double secondaryL = lightBackground ? 0.32 : 0.74; // Secondary 更靠近背景，层级更低
-        double inversePrimaryL = lightBackground ? 0.87 : 0.18; // Inverse 与 Primary 对调
-        double disabledAlpha = 0.7; // Disabled 透明度衰减（0.45 时浅底上只剩 ~2.4:1，内容不可辨）
+        double primaryL = lightBackground ? 0.18 : 0.92;
+        double secondaryL = lightBackground ? 0.48 : 0.68; // Secondary 更靠近背景，层级更低
+        double inversePrimaryL = lightBackground ? 0.90 : 0.16; // Inverse 与 Primary 对调
+        double disabledL = lightBackground ? 0.50 : 0.62;
+        double disabledAlpha = lightBackground ? 0.75 : 0.78; // 保持禁用文字可辨
 
         double chosenL;      // 选中的目标明度
         double? alpha = null; // 可选透明度
@@ -54,7 +56,7 @@ public sealed class DefaultContrastAdjuster : IContrastAdjuster
             case "Inverse":
                 chosenL = inversePrimaryL; break;
             case "Disabled":
-                chosenL = secondaryL; // 与 Secondary 基调一致再加透明度
+                chosenL = disabledL;
                 alpha = disabledAlpha; break;
             default:
                 chosenL = primaryL; break; // 未知状态回退 Primary

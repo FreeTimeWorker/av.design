@@ -6,25 +6,25 @@
     <ResourceDictionary x:Key="Default">
       <!-- 画刷 -->
       <SolidColorBrush x:Key="Av.Brush.Dialog.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Border" Color="#D4D4D4"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Border" Color="#D7DBE1"/>
       <SolidColorBrush x:Key="Av.Brush.Dialog.Mask" Color="#80000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Title.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground" Color="#A8A8A8"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground.Hover" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Background" Color="#00A6D5"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Title.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground" Color="#A6ABB2"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground.Hover" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Background" Color="#448BFE"/>
       <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Foreground" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Background" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Foreground" Color="#636363"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Info" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Warning" Color="#CA8000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Question" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Info" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Warning" Color="#CA8000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Question" Color="#00A6D5"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Background" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Foreground" Color="#55585D"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Info" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Warning" Color="#BF8100"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Question" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Info" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Warning" Color="#BF8100"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Question" Color="#448BFE"/>
 
       <!-- 尺寸 -->
       <x:Double x:Key="Av.Double.Dialog.Width.SM">320</x:Double>
@@ -64,51 +64,51 @@
 
     <ResourceDictionary x:Key="Light">
       <SolidColorBrush x:Key="Av.Brush.Dialog.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Border" Color="#D4D4D4"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Border" Color="#D7DBE1"/>
       <SolidColorBrush x:Key="Av.Brush.Dialog.Mask" Color="#80000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Title.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground" Color="#A8A8A8"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground.Hover" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Background" Color="#00A6D5"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Title.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground" Color="#A6ABB2"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground.Hover" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Background" Color="#448BFE"/>
       <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Foreground" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Background" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Foreground" Color="#636363"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Info" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Warning" Color="#CA8000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Question" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Info" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Warning" Color="#CA8000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Question" Color="#00A6D5"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Background" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Foreground" Color="#55585D"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Info" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Warning" Color="#BF8100"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Question" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Info" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Warning" Color="#BF8100"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Question" Color="#448BFE"/>
       <CornerRadius x:Key="Av.Corner.Dialog">8</CornerRadius>
       <CornerRadius x:Key="Av.Corner.Dialog.Button">4</CornerRadius>
       <BoxShadows x:Key="Av.BoxShadows.Dialog">0 8 32 0 #1A000000</BoxShadows>
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Background" Color="#262626"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Border" Color="#424242"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Background" Color="#252729"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Border" Color="#3F4348"/>
       <SolidColorBrush x:Key="Av.Brush.Dialog.Mask" Color="#80000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Title.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground" Color="#525252"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground.Hover" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Background" Color="#0074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Foreground" Color="#1B1B1B"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Background" Color="#333333"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Foreground" Color="#ABABAB"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Info" Color="#0074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Warning" Color="#965000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Error" Color="#AC3131"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Question" Color="#0074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Info" Color="#0074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Warning" Color="#965000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Error" Color="#AC3131"/>
-      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Question" Color="#0074A1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Title.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground" Color="#4F5359"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.CloseButton.Foreground.Hover" Color="#777B81"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Background" Color="#135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Primary.Foreground" Color="#1A1B1C"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Background" Color="#303337"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.Button.Secondary.Foreground" Color="#A8ABAF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Info" Color="#135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Warning" Color="#865900"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Error" Color="#A73735"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Icon.Question" Color="#135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Info" Color="#135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Warning" Color="#865900"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Error" Color="#A73735"/>
+      <SolidColorBrush x:Key="Av.Brush.Dialog.MessageBox.Border.Question" Color="#135BCA"/>
       <CornerRadius x:Key="Av.Corner.Dialog">8</CornerRadius>
       <CornerRadius x:Key="Av.Corner.Dialog.Button">4</CornerRadius>
       <BoxShadows x:Key="Av.BoxShadows.Dialog">0 8 32 0 #1A000000</BoxShadows>

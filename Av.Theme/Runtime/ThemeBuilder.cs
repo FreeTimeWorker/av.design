@@ -23,11 +23,11 @@ public static class ThemeBuilder
         public string Name { get; set; } = "Generated";
         /// <summary>是否为暗色模式（影响调色板 L 分布与部分规则）。</summary>
         public bool IsDark { get; set; }
-        /// <summary>主色基准（只主要使用其 C/H 值；L 被调色板分布覆盖）。</summary>
-        public OklchColor PrimaryBase { get; set; } = new(0.66, 0.14, 220);
+        /// <summary>主色基准（主要使用其 C/H 值；L 被调色板分布覆盖）。默认 #3B82F6 对应的 Oklch(0.6231, 0.1880, 259.8)。</summary>
+        public OklchColor PrimaryBase { get; set; } = new(0.6231, 0.1880, 259.8);
         /// <summary>可选次级色基准；未提供时自动从 Primary 偏移 Hue +40°。</summary>
         public OklchColor? SecondaryBase { get; set; }
-        /// <summary>可选中性色基准；未提供时按明暗模式给出默认 L / 低 Chroma。</summary>
+        /// <summary>可选中性色基准；未提供时按明暗模式给出默认 L、低 Chroma 0.012 与主色相。</summary>
         public OklchColor? NeutralBase { get; set; }
         /// <summary>信息色基准（默认蓝 Hue=210）。</summary>
         public OklchColor? InfoBase { get; set; }
@@ -198,9 +198,9 @@ public static class ThemeBuilder
         var secondary = OverrideHex("Secondary") ?? opt.SecondaryBase
             ?? new OklchColor(primary.L, primary.C, NormalizeHue(primary.H + 40));
 
-        // Neutral: 纯无彩（C=0），Hue 与 Primary 接近；暗色/亮色模式给不同 L 初值。
+        // Neutral: 近中性（C=0.012），Hue 与 Primary 一致；暗色/亮色模式给不同 L 初值。
         var neutral = OverrideHex("Neutral") ?? opt.NeutralBase
-            ?? new OklchColor(opt.IsDark ? 0.55 : 0.60, 0, primary.H);
+            ?? new OklchColor(opt.IsDark ? 0.55 : 0.60, 0.012, primary.H);
 
         // 角色色：根据 Primary C 做轻微 clamp，Hue 固定。
         var info = OverrideHex("Info") ?? opt.InfoBase ?? new OklchColor(primary.L, ClampC(primary.C, 0.12), 210);
@@ -233,7 +233,7 @@ public static class ThemeBuilder
             case "success": hue = 145; break;
             case "warning": hue = 75; break;
             case "error": hue = 25; break;
-            case "neutral": hue = baseHue; return new OklchColor(primary.L, 0.02, hue);
+            case "neutral": hue = baseHue; return new OklchColor(primary.L, 0.012, hue);
             default:
                 // 未知角色：基于主色 hue 均匀 +60° 步进扩散。
                 hue = NormalizeHue(baseHue + 60 * (index % 6 + 1));

@@ -19,10 +19,10 @@ internal sealed class TextBoxRule : ISemanticRule
             bool dark = theme.IsDark;
             mapped = path switch
             {
-                // ---- Background (Outline 默认)：纸面纯色（亮=纯白 / 暗=纯深灰），灰白档会呈现禁用感 ----
-                "Background" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
-                "Background.Hover" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
-                "Background.Focus" => new SemanticResource(key, dark ? "palette:Neutral:800" : "#FFFFFF"),
+                // ---- Background (Outline 默认)：纸面纯色（亮=纯白 / 暗=深灰纸面 #1E222A） ----
+                "Background" => new SemanticResource(key, dark ? "#1E222A" : "#FFFFFF"),
+                "Background.Hover" => new SemanticResource(key, dark ? "#1E222A" : "#FFFFFF"),
+                "Background.Focus" => new SemanticResource(key, dark ? "#1E222A" : "#FFFFFF"),
                 // 禁用态一律"实色画刷 + 模板不再叠整体 Opacity"：取值口径见 DisabledTone。
                 "Background.Disabled" => DisabledTone.Fill(key, dark),
 
@@ -32,8 +32,8 @@ internal sealed class TextBoxRule : ISemanticRule
                 "Background.Filled.Focus" => new SemanticResource(key, dark ? "palette:Neutral:700" : "palette:Neutral:100"),
 
                 // ---- Border ----
-                "Border" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:300"),
-                "Border.Hover" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:400"),
+                "Border" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:200"),
+                "Border.Hover" => new SemanticResource(key, dark ? "palette:Primary:300" : "palette:Primary:500"),
                 "Border.Focus" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
                 "Border.Error" => new SemanticResource(key, "palette:Error:500"),
                 "Border.Disabled" => DisabledTone.Border(key, dark),
@@ -43,7 +43,7 @@ internal sealed class TextBoxRule : ISemanticRule
                 "Foreground.Disabled" => DisabledTone.Foreground(key, dark),
 
                 // ---- Placeholder ----
-                "Placeholder" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:400", 0.7),
+                "Placeholder" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:500", dark ? 0.70 : 0.65),
 
                 // ---- Icon (Prefix / Suffix) ----
                 "Icon" => new SemanticResource(key, dark ? "palette:Neutral:300" : "palette:Neutral:500"),
@@ -53,7 +53,7 @@ internal sealed class TextBoxRule : ISemanticRule
                 "Caret" => new SemanticResource(key, "palette:Primary:500"),
 
                 // ---- Selection ----
-                "Selection" => new SemanticResource(key, dark ? "palette:Primary:600" : "palette:Primary:200", dark ? 0.6 : 0.55),
+                "Selection" => new SemanticResource(key, dark ? "palette:Primary:500" : "palette:Primary:200", dark ? 0.6 : 0.45),
 
                 // ---- Count (字数统计) ----
                 "Count" => new SemanticResource(key, dark ? "palette:Neutral:400" : "palette:Neutral:500"),

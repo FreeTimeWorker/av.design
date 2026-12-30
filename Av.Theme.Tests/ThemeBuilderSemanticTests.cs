@@ -85,7 +85,9 @@ public class ThemeBuilderSemanticTests
 
         [[tokens]]
         name = "Button"
-        states = ["Background","Background.Hover","Background.Pressed","Foreground"]
+        states = ["Background","Background.Hover","Background.Pressed","Foreground",
+                  "Background.Secondary","Background.Danger",
+                  "Content.OnPrimary","Content.OnDanger","Content.OnSecondary"]
 
         [[tokens]]
         name = "Skeleton"
@@ -102,7 +104,7 @@ public class ThemeBuilderSemanticTests
             Name = "Inline",
             IsDark = isDark,
             KeysToml = InlineKeys,
-            PrimaryBase = new Av.Theme.Coloring.OklchColor(0.66, 0.14, 220)
+            PrimaryBase = new Av.Theme.Coloring.OklchColor(0.6231, 0.1880, 259.8)
         }).Theme;
 
     [Fact]
@@ -117,40 +119,55 @@ public class ThemeBuilderSemanticTests
     public void ButtonRule_Maps_Background_And_States()
     {
         var light = BuildInline(false);
-        Assert.Equal("palette:Primary:500", light.Semantic["Av.Brush.Button.Background"].Source);
-        Assert.Equal("palette:Primary:600", light.Semantic["Av.Brush.Button.Background.Hover"].Source);
-        Assert.Equal("palette:Primary:700", light.Semantic["Av.Brush.Button.Background.Pressed"].Source);
+        Assert.Equal("palette:Primary:600", light.Semantic["Av.Brush.Button.Background"].Source);
+        Assert.Equal("palette:Primary:700", light.Semantic["Av.Brush.Button.Background.Hover"].Source);
+        Assert.Equal("palette:Primary:800", light.Semantic["Av.Brush.Button.Background.Pressed"].Source);
         Assert.Equal("palette:Neutral:900", light.Semantic["Av.Brush.Button.Foreground"].Source);
+        Assert.Equal("#FFFFFF", light.Semantic["Av.Brush.Button.Content.OnPrimary"].Source);
+        Assert.Equal("#FFFFFF", light.Semantic["Av.Brush.Button.Content.OnDanger"].Source);
+        Assert.Equal("palette:Neutral:100", light.Semantic["Av.Brush.Button.Background.Secondary"].Source);
+        Assert.Equal("palette:Neutral:900", light.Semantic["Av.Brush.Button.Content.OnSecondary"].Source);
+        Assert.Equal("palette:Error:600", light.Semantic["Av.Brush.Button.Background.Danger"].Source);
 
         var dark = BuildInline(true);
+        Assert.Equal("palette:Primary:500", dark.Semantic["Av.Brush.Button.Background"].Source);
         Assert.Equal("palette:Primary:400", dark.Semantic["Av.Brush.Button.Background.Hover"].Source);
-        Assert.Equal("palette:Primary:500", dark.Semantic["Av.Brush.Button.Background.Pressed"].Source);
+        Assert.Equal("palette:Primary:600", dark.Semantic["Av.Brush.Button.Background.Pressed"].Source);
         Assert.Equal("palette:Neutral:50", dark.Semantic["Av.Brush.Button.Foreground"].Source);
+        Assert.Equal("palette:Neutral:700", dark.Semantic["Av.Brush.Button.Background.Secondary"].Source);
     }
 
     [Fact]
     public void TextBrushRule_Delegates_To_Contrast_Adjuster()
     {
         var light = BuildInline(false);
-        Assert.StartsWith("oklch:0.1800", light.Semantic["Av.Brush.Text.Primary"].Source); // 浅底 → 深色文字
-        Assert.Equal(0.7, light.Semantic["Av.Brush.Text.Disabled"].Alpha); // 0.45 时浅底上只剩 ~2.4:1
+        Assert.StartsWith("oklch:0.1800:0.0100", light.Semantic["Av.Brush.Text.Primary"].Source); // 浅底 → 深色文字
+        Assert.StartsWith("oklch:0.4800:0.0100", light.Semantic["Av.Brush.Text.Secondary"].Source);
+        Assert.StartsWith("oklch:0.9000:0.0100", light.Semantic["Av.Brush.Text.Inverse"].Source);
+        Assert.Equal(0.75, light.Semantic["Av.Brush.Text.Disabled"].Alpha);
+        Assert.StartsWith("oklch:0.5000:0.0100", light.Semantic["Av.Brush.Text.Disabled"].Source);
 
         var dark = BuildInline(true);
-        Assert.StartsWith("oklch:0.8700", dark.Semantic["Av.Brush.Text.Primary"].Source); // 深底 → 浅色文字
+        Assert.StartsWith("oklch:0.9200:0.0100", dark.Semantic["Av.Brush.Text.Primary"].Source); // 深底 → 浅色文字
+        Assert.StartsWith("oklch:0.6800:0.0100", dark.Semantic["Av.Brush.Text.Secondary"].Source);
+        Assert.StartsWith("oklch:0.1600:0.0100", dark.Semantic["Av.Brush.Text.Inverse"].Source);
+        Assert.Equal(0.78, dark.Semantic["Av.Brush.Text.Disabled"].Alpha);
+        Assert.StartsWith("oklch:0.6200:0.0100", dark.Semantic["Av.Brush.Text.Disabled"].Source);
     }
 
     [Fact]
     public void SurfaceRule_Maps_Modes_To_Neutral_Steps()
     {
         var light = BuildInline(false);
-        Assert.Equal("palette:Neutral:50", light.Semantic["Av.Color.Surface.Base"].Source);
-        Assert.Equal("palette:Neutral:100", light.Semantic["Av.Color.Surface.Container"].Source);
-        Assert.Equal("palette:Neutral:200", light.Semantic["Av.Color.Surface.Raised"].Source);
+        Assert.Equal("#F6F7F9", light.Semantic["Av.Color.Surface.Base"].Source);
+        Assert.Equal("#FFFFFF", light.Semantic["Av.Color.Surface.Container"].Source);
+        Assert.Equal("#FFFFFF", light.Semantic["Av.Color.Surface.Raised"].Source);
         Assert.Equal("color:Av.Color.Surface.Base", light.Semantic["Av.Brush.Surface.Base"].Source);
 
         var dark = BuildInline(true);
-        Assert.Equal("palette:Neutral:700", dark.Semantic["Av.Color.Surface.Base"].Source);
-        Assert.Equal("palette:Neutral:500", dark.Semantic["Av.Color.Surface.Raised"].Source);
+        Assert.Equal("#111318", dark.Semantic["Av.Color.Surface.Base"].Source);
+        Assert.Equal("#171A20", dark.Semantic["Av.Color.Surface.Container"].Source);
+        Assert.Equal("#1E222A", dark.Semantic["Av.Color.Surface.Raised"].Source);
     }
 
     [Fact]
@@ -158,7 +175,7 @@ public class ThemeBuilderSemanticTests
     {
         var light = BuildInline(false);
         Assert.Equal("#80000000", light.Semantic["Av.Brush.Foo.Mask"].Source);
-        Assert.Equal("#1A000000", light.Semantic["Av.Brush.Foo.Shadow"].Source);
+        Assert.Equal("#1A0F172A", light.Semantic["Av.Brush.Foo.Shadow"].Source);
     }
 
     [Fact]
@@ -177,7 +194,7 @@ public class ThemeBuilderSemanticTests
     public void GenericComponentBrushRule_Skeleton_Takeover_Mapping()
     {
         var light = BuildInline(false);
-        Assert.Equal("palette:Neutral:200", light.Semantic["Av.Brush.Skeleton.Bg"].Source);
+        Assert.Equal("palette:Neutral:100", light.Semantic["Av.Brush.Skeleton.Bg"].Source);
         Assert.Equal("palette:Neutral:100", light.Semantic["Av.Brush.Skeleton.BgAnimated"].Source);
 
         var dark = BuildInline(true);
@@ -201,7 +218,7 @@ public class ThemeBuilderSemanticTests
     public void FormControls_Backgrounds_Use_Paper_Solids()
     {
         // 输入/数据承载组件背景=纸面纯色（对齐 Dialog/Alert 容器惯例）：灰白档会呈现禁用感。
-        // 亮=纯白 #FFFFFF；暗=纯深灰 Neutral:800；表头/Filled 低一档做分层（100/700）。
+        // 亮=纯白 #FFFFFF；暗=深灰纸面 #1E222A（未改动的表体仍为 Neutral:800）；表头/Filled 低一档做分层（100/700）。
         var light = BuildReal(false).Theme;
         Assert.Equal("#FFFFFF", light.Semantic["Av.Brush.TextBox.Background"].Source);
         Assert.Equal("#FFFFFF", light.Semantic["Av.Brush.TextBox.Background.Focus"].Source);
@@ -214,12 +231,12 @@ public class ThemeBuilderSemanticTests
         Assert.Equal("palette:Neutral:100", light.Semantic["Av.Brush.Tree.Header.Background"].Source);
         Assert.Equal("#FFFFFF", light.Semantic["Av.Brush.Select.Background"].Source);
         Assert.Equal("#FFFFFF", light.Semantic["Av.Brush.Select.Dropdown.Background"].Source);
-        // 暗色=纯深灰纸面
+        // 暗色=深灰纸面
         var dark = BuildReal(true).Theme;
-        Assert.Equal("palette:Neutral:800", dark.Semantic["Av.Brush.TextBox.Background"].Source);
+        Assert.Equal("#1E222A", dark.Semantic["Av.Brush.TextBox.Background"].Source);
         Assert.Equal("palette:Neutral:800", dark.Semantic["Av.Brush.DataGrid.Body.Background"].Source);
         Assert.Equal("palette:Neutral:700", dark.Semantic["Av.Brush.DataGrid.Header.Background"].Source);
-        Assert.Equal("palette:Neutral:800", dark.Semantic["Av.Brush.Select.Dropdown.Background"].Source);
+        Assert.Equal("#1E222A", dark.Semantic["Av.Brush.Select.Dropdown.Background"].Source);
     }
 
     [Fact]
@@ -234,28 +251,117 @@ public class ThemeBuilderSemanticTests
         Assert.Equal("palette:Primary:400", light.Semantic["Av.Brush.Tree.Row.Selected"].Source);
         Assert.Equal(0.18, light.Semantic["Av.Brush.Tree.Row.Selected"].Alpha);
         Assert.Equal("palette:Primary:400", light.Semantic["Av.Brush.DataGrid.Row.Selected"].Source);
-        Assert.Equal("palette:Primary:400", light.Semantic["Av.Brush.Select.Option.Selected"].Source);
+        Assert.Equal("palette:Primary:500", light.Semantic["Av.Brush.Select.Option.Selected"].Source);
+        Assert.Equal(0.10, light.Semantic["Av.Brush.Select.Option.Selected"].Alpha);
         // 选中+悬停加深一档（custom 容器兜底样式消费，对齐 Tree.Row.Selected.Hover）
-        Assert.Equal("palette:Primary:400", light.Semantic["Av.Brush.Select.Option.Selected.Hover"].Source);
-        Assert.Equal(0.28, light.Semantic["Av.Brush.Select.Option.Selected.Hover"].Alpha);
+        Assert.Equal("palette:Primary:500", light.Semantic["Av.Brush.Select.Option.Selected.Hover"].Source);
+        Assert.Equal(0.16, light.Semantic["Av.Brush.Select.Option.Selected.Hover"].Alpha);
         // 选项默认透明（继承面板底）；已选项强调色两态可读
         Assert.Equal("#00000000", light.Semantic["Av.Brush.Select.Option"].Source);
         Assert.Equal("palette:Primary:600", light.Semantic["Av.Brush.Select.Accent"].Source);
 
         var dark = BuildReal(true).Theme;
         Assert.Equal("#FFFFFF", dark.Semantic["Av.Brush.Select.Option.Hover"].Source);
-        Assert.Equal(0.32, dark.Semantic["Av.Brush.Select.Option.Selected"].Alpha);
-        Assert.Equal(0.44, dark.Semantic["Av.Brush.Select.Option.Selected.Hover"].Alpha);
-        Assert.Equal("palette:Primary:200", dark.Semantic["Av.Brush.Select.Accent"].Source);
+        Assert.Equal(0.20, dark.Semantic["Av.Brush.Select.Option.Selected"].Alpha);
+        Assert.Equal(0.28, dark.Semantic["Av.Brush.Select.Option.Selected.Hover"].Alpha);
+        Assert.Equal("palette:Primary:300", dark.Semantic["Av.Brush.Select.Accent"].Source);
     }
 
     [Fact]
-    public void Neutral_Base_Is_Achromatic()
+    public void Neutral_Base_Is_Near_Achromatic_And_Tracks_Primary_Hue()
     {
-        // Neutral 基准色纯无彩（C=0），黑白/自定义彩色主题下中性底无主题色相污染
+        // Neutral 基准色近中性（C=0.012），带极轻主色相；避免纯灰的苍白感，同时不产生明显色偏
         var theme = BuildReal(false).Theme;
         var neutralBase = theme.Palettes["Neutral"].Values.First();
-        Assert.Equal(0, neutralBase.C);
+        Assert.InRange(neutralBase.C, 0.0, 0.005);
+        Assert.Equal(theme.PrimaryBase.H, neutralBase.H, 6);
+    }
+
+    [Fact]
+    public void TextBox_Rule_Uses_Refreshed_Neutral_Border_And_Placeholder()
+    {
+        var light = BuildReal(false).Theme;
+        Assert.Equal("palette:Neutral:200", light.Semantic["Av.Brush.TextBox.Border"].Source);
+        Assert.Equal("palette:Primary:500", light.Semantic["Av.Brush.TextBox.Border.Hover"].Source);
+        Assert.Equal("palette:Neutral:500", light.Semantic["Av.Brush.TextBox.Placeholder"].Source);
+        Assert.Equal(0.65, light.Semantic["Av.Brush.TextBox.Placeholder"].Alpha);
+        Assert.Equal("palette:Primary:200", light.Semantic["Av.Brush.TextBox.Selection"].Source);
+        Assert.Equal(0.45, light.Semantic["Av.Brush.TextBox.Selection"].Alpha);
+
+        var dark = BuildReal(true).Theme;
+        Assert.Equal("palette:Neutral:600", dark.Semantic["Av.Brush.TextBox.Border"].Source);
+        Assert.Equal("palette:Primary:300", dark.Semantic["Av.Brush.TextBox.Border.Hover"].Source);
+        Assert.Equal("palette:Neutral:400", dark.Semantic["Av.Brush.TextBox.Placeholder"].Source);
+        Assert.Equal(0.70, dark.Semantic["Av.Brush.TextBox.Placeholder"].Alpha);
+        Assert.Equal("palette:Primary:500", dark.Semantic["Av.Brush.TextBox.Selection"].Source);
+        Assert.Equal(0.6, dark.Semantic["Av.Brush.TextBox.Selection"].Alpha);
+    }
+
+    [Fact]
+    public void Select_Rule_Uses_Refreshed_Surfaces_And_Tag_Colors()
+    {
+        var light = BuildReal(false).Theme;
+        Assert.Equal("palette:Neutral:200", light.Semantic["Av.Brush.Select.Border"].Source);
+        Assert.Equal("palette:Neutral:900", light.Semantic["Av.Brush.Select.Foreground"].Source);
+        Assert.Equal("palette:Neutral:500", light.Semantic["Av.Brush.Select.Watermark"].Source);
+        Assert.Equal(0.65, light.Semantic["Av.Brush.Select.Watermark"].Alpha);
+        Assert.Equal("palette:Primary:100", light.Semantic["Av.Brush.Select.Tag.Background"].Source);
+        Assert.Equal("palette:Primary:700", light.Semantic["Av.Brush.Select.Tag.Foreground"].Source);
+        Assert.Equal("palette:Neutral:100", light.Semantic["Av.Brush.Select.Separator"].Source);
+
+        var dark = BuildReal(true).Theme;
+        Assert.Equal("palette:Neutral:600", dark.Semantic["Av.Brush.Select.Border"].Source);
+        Assert.Equal("palette:Neutral:50", dark.Semantic["Av.Brush.Select.Foreground"].Source);
+        Assert.Equal("palette:Primary:800", dark.Semantic["Av.Brush.Select.Tag.Background"].Source);
+        Assert.Equal("palette:Primary:600", dark.Semantic["Av.Brush.Select.Tag.Border"].Source);
+        Assert.Equal("palette:Neutral:700", dark.Semantic["Av.Brush.Select.Separator"].Source);
+    }
+
+    [Fact]
+    public void White_Text_On_Filled_Buttons_Meets_WCAG_AA()
+    {
+        var light = BuildReal(false).Theme;
+        var lightBtn = light.Palettes["Primary"]["600"].ToRgb();
+        Assert.True(ContrastRatio(Avalonia.Media.Colors.White, lightBtn) >= 4.5,
+            $"白字对浅色 Primary:600 对比度不足：{ContrastRatio(Avalonia.Media.Colors.White, lightBtn):F2}:1");
+
+        var dark = BuildReal(true).Theme;
+        var darkBtn = dark.Palettes["Primary"]["500"].ToRgb();
+        Assert.True(ContrastRatio(Avalonia.Media.Colors.White, darkBtn) >= 4.5,
+            $"白字对深色 Primary:500 对比度不足：{ContrastRatio(Avalonia.Media.Colors.White, darkBtn):F2}:1");
+    }
+
+    [Fact]
+    public void Light_Secondary_Text_Has_Readable_Hierarchy()
+    {
+        var theme = BuildReal(false).Theme;
+        var secondary = ParseOklch(theme.Semantic["Av.Brush.Text.Secondary"].Source).ToRgb();
+        var surface = Avalonia.Media.Color.Parse("#F6F7F9");
+        var ratio = ContrastRatio(secondary, surface);
+        Assert.InRange(ratio, 5.0, 7.0);
+    }
+
+    private static Av.Theme.Coloring.OklchColor ParseOklch(string source)
+    {
+        var parts = source.Split(':');
+        return new Av.Theme.Coloring.OklchColor(
+            double.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture),
+            double.Parse(parts[2], System.Globalization.CultureInfo.InvariantCulture),
+            double.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    private static double ContrastRatio(Avalonia.Media.Color a, Avalonia.Media.Color b)
+    {
+        static double Linear(byte channel)
+        {
+            var c = channel / 255.0;
+            return c <= 0.04045 ? c / 12.92 : Math.Pow((c + 0.055) / 1.055, 2.4);
+        }
+        static double Luminance(Avalonia.Media.Color c)
+            => 0.2126 * Linear(c.R) + 0.7152 * Linear(c.G) + 0.0722 * Linear(c.B);
+        var la = Luminance(a);
+        var lb = Luminance(b);
+        return (Math.Max(la, lb) + 0.05) / (Math.Min(la, lb) + 0.05);
     }
 
     [Fact]

@@ -11,23 +11,23 @@
     <ResourceDictionary x:Key="Default">
       <!-- 画刷 -->
       <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A0F172A"/>
       <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#8000A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#7A7A7A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#8B8F97"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#80448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#8B8F97"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#C0C4CB"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#6E7278"/>
 
       <!-- 尺寸 -->
       <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MinWidth">160</x:Double>
@@ -61,23 +61,23 @@
     <ResourceDictionary x:Key="Light">
       <!-- 画刷 -->
       <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A0F172A"/>
       <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#8000A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#7A7A7A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#8B8F97"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#80448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#8B8F97"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#C0C4CB"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#6E7278"/>
 
       <!-- 尺寸 -->
       <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MinWidth">160</x:Double>
@@ -110,24 +110,24 @@
 
     <ResourceDictionary x:Key="Dark">
       <!-- 画刷 -->
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Background" Color="#262626"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background" Color="#262626"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#333333"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#333333"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#333333"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#929292"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#929292"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#0074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#800074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#333333"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#636363"/>
-      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#7A7A7A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Background" Color="#1E222A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Border" Color="#3F4348"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Menu.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background" Color="#1E222A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Background.Disabled" Color="#303337"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Hover" Color="#303337"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Bg.Pressed" Color="#303337"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Foreground.Disabled" Color="#8F9298"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon" Color="#777B81"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Icon.Disabled" Color="#8F9298"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Checked" Color="#135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Item.Focus" Color="#80135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Bg.Hover" Color="#303337"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.SubMenu.Icon" Color="#777B81"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.Separator" Color="#5F636A"/>
+      <SolidColorBrush x:Key="Av.Brush.Dropdown.GroupHeader.Label" Color="#8F9298"/>
 
       <!-- 尺寸 -->
       <x:Double x:Key="Av.Double.Dropdown.Panel.Size.MinWidth">160</x:Double>

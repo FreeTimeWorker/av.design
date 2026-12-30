@@ -6,28 +6,28 @@
     <ResourceDictionary x:Key="Default">
       <!-- 画刷 -->
       <SolidColorBrush x:Key="Av.Brush.Toast.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#47AB4F"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#CA8000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#A8A8A8"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#47AB4F"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#CA8000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#6AFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#B4FFB7"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#FFE67C"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#FFCDC3"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#28EBFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#90EF94"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#FFC451"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#FFAAA1"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#52A557"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#BF8100"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#A6ABB2"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#52A557"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#BF8100"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#F0F6FF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#E7FCE7"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#FFF3E4"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#FFF2F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#C6DCFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#B0EDB1"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#FFD395"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#FFCDC8"/>
 
       <!-- 尺寸 -->
       <x:Double x:Key="Av.Double.Toast.FontSize.SM">12</x:Double>
@@ -65,58 +65,58 @@
 
     <ResourceDictionary x:Key="Light">
       <SolidColorBrush x:Key="Av.Brush.Toast.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#D4D4D4"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#47AB4F"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#CA8000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#A8A8A8"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#E8E8E8"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#00A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#47AB4F"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#CA8000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#E3645F"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#6AFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#B4FFB7"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#FFE67C"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#FFCDC3"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#28EBFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#90EF94"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#FFC451"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#FFAAA1"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#52A557"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#BF8100"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#A6ABB2"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#E9EBEF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#52A557"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#BF8100"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#DB6660"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#F0F6FF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#E7FCE7"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#FFF3E4"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#FFF2F0"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#C6DCFF"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#B0EDB1"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#FFD395"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#FFCDC8"/>
       <CornerRadius x:Key="Av.Corner.Toast">8</CornerRadius>
       <BoxShadows x:Key="Av.BoxShadows.Toast">0 4 12 0 #1A000000</BoxShadows>
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
-      <SolidColorBrush x:Key="Av.Brush.Toast.Background" Color="#262626"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#0074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#00791C"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#965000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#AC3131"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#525252"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#333333"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#0074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#00791C"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#965000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#AC3131"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#002148"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#002800"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#3D0000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#4A0000"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#003E67"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#004400"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#5C1C00"/>
-      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#6D0000"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Background" Color="#252729"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Border" Color="#3F4348"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Info" Color="#135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Success" Color="#1F772A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Warning" Color="#865900"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Icon.Error" Color="#A73735"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground" Color="#4F5359"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.CloseButton.Foreground.Hover" Color="#777B81"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Background" Color="#303337"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Info" Color="#135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Success" Color="#1F772A"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Warning" Color="#865900"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.ProgressBar.Fill.Error" Color="#A73735"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Background" Color="#0D1A30"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Background" Color="#101F10"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Background" Color="#241807"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Background" Color="#2A1312"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Info.Border" Color="#002D73"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Success.Border" Color="#003F0B"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Warning.Border" Color="#472D00"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Type.Error.Border" Color="#5F1113"/>
       <CornerRadius x:Key="Av.Corner.Toast">8</CornerRadius>
       <BoxShadows x:Key="Av.BoxShadows.Toast">0 4 12 0 #1A000000</BoxShadows>
 
-      <SolidColorBrush x:Key="Av.Brush.Toast.Shadow" Color="#1A000000"/>
+      <SolidColorBrush x:Key="Av.Brush.Toast.Shadow" Color="#1A0F172A"/>
     </ResourceDictionary>
 
   </ResourceDictionary.ThemeDictionaries>

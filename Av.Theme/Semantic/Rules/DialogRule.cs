@@ -31,7 +31,7 @@ internal sealed class DialogRule : ISemanticRule
                 "Mask" => new SemanticResource(key, "#80000000"),
 
                 // ---- Shadow（阴影）----
-                "Shadow" => new SemanticResource(key, "#1A000000"),
+                "Shadow" => new SemanticResource(key, "#1A0F172A"),
 
                 // ---- Title（标题）----
                 "Title.Foreground" => new SemanticResource(key, dark ? "palette:Neutral:50" : "palette:Neutral:900"),

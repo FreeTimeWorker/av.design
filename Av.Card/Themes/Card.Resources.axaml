@@ -13,15 +13,15 @@
     <ResourceDictionary x:Key="Default">
       <!-- 画刷（§5.1，10 个；Light 默认） -->
       <SolidColorBrush x:Key="Av.Brush.Card.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#929292"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#8000A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#BEBEBE"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#8B8F97"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#80448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#8B8F97"/>
 
       <!-- 尺寸（§5.2，6 个） -->
       <x:Double x:Key="Av.Double.Card.Header.FontSizeXS">12</x:Double>
@@ -55,15 +55,15 @@
 
     <ResourceDictionary x:Key="Light">
       <SolidColorBrush x:Key="Av.Brush.Card.Background" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#BEBEBE"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#3A3A3A"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#929292"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#8000A6D5"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#BEBEBE"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#D7DBE1"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#323334"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#6E7278"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#8B8F97"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#80448BFE"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#8B8F97"/>
       <CornerRadius x:Key="Av.Corner.Card.RadiusXS">4</CornerRadius>
       <CornerRadius x:Key="Av.Corner.Card.RadiusSM">6</CornerRadius>
       <CornerRadius x:Key="Av.Corner.Card.RadiusMD">8</CornerRadius>
@@ -73,16 +73,16 @@
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
-      <SolidColorBrush x:Key="Av.Brush.Card.Background" Color="#262626"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#424242"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#C4C4C4"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#7A7A7A"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#636363"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A000000"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#800074A1"/>
-      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#424242"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Background" Color="#1E222A"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Border" Color="#3F4348"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Header.Border" Color="#3F4348"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Footer.Border" Color="#3F4348"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Foreground" Color="#C3C4C6"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.TextFg" Color="#8F9298"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Description" Color="#5F636A"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.Shadow" Color="#1A0F172A"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.FocusRing" Color="#80135BCA"/>
+      <SolidColorBrush x:Key="Av.Brush.Card.CollapseIcon" Color="#777B81"/>
       <CornerRadius x:Key="Av.Corner.Card.RadiusXS">4</CornerRadius>
       <CornerRadius x:Key="Av.Corner.Card.RadiusSM">6</CornerRadius>
       <CornerRadius x:Key="Av.Corner.Card.RadiusMD">8</CornerRadius>

@@ -175,11 +175,11 @@ public class ThemeManagerTests : IDisposable
         ThemeManager.Instance.Apply(theme);
 
         var dict = FindAvThemeDictionary()!;
-        // Av.Brush.Button.Background → ButtonRule → palette:Primary:500
+        // Av.Brush.Button.Background → ButtonRule → palette:Primary:600（亮色主按钮）
         Assert.True(dict.TryGetValue("Av.Brush.Button.Background", out var brushObj));
         var brush = Assert.IsType<SolidColorBrush>(brushObj);
 
-        var primary = (Color)dict["Av.Color.Primary.500"]!;
+        var primary = (Color)dict["Av.Color.Primary.600"]!;
         Assert.Equal(primary, brush.Color);
     }
 

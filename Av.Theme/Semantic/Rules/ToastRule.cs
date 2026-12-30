@@ -29,7 +29,7 @@ internal sealed class ToastRule : ISemanticRule
                 "Border" => new SemanticResource(key, dark ? "palette:Neutral:600" : "palette:Neutral:200"),
 
                 // ---- Shadow（阴影）----
-                "Shadow" => new SemanticResource(key, "#1A000000"),
+                "Shadow" => new SemanticResource(key, "#1A0F172A"),
 
                 // ---- Icon（图标颜色）----
                 "Icon.Info" => new SemanticResource(key, dark ? "palette:Primary:400" : "palette:Primary:500"),
