@@ -12,7 +12,7 @@
              xmlns:controls="clr-namespace:AvGallery.Controls">
 
   <UserControl.Resources>
-    <!-- Avatar 图标（StreamGeometry，§18 区 11） -->
+    <!-- 头像图标 -->
     <StreamGeometry x:Key="IconUser">M12,4 A4,4 0 1 1 8,8 A4,4 0 0 1 12,4 M12,14 C15.3,14 20,15.7 20,19 L20,20 L4,20 L4,19 C4,15.7 8.7,14 12,14</StreamGeometry>
     <StreamGeometry x:Key="IconBell">M12,2 C8.7,2 6,4.7 6,8 L6,12 L4,15 L20,15 L18,12 L18,8 C18,4.7 15.3,2 12,2 M9.5,17 A2.5,2.5 0 0 0 14.5,17</StreamGeometry>
     <StreamGeometry x:Key="IconStar">M10,1 L12.5,6.5 L18.5,7.2 L14,11.4 L15.3,17.3 L10,14.3 L4.7,17.3 L6,11.4 L1.5,7.2 L7.5,6.5 Z</StreamGeometry>
@@ -23,38 +23,39 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
-      <TextBlock Classes="demoTitle" Text="Marker 标签 / 徽标 / 头像"/>
-<TextBlock Classes="demoSubtitle" Text="标签、徽标与头像：多种形态与配色。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Marker 标签 / 徽标 / 头像"/>
+        <TextBlock Classes="demoSubtitle" Text="标签、徽标与头像组件，提供多种形态、尺寸与配色。"/>
+      </StackPanel>
 
-      <!-- ==================== 区 1：Tag 基础 ==================== -->
+      <!-- 标签样式 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. Tag 基础" Classes="demoSectionTitle" />
-          <TextBlock Text="Content（文本/图标内容）+ Variant 三变体并排对比（Solid 主色默认 / Outline / Soft）" Classes="demoSectionDesc" />
+          <TextBlock Text="标签样式" Classes="demoSectionTitle" />
+          <TextBlock Text="标签提供实心、描边与柔和三种样式，也可放入自定义内容。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="16">
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Solid" Classes="demoLabel" />
+              <TextBlock Text="实心" Classes="demoLabel" />
               <marker:AvTag Content="进行中"/>
               <marker:AvTag Content="已完成" Variant="Solid"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Outline" Classes="demoLabel" />
+              <TextBlock Text="描边" Classes="demoLabel" />
               <marker:AvTag Content="草稿" Variant="Outline"/>
               <marker:AvTag Content="仅查看" Variant="Outline"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Soft" Classes="demoLabel" />
+              <TextBlock Text="柔和" Classes="demoLabel" />
               <marker:AvTag Content="筛选" Variant="Soft"/>
               <marker:AvTag Content="测试环境" Variant="Soft"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="任意内容" Classes="demoLabel" />
+              <TextBlock Text="自定义内容" Classes="demoLabel" />
               <marker:AvTag>
                 <marker:AvTag.Content>
                   <StackPanel Orientation="Horizontal" Spacing="4">
-                    <TextBlock Text="★" FontSize="11"/>
-                    <TextBlock Text="收藏" FontSize="13"/>
+                    <TextBlock Text="★"/>
+                    <TextBlock Text="收藏"/>
                   </StackPanel>
                 </marker:AvTag.Content>
               </marker:AvTag>
@@ -63,204 +64,193 @@
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 2：Tag 主题色 ==================== -->
+      <!-- 标签配色 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. Tag 主题色" Classes="demoSectionTitle" />
-          <TextBlock Text="Color 用主题色键（Av.Brush.*.500 系列）+ 任意十六进制色，三变体 × 多色矩阵" Classes="demoSectionDesc" />
+          <TextBlock Text="标签配色" Classes="demoSectionTitle" />
+          <TextBlock Text="标签颜色跟随主题语义色，并自动适配深浅底色上的文字颜色。" Classes="demoSectionDesc" />
           <StackPanel Spacing="12">
-            <!-- Solid 变体 × 主题色 -->
             <StackPanel Orientation="Horizontal" Spacing="16">
-              <TextBlock Text="Solid" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
-              <marker:AvTag Content="Primary" Color="{DynamicResource Av.Brush.Primary.500}"/>
-              <marker:AvTag Content="Success" Color="{DynamicResource Av.Brush.Success.500}"/>
-              <marker:AvTag Content="Warning" Color="{DynamicResource Av.Brush.Warning.500}"/>
-              <marker:AvTag Content="Error" Color="{DynamicResource Av.Brush.Error.500}"/>
-              <marker:AvTag Content="Info" Color="#13C2C2"/>
-              <marker:AvTag Content="#1677FF" Color="#1677FF"/>
+              <TextBlock Text="实心" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
+              <marker:AvTag Content="主色" Color="{DynamicResource Av.Brush.Primary.500}"/>
+              <marker:AvTag Content="成功" Color="{DynamicResource Av.Brush.Success.500}"/>
+              <marker:AvTag Content="警告" Color="{DynamicResource Av.Brush.Warning.500}"/>
+              <marker:AvTag Content="错误" Color="{DynamicResource Av.Brush.Error.500}"/>
             </StackPanel>
-            <!-- Outline 变体 × 主题色 -->
             <StackPanel Orientation="Horizontal" Spacing="16">
-              <TextBlock Text="Outline" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
-              <marker:AvTag Content="Primary" Variant="Outline" Color="{DynamicResource Av.Brush.Primary.500}"/>
-              <marker:AvTag Content="Success" Variant="Outline" Color="{DynamicResource Av.Brush.Success.500}"/>
-              <marker:AvTag Content="Warning" Variant="Outline" Color="{DynamicResource Av.Brush.Warning.500}"/>
-              <marker:AvTag Content="Error" Variant="Outline" Color="{DynamicResource Av.Brush.Error.500}"/>
-              <marker:AvTag Content="Info" Variant="Outline" Color="#13C2C2"/>
+              <TextBlock Text="描边" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
+              <marker:AvTag Content="主色" Variant="Outline" Color="{DynamicResource Av.Brush.Primary.500}"/>
+              <marker:AvTag Content="成功" Variant="Outline" Color="{DynamicResource Av.Brush.Success.500}"/>
+              <marker:AvTag Content="警告" Variant="Outline" Color="{DynamicResource Av.Brush.Warning.500}"/>
+              <marker:AvTag Content="错误" Variant="Outline" Color="{DynamicResource Av.Brush.Error.500}"/>
             </StackPanel>
-            <!-- Soft 变体 × 主题色 -->
             <StackPanel Orientation="Horizontal" Spacing="16">
-              <TextBlock Text="Soft" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
-              <marker:AvTag Content="Primary" Variant="Soft" Color="{DynamicResource Av.Brush.Primary.500}"/>
-              <marker:AvTag Content="Success" Variant="Soft" Color="{DynamicResource Av.Brush.Success.500}"/>
-              <marker:AvTag Content="Warning" Variant="Soft" Color="{DynamicResource Av.Brush.Warning.500}"/>
-              <marker:AvTag Content="Error" Variant="Soft" Color="{DynamicResource Av.Brush.Error.500}"/>
-              <marker:AvTag Content="Info" Variant="Soft" Color="#13C2C2"/>
+              <TextBlock Text="柔和" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
+              <marker:AvTag Content="主色" Variant="Soft" Color="{DynamicResource Av.Brush.Primary.500}"/>
+              <marker:AvTag Content="成功" Variant="Soft" Color="{DynamicResource Av.Brush.Success.500}"/>
+              <marker:AvTag Content="警告" Variant="Soft" Color="{DynamicResource Av.Brush.Warning.500}"/>
+              <marker:AvTag Content="错误" Variant="Soft" Color="{DynamicResource Av.Brush.Error.500}"/>
             </StackPanel>
-            <!-- 亮色 Solid（亮度判定：白字 ↔ 深字自动切换，§12.2） -->
             <StackPanel Orientation="Horizontal" Spacing="16">
-              <TextBlock Text="亮度判定" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
-              <marker:AvTag Content="浅黄底" Color="#FAAD14"/>
-              <marker:AvTag Content="浅蓝底" Color="#91CAFF"/>
-              <marker:AvTag Content="深紫底" Color="#722ED1"/>
+              <TextBlock Text="深浅底色" Width="56" VerticalAlignment="Center" Classes="demoLabel" />
+              <marker:AvTag Content="浅黄色底" Color="{DynamicResource Av.Brush.Warning.200}"/>
+              <marker:AvTag Content="浅蓝色底" Color="{DynamicResource Av.Brush.Primary.200}"/>
+              <marker:AvTag Content="深色底" Color="{DynamicResource Av.Brush.Primary.700}"/>
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 3：Tag 尺寸 ==================== -->
+      <!-- 标签尺寸 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. Tag 尺寸" Classes="demoSectionTitle" />
-          <TextBlock Text="Size XS/SM/MD/LG 四档并排（观察高度/字号/内边距差异）" Classes="demoSectionDesc" />
+          <TextBlock Text="标签尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="支持超小、小、中、大四档尺寸。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="XS" Classes="demoLabel" />
-              <marker:AvTag Content="XS 尺寸" Size="XS"/>
+              <TextBlock Text="超小" Classes="demoLabel" />
+              <marker:AvTag Content="超小尺寸" Size="XS"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="SM" Classes="demoLabel" />
-              <marker:AvTag Content="SM 尺寸" Size="SM"/>
+              <TextBlock Text="小" Classes="demoLabel" />
+              <marker:AvTag Content="小尺寸" Size="SM"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="MD" Classes="demoLabel" />
-              <marker:AvTag Content="MD 尺寸" Size="MD"/>
+              <TextBlock Text="中" Classes="demoLabel" />
+              <marker:AvTag Content="中尺寸" Size="MD"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="LG" Classes="demoLabel" />
-              <marker:AvTag Content="LG 尺寸" Size="LG"/>
+              <TextBlock Text="大" Classes="demoLabel" />
+              <marker:AvTag Content="大尺寸" Size="LG"/>
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 4：Tag 可关闭 ==================== -->
+      <!-- 可关闭标签 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. Tag 可关闭" Classes="demoSectionTitle" />
-          <TextBlock Text="IsClosable + Closed 事件日志（关闭后自动从容器移除；键盘 Tab + Enter 可操作）。业务方在事件中设 e.Handled=true 可接管移除" Classes="demoSectionDesc" />
+          <TextBlock Text="可关闭标签" Classes="demoSectionTitle" />
+          <TextBlock Text="点击关闭按钮移除标签，也可在事件中接管移除逻辑。" Classes="demoSectionDesc" />
           <WrapPanel>
-            <marker:AvTag Content="可关闭（默认移除）" IsClosable="True" Closed="OnTagClosed" Margin="0,0,8,8"/>
-            <marker:AvTag Content="Handled 接管" IsClosable="True" Closed="OnTagClosedHandled" Margin="0,0,8,8"/>
-            <marker:AvTag Content="可关闭 + 主题色" IsClosable="True" Color="{DynamicResource Av.Brush.Error.500}" Closed="OnTagClosed" Margin="0,0,8,8"/>
-            <marker:AvTag Content="可关闭 + Soft" IsClosable="True" Variant="Soft" Closed="OnTagClosed" Margin="0,0,8,8"/>
+            <marker:AvTag Content="默认移除" IsClosable="True" Closed="OnTagClosed" Margin="0,0,8,8"/>
+            <marker:AvTag Content="事件接管" IsClosable="True" Closed="OnTagClosedHandled" Margin="0,0,8,8"/>
+            <marker:AvTag Content="强调色标签" IsClosable="True" Color="{DynamicResource Av.Brush.Error.500}" Closed="OnTagClosed" Margin="0,0,8,8"/>
+            <marker:AvTag Content="柔和样式" IsClosable="True" Variant="Soft" Closed="OnTagClosed" Margin="0,0,8,8"/>
           </WrapPanel>
           <TextBlock Text="{Binding TagCloseLog}" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 5：Badge 计数 ==================== -->
+      <!-- 徽标计数 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. Badge 计数（独立包裹）" Classes="demoSectionTitle" />
-          <TextBlock Text="包裹用法：徽标中心锚定右上角、半身外溢；Value 双向增减（-10/+10）" Classes="demoSectionDesc" />
+          <TextBlock Text="徽标计数" Classes="demoSectionTitle" />
+          <TextBlock Text="徽标附着在宿主右上角，数字可随操作增减。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="32">
             <marker:AvBadge Value="{Binding CartCount}" Max="99" VerticalAlignment="Center">
               <btn:AvButton Content="购物车" Command="{Binding SubtractTenCommand}" Variant="Outline" />
             </marker:AvBadge>
             <marker:AvBadge Value="{Binding CartCount}" Max="99" Color="{DynamicResource Av.Brush.Error.500}" VerticalAlignment="Center">
-              <btn:AvButton Content="红色徽标" Command="{Binding AddTenCommand}" Variant="Outline" />
+              <btn:AvButton Content="强调色徽标" Command="{Binding AddTenCommand}" Variant="Outline" />
             </marker:AvBadge>
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-              <btn:AvButton Content="-10" Command="{Binding SubtractTenCommand}" Variant="Outline" />
-              <TextBlock Text="{Binding CartCount, StringFormat='CartCount = {0}'}" VerticalAlignment="Center"/>
-              <btn:AvButton Content="+10" Command="{Binding AddTenCommand}" Variant="Outline" />
+              <btn:AvButton Content="减少" Command="{Binding SubtractTenCommand}" Variant="Outline" />
+              <TextBlock Text="{Binding CartCount, StringFormat='当前数量：{0}'}" VerticalAlignment="Center"/>
+              <btn:AvButton Content="增加" Command="{Binding AddTenCommand}" Variant="Outline" />
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 6：Badge 截断 ==================== -->
+      <!-- 徽标上限 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. Badge 截断" Classes="demoSectionTitle" />
-          <TextBlock Text="Value 95→105 滑动观察 99+；Max 自定义（如 10 → 10+）" Classes="demoSectionDesc" />
+          <TextBlock Text="徽标上限" Classes="demoSectionTitle" />
+          <TextBlock Text="数值超过上限时显示为「99+」，上限可随时调整。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="32">
             <marker:AvBadge Value="{Binding TruncateValue}" Max="{Binding CustomMax}" VerticalAlignment="Center">
               <btn:AvButton Content="订单消息" Variant="Outline" />
             </marker:AvBadge>
             <StackPanel Spacing="8">
-              <TextBlock Text="{Binding TruncateValue, StringFormat='Value = {0:0}'}" Classes="demoLabel" />
+              <TextBlock Text="{Binding TruncateValue, StringFormat='数值：{0:0}'}" Classes="demoLabel" />
               <Slider Minimum="95" Maximum="105" Value="{Binding TruncateValue}" Width="240"/>
-              <TextBlock Text="{Binding CustomMax, StringFormat='Max = {0:0}'}" Classes="demoLabel" />
+              <TextBlock Text="{Binding CustomMax, StringFormat='上限：{0:0}'}" Classes="demoLabel" />
               <Slider Minimum="1" Maximum="99" Value="{Binding CustomMax}" Width="240"/>
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 7：Badge Dot ==================== -->
+      <!-- 圆点徽标 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. Badge Dot" Classes="demoSectionTitle" />
-          <TextBlock Text="Dot=true 纯圆点（忽略 Value/Max）+ Color 定制（如 Error 红点）" Classes="demoSectionDesc" />
+          <TextBlock Text="圆点徽标" Classes="demoSectionTitle" />
+          <TextBlock Text="纯圆点徽标用于提示有新消息，不显示具体数字。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="40">
             <marker:AvBadge Value="5" Dot="True" VerticalAlignment="Center">
               <btn:AvButton Content="默认圆点" Variant="Outline" />
             </marker:AvBadge>
             <marker:AvBadge Value="5" Dot="True" Color="{DynamicResource Av.Brush.Error.500}" VerticalAlignment="Center">
-              <btn:AvButton Content="红色圆点" Variant="Outline" />
+              <btn:AvButton Content="错误色圆点" Variant="Outline" />
             </marker:AvBadge>
             <marker:AvBadge Value="5" Dot="True" Color="{DynamicResource Av.Brush.Success.500}" VerticalAlignment="Center">
-              <btn:AvButton Content="绿色圆点" Variant="Outline" />
+              <btn:AvButton Content="成功色圆点" Variant="Outline" />
             </marker:AvBadge>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 8：Badge OnHost ==================== -->
+      <!-- 宿主挂载徽标 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. Badge OnHost（附加属性）" Classes="demoSectionTitle" />
-          <TextBlock Text="不包裹宿主，经 AdornerLayer 挂按钮/图标/文本三种宿主右上角；HostMax / HostDot / HostColor / HostOffset 微调" Classes="demoSectionDesc" />
+          <TextBlock Text="宿主挂载徽标" Classes="demoSectionTitle" />
+          <TextBlock Text="无需包裹宿主，可直接在按钮、图标或文本右上角挂载徽标，并调整上限、圆点、颜色与偏移。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="48">
-            <!-- 宿主 1：Button + HostMax/HostColor -->
             <StackPanel Spacing="8">
               <btn:AvButton Content="消息"
                       marker:AvBadge.OnHost="{Binding Unread}"
                       marker:AvBadge.HostMax="{Binding HostMax}"
                       marker:AvBadge.HostColor="{Binding HostColorBrush}" Variant="Outline" />
               <StackPanel Spacing="4">
-                <TextBlock Text="{Binding HostMax, StringFormat='HostMax = {0:0}'}" Classes="demoLabel" />
+                <TextBlock Text="{Binding HostMax, StringFormat='上限：{0:0}'}" Classes="demoLabel" />
                 <Slider Minimum="1" Maximum="99" Value="{Binding HostMax}" Width="180"/>
               </StackPanel>
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <btn:AvButton Content="默认色" Command="{Binding SetHostColorCommand}" CommandParameter="" Variant="Outline" />
-                <btn:AvButton Content="红" Command="{Binding SetHostColorCommand}" CommandParameter="#F5222D" Variant="Outline" />
-                <btn:AvButton Content="绿" Command="{Binding SetHostColorCommand}" CommandParameter="#52C41A" Variant="Outline" />
+                <btn:AvButton Content="默认" Command="{Binding SetHostColorCommand}" CommandParameter="" Variant="Outline" />
+                <btn:AvButton Content="错误色" Command="{Binding SetHostColorCommand}" CommandParameter="Av.Brush.Error.500" Variant="Outline" />
+                <btn:AvButton Content="成功色" Command="{Binding SetHostColorCommand}" CommandParameter="Av.Brush.Success.500" Variant="Outline" />
               </StackPanel>
             </StackPanel>
-            <!-- 宿主 2：图标 + HostDot -->
             <StackPanel Spacing="8">
               <btn:AvButton
                       marker:AvBadge.OnHost="{Binding Unread}"
                       marker:AvBadge.HostDot="{Binding IsHostDot}" Variant="Outline">
                 <Path Data="{StaticResource IconBell}" Fill="{DynamicResource Av.Brush.Text.Secondary}" Width="16" Height="16" Stretch="Uniform"/>
               </btn:AvButton>
-              <ToggleButton Content="HostDot 开关" IsChecked="{Binding IsHostDot}" FontSize="12" Padding="8,2"/>
+              <ToggleButton Content="显示为圆点" IsChecked="{Binding IsHostDot}"/>
             </StackPanel>
-            <!-- 宿主 3：文本 + HostOffset 微调 -->
             <StackPanel Spacing="8">
               <TextBlock Text="通知中心"
                          marker:AvBadge.OnHost="{Binding Unread}"
                          marker:AvBadge.HostOffset="{Binding HostOffset}" Classes="demoSectionTitle" />
               <StackPanel Spacing="4">
-                <TextBlock Text="{Binding OffsetX, StringFormat='Offset.X = {0:0}'}" Classes="demoLabel" />
+                <TextBlock Text="{Binding OffsetX, StringFormat='水平偏移：{0:0}'}" Classes="demoLabel" />
                 <Slider Minimum="-20" Maximum="20" Value="{Binding OffsetX}" Width="180"/>
-                <TextBlock Text="{Binding OffsetY, StringFormat='Offset.Y = {0:0}'}" Classes="demoLabel" />
+                <TextBlock Text="{Binding OffsetY, StringFormat='垂直偏移：{0:0}'}" Classes="demoLabel" />
                 <Slider Minimum="-20" Maximum="20" Value="{Binding OffsetY}" Width="180"/>
               </StackPanel>
             </StackPanel>
           </StackPanel>
-          <TextBlock Text="提示：徽标实例 IsHitTestVisible=false（不拦截宿主点击，§14.2）；徽标信息挂在宿主 AutomationProperties.HelpText（读屏，§15.2）" Classes="demoLabel" />
+          <TextBlock Text="徽标不会拦截宿主的点击事件，读屏软件可读到徽标数量信息。" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 9：Avatar 图片 ==================== -->
+      <!-- 头像图片 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. Avatar 图片" Classes="demoSectionTitle" />
-          <TextBlock Text="Source 多张图片（圆形/方形裁剪效果，UniformToFill 填满）" Classes="demoSectionDesc" />
+          <TextBlock Text="头像图片" Classes="demoSectionTitle" />
+          <TextBlock Text="支持圆形与方形裁剪，图片自动填满头像容器。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <StackPanel Spacing="8" VerticalAlignment="Center">
               <TextBlock Text="圆形" Classes="demoLabel" />
@@ -273,18 +263,18 @@
               <marker:AvAvatar Source="{tools:AssetBitmap avares://AvGallery/Assets/nainiumao.png}" Shape="Square"/>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="方形 + LG" Classes="demoLabel" />
+              <TextBlock Text="方形大号" Classes="demoLabel" />
               <marker:AvAvatar Source="{tools:AssetBitmap avares://AvGallery/Assets/jumao.png}" Shape="Square" Size="LG"/>
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 10：Avatar 文字 ==================== -->
+      <!-- 文字头像 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. Avatar 文字" Classes="demoSectionTitle" />
-          <TextBlock Text="Text 哈希色板 9 色（同名同色、确定性）；取首字符（张三 → 张）" Classes="demoSectionDesc" />
+          <TextBlock Text="文字头像" Classes="demoSectionTitle" />
+          <TextBlock Text="根据名称自动生成配色，同名保持同色。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <StackPanel Spacing="8" VerticalAlignment="Center">
               <marker:AvAvatar Text="张三"/>
@@ -310,11 +300,11 @@
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 11：Avatar 图标 ==================== -->
+      <!-- 图标头像 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="11. Avatar 图标" Classes="demoSectionTitle" />
-          <TextBlock Text="Icon Geometry（复用 StreamGeometry 图标，填充 Av.Brush.Avatar.Icon）" Classes="demoSectionDesc" />
+          <TextBlock Text="图标头像" Classes="demoSectionTitle" />
+          <TextBlock Text="在头像中展示图标，适合系统或功能入口。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
             <StackPanel Spacing="8" VerticalAlignment="Center">
               <marker:AvAvatar Icon="{StaticResource IconUser}"/>
@@ -335,14 +325,14 @@
         </StackPanel>
       </Border>
 
-      <!-- ==================== 区 12：Avatar 尺寸形状 ==================== -->
+      <!-- 头像尺寸与配色 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="12. Avatar 尺寸形状" Classes="demoSectionTitle" />
-          <TextBlock Text="Size XS/SM/MD/LG × Shape Circle/Square 矩阵 + Color 覆盖（亮度判定深字/白字）" Classes="demoSectionDesc" />
+          <TextBlock Text="头像尺寸与配色" Classes="demoSectionTitle" />
+          <TextBlock Text="支持多种尺寸与形状，并可覆盖头像配色。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="32">
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Circle" Classes="demoLabel" />
+              <TextBlock Text="圆形" Classes="demoLabel" />
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <marker:AvAvatar Text="张" Size="XS"/>
                 <marker:AvAvatar Text="张" Size="SM"/>
@@ -351,7 +341,7 @@
               </StackPanel>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Square" Classes="demoLabel" />
+              <TextBlock Text="方形" Classes="demoLabel" />
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <marker:AvAvatar Text="李" Shape="Square" Size="XS"/>
                 <marker:AvAvatar Text="李" Shape="Square" Size="SM"/>
@@ -360,15 +350,15 @@
               </StackPanel>
             </StackPanel>
             <StackPanel Spacing="8" VerticalAlignment="Center">
-              <TextBlock Text="Color 覆盖" Classes="demoLabel" />
+              <TextBlock Text="自定义配色" Classes="demoLabel" />
               <StackPanel Orientation="Horizontal" Spacing="12">
-                <marker:AvAvatar Text="王" Color="#0958D9"/>
-                <marker:AvAvatar Text="王" Color="#FAAD14"/>
+                <marker:AvAvatar Text="王" Color="{DynamicResource Av.Brush.Primary.500}"/>
+                <marker:AvAvatar Text="王" Color="{DynamicResource Av.Brush.Warning.500}"/>
                 <marker:AvAvatar Text="王" Color="{Binding AvatarColorBrush}"/>
               </StackPanel>
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <btn:AvButton Content="主色" Command="{Binding SetAvatarColorCommand}" CommandParameter="#0958D9" Variant="Outline" />
-                <btn:AvButton Content="浅黄" Command="{Binding SetAvatarColorCommand}" CommandParameter="#FAAD14" Variant="Outline" />
+                <btn:AvButton Content="主色" Command="{Binding SetAvatarColorCommand}" CommandParameter="Av.Brush.Primary.500" Variant="Outline" />
+                <btn:AvButton Content="警告色" Command="{Binding SetAvatarColorCommand}" CommandParameter="Av.Brush.Warning.500" Variant="Outline" />
                 <btn:AvButton Content="清除" Command="{Binding SetAvatarColorCommand}" CommandParameter="" Variant="Outline" />
               </StackPanel>
             </StackPanel>

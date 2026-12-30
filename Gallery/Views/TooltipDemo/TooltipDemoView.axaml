@@ -13,15 +13,16 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
-      <TextBlock Classes="demoTitle" Text="Tooltip 文字提示"/>
-<TextBlock Classes="demoSubtitle" Text="文字提示：位置、触发方式、延迟、尺寸与偏移。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Tooltip 文字提示"/>
+        <TextBlock Classes="demoSubtitle" Text="悬浮文字提示，支持弹出方位、触发方式、延迟与富内容。"/>
+      </StackPanel>
 
-      <!-- 区 1：基础用法 -->
+      <!-- 基础用法 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
-          <TextBlock Text="通过 avt:AvTooltip.Content 为任意控件添加悬浮提示" Classes="demoSectionDesc" />
+          <TextBlock Text="基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="为任意控件添加悬浮提示，支持上下左右四个方向。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
             <btn:AvButton Content="上方提示" avt:AvTooltip.Content="这是上方提示文字" avt:AvTooltip.Placement="Top" Variant="Outline" />
             <btn:AvButton Content="下方提示" avt:AvTooltip.Content="这是下方提示文字" avt:AvTooltip.Placement="Bottom" Variant="Outline" />
@@ -31,100 +32,100 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 2：12 方位 -->
+      <!-- 十二方位 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 12 方位弹出" Classes="demoSectionTitle" />
-          <TextBlock Text="展示全部 Placement 枚举值" Classes="demoSectionDesc" />
-          <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*,*,*" Margin="40">
-            <!-- 第一行 -->
-            <btn:AvButton Grid.Row="0" Grid.Column="1" Content="Top" avt:AvTooltip.Content="Top 上方居中" avt:AvTooltip.Placement="Top" Margin="4" Variant="Outline" />
-            <btn:AvButton Grid.Row="0" Grid.Column="0" Content="TopLeft" avt:AvTooltip.Content="TopLeft 上方左对齐" avt:AvTooltip.Placement="TopLeft" Margin="4" Variant="Outline" />
-            <btn:AvButton Grid.Row="0" Grid.Column="2" Content="TopRight" avt:AvTooltip.Content="TopRight 上方右对齐" avt:AvTooltip.Placement="TopRight" Margin="4" Variant="Outline" />
-            <!-- 第二行 -->
-            <btn:AvButton Grid.Row="1" Grid.Column="0" Content="LeftTop" avt:AvTooltip.Content="LeftTop 左侧顶部对齐" avt:AvTooltip.Placement="LeftTop" Margin="4" Variant="Outline" />
-            <btn:AvButton Grid.Row="1" Grid.Column="1" Content="Left" avt:AvTooltip.Content="Left 左侧居中" avt:AvTooltip.Placement="Left" Margin="4" Variant="Outline" />
-            <btn:AvButton Grid.Row="1" Grid.Column="2" Content="Right" avt:AvTooltip.Content="Right 右侧居中" avt:AvTooltip.Placement="Right" Margin="4" Variant="Outline" />
-            <btn:AvButton Grid.Row="1" Grid.Column="3" Content="RightTop" avt:AvTooltip.Content="RightTop 右侧顶部对齐" avt:AvTooltip.Placement="RightTop" Margin="4" Variant="Outline" />
-            <!-- 第三行 -->
-            <btn:AvButton Grid.Row="2" Grid.Column="0" Content="LeftBottom" avt:AvTooltip.Content="LeftBottom 左侧底部对齐" avt:AvTooltip.Placement="LeftBottom" Margin="4" Variant="Outline" />
-            <btn:AvButton Grid.Row="2" Grid.Column="1" Content="Bottom" avt:AvTooltip.Content="Bottom 下方居中" avt:AvTooltip.Placement="Bottom" Margin="4" Variant="Outline" />
-            <btn:AvButton Grid.Row="2" Grid.Column="2" Content="BottomRight" avt:AvTooltip.Content="BottomRight 下方右对齐" avt:AvTooltip.Placement="BottomRight" Margin="4" Variant="Outline" />
-            <btn:AvButton Grid.Row="2" Grid.Column="3" Content="RightBottom" avt:AvTooltip.Content="RightBottom 右侧底部对齐" avt:AvTooltip.Placement="RightBottom" Margin="4" Variant="Outline" />
+          <TextBlock Text="十二方位弹出" Classes="demoSectionTitle" />
+          <TextBlock Text="展示全部十二种弹出方位，悬停按钮查看提示位置。" Classes="demoSectionDesc" />
+          <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*,*,*" RowSpacing="8" ColumnSpacing="8">
+            <btn:AvButton Grid.Row="0" Grid.Column="1" Content="上方" avt:AvTooltip.Content="上方居中" avt:AvTooltip.Placement="Top" Variant="Outline" />
+            <btn:AvButton Grid.Row="0" Grid.Column="0" Content="左上" avt:AvTooltip.Content="上方左对齐" avt:AvTooltip.Placement="TopLeft" Variant="Outline" />
+            <btn:AvButton Grid.Row="0" Grid.Column="2" Content="右上" avt:AvTooltip.Content="上方右对齐" avt:AvTooltip.Placement="TopRight" Variant="Outline" />
+            <btn:AvButton Grid.Row="1" Grid.Column="0" Content="左顶" avt:AvTooltip.Content="左侧顶部对齐" avt:AvTooltip.Placement="LeftTop" Variant="Outline" />
+            <btn:AvButton Grid.Row="1" Grid.Column="1" Content="左侧" avt:AvTooltip.Content="左侧居中" avt:AvTooltip.Placement="Left" Variant="Outline" />
+            <btn:AvButton Grid.Row="1" Grid.Column="2" Content="右侧" avt:AvTooltip.Content="右侧居中" avt:AvTooltip.Placement="Right" Variant="Outline" />
+            <btn:AvButton Grid.Row="1" Grid.Column="3" Content="右顶" avt:AvTooltip.Content="右侧顶部对齐" avt:AvTooltip.Placement="RightTop" Variant="Outline" />
+            <btn:AvButton Grid.Row="2" Grid.Column="0" Content="左底" avt:AvTooltip.Content="左侧底部对齐" avt:AvTooltip.Placement="LeftBottom" Variant="Outline" />
+            <btn:AvButton Grid.Row="2" Grid.Column="1" Content="下方" avt:AvTooltip.Content="下方居中" avt:AvTooltip.Placement="Bottom" Variant="Outline" />
+            <btn:AvButton Grid.Row="2" Grid.Column="2" Content="右下" avt:AvTooltip.Content="下方右对齐" avt:AvTooltip.Placement="BottomRight" Variant="Outline" />
+            <btn:AvButton Grid.Row="2" Grid.Column="3" Content="右底" avt:AvTooltip.Content="右侧底部对齐" avt:AvTooltip.Placement="RightBottom" Variant="Outline" />
           </Grid>
         </StackPanel>
       </Border>
 
-      <!-- 区 3：触发模式 -->
+      <!-- 触发方式 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 触发模式" Classes="demoSectionTitle" />
-          <TextBlock Text="Hover（默认）/ Focus / Manual 三种触发模式" Classes="demoSectionDesc" />
+          <TextBlock Text="触发方式" Classes="demoSectionTitle" />
+          <TextBlock Text="支持悬停、键盘聚焦与手动控制三种触发方式。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="24">
-            <StackPanel Spacing="4">
-              <TextBlock Text="Hover（鼠标悬停）" Classes="demoLabel" />
+            <StackPanel Spacing="8">
+              <TextBlock Text="悬停触发" Classes="demoLabel" />
               <btn:AvButton Content="悬停显示" avt:AvTooltip.Content="鼠标悬停显示提示" avt:AvTooltip.Trigger="Hover" Variant="Outline" />
             </StackPanel>
-            <StackPanel Spacing="4">
-              <TextBlock Text="Focus（键盘聚焦）" Classes="demoLabel" />
-              <TextBox avt:AvTooltip.Content="聚焦时显示提示" avt:AvTooltip.Trigger="Focus" avt:AvTooltip.Placement="Right" Width="150" PlaceholderText="聚焦显示"/>
+            <StackPanel Spacing="8">
+              <TextBlock Text="聚焦触发" Classes="demoLabel" />
+              <TextBox avt:AvTooltip.Content="聚焦时显示提示" avt:AvTooltip.Trigger="Focus" avt:AvTooltip.Placement="Right" Width="160" PlaceholderText="聚焦显示"/>
             </StackPanel>
-            <StackPanel Spacing="4">
-              <TextBlock Text="Manual（手动控制）" Classes="demoLabel" />
-              <btn:AvButton Content="手动控制" avt:AvTooltip.Content="手动控制的提示" avt:AvTooltip.Trigger="Manual" avt:AvTooltip.IsOpen="{Binding IsManualOpen}" Command="{Binding ToggleManualCommand}" Variant="Outline" />
+            <StackPanel Spacing="8">
+              <TextBlock Text="手动触发" Classes="demoLabel" />
+              <btn:AvButton Content="点击切换提示" avt:AvTooltip.Content="手动控制的提示" avt:AvTooltip.Trigger="Manual" avt:AvTooltip.IsOpen="{Binding IsManualOpen}" Command="{Binding ToggleManualCommand}" Variant="Outline" />
             </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 4：延迟配置 -->
+      <!-- 延迟配置 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 延迟配置" Classes="demoSectionTitle" />
-          <TextBlock Text="ShowDelay / HideDelay 控制显示/隐藏延迟（毫秒）" Classes="demoSectionDesc" />
+          <TextBlock Text="显示与隐藏延迟" Classes="demoSectionTitle" />
+          <TextBlock Text="调整提示显示和隐藏前的等待时间。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="立即显示" avt:AvTooltip.Content="ShowDelay=0 立即显示" avt:AvTooltip.ShowDelay="0" Variant="Outline" />
-            <btn:AvButton Content="延迟 300ms" avt:AvTooltip.Content="ShowDelay=300（默认）" avt:AvTooltip.ShowDelay="300" Variant="Outline" />
-            <btn:AvButton Content="延迟 1000ms" avt:AvTooltip.Content="ShowDelay=1000 一秒后显示" avt:AvTooltip.ShowDelay="1000" Variant="Outline" />
-            <btn:AvButton Content="立即隐藏" avt:AvTooltip.Content="HideDelay=0 立即隐藏" avt:AvTooltip.HideDelay="0" Variant="Outline" />
-            <btn:AvButton Content="延迟隐藏" avt:AvTooltip.Content="HideDelay=500 延迟隐藏" avt:AvTooltip.HideDelay="500" Variant="Outline" />
+            <btn:AvButton Content="立即显示" avt:AvTooltip.Content="立即显示提示" avt:AvTooltip.ShowDelay="0" Variant="Outline" />
+            <btn:AvButton Content="延迟 300 毫秒" avt:AvTooltip.Content="等待 300 毫秒后显示" avt:AvTooltip.ShowDelay="300" Variant="Outline" />
+            <btn:AvButton Content="延迟 1 秒" avt:AvTooltip.Content="等待 1 秒后显示" avt:AvTooltip.ShowDelay="1000" Variant="Outline" />
+            <btn:AvButton Content="立即隐藏" avt:AvTooltip.Content="立即隐藏提示" avt:AvTooltip.HideDelay="0" Variant="Outline" />
+            <btn:AvButton Content="延迟隐藏" avt:AvTooltip.Content="等待 500 毫秒后隐藏" avt:AvTooltip.HideDelay="500" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 5：箭头开关 -->
+      <!-- 箭头开关 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 箭头开关" Classes="demoSectionTitle" />
+          <TextBlock Text="指向箭头" Classes="demoSectionTitle" />
+          <TextBlock Text="提示气泡可显示或隐藏指向宿主控件的箭头。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="有箭头" avt:AvTooltip.Content="ShowArrow=true（默认）" avt:AvTooltip.ShowArrow="True" Variant="Outline" />
-            <btn:AvButton Content="无箭头" avt:AvTooltip.Content="ShowArrow=false 无箭头" avt:AvTooltip.ShowArrow="False" Variant="Outline" />
+            <btn:AvButton Content="显示箭头" avt:AvTooltip.Content="带箭头的提示" avt:AvTooltip.ShowArrow="True" Variant="Outline" />
+            <btn:AvButton Content="隐藏箭头" avt:AvTooltip.Content="不带箭头的提示" avt:AvTooltip.ShowArrow="False" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 6：尺寸变体 -->
+      <!-- 尺寸 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 尺寸变体" Classes="demoSectionTitle" />
+          <TextBlock Text="尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="提供小、中、大三档提示尺寸。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="SM 小尺寸" avt:AvTooltip.Content="SM: Padding 4×4, FontSize 12" avt:AvTooltip.Size="SM" Variant="Outline" />
-            <btn:AvButton Content="MD 中尺寸" avt:AvTooltip.Content="MD: Padding 6×6, FontSize 13（默认）" avt:AvTooltip.Size="MD" Variant="Outline" />
-            <btn:AvButton Content="LG 大尺寸" avt:AvTooltip.Content="LG: Padding 8×8, FontSize 14" avt:AvTooltip.Size="LG" Variant="Outline" />
+            <btn:AvButton Content="小尺寸" avt:AvTooltip.Content="这是小尺寸提示" avt:AvTooltip.Size="SM" Variant="Outline" />
+            <btn:AvButton Content="中尺寸" avt:AvTooltip.Content="这是中尺寸提示" avt:AvTooltip.Size="MD" Variant="Outline" />
+            <btn:AvButton Content="大尺寸" avt:AvTooltip.Content="这是大尺寸提示" avt:AvTooltip.Size="LG" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 7：富内容 -->
+      <!-- 富内容 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 富内容" Classes="demoSectionTitle" />
-          <TextBlock Text="Content 支持字符串或任意控件" Classes="demoSectionDesc" />
+          <TextBlock Text="富内容" Classes="demoSectionTitle" />
+          <TextBlock Text="提示内容可以是图标与文字组合，或多行富文本。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="图标+文字" Variant="Outline">
+            <btn:AvButton Content="图标 + 文字" Variant="Outline">
               <avt:AvTooltip.Content>
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                  <PathIcon Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" Width="16" Height="16"/>
+                  <Path Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" Width="16" Height="16"
+                        Fill="{DynamicResource Av.Brush.Success.500}"/>
                   <TextBlock Text="操作成功"/>
                 </StackPanel>
               </avt:AvTooltip.Content>
@@ -132,7 +133,7 @@
             <btn:AvButton Content="多行文字" Variant="Outline">
               <avt:AvTooltip.Content>
                 <StackPanel Spacing="4">
-                  <TextBlock Text="标题" FontWeight="Bold"/>
+                  <TextBlock Text="标题" FontWeight="Medium"/>
                   <TextBlock Text="详细说明文字" Opacity="0.8" TextWrapping="Wrap" MaxWidth="200"/>
                 </StackPanel>
               </avt:AvTooltip.Content>
@@ -141,50 +142,51 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 8：偏移微调 -->
+      <!-- 偏移微调 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. 偏移微调" Classes="demoSectionTitle" />
-          <TextBlock Text="HorizontalOffset / VerticalOffset 调整弹出位置" Classes="demoSectionDesc" />
+          <TextBlock Text="偏移微调" Classes="demoSectionTitle" />
+          <TextBlock Text="微调提示相对宿主控件的偏移位置。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
             <btn:AvButton Content="无偏移" avt:AvTooltip.Content="默认位置" avt:AvTooltip.Placement="Top" Variant="Outline" />
-            <btn:AvButton Content="右偏移 20" avt:AvTooltip.Content="向右偏移 20px" avt:AvTooltip.Placement="Top" avt:AvTooltip.HorizontalOffset="20" Variant="Outline" />
-            <btn:AvButton Content="下偏移 10" avt:AvTooltip.Content="向下偏移 10px" avt:AvTooltip.Placement="Top" avt:AvTooltip.VerticalOffset="10" Variant="Outline" />
-            <btn:AvButton Content="组合偏移" avt:AvTooltip.Content="右偏移 20 + 下偏移 10" avt:AvTooltip.Placement="Top" avt:AvTooltip.HorizontalOffset="20" avt:AvTooltip.VerticalOffset="10" Variant="Outline" />
+            <btn:AvButton Content="右偏移 20" avt:AvTooltip.Content="向右偏移 20 像素" avt:AvTooltip.Placement="Top" avt:AvTooltip.HorizontalOffset="20" Variant="Outline" />
+            <btn:AvButton Content="下偏移 10" avt:AvTooltip.Content="向下偏移 10 像素" avt:AvTooltip.Placement="Top" avt:AvTooltip.VerticalOffset="10" Variant="Outline" />
+            <btn:AvButton Content="组合偏移" avt:AvTooltip.Content="向右偏移 20 像素并向下偏移 10 像素" avt:AvTooltip.Placement="Top" avt:AvTooltip.HorizontalOffset="20" avt:AvTooltip.VerticalOffset="10" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 9：MaxWidth -->
+      <!-- 最大宽度 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. MaxWidth 最大宽度" Classes="demoSectionTitle" />
+          <TextBlock Text="最大宽度" Classes="demoSectionTitle" />
+          <TextBlock Text="限制提示气泡的最大宽度，过长内容自动换行。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="默认 300" avt:AvTooltip.Content="这是一段很长很长的提示文字，用于测试默认最大宽度 300px 时的换行效果，超出部分会自动换行显示。" Variant="Outline" />
-            <btn:AvButton Content="MaxWidth=150" avt:AvTooltip.Content="这是一段很长很长的提示文字，MaxWidth=150 时会更早换行。" avt:AvTooltip.MaxWidth="150" Variant="Outline" />
-            <btn:AvButton Content="MaxWidth=400" avt:AvTooltip.Content="这是一段很长很长的提示文字，MaxWidth=400 时可以显示更长的单行内容。" avt:AvTooltip.MaxWidth="400" Variant="Outline" />
+            <btn:AvButton Content="默认宽度" avt:AvTooltip.Content="这是一段很长很长的提示文字，用于测试默认最大宽度时的换行效果，超出部分会自动换行显示。" Variant="Outline" />
+            <btn:AvButton Content="最大宽 150" avt:AvTooltip.Content="这是一段很长很长的提示文字，最大宽度较小时会更早换行。" avt:AvTooltip.MaxWidth="150" Variant="Outline" />
+            <btn:AvButton Content="最大宽 400" avt:AvTooltip.Content="这是一段很长很长的提示文字，最大宽度较大时可以显示更长的单行内容。" avt:AvTooltip.MaxWidth="400" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 10：Tip 别名 -->
+      <!-- 简写别名 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. Tip 别名" Classes="demoSectionTitle" />
-          <TextBlock Text="Tip 是 Content 的别名，方便从 Avalonia ToolTip.Tip 迁移" Classes="demoSectionDesc" />
+          <TextBlock Text="简写别名" Classes="demoSectionTitle" />
+          <TextBlock Text="支持使用更简洁的写法设置提示内容，内容属性优先于别名。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="使用 Tip" avt:AvTooltip.Tip="通过 Tip 设置的提示内容" Variant="Outline" />
-            <btn:AvButton Content="Content 优先" avt:AvTooltip.Content="Content 内容" avt:AvTooltip.Tip="Tip 内容（被忽略）" Variant="Outline" />
+            <btn:AvButton Content="使用别名" avt:AvTooltip.Tip="通过别名设置的提示内容" Variant="Outline" />
+            <btn:AvButton Content="内容优先" avt:AvTooltip.Content="内容属性设置的提示" avt:AvTooltip.Tip="别名内容（被忽略）" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 11：主题切换 -->
+      <!-- 主题切换 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="11. 主题切换" Classes="demoSectionTitle" />
-          <TextBlock Text="切换 Light/Dark 主题，Tooltip 颜色正确跟随" Classes="demoSectionDesc" />
-          <btn:AvButton Content="切换主题" Command="{Binding ToggleThemeCommand}" avt:AvTooltip.Content="点击切换 Light/Dark 主题" Variant="Outline" />
+          <TextBlock Text="主题切换" Classes="demoSectionTitle" />
+          <TextBlock Text="切换明暗主题时，提示气泡颜色会自动跟随。" Classes="demoSectionDesc" />
+          <btn:AvButton Content="切换明暗主题" Command="{Binding ToggleThemeCommand}" avt:AvTooltip.Content="点击切换明暗主题" Variant="Outline" />
         </StackPanel>
       </Border>
 

@@ -14,87 +14,84 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
-      <TextBlock Classes="demoTitle" Text="Loading 加载中"/>
-<TextBlock Classes="demoSubtitle" Text="加载指示器：多档尺寸、旋转 / 静止切换与遮罩。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Loading 加载中"/>
+        <TextBlock Classes="demoSubtitle" Text="加载指示器，支持多档尺寸、状态配色与遮罩叠加。"/>
+      </StackPanel>
 
-      <!-- 区 1：基础尺寸 -->
+      <!-- 基础尺寸 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础尺寸" Classes="demoSectionTitle" />
-          <TextBlock Text="SM / MD / LG 三档并排（Size=24/32/48，StrokeWidth=2/3/4），IsSpinning 开关切换旋转 / 静止" Classes="demoSectionDesc" />
+          <TextBlock Text="基础尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="提供小、中、大三档尺寸，可切换旋转与静止状态。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="40" HorizontalAlignment="Center" VerticalAlignment="Center">
             <StackPanel Spacing="8">
               <loading:AvLoading Size="24" StrokeWidth="2" IsSpinning="{Binding IsSpinning}" HorizontalAlignment="Center"/>
-              <TextBlock Text="SM 24" HorizontalAlignment="Center" Classes="demoLabel" />
+              <TextBlock Text="小" HorizontalAlignment="Center" Classes="demoLabel" />
             </StackPanel>
             <StackPanel Spacing="8">
               <loading:AvLoading Size="32" StrokeWidth="3" IsSpinning="{Binding IsSpinning}" HorizontalAlignment="Center"/>
-              <TextBlock Text="MD 32" HorizontalAlignment="Center" Classes="demoLabel" />
+              <TextBlock Text="中" HorizontalAlignment="Center" Classes="demoLabel" />
             </StackPanel>
             <StackPanel Spacing="8">
               <loading:AvLoading Size="48" StrokeWidth="4" IsSpinning="{Binding IsSpinning}" HorizontalAlignment="Center"/>
-              <TextBlock Text="LG 48" HorizontalAlignment="Center" Classes="demoLabel" />
+              <TextBlock Text="大" HorizontalAlignment="Center" Classes="demoLabel" />
             </StackPanel>
           </StackPanel>
-          <ToggleButton Content="旋转开关" IsChecked="{Binding IsSpinning}" HorizontalAlignment="Center"/>
+          <ToggleButton Content="旋转" IsChecked="{Binding IsSpinning}" HorizontalAlignment="Center"/>
         </StackPanel>
       </Border>
 
-      <!-- 区 2：颜色主题 -->
+      <!-- 颜色主题 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 颜色主题" Classes="demoSectionTitle" />
-          <TextBlock Text="StrokeBrush 自定义前景弧颜色（Primary / Success / Warning / Error 令牌）" Classes="demoSectionDesc" />
+          <TextBlock Text="颜色主题" Classes="demoSectionTitle" />
+          <TextBlock Text="可自定义前景弧颜色，适应不同的状态表达。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="40" HorizontalAlignment="Center" VerticalAlignment="Center">
             <StackPanel Spacing="8">
               <loading:AvLoading Size="40" StrokeWidth="3" HorizontalAlignment="Center"/>
-              <TextBlock Text="默认（天蓝）" HorizontalAlignment="Center" Classes="demoLabel" />
+              <TextBlock Text="默认" HorizontalAlignment="Center" Classes="demoLabel" />
             </StackPanel>
             <StackPanel Spacing="8">
               <loading:AvLoading Size="40" StrokeWidth="3" StrokeBrush="{DynamicResource Av.Brush.Primary.500}" HorizontalAlignment="Center"/>
-              <TextBlock Text="Primary" HorizontalAlignment="Center" Classes="demoLabel" />
+              <TextBlock Text="主色" HorizontalAlignment="Center" Classes="demoLabel" />
             </StackPanel>
             <StackPanel Spacing="8">
               <loading:AvLoading Size="40" StrokeWidth="3" StrokeBrush="{DynamicResource Av.Brush.Success.500}" HorizontalAlignment="Center"/>
-              <TextBlock Text="Success" HorizontalAlignment="Center" Classes="demoLabel" />
+              <TextBlock Text="成功" HorizontalAlignment="Center" Classes="demoLabel" />
             </StackPanel>
             <StackPanel Spacing="8">
               <loading:AvLoading Size="40" StrokeWidth="3" StrokeBrush="{DynamicResource Av.Brush.Warning.500}" HorizontalAlignment="Center"/>
-              <TextBlock Text="Warning" HorizontalAlignment="Center" Classes="demoLabel" />
+              <TextBlock Text="警告" HorizontalAlignment="Center" Classes="demoLabel" />
             </StackPanel>
             <StackPanel Spacing="8">
               <loading:AvLoading Size="40" StrokeWidth="3" StrokeBrush="{DynamicResource Av.Brush.Error.500}" HorizontalAlignment="Center"/>
-              <TextBlock Text="Error" HorizontalAlignment="Center" Classes="demoLabel" />
+              <TextBlock Text="错误" HorizontalAlignment="Center" Classes="demoLabel" />
             </StackPanel>
           </StackPanel>
-          <TextBlock Text="说明：默认色为控件内硬编码天蓝（主题化改造待实现）；传入 StrokeBrush 后可完全自定义前景弧颜色。背景圆环色暂为固定半透明，后续将由 Av.Brush.Loading.StrokeBg 令牌驱动。" TextWrapping="Wrap" Classes="demoLabel" />
         </StackPanel>
       </Border>
 
-      <!-- 区 3：嵌入内容 -->
+      <!-- 嵌入内容 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 嵌入内容" Classes="demoSectionTitle" />
-          <TextBlock Text="小尺寸 Loading 与文字 / 卡片头部等控件组合的行内加载" Classes="demoSectionDesc" />
-          <!-- 行内：Loading + 文字 -->
+          <TextBlock Text="嵌入内容" Classes="demoSectionTitle" />
+          <TextBlock Text="小尺寸加载指示器可与文字、卡片标题同行排列。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="10">
             <loading:AvLoading Size="16" StrokeWidth="2" VerticalAlignment="Center"/>
             <TextBlock Text="正在加载数据…" VerticalAlignment="Center"/>
           </StackPanel>
-          <!-- 卡片头部：标题 + 右侧小 Loading -->
           <Border CornerRadius="8" Padding="12" BorderThickness="1"
                   BorderBrush="{DynamicResource Av.Brush.Neutral.200}"
                   Background="{DynamicResource Av.Brush.Surface.Container}">
             <Grid ColumnDefinitions="*,Auto">
               <StackPanel Grid.Column="0" Spacing="4">
-                <TextBlock Text="订单列表" FontSize="14" FontWeight="SemiBold"/>
+                <TextBlock Text="订单列表" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontWeight="Medium"/>
                 <TextBlock Text="共 128 条记录，正在同步…" Classes="demoLabel" />
               </StackPanel>
               <loading:AvLoading Grid.Column="1" Size="18" StrokeWidth="2" VerticalAlignment="Center"/>
             </Grid>
           </Border>
-          <!-- 提交中胶囊 -->
           <StackPanel Orientation="Horizontal" Spacing="10">
             <Border CornerRadius="14" Padding="12,5" BorderThickness="1"
                     BorderBrush="{DynamicResource Av.Brush.Primary.500}">
@@ -102,33 +99,31 @@
                 <loading:AvLoading Size="14" StrokeWidth="2"
                                    StrokeBrush="{DynamicResource Av.Brush.Primary.500}"
                                    VerticalAlignment="Center"/>
-                <TextBlock Text="提交中…" FontSize="12" VerticalAlignment="Center"/>
+                <TextBlock Text="提交中…" Classes="demoLabel" VerticalAlignment="Center"/>
               </StackPanel>
             </Border>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 4：遮罩 Overlay（G3 规划演示） -->
+      <!-- 遮罩层 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 遮罩 Overlay（G3 规划演示）" Classes="demoSectionTitle" />
-          <TextBlock Text="G3.1 附加属性服务（AvLoading.IsLoading / Tip）尚未实现，此处用半透明遮罩 + 居中 AvLoading 演示遮罩效果" Classes="demoSectionDesc" />
+          <TextBlock Text="遮罩层" Classes="demoSectionTitle" />
+          <TextBlock Text="在内容区域叠加半透明遮罩与居中的加载指示器。" Classes="demoSectionDesc" />
           <Border Width="360" Height="180" CornerRadius="8" BorderThickness="1"
                   BorderBrush="{DynamicResource Av.Brush.Neutral.200}">
             <Grid>
-              <!-- 遮罩背后的宿主内容 -->
               <StackPanel Margin="16" Spacing="8" IsHitTestVisible="False">
                 <Border Height="14" CornerRadius="4" Background="{DynamicResource Av.Brush.Neutral.200}"/>
                 <Border Height="14" CornerRadius="4" Background="{DynamicResource Av.Brush.Neutral.200}"/>
                 <Border Height="14" CornerRadius="4" Background="{DynamicResource Av.Brush.Neutral.200}"/>
                 <Border Height="14" Width="180" CornerRadius="4" Background="{DynamicResource Av.Brush.Neutral.200}" HorizontalAlignment="Left"/>
               </StackPanel>
-              <!-- 遮罩层：半透明背景 + 居中 Loading + 提示文字 -->
               <Border Background="{DynamicResource Av.Brush.Drawer.Mask}">
                 <StackPanel Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
                   <loading:AvLoading Size="48" StrokeWidth="4" HorizontalAlignment="Center"/>
-                  <TextBlock Text="正在加载…" FontSize="14" Foreground="White" HorizontalAlignment="Center"/>
+                  <TextBlock Text="正在加载…" Foreground="{DynamicResource Av.Brush.Text.Inverse}" HorizontalAlignment="Center"/>
                 </StackPanel>
               </Border>
             </Grid>
@@ -136,16 +131,15 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 5：配合 Skeleton -->
+      <!-- 配合骨架屏 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 配合 Skeleton" Classes="demoSectionTitle" />
-          <TextBlock Text="模拟列表加载：加载中显示 Skeleton 占位，加载完成后切换为实际内容" Classes="demoSectionDesc" />
+          <TextBlock Text="配合骨架屏" Classes="demoSectionTitle" />
+          <TextBlock Text="加载期间显示骨架屏占位，完成后切换为实际内容。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
             <ToggleButton Content="模拟加载中" IsChecked="{Binding IsLoading}"/>
-            <btn:AvButton Content="重新加载（延迟 1.5s）" Command="{Binding StartLoadCommand}" Variant="Outline" />
+            <btn:AvButton Content="重新加载" Command="{Binding StartLoadCommand}" Variant="Outline" />
           </StackPanel>
-          <!-- 加载中：Skeleton 占位 -->
           <StackPanel Spacing="12" IsVisible="{Binding IsLoading}">
             <StackPanel Orientation="Horizontal" Spacing="12">
               <skeleton:AvSkeleton IsCircle="True" Width="40" Height="40" VerticalAlignment="Center"/>
@@ -169,7 +163,6 @@
               </StackPanel>
             </StackPanel>
           </StackPanel>
-          <!-- 加载完成：实际内容 -->
           <StackPanel Spacing="12" IsVisible="{Binding HasLoadedData}">
             <Border CornerRadius="8" Padding="12" BorderThickness="1"
                     BorderBrush="{DynamicResource Av.Brush.Neutral.200}"
@@ -180,10 +173,10 @@
                   <TextBlock Text="A" HorizontalAlignment="Center" VerticalAlignment="Center" Classes="demoSectionTitle" />
                 </Border>
                 <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="2">
-                  <TextBlock Text="Alice" FontSize="14" FontWeight="SemiBold"/>
+                  <TextBlock Text="Alice" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontWeight="Medium"/>
                   <TextBlock Text="alice@example.com" Classes="demoLabel" />
                 </StackPanel>
-                <TextBlock Grid.Column="2" Text="在线" FontSize="12" VerticalAlignment="Center"
+                <TextBlock Grid.Column="2" Text="在线" VerticalAlignment="Center" Classes="demoLabel"
                            Foreground="{DynamicResource Av.Brush.Success.500}"/>
               </Grid>
             </Border>
@@ -196,10 +189,10 @@
                   <TextBlock Text="B" HorizontalAlignment="Center" VerticalAlignment="Center" Classes="demoSectionTitle" />
                 </Border>
                 <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="2">
-                  <TextBlock Text="Bob" FontSize="14" FontWeight="SemiBold"/>
+                  <TextBlock Text="Bob" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontWeight="Medium"/>
                   <TextBlock Text="bob@example.com" Classes="demoLabel" />
                 </StackPanel>
-                <TextBlock Grid.Column="2" Text="离线" FontSize="12" VerticalAlignment="Center"
+                <TextBlock Grid.Column="2" Text="离线" VerticalAlignment="Center" Classes="demoLabel"
                            Foreground="{DynamicResource Av.Brush.Neutral.500}"/>
               </Grid>
             </Border>
@@ -207,21 +200,21 @@
         </StackPanel>
       </Border>
 
-      <!-- 区 6：任意控件挂载 Loading Overlay（G3.1 附加属性） -->
+      <!-- 任意控件叠加加载 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 任意控件挂载 Loading Overlay（AvLoading.IsLoading / Tip）" Classes="demoSectionTitle" />
-          <TextBlock Text="附加属性挂 Adorner 叠加层，不侵入目标模板：把下方「模拟内容卡片」Border 当作任意业务控件，勾选加载遮罩即在卡片上叠加圆环 + 提示（透明底不遮光感；卸载自动复原）" Classes="demoSectionDesc" />
+          <TextBlock Text="任意控件叠加加载" Classes="demoSectionTitle" />
+          <TextBlock Text="为目标控件叠加居中的加载指示器与提示文案，不改变原有布局。" Classes="demoSectionDesc" />
           <Border x:Name="OverlayTarget"
                   CornerRadius="6"
                   Padding="16"
                   BorderThickness="1"
                   BorderBrush="{DynamicResource Av.Brush.Neutral.200}"
                   Background="{DynamicResource Av.Brush.Surface.Container}">
-            <TextBlock Text="模拟内容卡片：本区演示 AvLoading.IsLoading 附加属性挂载——勾选下方开关后，此处叠加层（静态圆环 + 提示文案）按 Adorner 居中显示；提示清空后只留圆环。" Classes="demoSectionDesc" />
+            <TextBlock Text="这里是一段模拟的业务内容。打开下方开关后，内容区域上方会叠加加载指示器与提示文案。" Classes="demoSectionDesc" />
           </Border>
           <StackPanel Orientation="Horizontal" Spacing="16">
-            <ToggleButton x:Name="OverlayBusyToggle" Content="加载遮罩" Click="OnOverlayBusyToggleClick"/>
+            <ToggleButton x:Name="OverlayBusyToggle" Content="显示加载遮罩" Click="OnOverlayBusyToggleClick"/>
             <TextBox x:Name="OverlayTipBox" Width="260" PlaceholderText="提示文案（如：正在查询…）"
                      TextChanged="OnOverlayTipChanged" VerticalAlignment="Center"/>
           </StackPanel>

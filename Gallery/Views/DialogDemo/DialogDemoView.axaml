@@ -12,136 +12,139 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
-      <TextBlock Classes="demoTitle" Text="Dialog 对话框"/>
-<TextBlock Classes="demoSubtitle" Text="对话框：Alert / Confirm 及自定义内容的模态交互。"/>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="demoTitle" Text="Dialog 对话框"/>
+        <TextBlock Classes="demoSubtitle" Text="模态对话框，支持提示、确认、多种按钮组合与自定义内容。"/>
+      </StackPanel>
 
-      <!-- 结果显示 -->
       <Border
               IsVisible="{Binding LastResult, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="demoCard">
-        <TextBlock Text="{Binding LastResult}" Classes="demoSectionDesc" />
+        <StackPanel Spacing="8">
+          <TextBlock Text="最近一次结果" Classes="demoLabel" />
+          <TextBlock Text="{Binding LastResult}" Classes="demoSectionDesc" />
+        </StackPanel>
       </Border>
 
-      <!-- 区 1：基础用法 -->
+      <!-- 基础用法 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
-          <TextBlock Text="AlertAsync / ConfirmAsync 便捷方法" Classes="demoSectionDesc" />
+          <TextBlock Text="基础用法" Classes="demoSectionTitle" />
+          <TextBlock Text="快速弹出提示对话框或带确认操作的对话框。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="Alert 提示" Command="{Binding ShowAlertCommand}" Variant="Outline" />
-            <btn:AvButton Content="Confirm 确认" Command="{Binding ShowConfirmCommand}" Variant="Outline" />
+            <btn:AvButton Content="提示对话框" Command="{Binding ShowAlertCommand}" Variant="Outline" />
+            <btn:AvButton Content="确认对话框" Command="{Binding ShowConfirmCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 2：消息类型 -->
+      <!-- 消息类型 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="2. 消息类型" Classes="demoSectionTitle" />
-          <TextBlock Text="4 种消息类型：Info / Warning / Error / Question" Classes="demoSectionDesc" />
+          <TextBlock Text="消息类型" Classes="demoSectionTitle" />
+          <TextBlock Text="支持信息、警告、错误与询问四种消息类型，图标与配色随类型变化。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="Info 信息" Command="{Binding ShowInfoCommand}" Variant="Outline" />
-            <btn:AvButton Content="Warning 警告" Command="{Binding ShowWarningCommand}" Variant="Outline" />
-            <btn:AvButton Content="Error 错误" Command="{Binding ShowErrorCommand}" Variant="Outline" />
-            <btn:AvButton Content="Question 询问" Command="{Binding ShowQuestionCommand}" Variant="Outline" />
+            <btn:AvButton Content="信息" Command="{Binding ShowInfoCommand}" Variant="Outline" />
+            <btn:AvButton Content="警告" Command="{Binding ShowWarningCommand}" Variant="Outline" />
+            <btn:AvButton Content="错误" Command="{Binding ShowErrorCommand}" Variant="Outline" />
+            <btn:AvButton Content="询问" Command="{Binding ShowQuestionCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 3：按钮组 -->
+      <!-- 按钮组 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="3. 按钮组" Classes="demoSectionTitle" />
-          <TextBlock Text="OK / OKCancel / YesNo / YesNoCancel" Classes="demoSectionDesc" />
+          <TextBlock Text="按钮组" Classes="demoSectionTitle" />
+          <TextBlock Text="提供确定、确定并取消、是与否、是与否并取消四种按钮组合。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="OK" Command="{Binding ShowOKCommand}" Variant="Outline" />
-            <btn:AvButton Content="OKCancel" Command="{Binding ShowOKCancelCommand}" Variant="Outline" />
-            <btn:AvButton Content="YesNo" Command="{Binding ShowYesNoCommand}" Variant="Outline" />
-            <btn:AvButton Content="YesNoCancel" Command="{Binding ShowYesNoCancelCommand}" Variant="Outline" />
+            <btn:AvButton Content="仅确定" Command="{Binding ShowOKCommand}" Variant="Outline" />
+            <btn:AvButton Content="确定 / 取消" Command="{Binding ShowOKCancelCommand}" Variant="Outline" />
+            <btn:AvButton Content="是 / 否" Command="{Binding ShowYesNoCommand}" Variant="Outline" />
+            <btn:AvButton Content="是 / 否 / 取消" Command="{Binding ShowYesNoCancelCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 4：尺寸 -->
+      <!-- 尺寸 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="4. 尺寸" Classes="demoSectionTitle" />
-          <TextBlock Text="SM / MD / LG / FullWidth" Classes="demoSectionDesc" />
+          <TextBlock Text="尺寸" Classes="demoSectionTitle" />
+          <TextBlock Text="支持小、中、大以及全宽四种对话框尺寸。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="SM 小" Command="{Binding ShowSizeSMCommand}" Variant="Outline" />
-            <btn:AvButton Content="MD 中" Command="{Binding ShowSizeMDCommand}" Variant="Outline" />
-            <btn:AvButton Content="LG 大" Command="{Binding ShowSizeLGCommand}" Variant="Outline" />
-            <btn:AvButton Content="FullWidth 全宽" Command="{Binding ShowSizeFullWidthCommand}" Variant="Outline" />
+            <btn:AvButton Content="小" Command="{Binding ShowSizeSMCommand}" Variant="Outline" />
+            <btn:AvButton Content="中" Command="{Binding ShowSizeMDCommand}" Variant="Outline" />
+            <btn:AvButton Content="大" Command="{Binding ShowSizeLGCommand}" Variant="Outline" />
+            <btn:AvButton Content="全宽" Command="{Binding ShowSizeFullWidthCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 5：自定义内容 -->
+      <!-- 自定义内容 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="5. 自定义内容" Classes="demoSectionTitle" />
-          <TextBlock Text="ShowAsync 传入任意内容" Classes="demoSectionDesc" />
-          <btn:AvButton Content="自定义内容对话框" Command="{Binding ShowCustomContentCommand}" Variant="Outline" />
+          <TextBlock Text="自定义内容" Classes="demoSectionTitle" />
+          <TextBlock Text="对话框内容可以是任意自定义控件。" Classes="demoSectionDesc" />
+          <btn:AvButton Content="打开自定义内容对话框" Command="{Binding ShowCustomContentCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
-      <!-- 区 6：自定义按钮 -->
+      <!-- 自定义按钮 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="6. 自定义按钮" Classes="demoSectionTitle" />
-          <TextBlock Text="通过 DialogButton 配置多个按钮 + 回调" Classes="demoSectionDesc" />
-          <btn:AvButton Content="自定义按钮对话框" Command="{Binding ShowCustomButtonsCommand}" Variant="Outline" />
+          <TextBlock Text="自定义按钮" Classes="demoSectionTitle" />
+          <TextBlock Text="通过自定义按钮配置决定按钮数量与回调行为。" Classes="demoSectionDesc" />
+          <btn:AvButton Content="打开自定义按钮对话框" Command="{Binding ShowCustomButtonsCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
-      <!-- 区 7：遮罩关闭 -->
+      <!-- 遮罩关闭 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="7. 遮罩关闭" Classes="demoSectionTitle" />
-          <TextBlock Text="CloseOnMask 控制点击遮罩是否关闭" Classes="demoSectionDesc" />
+          <TextBlock Text="遮罩关闭" Classes="demoSectionTitle" />
+          <TextBlock Text="控制点击遮罩层是否关闭对话框。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="可关闭" Command="{Binding ShowMaskClosableCommand}" Variant="Outline" />
-            <btn:AvButton Content="不可关闭" Command="{Binding ShowMaskNotClosableCommand}" Variant="Outline" />
+            <btn:AvButton Content="允许点击遮罩关闭" Command="{Binding ShowMaskClosableCommand}" Variant="Outline" />
+            <btn:AvButton Content="禁止点击遮罩关闭" Command="{Binding ShowMaskNotClosableCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 8：ESC 关闭 -->
+      <!-- ESC 关闭 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="8. ESC 关闭" Classes="demoSectionTitle" />
-          <TextBlock Text="CloseOnEscape 控制按 ESC 是否关闭" Classes="demoSectionDesc" />
+          <TextBlock Text="ESC 关闭" Classes="demoSectionTitle" />
+          <TextBlock Text="控制按 ESC 键是否关闭对话框。" Classes="demoSectionDesc" />
           <StackPanel Orientation="Horizontal" Spacing="12">
-            <btn:AvButton Content="ESC 可关闭" Command="{Binding ShowEscapeClosableCommand}" Variant="Outline" />
-            <btn:AvButton Content="ESC 不可关闭" Command="{Binding ShowEscapeNotClosableCommand}" Variant="Outline" />
+            <btn:AvButton Content="允许 ESC 关闭" Command="{Binding ShowEscapeClosableCommand}" Variant="Outline" />
+            <btn:AvButton Content="禁止 ESC 关闭" Command="{Binding ShowEscapeNotClosableCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 9：无标题 -->
+      <!-- 无标题 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="9. 无标题" Classes="demoSectionTitle" />
-          <TextBlock Text="Title=null 时隐藏标题行" Classes="demoSectionDesc" />
-          <btn:AvButton Content="无标题对话框" Command="{Binding ShowNoTitleCommand}" Variant="Outline" />
+          <TextBlock Text="无标题" Classes="demoSectionTitle" />
+          <TextBlock Text="隐藏标题栏，只保留内容与操作按钮。" Classes="demoSectionDesc" />
+          <btn:AvButton Content="打开无标题对话框" Command="{Binding ShowNoTitleCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
-      <!-- 区 10：无关闭按钮 -->
+      <!-- 无关闭按钮 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="10. 无关闭按钮" Classes="demoSectionTitle" />
-          <TextBlock Text="ShowCloseButton=false 隐藏右上角关闭按钮" Classes="demoSectionDesc" />
-          <btn:AvButton Content="无关闭按钮对话框" Command="{Binding ShowNoCloseButtonCommand}" Variant="Outline" />
+          <TextBlock Text="无关闭按钮" Classes="demoSectionTitle" />
+          <TextBlock Text="隐藏右上角的关闭按钮。" Classes="demoSectionDesc" />
+          <btn:AvButton Content="打开无关闭按钮对话框" Command="{Binding ShowNoCloseButtonCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 
-      <!-- 区 11：异步等待 -->
+      <!-- 异步等待 -->
       <Border Classes="demoCard">
         <StackPanel Spacing="16">
-          <TextBlock Text="11. 异步等待" Classes="demoSectionTitle" />
-          <TextBlock Text="await ShowAsync() 返回 DialogResult" Classes="demoSectionDesc" />
-          <btn:AvButton Content="异步等待结果" Command="{Binding ShowAsyncAwaitCommand}" Variant="Outline" />
+          <TextBlock Text="异步等待" Classes="demoSectionTitle" />
+          <TextBlock Text="等待对话框返回结果后，再继续执行后续逻辑。" Classes="demoSectionDesc" />
+          <btn:AvButton Content="等待返回结果" Command="{Binding ShowAsyncAwaitCommand}" Variant="Outline" />
         </StackPanel>
       </Border>
 

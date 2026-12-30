@@ -20,7 +20,7 @@ public partial class MarkerDemoView : UserControl
         if (DataContext is MarkerDemoViewModel vm)
         {
             var tag = sender as Av.Marker.Controls.AvTag;
-            vm.AppendTagCloseLog($"Closed：\"{tag?.Content}\" 已触发事件，默认自动移除");
+            vm.AppendTagCloseLog($"已关闭「{tag?.Content}」并自动移除");
         }
     }
 
@@ -31,7 +31,7 @@ public partial class MarkerDemoView : UserControl
         if (DataContext is MarkerDemoViewModel vm)
         {
             var tag = sender as Av.Marker.Controls.AvTag;
-            vm.AppendTagCloseLog($"Closed：\"{tag?.Content}\" 设置 Handled=true，标签保留（未移除）");
+            vm.AppendTagCloseLog($"已关闭「{tag?.Content}」，由事件接管保留");
         }
     }
 }

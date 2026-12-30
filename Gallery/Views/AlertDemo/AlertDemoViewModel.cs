@@ -30,11 +30,17 @@ public partial class AlertDemoViewModel : ObservableObject
     private AlertType _type = AlertType.Info;
 
     [ObservableProperty]
-    private string _typeText = "Type = Info";
+    private string _typeText = "信息提示";
 
     partial void OnTypeChanged(AlertType value)
     {
-        TypeText = $"Type = {value}";
+        TypeText = value switch
+        {
+            AlertType.Success => "操作成功",
+            AlertType.Warning => "注意",
+            AlertType.Error => "操作失败",
+            _ => "信息提示",
+        };
     }
 
     #endregion
@@ -52,13 +58,13 @@ public partial class AlertDemoViewModel : ObservableObject
     private bool _closableAlertVisible = true;
 
     [ObservableProperty]
-    private string _closedLog = "Closed 事件日志：\n（点击关闭按钮后记录触发次数与时间）";
+    private string _closedLog = "关闭记录：暂无";
 
     /// <summary>记录 Closed 事件（由视图 code-behind 在 Closed 事件中调用，区 3）。</summary>
     public void AppendClosedLog()
     {
         var time = DateTime.Now.ToString("HH:mm:ss.fff");
-        ClosedLog = $"[{time}] Closed 触发\n" + ClosedLog;
+        ClosedLog = $"[{time}] 提示已关闭\n" + ClosedLog;
     }
 
     [RelayCommand]
@@ -72,18 +78,18 @@ public partial class AlertDemoViewModel : ObservableObject
     #region 区 4：操作区（Action）
 
     [ObservableProperty]
-    private string _actionLog = "Action 操作区日志：\n（点击「查看详情」按钮后记录）";
+    private string _actionLog = "操作记录：暂无";
 
     [RelayCommand]
     private void ShowDetail()
     {
-        ActionLog = "· 查看详情被点击\n" + ActionLog;
+        ActionLog = "· 点击了查看详情\n" + ActionLog;
     }
 
     [RelayCommand]
     private void Undo()
     {
-        ActionLog = "· 撤销被点击\n" + ActionLog;
+        ActionLog = "· 点击了撤销\n" + ActionLog;
     }
 
     #endregion
@@ -137,30 +143,30 @@ public partial class AlertDemoViewModel : ObservableObject
     #region 区 9：Extra 操作区（按钮组 + RelayCommand 日志）
 
     [ObservableProperty]
-    private string _extraLog = "Extra 操作区日志：\n（点击按钮后记录）";
+    private string _extraLog = "操作记录：暂无";
 
     [RelayCommand]
     private void GoHome()
     {
-        ExtraLog = "· 返回首页被点击\n" + ExtraLog;
+        ExtraLog = "· 点击了返回首页\n" + ExtraLog;
     }
 
     [RelayCommand]
     private void ViewOrder()
     {
-        ExtraLog = "· 查看订单被点击\n" + ExtraLog;
+        ExtraLog = "· 点击了查看订单\n" + ExtraLog;
     }
 
     [RelayCommand]
     private void Retry()
     {
-        ExtraLog = "· 重试被点击\n" + ExtraLog;
+        ExtraLog = "· 点击了重试\n" + ExtraLog;
     }
 
     [RelayCommand]
     private void GoBack()
     {
-        ExtraLog = "· 返回上一页被点击\n" + ExtraLog;
+        ExtraLog = "· 点击了返回上一页\n" + ExtraLog;
     }
 
     #endregion

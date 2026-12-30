@@ -9,7 +9,7 @@
         MinWidth="1100" MinHeight="700"
         WindowStartupLocation="CenterScreen"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Av.Design 组件库示例">
+        Title="Av.Design · 组件库示例">
 
     <shared:AppShellView />
 </Window>

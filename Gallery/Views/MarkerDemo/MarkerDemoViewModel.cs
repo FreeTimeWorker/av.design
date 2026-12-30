@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -24,7 +25,7 @@ public partial class MarkerDemoViewModel : ObservableObject
     #region 区 4：Tag 可关闭（Closed 事件日志）
 
     [ObservableProperty]
-    private string _tagCloseLog = "点击 ✕ 关闭标签（键盘：Tab 聚焦关闭按钮 + Enter/Space）…";
+    private string _tagCloseLog = "点击标签上的关闭按钮试试…";
 
     public void AppendTagCloseLog(string message)
     {
@@ -83,11 +84,21 @@ public partial class MarkerDemoViewModel : ObservableObject
     [ObservableProperty]
     private IBrush? _hostColorBrush;
 
-    /// <summary>HostColor 预设（null → 主题默认主色）。</summary>
+    /// <summary>HostColor 预设：传入主题语义色资源键（null → 主题默认主色）。</summary>
     [RelayCommand]
-    private void SetHostColor(string? colorHex)
+    private void SetHostColor(string? brushKey)
     {
-        HostColorBrush = string.IsNullOrEmpty(colorHex) ? null : new SolidColorBrush(Color.Parse(colorHex));
+        HostColorBrush = ResolveThemeBrush(brushKey);
+    }
+
+    private static IBrush? ResolveThemeBrush(string? key)
+    {
+        if (string.IsNullOrEmpty(key)) return null;
+        if (Application.Current is { } app && app.TryFindResource(key, out var value) && value is IBrush brush)
+        {
+            return brush;
+        }
+        return null;
     }
 
     #endregion
@@ -98,9 +109,9 @@ public partial class MarkerDemoViewModel : ObservableObject
     private IBrush? _avatarColorBrush;
 
     [RelayCommand]
-    private void SetAvatarColor(string? colorHex)
+    private void SetAvatarColor(string? brushKey)
     {
-        AvatarColorBrush = string.IsNullOrEmpty(colorHex) ? null : new SolidColorBrush(Color.Parse(colorHex));
+        AvatarColorBrush = ResolveThemeBrush(brushKey);
     }
 
     #endregion
