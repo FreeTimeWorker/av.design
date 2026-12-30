@@ -10,175 +10,173 @@
              xmlns:btn="using:Av.Button.Controls"
              xmlns:controls="clr-namespace:AvGallery.Controls">
 
-  <UserControl.Resources>
-  </UserControl.Resources>
-
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
       <StackPanel Spacing="4">
         <TextBlock Classes="demoTitle" Text="TimePicker 时间选择"/>
         <TextBlock Classes="demoSubtitle" Text="时间选择器：12/24 小时制、步长、范围限制与快捷选项。"/>
       </StackPanel>
 
-      <!-- 操作面板 -->
-      <WrapPanel Orientation="Horizontal">
-        
-        <btn:AvButton Content="填充示例" Command="{Binding FillSampleCommand}" Margin="0,0,8,0" Variant="Primary" />
-        <btn:AvButton Content="清空全部" Command="{Binding ClearAllCommand}" Variant="Danger" />
-      </WrapPanel>
-
-      <!-- ===== 区 1：基础用法 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
-          <TextBlock Text="SelectedTime / Placeholder / IsClearable" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="受控绑定：" VerticalAlignment="Center" Width="120"/>
-            <avdp:AvTimePicker SelectedTime="{Binding BasicTime, Mode=TwoWay}" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="{Binding BasicTime, StringFormat='当前: {0:hh\\:mm}'}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="基础用法"/>
+            <TextBlock Classes="demoSectionDesc" Text="支持时间双向绑定、占位提示与一键清除。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="仅 Placeholder：" VerticalAlignment="Center" Width="120"/>
-            <avdp:AvTimePicker SelectedTime="{Binding PlaceholderTime, Mode=TwoWay}" Placeholder="请选择时间" MinWidth="220"/>
-          </StackPanel>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="受控绑定" Width="110" VerticalAlignment="Center"/>
+              <avdp:AvTimePicker SelectedTime="{Binding BasicTime, Mode=TwoWay}" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center"
+                         Text="{Binding BasicTime, StringFormat='当前：{0:hh\\:mm}'}"/>
+            </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="IsClearable=True：" VerticalAlignment="Center" Width="120"/>
-            <avdp:AvTimePicker SelectedTime="{Binding ClearableTime, Mode=TwoWay}" IsClearable="True" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
-                       Text="尾部显示 × 清除按钮"/>
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="占位提示" Width="110" VerticalAlignment="Center"/>
+              <avdp:AvTimePicker SelectedTime="{Binding PlaceholderTime, Mode=TwoWay}" Placeholder="请选择时间" MinWidth="220"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="可清空" Width="110" VerticalAlignment="Center"/>
+              <avdp:AvTimePicker SelectedTime="{Binding ClearableTime, Mode=TwoWay}" IsClearable="True" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="尾部显示清除按钮"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 2：格式化 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="2. 格式化（Format）" Classes="demoSectionTitle" />
-          <TextBlock Text="HH:mm / HH:mm:ss 格式切换" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="HH:mm（默认）：" VerticalAlignment="Center" Width="120"/>
-            <avdp:AvTimePicker SelectedTime="{Binding HhmmTime, Mode=TwoWay}" Format="HH:mm" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}" Text="不含秒"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="显示格式"/>
+            <TextBlock Classes="demoSectionDesc" Text="可在仅时分与包含秒的格式之间切换。"/>
           </StackPanel>
 
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="HH:mm:ss：" VerticalAlignment="Center" Width="120"/>
-            <avdp:AvTimePicker SelectedTime="{Binding HhmmssTime, Mode=TwoWay}" Format="HH:mm:ss" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}" Text="含秒列"/>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="时:分（默认）" Width="110" VerticalAlignment="Center"/>
+              <avdp:AvTimePicker SelectedTime="{Binding HhmmTime, Mode=TwoWay}" Format="HH:mm" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}" Text="不含秒"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Classes="demoLabel" Text="时:分:秒" Width="110" VerticalAlignment="Center"/>
+              <avdp:AvTimePicker SelectedTime="{Binding HhmmssTime, Mode=TwoWay}" Format="HH:mm:ss" MinWidth="220"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}" Text="含秒列"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 3：12/24 小时制 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="3. 12/24 小时制（Use12Hours）" Classes="demoSectionTitle" />
-          <TextBlock Text="切换 Use12Hours 显示 AM/PM 第四列" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-
-          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="Use12Hours：" VerticalAlignment="Center" Width="120"/>
-            <ToggleSwitch IsChecked="{Binding Use12Hours}" OnContent="12小时制" OffContent="24小时制"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="12 / 24 小时制"/>
+            <TextBlock Classes="demoSectionDesc" Text="开启后在时间面板中增加上午 / 下午列。"/>
           </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="当前模式：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="时间制式" Width="110" VerticalAlignment="Center"/>
+            <ToggleSwitch IsChecked="{Binding Use12Hours}" OnContent="12 小时制" OffContent="24 小时制"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Classes="demoLabel" Text="当前模式" Width="110" VerticalAlignment="Center"/>
             <avdp:AvTimePicker SelectedTime="{Binding TwelveHourTime, Mode=TwoWay}"
                                Use12Hours="{Binding Use12Hours}" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
+            <TextBlock Classes="demoMuted" VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
                        Text="{Binding Use12Hours, StringFormat='{}{0}'}"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 4：步长设置 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="4. 步长设置（MinuteStep / SecondStep）" Classes="demoSectionTitle" />
-          <TextBlock Text="分钟/秒列仅显示步长的整数倍值" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="分钟步长"/>
+            <TextBlock Classes="demoSectionDesc" Text="分钟列仅显示步长的整数倍值，例如每 15 分钟一档。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="MinuteStep=15：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="15 分钟步长" Width="110" VerticalAlignment="Center"/>
             <avdp:AvTimePicker SelectedTime="{Binding StepTime, Mode=TwoWay}"
                                MinuteStep="15" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="分钟列: 0/15/30/45"/>
+            <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="分钟：0 / 15 / 30 / 45"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 5：范围限制 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="5. 范围限制（MinTime / MaxTime）" Classes="demoSectionTitle" />
-          <TextBlock Text="可选范围夹紧到边界" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="时间范围"/>
+            <TextBlock Classes="demoSectionDesc" Text="限定可选时段，超出范围的取值会自动夹紧到边界。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="工作时间 9:00~18:00：" VerticalAlignment="Center" Width="160"/>
+            <TextBlock Classes="demoLabel" Text="工作时间" Width="110" VerticalAlignment="Center"/>
             <avdp:AvTimePicker SelectedTime="{Binding RangeBoundedTime, Mode=TwoWay}"
                                MinTime="{Binding MinTime}" MaxTime="{Binding MaxTime}" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="超出范围自动夹紧"/>
+            <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="9:00 至 18:00"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 6：禁用时间 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="6. 禁用时间（DisabledTimes）" Classes="demoSectionTitle" />
-          <TextBlock Text="午休时间（12:00/12:30/13:00）不可选" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="禁用时间"/>
+            <TextBlock Classes="demoSectionDesc" Text="可将特定时间标记为不可选，例如午休时段。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="禁用午休：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="禁用午休" Width="110" VerticalAlignment="Center"/>
             <avdp:AvTimePicker SelectedTime="{Binding DisabledPickedTime, Mode=TwoWay}"
                                DisabledTimes="{Binding DisabledTimes}" MinWidth="220"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                       Text="禁用项显示为半透明"/>
+            <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="12:00 / 12:30 / 13:00 不可选"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 7：快捷选择 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="7. 快捷选择（Shortcuts + TimeSelected）" Classes="demoSectionTitle" />
-          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="5 个预置快捷入口（现在/整点/上午9点/中午/下午2点）；TimeSelected 事件日志展示用户选择历史。"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="快捷选择"/>
+            <TextBlock Classes="demoSectionDesc" Text="在面板底部提供现在、整点、上午 9 点等快捷入口，并记录用户的选择历史。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="含 Shortcuts：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="含快捷入口" Width="110" VerticalAlignment="Center"/>
             <avdp:AvTimePicker x:Name="ShortcutPicker"
                                SelectedTime="{Binding ShortcutTime, Mode=TwoWay}"
                                Shortcuts="{Binding CommonShortcuts}" MinWidth="220"
                                TimeSelected="OnShortcutTimeSelected"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Primary.500}"
-                       Text="打开面板可见底部快捷栏"/>
+            <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="打开面板可见底部快捷栏"/>
           </StackPanel>
 
-          <StackPanel Spacing="6">
-            <TextBlock Text="事件日志（TimeSelected）：" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
-            <Border Classes="demoCard">
-              <TextBlock Text="{Binding ShortcutLog}" Foreground="{DynamicResource Av.Brush.Text.Primary}" FontFamily="{DynamicResource Av.FontFamily.Mono}"/>
+          <StackPanel Spacing="8">
+            <TextBlock Text="事件日志" Classes="demoLabel" FontWeight="Medium"/>
+            <Border Background="{DynamicResource Av.Brush.Surface.Base}"
+                    BorderBrush="{DynamicResource Av.Brush.Neutral.200}"
+                    BorderThickness="1" CornerRadius="8" Padding="12">
+              <TextBlock Text="{Binding ShortcutLog}" Foreground="{DynamicResource Av.Brush.Text.Primary}"
+                         FontFamily="{DynamicResource Av.FontFamily.Mono}"/>
             </Border>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 8：禁用与只读 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="8. 禁用与只读" Classes="demoSectionTitle" />
-          <TextBlock Text="IsEnabled=False 禁用态" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="禁用状态"/>
+            <TextBlock Classes="demoSectionDesc" Text="禁用后控件不再响应交互，保持清晰的禁用视觉。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="禁用态：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="禁用演示" Width="110" VerticalAlignment="Center"/>
             <avdp:AvTimePicker SelectedTime="{Binding DisabledDemoTime, Mode=TwoWay}"
                                IsEnabled="{Binding !IsDisabled}" MinWidth="220"/>
             <CheckBox IsChecked="{Binding IsDisabled}" Content="禁用"/>
@@ -186,14 +184,15 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 9：错误态 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="9. 错误态（HasError / ErrorMessage）" Classes="demoSectionTitle" />
-          <TextBlock Text="校验失败时显示错误提示" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="错误状态"/>
+            <TextBlock Classes="demoSectionDesc" Text="校验失败时显示错误提示，并可手动切换错误态。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="错误态：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="错误态" Width="110" VerticalAlignment="Center"/>
             <avdp:AvTimePicker SelectedTime="{Binding ErrorTime, Mode=TwoWay}"
                                HasError="{Binding HasError}"
                                ErrorMessage="{Binding ErrorMessage}" MinWidth="220"/>
@@ -202,35 +201,37 @@
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 10：双向绑定演示 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="10. 双向绑定演示" Classes="demoSectionTitle" />
-          <TextBlock Text="ViewModel 与 TimePicker 双向同步" Foreground="{DynamicResource Av.Brush.Text.Secondary}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="双向绑定"/>
+            <TextBlock Classes="demoSectionDesc" Text="ViewModel 与选择器保持双向同步，并可一键设为当前时间。"/>
+          </StackPanel>
 
           <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-            <TextBlock Text="双向绑定：" VerticalAlignment="Center" Width="120"/>
+            <TextBlock Classes="demoLabel" Text="双向绑定" Width="110" VerticalAlignment="Center"/>
             <avdp:AvTimePicker SelectedTime="{Binding BoundTime, Mode=TwoWay}" MinWidth="220"/>
             <btn:AvButton Content="设为当前时间" Command="{Binding SetCurrentTimeCommand}" Variant="Outline" />
           </StackPanel>
 
-          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="{Binding BoundTime, StringFormat='ViewModel 值: {0:hh\\:mm\\:ss}'}"/>
+          <TextBlock Classes="demoMuted"
+                     Text="{Binding BoundTime, StringFormat='ViewModel 当前值：{0:hh\\:mm\\:ss}'}"/>
         </StackPanel>
       </Border>
 
-      <!-- ===== 区 11：FormItem 集成说明 ===== -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="14">
-          <TextBlock Text="11. FormItem 集成" Classes="demoSectionTitle" />
-          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="AvTimePicker 可与 AvFormItem 配合使用，Required 校验失败时自动触发 HasError。"/>
-          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Av.Brush.Text.Secondary}"
-                     Text="示例用法：&#10;&lt;AvFormItem Label=&quot;会议时间&quot; Required=&quot;True&quot;&gt;&#10;  &lt;AvTimePicker SelectedTime=&quot;{Binding MeetingTime, Mode=TwoWay}&quot; /&gt;&#10;&lt;/AvFormItem&gt;"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="表单集成"/>
+            <TextBlock Classes="demoSectionDesc" Text="与其他输入控件一样，时间选择器可直接放入表单项中，必填校验失败时自动显示错误态。"/>
+          </StackPanel>
+          <Border Classes="demoCode">
+            <SelectableTextBlock Classes="demoCodeText" Text="&lt;AvFormItem Label=&quot;会议时间&quot; Required=&quot;True&quot;&gt;&#10;  &lt;AvTimePicker SelectedTime=&quot;{Binding MeetingTime, Mode=TwoWay}&quot; /&gt;&#10;&lt;/AvFormItem&gt;"/>
+          </Border>
         </StackPanel>
       </Border>
 
-    <controls:DemoFooter Key="TimePickerDemo"/>
+      <controls:DemoFooter Key="TimePickerDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

@@ -13,112 +13,134 @@
   <ScrollViewer Classes="demoScroll">
     <StackPanel Classes="demoPage">
 
-      <!-- 标题 -->
       <StackPanel Spacing="4">
         <TextBlock Classes="demoTitle" Text="Switch 开关"/>
         <TextBlock Classes="demoSubtitle" Text="开关：尺寸、标签位置、加载与校验状态。"/>
       </StackPanel>
-<!-- 区 1：基础用法 -->
+
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="1. 基础用法" Classes="demoSectionTitle" />
-          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" Text="IsChecked 双向绑定 + Label 标签"/>
-          <StackPanel Orientation="Horizontal" Spacing="20">
-            <avsw:AvSwitch Label="开启状态" IsChecked="{Binding BasicIsChecked, Mode=TwoWay}"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}" Text="{Binding BasicIsChecked, StringFormat='值: {0}'}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="基础用法"/>
+            <TextBlock Classes="demoSectionDesc" Text="开关支持双向绑定与标签说明，开闭状态一目了然。"/>
           </StackPanel>
-          <StackPanel Orientation="Horizontal" Spacing="20">
-            <avsw:AvSwitch Label="关闭状态" IsChecked="{Binding UncheckedSwitch, Mode=TwoWay}"/>
-            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Av.Brush.Text.Secondary}" Text="{Binding UncheckedSwitch, StringFormat='值: {0}'}"/>
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+              <avsw:AvSwitch Label="开启状态" IsChecked="{Binding BasicIsChecked, Mode=TwoWay}"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="{Binding BasicIsChecked, StringFormat='当前值：{0}'}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+              <avsw:AvSwitch Label="关闭状态" IsChecked="{Binding UncheckedSwitch, Mode=TwoWay}"/>
+              <TextBlock Classes="demoMuted" VerticalAlignment="Center" Text="{Binding UncheckedSwitch, StringFormat='当前值：{0}'}"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 2：尺寸变体 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="2. 尺寸变体 (SM / MD / LG)" Classes="demoSectionTitle" />
-          <StackPanel Orientation="Horizontal" Spacing="24">
-            <avsw:AvSwitch Size="SM" Label="SM" IsChecked="{Binding SizeSmIsChecked}"/>
-            <avsw:AvSwitch Size="MD" Label="MD (默认)" IsChecked="{Binding SizeMdIsChecked}"/>
-            <avsw:AvSwitch Size="LG" Label="LG" IsChecked="{Binding SizeLgIsChecked}"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="尺寸"/>
+            <TextBlock Classes="demoSectionDesc" Text="提供小、中、大三档尺寸，适配不同密度的界面。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+            <avsw:AvSwitch Size="SM" Label="小尺寸" IsChecked="{Binding SizeSmIsChecked}"/>
+            <avsw:AvSwitch Size="MD" Label="中尺寸（默认）" IsChecked="{Binding SizeMdIsChecked}"/>
+            <avsw:AvSwitch Size="LG" Label="大尺寸" IsChecked="{Binding SizeLgIsChecked}"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 3：标签位置 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="3. 标签位置 (LabelPlacement)" Classes="demoSectionTitle" />
-          <StackPanel Orientation="Horizontal" Spacing="24">
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="标签位置"/>
+            <TextBlock Classes="demoSectionDesc" Text="标签可置于开关左右两侧，也可自定义与开关的间距。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
             <avsw:AvSwitch Label="标签在右（默认）" LabelPlacement="Right" IsChecked="{Binding LabelRightIsChecked}"/>
             <avsw:AvSwitch Label="标签在左" LabelPlacement="Left" IsChecked="{Binding LabelLeftIsChecked}"/>
           </StackPanel>
-          <TextBlock Text="自定义间距 (LabelSpacing=20)" FontWeight="SemiBold" Margin="0,8,0,0"/>
-          <avsw:AvSwitch Label="更宽的间距" LabelSpacing="20" IsChecked="{Binding CustomSpacingIsChecked}"/>
+          <StackPanel Spacing="8">
+            <TextBlock Classes="demoLabel" Text="自定义标签间距" FontWeight="Medium"/>
+            <avsw:AvSwitch Label="更宽的间距" LabelSpacing="20" IsChecked="{Binding CustomSpacingIsChecked}"/>
+          </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 4：内容槽 OnLabel/OffLabel -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="4. 内容槽 (OnLabel / OffLabel)" Classes="demoSectionTitle" />
-          <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}" Text="开关内部显示开/关文字"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="开关文字"/>
+            <TextBlock Classes="demoSectionDesc" Text="可在开关内部显示开、关文字，便于快速辨认当前状态。"/>
+          </StackPanel>
           <avsw:AvSwitch OnLabel="开" OffLabel="关" IsChecked="{Binding OnOffLabelIsChecked}"/>
         </StackPanel>
       </Border>
 
-      <!-- 区 5：加载状态 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="5. 加载状态 (IsLoading / LoadingState)" Classes="demoSectionTitle" />
-          <StackPanel Orientation="Horizontal" Spacing="12">
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="加载状态"/>
+            <TextBlock Classes="demoSectionDesc" Text="加载期间禁止切换，并支持展示成功与错误等状态反馈。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
             <avsw:AvSwitch Label="加载中" IsChecked="{Binding LoadingSwitchIsChecked}" IsLoading="{Binding IsLoading}"/>
             <btn:AvButton Content="切换加载" Command="{Binding ToggleLoadingCommand}" Variant="Outline" />
           </StackPanel>
-          <TextBlock Text="LoadingState 状态演示" FontWeight="SemiBold" Margin="0,8,0,0"/>
-          <StackPanel Orientation="Horizontal" Spacing="12">
-            <avsw:AvSwitch Label="成功" LoadingState="Success" IsChecked="True"/>
-            <avsw:AvSwitch Label="错误" LoadingState="Error" IsChecked="False"/>
+          <StackPanel Spacing="8">
+            <TextBlock Classes="demoLabel" Text="状态反馈" FontWeight="Medium"/>
+            <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+              <avsw:AvSwitch Label="成功" LoadingState="Success" IsChecked="True"/>
+              <avsw:AvSwitch Label="错误" LoadingState="Error" IsChecked="False"/>
+            </StackPanel>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 6：错误态 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="6. 错误态 (HasError / ErrorMessage)" Classes="demoSectionTitle" />
-          <StackPanel Orientation="Horizontal" Spacing="12">
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="错误状态"/>
+            <TextBlock Classes="demoSectionDesc" Text="可手动切换错误提示，用于展示校验失败时的反馈。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
             <avsw:AvSwitch Label="错误状态" IsChecked="{Binding ErrorSwitchIsChecked}" HasError="{Binding HasError}" ErrorMessage="{Binding ErrorMessage}"/>
             <btn:AvButton Content="切换错误态" Command="{Binding ToggleErrorCommand}" Variant="Outline" />
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 7：禁用态 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="7. 禁用态 (IsEnabled=False)" Classes="demoSectionTitle" />
-          <StackPanel Orientation="Horizontal" Spacing="24">
-            <avsw:AvSwitch Label="禁用-开" IsChecked="True" IsEnabled="False"/>
-            <avsw:AvSwitch Label="禁用-关" IsChecked="False" IsEnabled="False"/>
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="禁用状态"/>
+            <TextBlock Classes="demoSectionDesc" Text="禁用后仍清晰区分开、关两种视觉，但不再响应交互。"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+            <avsw:AvSwitch Label="禁用（开）" IsChecked="True" IsEnabled="False"/>
+            <avsw:AvSwitch Label="禁用（关）" IsChecked="False" IsEnabled="False"/>
           </StackPanel>
         </StackPanel>
       </Border>
 
-      <!-- 区 8：事件展示 -->
       <Border Classes="demoCard">
-        <StackPanel Spacing="12">
-          <TextBlock Text="8. 事件展示 (IsCheckedChanged)" Classes="demoSectionTitle" />
+        <StackPanel Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="demoSectionTitle" Text="值变化事件"/>
+            <TextBlock Classes="demoSectionDesc" Text="每次切换都会通知旧值、新值与最近事件。"/>
+          </StackPanel>
           <avsw:AvSwitch Label="点击触发事件" IsChecked="True" IsCheckedChanged="OnIsCheckedChanged"/>
-          <Border Classes="demoCard">
-            <StackPanel Spacing="4">
-              <TextBlock Text="最近事件" FontWeight="SemiBold"/>
-              <TextBlock Foreground="{DynamicResource Av.Brush.Text.Secondary}">
+          <Border Background="{DynamicResource Av.Brush.Surface.Base}"
+                  BorderBrush="{DynamicResource Av.Brush.Neutral.200}"
+                  BorderThickness="1" CornerRadius="8" Padding="12">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="demoLabel" Text="最近事件" FontWeight="Medium"/>
+              <TextBlock Classes="demoMuted">
                 <Run Text="旧值："/>
-                <Run Text="{Binding LastOldValue}" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Error.500}"/>
+                <Run Text="{Binding LastOldValue}" Foreground="{DynamicResource Av.Brush.Error.500}"/>
                 <Run Text=" → 新值："/>
-                <Run Text="{Binding LastNewValue}" FontWeight="SemiBold" Foreground="{DynamicResource Av.Brush.Success.500}"/>
+                <Run Text="{Binding LastNewValue}" Foreground="{DynamicResource Av.Brush.Success.500}"/>
               </TextBlock>
               <TextBlock Text="{Binding LastEvent}" Classes="demoLabel" />
             </StackPanel>
@@ -126,7 +148,7 @@
         </StackPanel>
       </Border>
 
-    <controls:DemoFooter Key="SwitchDemo"/>
+      <controls:DemoFooter Key="SwitchDemo"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>
