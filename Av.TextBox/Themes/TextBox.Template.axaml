@@ -19,8 +19,7 @@
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}"
-                Padding="{TemplateBinding Padding}"
-                Margin="{TemplateBinding Margin}">
+                Padding="{TemplateBinding Padding}">
           <Grid x:Name="PART_LayoutRoot" RowDefinitions="*,Auto">
 
             <!-- 主输入行 -->
